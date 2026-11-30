@@ -1664,13 +1664,19 @@ try{route()}catch(e){}
  const SP=[25,45,80]; /* 1초에 움직이는 거리(px) */
  const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
  const note=m=>{const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(note.h);note.h=setTimeout(()=>t.classList.remove('on'),2200)};
- function apply(){document.querySelectorAll('.tkr').forEach(el=>{const g=el.querySelector('.tkg');if(!g)return;const w=g.scrollWidth||600;el.style.setProperty('--dur',Math.max(6,w/SP[st.lv]).toFixed(1)+'s');el.style.animationPlayState=st.pause?'paused':'running'});
+ function fill(el){const box=el.closest('.ticker')||el.parentElement;const gs=el.querySelectorAll('.tkg');if(gs.length<2)return;
+  if(!el.dataset.base)el.dataset.base=gs[0].innerHTML;
+  const vw=box.clientWidth||window.innerWidth;if(el.dataset.vw==String(vw))return;el.dataset.vw=vw;
+  gs[0].innerHTML=el.dataset.base;const one=gs[0].scrollWidth||1;const n=Math.max(1,Math.ceil(vw/one));
+  const html=el.dataset.base.repeat(n);gs[0].innerHTML=html;gs[1].innerHTML=html}
+ function apply(){document.querySelectorAll('.tkr').forEach(el=>{fill(el);const g=el.querySelector('.tkg');if(!g)return;const w=g.scrollWidth||600;const dur=Math.max(6,w/SP[st.lv]).toFixed(1)+'s';
+  if(el.style.getPropertyValue('--dur')!==dur)el.style.setProperty('--dur',dur);const ps=st.pause?'paused':'running';if(el.style.animationPlayState!==ps)el.style.animationPlayState=ps});
   document.querySelectorAll('[data-tks]').forEach(b=>b.classList.toggle('on',+b.dataset.tks===st.lv&&!st.pause));
-  document.querySelectorAll('[data-tkp]').forEach(b=>{b.classList.toggle('on',st.pause);b.textContent=st.pause?'▶ 다시 흐르기':'⏸ 멈춤'})}
+  document.querySelectorAll('[data-tkp]').forEach(b=>{b.classList.toggle('on',st.pause);const tx=st.pause?'▶ 다시 흐르기':'⏸ 멈춤';if(b.textContent!==tx)b.textContent=tx})}
  document.addEventListener('click',e=>{const a=e.target.closest('[data-tks]');if(a){st.lv=+a.dataset.tks;st.pause=false;save();apply();note('전광판 속도를 ‘'+a.textContent+'’로 저장했습니다. 다음에도 이 속도로 흐릅니다');return}
   if(e.target.closest('[data-tkp]')||e.target.closest('.ticker')){st.pause=!st.pause;save();apply()}});
  let t=null;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(apply,60)}).observe(document.documentElement,{childList:true,subtree:true});
- addEventListener('load',apply);setTimeout(apply,300)})();
+ addEventListener('load',apply);addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(apply,150)});setTimeout(apply,300)})();
 </script>
 </body>
 </html>
