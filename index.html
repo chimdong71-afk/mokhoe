@@ -773,6 +773,12 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .manual>summary{font-size:17px;text-align:center}
 .manual h4{margin:14px 0 2px;font-size:16px;color:#2f5fa8}
 @media(max-width:600px){.manual{margin:6px 12px 22px}}
+
+/* 전광판 속도 조절 */
+.tkctl{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px auto 2px;flex-wrap:wrap}
+.tkctl span{font-size:13px;font-weight:700;color:#5a4410;background:rgba(255,255,255,.85);padding:3px 8px;border-radius:999px}
+.tkctl button{min-height:32px;padding:0 12px;font-size:13px;border-radius:999px;background:rgba(255,255,255,.9)!important;color:#3a2e28!important;border:1px solid #e0c26a!important;font-weight:700}
+.tkctl button.on{background:#e0a800!important;color:#2b2100!important;border-color:#c99700!important}
 </style>
 </head>
 <body>
@@ -1228,7 +1234,7 @@ const NAVS={
  pastor:[{k:'home',t:'홈'},{k:'care',t:'교적·돌봄',subs:[['members','교적'],['attend','출석·심방']]},{k:'report',t:'재정 보고',subs:[['report','교회 재정'],['seminary','신학교 회계']]},{k:'sunday',t:'주일 준비',subs:[['prep','할 일'],['order','예배 순서'],['bulletin','모바일 주보']]},{k:'secretary',t:'AI 목회비서'},{k:'worship',t:'예배지기',subs:[['jigi','예배 진행 화면']]},{k:'intro',t:'교회 소개'}],
  finance:[{k:'fhome',t:'홈'},{k:'offering',t:'헌금 기록'},{k:'finance',t:'지출·결산 확인'},{k:'receipt',t:'기부금 증명서'},{k:'seminary',t:'신학교 회계'}]};
 const NAV=[{k:'home',t:'홈'},{k:'care',t:'교적·돌봄',subs:[['members','교적'],['attend','출석·심방']]},{k:'report',t:'재정 보고',subs:[['report','교회 재정'],['seminary','신학교 회계']]},{k:'sunday',t:'주일 준비',subs:[['prep','할 일'],['order','예배 순서'],['bulletin','모바일 주보']]},{k:'secretary',t:'AI 목회비서'},{k:'worship',t:'예배지기',subs:[['jigi','예배 진행 화면']]},{k:'intro',t:'교회 소개'}];
-const tickerHTML=T=>{if(!T.some(g=>g.items.length))return `<div class="ticker" aria-label="이번 주 일정 전광판"><div class="tkr" style="--dur:12s"><div class="tkg"><span class="tk" style="--k:#7a2f66"><i></i><b>안내</b>아직 적은 일정이 없습니다 · 목회일정 달력에서 날짜를 눌러 일정을 적어 보세요</span></div><div class="tkg" aria-hidden="true"><span class="tk" style="--k:#7a2f66"><i></i><b>안내</b>아직 적은 일정이 없습니다 · 목회일정 달력에서 날짜를 눌러 일정을 적어 보세요</span></div></div></div>`;const its=T.flatMap(g=>g.items.map(x=>`<span class="tk" style="--k:${g.c}"><i></i><b>${g.t}</b>${esc(x.t)}${x.s?`<small>${esc(x.s)}</small>`:''}</span>`)).join('');return its?`<div class="ticker" aria-label="이번 주 일정 전광판"><div class="tkr" style="--dur:10s"><div class="tkg">${its}</div><div class="tkg" aria-hidden="true">${its}</div></div></div>`:''};
+const tickerHTML=T=>{if(!T.some(g=>g.items.length))return `<div class="ticker" aria-label="이번 주 일정 전광판"><div class="tkr" style="--dur:12s"><div class="tkg"><span class="tk" style="--k:#7a2f66"><i></i><b>안내</b>아직 적은 일정이 없습니다 · 목회일정 달력에서 날짜를 눌러 일정을 적어 보세요</span></div><div class="tkg" aria-hidden="true"><span class="tk" style="--k:#7a2f66"><i></i><b>안내</b>아직 적은 일정이 없습니다 · 목회일정 달력에서 날짜를 눌러 일정을 적어 보세요</span></div></div></div><div class="tkctl" role="group" aria-label="전광판 속도"><span>전광판</span><button type="button" data-tks="0">느리게</button><button type="button" data-tks="1">보통</button><button type="button" data-tks="2">빠르게</button><button type="button" data-tkp>⏸ 멈춤</button></div>`;const its=T.flatMap(g=>g.items.map(x=>`<span class="tk" style="--k:${g.c}"><i></i><b>${g.t}</b>${esc(x.t)}${x.s?`<small>${esc(x.s)}</small>`:''}</span>`)).join('');return its?`<div class="ticker" aria-label="이번 주 일정 전광판"><div class="tkr" style="--dur:10s"><div class="tkg">${its}</div><div class="tkg" aria-hidden="true">${its}</div></div></div><div class="tkctl" role="group" aria-label="전광판 속도"><span>전광판</span><button type="button" data-tks="0">느리게</button><button type="button" data-tks="1">보통</button><button type="button" data-tks="2">빠르게</button><button type="button" data-tkp>⏸ 멈춤</button></div>`:''};
 V.home=()=>{const left=CHECK.length-CHECK.filter(isDone).length,p=Math.round((CHECK.length-left)/CHECK.length*100);const bd=weekBirthdays().next,ab=absentees(),nc=newcomers();const ls=lastSun();
  const care=[...bd.map(m=>({m,t:'생일 '+md('2026-'+m.birth),c:'gold'})),...ab.map(a=>({m:a.m,t:'3주 결석',c:'red'})),...nc.map(m=>({m,t:'새가족',c:''}))];
  const wk=sum(offerings.filter(o=>o.date===ls));const w6=sundays.slice(-6).map(d=>({d,v:sum(offerings.filter(o=>o.date===d))}));const mx=Math.max(...w6.map(x=>x.v));
@@ -1651,6 +1657,20 @@ async function gSync(){try{await gLib()}catch(e){gToast('구글 연결을 불러
 document.addEventListener('click',e=>{if(e.target.closest('[data-gsync]')){gSync();return}
  if(e.target.closest('[data-goff]')){for(let i=CAL.length-1;i>=0;i--)if(CAL[i].gid)CAL.splice(i,1);GST={on:false,last:''};gSave();calSave();route();gToast('구글 달력 연결을 끊고 불러온 일정을 지웠습니다')}});
 try{route()}catch(e){}
+</script>
+<script>
+/* 전광판 속도: 글 길이와 상관없이 일정한 속도로 흐르게 하고, 목사님이 느리게·보통·빠르게·멈춤을 고를 수 있게 */
+(function(){const K='mokhoe-tk';let st={lv:1,pause:false};try{st=Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+ const SP=[25,45,80]; /* 1초에 움직이는 거리(px) */
+ const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+ const note=m=>{const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(note.h);note.h=setTimeout(()=>t.classList.remove('on'),2200)};
+ function apply(){document.querySelectorAll('.tkr').forEach(el=>{const g=el.querySelector('.tkg');if(!g)return;const w=g.scrollWidth||600;el.style.setProperty('--dur',Math.max(6,w/SP[st.lv]).toFixed(1)+'s');el.style.animationPlayState=st.pause?'paused':'running'});
+  document.querySelectorAll('[data-tks]').forEach(b=>b.classList.toggle('on',+b.dataset.tks===st.lv&&!st.pause));
+  document.querySelectorAll('[data-tkp]').forEach(b=>{b.classList.toggle('on',st.pause);b.textContent=st.pause?'▶ 다시 흐르기':'⏸ 멈춤'})}
+ document.addEventListener('click',e=>{const a=e.target.closest('[data-tks]');if(a){st.lv=+a.dataset.tks;st.pause=false;save();apply();note('전광판 속도를 ‘'+a.textContent+'’로 저장했습니다. 다음에도 이 속도로 흐릅니다');return}
+  if(e.target.closest('[data-tkp]')||e.target.closest('.ticker')){st.pause=!st.pause;save();apply()}});
+ let t=null;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(apply,60)}).observe(document.documentElement,{childList:true,subtree:true});
+ addEventListener('load',apply);setTimeout(apply,300)})();
 </script>
 </body>
 </html>
