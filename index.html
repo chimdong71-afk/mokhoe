@@ -789,6 +789,43 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 
 .voicehint{margin:6px 2px 8px;padding:8px 12px;border-radius:12px;background:#eef4fc;border:1px dashed #8fb0dc;color:#1f3f78;font-size:14.5px;line-height:1.5}
 @media(max-width:600px){#chatF{flex-wrap:wrap}#chatF #chatI{flex:1 1 100%!important}#chatF .micb{flex:1 1 0}#chatF>button:not(.micb){flex:1 1 0}}
+
+/* 비서 화면 빨간 상자: 글자·음성으로 바로 묻기 */
+form.aiform{display:flex!important;flex-direction:column;align-items:stretch;gap:10px;cursor:default;padding:12px!important;max-width:none}
+form.aiform:hover{transform:none}
+.aiform .aihd{display:flex;align-items:center;gap:10px}
+.aiform .airow{display:flex;gap:6px;flex-wrap:wrap}
+.aiform #aiI{flex:1 1 100%;min-height:50px;border-radius:12px;border:0;font-size:17px;padding:0 14px;color:#222;background:#fff}
+.aiform .micb,.aiform .aigo{flex:1 1 0;min-height:48px;border-radius:12px;font-size:17px!important;font-weight:800}
+.aiform .micb{background:#fff!important;color:#b3232b!important;border:0!important}
+.aiform .micb.on{background:#ffd43b!important;color:#2b2100!important}
+.aiform .aigo{background:#2b0a0d!important;color:#fff!important;border:0!important}
+
+.reshd{font-weight:800;font-size:15px;color:#b3232b;margin:2px 4px 8px}
+.aiapp .catrow{margin-top:14px}
+
+.aiform .airow2{display:flex;gap:6px}
+.aiform .airow2 button{flex:1 1 0;min-height:46px;border-radius:12px;font-size:16px!important;font-weight:800;background:rgba(255,255,255,.18)!important;color:#fff!important;border:2px solid rgba(255,255,255,.75)!important}
+.aiform .airow2 button:active{background:rgba(255,255,255,.32)!important}
+.pc.hl{outline:3px solid #ffd43b;outline-offset:2px}
+
+/* 목회일정·AI 목회비서 두 구역 작게 */
+.aiz{gap:8px!important;margin:6px auto 2px!important;max-width:460px!important}
+.aiz a{padding:7px 6px!important;border-radius:14px!important;gap:0!important;flex-direction:row!important;justify-content:center;column-gap:8px!important}
+.aiz .zi{width:28px!important;height:28px!important;border-radius:9px!important;font-size:16px!important}
+.aiz .zi .aisvg{width:17px!important;height:17px!important}
+.aiz b{font-size:15px!important;margin-top:0!important}
+.aiz small{display:none!important}
+
+@media(max-width:600px){.tkctl{gap:4px;flex-wrap:nowrap}.tkctl span{display:none}.tkctl button{min-height:30px;padding:0 9px;font-size:12.5px}}
+
+/* 두 구역: 작게 두되 설명 글자까지 들어가게 */
+.aiz a{display:grid!important;grid-template-columns:auto auto;grid-template-rows:auto auto;justify-content:center;align-items:center;column-gap:8px!important;row-gap:1px!important;text-align:left!important;padding:7px 8px!important}
+.aiz .zi{grid-row:1/3}
+.aiz b{grid-column:2;line-height:1.2;font-size:15px!important}
+.aiz small{display:block!important;grid-column:2;font-size:11.5px!important;line-height:1.25;opacity:.95;white-space:nowrap}
+
+@media(max-width:380px){.aiz a{column-gap:5px!important;padding:6px 5px!important}.aiz .zi{width:24px!important;height:24px!important;font-size:14px!important}.aiz b{font-size:14px!important}.aiz small{font-size:10.5px!important;letter-spacing:-.02em}}
 </style>
 </head>
 <body>
@@ -1426,10 +1463,7 @@ const respond=q=>{me(q);const s=q.replace(/\s/g,'');
  drawChat()};
 const drawChat=()=>{const c=$('#chat');if(!c)return;c.innerHTML=chat.map(m=>`<div class="msg ${m.me?'me':''}">${m.me?'':'<div class="who">AI 목회비서</div>'}${m.t}</div>`).join('');c.scrollTop=c.scrollHeight};
 V.secretary=()=>`<h2>AI 목회비서</h2><p class="sub">카톡처럼 말을 걸면 교회지기 데이터를 보고 처리합니다. <b>글자를 치기 어려우시면 아래 [🎤 말하기] 버튼을 누르고 말씀하세요. 말이 글자로 바뀌어 들어갑니다.</b> 문자 발송·예약 확정·결제처럼 되돌리기 어려운 일은 목사님이 확인하신 뒤에만 합니다.</p>
- <div class="two"><div class="card" style="padding:10px"><div id="chat" class="chat"></div>
-  <div class="qs">${['토요일 점심 손님 4명 조용한 한정식 찾아 줘','이번 주 생일 성도 알려 줘','3주 빠진 분 누구야?','목요일 2시 정소망 권사님 심방 잡아 줘','오늘 아침 브리핑 해 줘','상담하기 좋은 카페','근처 사우나','지난주 헌금 얼마야?'].map(q=>`<button class="ghost" data-say="${q}">${q}</button>`).join('')}</div>
-  <p class="voicehint">🎤 글자를 치기 어려우시면 <b>[말하기]</b>를 누르고 말씀하세요. 말이 글자로 바뀌어 들어갑니다.</p>
-  <form id="chatF" class="row" style="margin:0"><input id="chatI" style="flex:1" placeholder="예: 금요일 저녁 노회 목사님 6분 식사 장소" autocomplete="off"><button>보내기</button></form>
+ <div class="two"><div class="card" style="padding:10px"><div class="reshd">📍 찾은 결과 · 지도 보기 · 예약</div><div id="chat" class="chat"></div>
   <div class="catrow"><b>목사님들이 자주 가는 곳</b><span class="note" style="margin:0"> · 누르면 비서가 교회 근처에서 찾아 드립니다</span><div class="cat cat6">${CATS.map(c=>`<div data-cat="${c[0]}"><b>${c[1]}</b><span>${c[2]}</span></div>`).join('')}</div></div></div>
  <div style="display:grid;gap:14px;align-content:start">${AIAPP?'':briefCard()}
  
@@ -1521,7 +1555,7 @@ const route=()=>{const NV=AIAPP?AINAV:(NAVS[ROLE]||NAV);const allow=NV.flatMap(x
  $('#heroX').innerHTML=AIAPP?`<div class="aiz"><a href="#home" class="z1 ${k==='home'?'on':''}"><span class="zi">📅</span><b>목회일정</b><small>이번 주 일정·달력</small></a><a href="#secretary" class="z2 ${k==='secretary'?'on':''}"><span class="zi">${PTC.secretary[1]}</span><b>AI 목회비서</b><small>식사·카페·자주 가는 곳</small></a></div><div class="aitk">${tickerHTML(weekTasks())}</div>`:'';
  $('#view').innerHTML=V[k]();
  if(k==='members')drawMembers();if(k==='offering')drawOff();if(k==='intro')drawSite();if(k==='order')drawOrd();if(k==='bulletin')drawBul();if(k==='secretary')drawChat();if(k==='jigi')drawHP();ptWrap(g.k);
- if(AIAPP&&k==='secretary'){const src=document.querySelector('header .aibox'),pt=document.querySelector('#view .ptitle');if(src&&pt){const c=src.cloneNode(true);c.classList.add('aibox2');c.removeAttribute('href');pt.after(c)}}};
+ if(AIAPP&&k==='secretary'){const src=document.querySelector('header .aibox'),pt=document.querySelector('#view .ptitle');if(src&&pt){const c=document.createElement('form');c.id='aiF';c.className='aibox aibox2 aiform';c.setAttribute('autocomplete','off');c.innerHTML=`<div class="aihd"><span class="ai-i">${src.querySelector('.ai-i').innerHTML}</span><span class="ai-t"><b>AI 목회비서</b><small>말로 하시거나 글자로 적어서 물어보세요</small></span></div><div class="airow"><input id="aiI" placeholder="예) 주변에 강사 목사님 대접할 카페" enterkeyhint="search"><button type="submit" class="aigo">찾기</button></div><div class="airow2"><button type="button" data-aib="book">📅 예약</button><button type="button" data-aib="map">🗺 지도·길안내</button></div>`;pt.after(c)}}};
 addEventListener('storage',e=>{if(window.FinCore&&e.key===FinCore.KEY){finSync();route()}if(window.MemCore&&e.key===MemCore.KEY){members=memLoadP();finSync();route()}});
 addEventListener('pageshow',()=>{if(window.MemCore)members=memLoadP();if(window.FinCore){finSync();if(typeof route==='function')route()}});
 const PTC={care:['#3d7a4f','♡'],report:['#b7791f','₩'],money:['#b7791f','₩'],offering:['#b7791f','₩'],finance:['#b7791f','₩'],seminary:['#7a5a1f','₩'],receipt:['#b7791f','₩'],sunday:['#a8323e','✓'],secretary:['#2f5fa8','<svg class="aisvg" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2.5c.5 3.9 2.6 6 6.5 6.5-3.9.5-6 2.6-6.5 6.5-.5-3.9-2.6-6-6.5-6.5 3.9-.5 6-2.6 6.5-6.5z" fill="currentColor"/><path d="M18.5 13c.3 2 1.3 3 3.3 3.3-2 .3-3 1.3-3.3 3.3-.3-2-1.3-3-3.3-3.3 2-.3 3-1.3 3.3-3.3z" fill="currentColor"/><path d="M5.5 16.5c.2 1.3.9 2 2.2 2.2-1.3.2-2 .9-2.2 2.2-.2-1.3-.9-2-2.2-2.2 1.3-.2 2-.9 2.2-2.2z" fill="currentColor" opacity=".8"/></svg>'],worship:['#6b4aa0','♪'],intro:['#1f7a78','✝']};
@@ -1589,7 +1623,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-brief]');i
  if(b.dataset.brief==='text')dlg(`<h2 style="font-size:20px">${esc(brief.time)}에 받을 브리핑</h2><textarea id="dt" style="min-height:300px;font-size:14px" readonly>${esc(briefText())}</textarea>`);
  if(b.dataset.brief==='speak'){try{const u=new SpeechSynthesisUtterance(briefSpeak());u.lang='ko-KR';u.rate=1;speechSynthesis.cancel();speechSynthesis.speak(u);toast('브리핑을 읽어 드립니다')}catch(_){toast('이 화면에서는 음성이 막혀 있습니다. 미리보기로 확인해 주세요')}}});
 document.addEventListener('change',e=>{const f=e.target.dataset&&e.target.dataset.bset;if(!f)return;brief[f]=e.target.value;route();toast('브리핑 설정을 저장했습니다')});
-document.addEventListener('submit',e=>{if(e.target.id==='heroF'){e.preventDefault();const v=$('#heroI').value.trim();if(v){location.hash='secretary';setTimeout(()=>respond(v),0)}return}if(e.target.id==='chatF'){e.preventDefault();const v=$('#chatI').value.trim();if(v){$('#chatI').value='';respond(v)}}});
+document.addEventListener('submit',e=>{if(e.target.id==='aiF'){e.preventDefault();const v=$('#aiI').value.trim();if(v){$('#aiI').value='';respond(v);const ch=$('#chat');if(ch)ch.scrollIntoView({behavior:'smooth',block:'center'})}return}if(e.target.id==='heroF'){e.preventDefault();const v=$('#heroI').value.trim();if(v){location.hash='secretary';setTimeout(()=>respond(v),0)}return}if(e.target.id==='chatF'){e.preventDefault();const v=$('#chatI').value.trim();if(v){$('#chatI').value='';respond(v)}}});
 document.addEventListener('click',e=>{const rb=e.target.closest('[data-role]');if(rb){ROLE=rb.dataset.role;try{localStorage.setItem('gj-role',ROLE)}catch(_){}location.hash='';route();toast(RLABEL[ROLE]+' 화면으로 바꿨습니다');return}
  const aq=e.target.closest('[data-aiq]');if(aq&&location.hash!=='#secretary'){e.preventDefault();location.hash='secretary';setTimeout(()=>respond(aq.dataset.aiq),0);return}if(aq&&aq.classList.contains('aibox2')){e.preventDefault();respond(aq.dataset.aiq);return}const hq=e.target.closest('[data-hq]');if(hq){location.hash='secretary';setTimeout(()=>respond(hq.dataset.hq+' 알려 줘'),0);return}
  const t=e.target.closest('[data-say],[data-cat],[data-book],[data-cfm],[data-rec]');if(!t)return;
@@ -1672,7 +1706,7 @@ try{route()}catch(e){}
 <script>
 /* 전광판 속도: 글 길이와 상관없이 일정한 속도로 흐르게 하고, 목사님이 느리게·보통·빠르게·멈춤을 고를 수 있게 */
 (function(){const K='mokhoe-tk';let st={lv:1,pause:false};try{st=Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
- const SP=[50,90,160,300]; /* 1초에 움직이는 거리(px) */
+ const SP=[70,120,200,320]; /* 1초에 움직이는 거리(px) */
  const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
  const note=m=>{const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(note.h);note.h=setTimeout(()=>t.classList.remove('on'),2200)};
  function fill(el){const box=el.closest('.ticker')||el.parentElement;const gs=el.querySelectorAll('.tkg');if(gs.length<2)return;
@@ -1695,12 +1729,14 @@ try{route()}catch(e){}
    - 크롬 등 웹: 브라우저 음성 인식을 씁니다(처음 한 번 마이크 허용). */
 (function(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const AND=window.MokhoeAndroid;
  const say=m=>{const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(say.h);say.h=setTimeout(()=>t.classList.remove('on'),2600)};
- const TARGETS=[['chatI','AI 목회비서에게 말로 묻기'],['calI','일정을 말로 적기']];
+ const TARGETS=[['aiI','AI 목회비서에게 말로 묻기'],['chatI','AI 목회비서에게 말로 묻기']];
  function addMics(){TARGETS.forEach(([id,label])=>{const inp=document.getElementById(id);if(!inp||inp.dataset.mic)return;inp.dataset.mic=1;
-  const b=document.createElement('button');b.type='button';b.className='micb';b.textContent=id==='chatI'?'🎤 말하기':'🎤';b.title=label;b.setAttribute('aria-label',label);b.dataset.micFor=id;inp.insertAdjacentElement('afterend',b)})}
+  const b=document.createElement('button');b.type='button';b.className='micb';b.textContent='🎤 말하기';b.title=label;b.setAttribute('aria-label',label);b.dataset.micFor=id;inp.insertAdjacentElement('afterend',b)})}
  let busy=null;
- function done(btn,inp,text){btn.classList.remove('on');btn.textContent=inp.id==='chatI'?'🎤 말하기':'🎤';busy=null;
-  if(text){inp.value=text;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.focus();say(inp.id==='chatI'?'맞게 들어갔으면 [보내기]를 누르세요':'맞게 들어갔으면 [기록]을 누르세요')}}
+ function done(btn,inp,text){btn.classList.remove('on');btn.textContent='🎤 말하기';busy=null;
+  if(text){inp.value=text;inp.dispatchEvent(new Event('input',{bubbles:true}));
+   if(inp.id==='aiI'){const f=inp.form;if(f){say('“'+text+'” 찾는 중입니다');(f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true})))}}
+   else{inp.focus();say('맞게 들어갔으면 [보내기]를 누르세요')}}}
  document.addEventListener('click',e=>{const btn=e.target.closest('[data-mic-for]');if(!btn)return;e.preventDefault();
   const inp=document.getElementById(btn.dataset.micFor);if(!inp)return;
   if(busy){try{busy.stop()}catch(x){}return}
@@ -1713,6 +1749,21 @@ try{route()}catch(e){}
   r.onend=()=>done(btn,inp,(fin||inp.value).trim());
   try{r.start()}catch(x){done(btn,inp,'')}});
  new MutationObserver(addMics).observe(document.documentElement,{childList:true,subtree:true});addMics()})();
+</script>
+<script>
+/* 빨간 비서 상자의 [예약]·[지도·길찾기] */
+(function(){const say=m=>{const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(say.h);say.h=setTimeout(()=>t.classList.remove('on'),2600)};
+ const lastQ=()=>{const v=(document.getElementById('aiI')||{}).value||'';if(v.trim())return v.trim();const me=[...document.querySelectorAll('#chat .msg.me')].pop();return me?me.innerText.trim():''};
+ const clean=q=>q.replace(/(찾아\s*줘|찾아줘|알려\s*줘|추천해?\s*줘|해\s*줘|어디야\??|있어\??)/g,'').replace(/([월화수목금토일]요일|오늘|내일|모레|이번\s*주|다음\s*주|아침|점심|저녁|손님|\d+\s*(명|분|인)|[한두세네다섯여섯]\s*(명|분)|강사\s*목사님|목사님|대접할|대접|주변에|주변|근처에|근처|곳)/g,' ').replace(/\s+/g,' ').trim();
+ const go=u=>{if(window.MokhoeAndroid)location.href=u;else window.open(u,'_blank','noopener')};
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-aib]');if(!b)return;e.preventDefault();
+  const q=clean(lastQ());
+  if(b.dataset.aib==='map'){if(!q){say('먼저 찾을 곳을 말하거나 적어 주세요. 예) 조용한 한정식');document.getElementById('aiI')?.focus();return}
+   say('네이버 지도에서 “'+q+'”를 엽니다. 원하는 곳을 누르고 [길찾기]를 누르면 길안내가 시작됩니다');setTimeout(()=>go('https://map.naver.com/p/search/'+encodeURIComponent(q)),400);return}
+  if(b.dataset.aib==='book'){const last=[...document.querySelectorAll('#chat .pc')].filter(c=>/예약/.test(c.innerText));
+   if(last.length){const tail=last.slice(-3);tail.forEach(c=>c.classList.add('hl'));setTimeout(()=>tail.forEach(c=>c.classList.remove('hl')),2500);tail[0].scrollIntoView({behavior:'smooth',block:'center'});say('원하시는 곳의 [이곳으로 예약]을 누르세요');return}
+   if(!q){say('먼저 찾을 곳을 말하거나 적어 주세요. 예) 토요일 점심 4명 한정식');document.getElementById('aiI')?.focus();return}
+   say('“'+q+'” 예약할 수 있는 곳을 찾습니다');setTimeout(()=>go('https://m.search.naver.com/search.naver?query='+encodeURIComponent(q+' 예약')),400)}})})();
 </script>
 </body>
 </html>
