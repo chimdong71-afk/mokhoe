@@ -826,6 +826,13 @@ form.aiform:hover{transform:none}
 .aiz small{display:block!important;grid-column:2;font-size:11.5px!important;line-height:1.25;opacity:.95;white-space:nowrap}
 
 @media(max-width:380px){.aiz a{column-gap:5px!important;padding:6px 5px!important}.aiz .zi{width:24px!important;height:24px!important;font-size:14px!important}.aiz b{font-size:14px!important}.aiz small{font-size:10.5px!important;letter-spacing:-.02em}}
+
+.mvbox{margin-top:8px;padding:8px 12px;border-radius:14px;border:1.5px dashed #b7791f;background:#fff8ea}
+.mvbox>summary{cursor:pointer;font-weight:800;color:#8a5a12;font-size:15px;list-style:none;padding:4px 0}
+.mvbox>summary::-webkit-details-marker{display:none}
+.mvs{margin:6px 0;padding-left:20px;font-size:14px;line-height:1.55;display:grid;gap:4px}
+.mvbox button{width:100%;min-height:44px;margin:6px 0;border-radius:12px;font-weight:800;background:#b7791f!important;border-color:#b7791f!important;color:#fff!important}
+.mvbox textarea{min-height:64px;font-size:13px;border-radius:10px}
 </style>
 </head>
 <body>
@@ -889,7 +896,7 @@ form.aiform:hover{transform:none}
 <li>달력에서 날짜를 누르거나 <b>[＋ 일정 적기]</b>를 누릅니다.</li>
 <li>“다음주 화요일 오후 2시 심방”처럼 말하듯 적어도 날짜와 시간을 알아서 넣습니다.</li></ol>
 <h4>5. 알아 두실 점</h4><ul>
-<li>적은 일정은 <b>이 휴대폰 안에만</b> 저장됩니다. 휴대폰을 바꾸거나 인터넷 사용 기록을 지우면 사라질 수 있습니다.</li>
+<li>적은 일정은 <b>이 휴대폰 안에만</b> 저장됩니다. 휴대폰을 바꾸거나 인터넷 사용 기록을 지우면 사라질 수 있습니다.</li><li>홈 화면 목회지기(크롬)에서 앱으로 바꾸실 때는 달력 아래 <b>📦 일정 옮기기</b>로 직접 적은 일정을 옮기세요. ① 크롬 쪽에서 [내 일정 복사] → ② 앱에서 붙여넣기 후 [가져오기].</li>
 <li>화면이 예전 그대로 보이면 화면을 <b>아래로 당겨 새로고침</b>해 주세요.</li>
 <li>글씨가 작으면 맨 위 <b>[크게] · [아주 크게]</b>를 누르세요.</li></ul>
 <p class="howp">문의: JYC미디어 · 010-5915-0691</p></details>
@@ -1388,7 +1395,7 @@ const calHTML=()=>{const [y,m]=calM,first=new Date(y,m,1).getDay(),n=new Date(y,
  return `<div class="calh"><button type="button" class="ghost sm" data-cmove="-1" aria-label="이전 달">‹</button><span class="cym"><label class="cy"><select id="calY" aria-label="연도">${(()=>{const ys=new Set([y-2,y-1,y,y+1,y+2]);CAL.forEach(e=>ys.add(+e.d.slice(0,4)));return [...ys].sort((a,b)=>a-b).map(v=>`<option value="${v}" ${v===y?"selected":""}>${v}년</option>`).join("")})()}</select></label><label class="cmo"><select id="calMo" aria-label="월">${[...Array(12)].map((_,i)=>`<option value="${i}" ${i===m?"selected":""}>${i+1}월</option>`).join("")}</select></label></span><button type="button" class="ghost sm" data-cmove="1" aria-label="다음 달">›</button></div>
  <div class="calg">${'일월화수목금토'.split('').map((w,i)=>`<em class="${i===0?'sun':''}">${w}</em>`).join('')}${cells.join('')}</div>
  <form class="calf" id="calF" style="margin-top:6px"><input id="calI" placeholder="한 줄로 적기 — 예: 12월 3일 오후 2시 정소망 집사 심방" autocomplete="off"><button>기록</button></form>
- <div class="cald"><div class="cdt">${sd.getMonth()+1}월 ${sd.getDate()}일 (${'일월화수목금토'[sd.getDay()]}) · ${sel.length}건</div>${sel.length?sel.map(e=>`<div class="ev${e.fixed?'':' evx'}" style="--k:${e.k[2]}" ${e.fixed?'':`data-cedit="${CAL.indexOf(CAL.find(x=>x.d===e.d&&x.t===e.t&&x.s===e.s))}"`}><span class="et">${e.t||'종일'}</span><span class="ek">${e.k[0]}</span><div><b>${esc(e.s)}</b>${e.p?`<div class="evp">📍 ${esc(e.p)}</div>`:''}${e.m?`<div class="evm">📝 ${esc(e.m)}</div>`:''}</div></div>`).join(''):'<p class="note" style="margin:4px 0">일정이 없습니다.</p>'}<button type="button" class="caladd" data-cnew="${calSel}">＋ ${sd.getMonth()+1}월 ${sd.getDate()}일 일정 적기</button>${typeof gcalBox==='function'?gcalBox():''}</div>`};
+ <div class="cald"><div class="cdt">${sd.getMonth()+1}월 ${sd.getDate()}일 (${'일월화수목금토'[sd.getDay()]}) · ${sel.length}건</div>${sel.length?sel.map(e=>`<div class="ev${e.fixed?'':' evx'}" style="--k:${e.k[2]}" ${e.fixed?'':`data-cedit="${CAL.indexOf(CAL.find(x=>x.d===e.d&&x.t===e.t&&x.s===e.s))}"`}><span class="et">${e.t||'종일'}</span><span class="ek">${e.k[0]}</span><div><b>${esc(e.s)}</b>${e.p?`<div class="evp">📍 ${esc(e.p)}</div>`:''}${e.m?`<div class="evm">📝 ${esc(e.m)}</div>`:''}</div></div>`).join(''):'<p class="note" style="margin:4px 0">일정이 없습니다.</p>'}<button type="button" class="caladd" data-cnew="${calSel}">＋ ${sd.getMonth()+1}월 ${sd.getDate()}일 일정 적기</button>${typeof gcalBox==='function'?gcalBox():''}${typeof moveBox==='function'?moveBox():''}</div>`};
 /* 날짜를 누르면 여는 일정 적기 양식 */
 const calForm=(d,i)=>{const e=i!=null&&i>=0?CAL[i]:null,dt=new Date(d),kd=e?cat(e)[0]:'일정';
  let el=$('#calSheet');if(!el){el=document.createElement('div');el.id='calSheet';document.body.appendChild(el)}
@@ -1764,6 +1771,32 @@ try{route()}catch(e){}
    if(last.length){const tail=last.slice(-3);tail.forEach(c=>c.classList.add('hl'));setTimeout(()=>tail.forEach(c=>c.classList.remove('hl')),2500);tail[0].scrollIntoView({behavior:'smooth',block:'center'});say('원하시는 곳의 [이곳으로 예약]을 누르세요');return}
    if(!q){say('먼저 찾을 곳을 말하거나 적어 주세요. 예) 토요일 점심 4명 한정식');document.getElementById('aiI')?.focus();return}
    say('“'+q+'” 예약할 수 있는 곳을 찾습니다');setTimeout(()=>go('https://m.search.naver.com/search.naver?query='+encodeURIComponent(q+' 예약')),400)}})})();
+</script>
+<script>
+/* 일정 옮기기: 크롬(홈 화면)판에 직접 적은 일정을 앱으로(또는 반대로) 옮깁니다.
+   직접 적은 일정만 옮깁니다(휴대폰 달력·구글에서 불러온 일정은 각자 다시 불러오면 되므로 뺌). */
+function moveBox(){return `<details class="mvbox"><summary>📦 일정 옮기기 (크롬 ↔ 앱)</summary>
+<ol class="mvs"><li><b>옮길 일정이 있는 쪽</b>(예: 홈 화면 목회지기)에서 <b>[① 내 일정 복사]</b>를 누릅니다.</li>
+<li><b>받을 쪽</b>(예: 목회지기 앱)을 열고, 아래 칸을 길게 눌러 <b>붙여넣기</b> 한 뒤 <b>[② 붙여 넣은 일정 가져오기]</b>를 누릅니다.</li></ol>
+<button type="button" data-mv="copy">① 내 일정 복사</button>
+<textarea id="mvT" rows="3" placeholder="여기에 복사한 내용을 길게 눌러 붙여넣기 하세요"></textarea>
+<button type="button" data-mv="paste">② 붙여 넣은 일정 가져오기</button>
+<p class="howp">이미 있는 일정은 두 번 들어가지 않습니다. 휴대폰 달력·구글에서 불러온 일정은 옮기지 않아도 됩니다(받는 쪽에서 다시 불러오면 됩니다).</p></details>`}
+(function(){const say=m=>{const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(say.h);say.h=setTimeout(()=>t.classList.remove('on'),2800)};
+ const enc=o=>'MOKHOE1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+ const dec=t=>{const m=String(t||'').match(/MOKHOE1:([A-Za-z0-9+/=]+)/);if(!m)return null;try{return JSON.parse(decodeURIComponent(escape(atob(m[1]))))}catch(e){return null}};
+ document.addEventListener('click',async e=>{const b=e.target.closest('[data-mv]');if(!b)return;e.preventDefault();const CAL=window.CAL;if(!CAL)return;const ta=document.getElementById('mvT');
+  if(b.dataset.mv==='copy'){const mine=CAL.filter(x=>!x.gid&&!x.dev).map(x=>({d:x.d,t:x.t||'',s:x.s,p:x.p||'',m:x.m||'',kind:x.kind||''}));
+   if(!mine.length){say('직접 적어 두신 일정이 없습니다');return}
+   const code=enc(mine);if(ta){ta.value=code}
+   let ok=false;try{await navigator.clipboard.writeText(code);ok=true}catch(x){}
+   if(!ok&&ta){ta.focus();ta.select();try{ok=document.execCommand('copy')}catch(x){}}
+   say(ok?`일정 ${mine.length}건을 복사했습니다. 받을 쪽에서 붙여넣기 하세요`:`일정 ${mine.length}건을 아래 칸에 담았습니다. 칸을 길게 눌러 [복사]하세요`);return}
+  if(b.dataset.mv==='paste'){let txt=ta?ta.value:'';if(!/MOKHOE1:/.test(txt)){try{txt=await navigator.clipboard.readText()}catch(x){}}
+   const list=dec(txt);if(!Array.isArray(list)){say('붙여 넣은 내용을 읽지 못했습니다. [① 내 일정 복사]로 만든 글을 그대로 붙여 넣어 주세요');return}
+   const key=x=>x.d+'|'+(x.t||'')+'|'+x.s;const have=new Set(CAL.map(key));let n=0;
+   list.forEach(x=>{if(x&&x.d&&x.s&&!have.has(key(x))){const ev={d:x.d,t:x.t||'',s:x.s,p:x.p||'',m:x.m||''};if(x.kind)ev.kind=x.kind;CAL.push(ev);have.add(key(x));n++}});
+   window.calSave();window.route();say(n?`일정 ${n}건을 가져왔습니다`:'새로 가져올 일정이 없습니다 (모두 이미 있습니다)')}})})();
 </script>
 </body>
 </html>

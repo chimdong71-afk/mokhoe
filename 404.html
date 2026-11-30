@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>목회지기</title>
+<script>
+/* 없는 주소로 들어오면: 앱 파일을 찾는 주소는 앱 파일로, 나머지는 목회지기 첫 화면으로 보냅니다. */
+(function(){var p=location.pathname.toLowerCase();
+ if(p.indexOf('apk')>-1||p.indexOf('app')>-1||p.indexOf('download')>-1){location.replace('/mokhoe-apk/mokhoe.apk');}
+ else{location.replace('/');}})();
+</script>
+<style>body{font:17px/1.6 sans-serif;text-align:center;padding:40px 20px;color:#1d2944}a{color:#2f5fa8;font-weight:700}</style>
+</head>
+<body>
+<p>목회지기로 이동하는 중입니다…</p>
+<p><a href="/mokhoe-apk/mokhoe.apk">안드로이드 앱 받기</a> · <a href="/">목회지기 열기</a></p>
+</body>
+</html>
