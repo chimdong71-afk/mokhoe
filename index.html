@@ -827,7 +827,7 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 <li><b>목회일정</b> → 달력 아래 <b>[구글 달력 불러오기]</b>를 누릅니다.</li>
 <li>구글 계정을 고르고, <b>“Google에서 확인하지 않은 앱”</b>이 나오면 <b>왼쪽 [계속]</b> → <b>“Google 캘린더 보기”</b> 체크 → <b>[계속]</b>.</li>
 <li>처음 쓰시는 분은 먼저 담당자(JYC미디어)에게 구글 메일 주소를 알려 주셔야 연결됩니다.</li></ol>
-<h4>3. 휴대폰(삼성 캘린더) 일정도 함께 보려면</h4><ol>
+<h4>3. 휴대폰(삼성 캘린더) 일정도 함께 보려면</h4><p class="howp"><b>목회지기 안드로이드 앱</b>을 쓰시면 삼성 캘린더·구글·네이버 등 휴대폰의 모든 달력이 <b>[휴대폰 달력 연결하기]</b> 한 번으로 바로 보입니다. 웹(크롬)에서 쓰실 때는 아래처럼 하시면 됩니다.</p><ol>
 <li>목회지기는 <b>구글 계정에 저장된 일정</b>을 불러옵니다. 휴대폰에만 저장된 일정(‘내 캘린더’, ‘휴대폰’)은 불러오지 못합니다.</li>
 <li>삼성 캘린더 → 왼쪽 위 <b>☰</b> → <b>⚙ 설정</b> → <b>새 일정 저장 위치(기본 캘린더)</b>를 <b>구글 계정</b>으로 바꾸면, 앞으로 적는 일정은 모두 목회지기에 들어옵니다.</li>
 <li>이미 적어 둔 일정은 일정을 눌러 <b>편집</b> → 맨 위 <b>캘린더</b>를 <b>구글 계정</b>으로 바꾸고 저장하면 옮겨집니다.</li>
@@ -1587,6 +1587,8 @@ document.addEventListener('click',e=>{const rb=e.target.closest('[data-role]');i
  if(t.dataset.rec){const a=+t.dataset.rec;me(won(a)+' 냈어');expenses.push({date:'2026-11-28',m:'목회활동비(심방·접대)',amount:a,memo:'손님 식사 대접 (비서 기록)'});save();bot(`재정 장부에 기록했습니다.<div class="pc">2026-11-28 · 목회활동비(심방·접대) · ${won(a)}<br>적요: 손님 식사 대접</div>영수증 사진을 보내 주시면 함께 붙여 두겠습니다. 올해 목회활동비 집행률은 ${Math.round(sum(expenses.filter(x=>x.m==='목회활동비(심방·접대)'))/3600000*100)}%입니다.`);drawChat()}});
 $('#dlg').addEventListener('close',()=>{if(location.hash===''||location.hash==='#home')route()});
 route();
+/* 아래 구글·휴대폰 달력 연결 스크립트가 쓰도록 꺼내 둠 */
+window.CAL=CAL;window.RT=RT;window.rd=rd;window.route=route;window.calSave=calSave;window.esc=esc;
 }
 </script>
 
@@ -1599,12 +1601,33 @@ document.documentElement.dataset.theme='light';
  document.addEventListener('click',e=>{const b=e.target.closest('[data-fs]');if(!b)return;v=b.dataset.fs;try{localStorage.setItem(K,v)}catch(err){}apply(v)});})();
 </script>
 <script>
+const gToast=m=>{const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(gToast.h);gToast.h=setTimeout(()=>t.classList.remove('on'),2200)};
 /* ---------- 구글 달력 불러오기 ----------
    GCID: 구글 클라우드에서 만든 'OAuth 클라이언트 ID'를 넣으면 켜집니다. 비어 있으면 버튼이 '준비 중'으로 보입니다. */
 const GCID='823909161997-82n0ikp94s5o6279cmkd0j16qmss82is.apps.googleusercontent.com';
 const GKEY='mokhoe-gcal';let GST={on:false,last:''};try{GST=Object.assign(GST,JSON.parse(localStorage.getItem(GKEY)||'{}'))}catch(e){}
 const gSave=()=>{try{localStorage.setItem(GKEY,JSON.stringify(GST))}catch(e){}};
-function gcalBox(){if(!GCID)return `<div class="gbox"><b>📅 휴대폰 구글 달력 불러오기</b><span>준비 중입니다. 곧 휴대폰에 있던 일정을 한 번에 가져올 수 있습니다.</span></div>`;
+/* ---------- 안드로이드 앱: 휴대폰 달력(삼성·구글·네이버 등) 바로 읽기 ----------
+   목회지기 안드로이드 앱 안에서는 window.MokhoeAndroid 가 있습니다. 웹(크롬)에서는 없습니다. */
+const AND=window.MokhoeAndroid||null;
+const DKEY='mokhoe-dev';let DST={on:false,last:''};try{DST=Object.assign(DST,JSON.parse(localStorage.getItem(DKEY)||'{}'))}catch(e){}
+const dSave=()=>{try{localStorage.setItem(DKEY,JSON.stringify(DST))}catch(e){}};
+function devBox(){return `<div class="gbox"><b>📱 휴대폰 달력 (삼성·구글 등)</b><span>${DST.on?`휴대폰 달력과 연결됨 · 앱을 열 때마다 저절로 새로 불러옵니다<br>마지막: ${esc(DST.last)}`:'휴대폰에 있는 모든 달력(삼성 캘린더, 구글, 네이버 등)의 일정을 그대로 보여 줍니다.'}</span><button type="button" data-dsync>${DST.on?'지금 다시 불러오기':'휴대폰 달력 연결하기'}</button>${DST.on?'<button type="button" class="ghost" data-doff>연결 끊기</button>':''}${DST.on?'':'<details class="howg"><summary>📖 연결하는 방법</summary><ol><li>위 <b>[휴대폰 달력 연결하기]</b>를 누릅니다.</li><li>“목회지기에서 캘린더에 액세스하도록 허용하시겠습니까?”가 뜨면 <b>[허용]</b>을 누릅니다.</li><li>휴대폰 달력의 일정이 목회지기 달력에 바로 나타납니다.</li></ol><p class="howp">목회지기는 달력을 <b>보기만</b> 하고 고치거나 지우지 않습니다. 일정은 이 휴대폰 밖으로 나가지 않습니다.</p></details>'}</div>`}
+function devSync(quiet){if(!AND)return;
+ try{if(!AND.hasCalendarPermission()){window.onMokhoePerm=ok=>{if(ok)devSync(false);else gToast('달력 접근을 허용해야 휴대폰 일정을 볼 수 있습니다')};AND.requestCalendarPermission();return}
+  const from=new Date(RT);from.setDate(from.getDate()-60);const to=new Date(RT);to.setDate(to.getDate()+365);
+  const list=JSON.parse(AND.getEvents(from.getTime(),to.getTime())||'[]');
+  for(let i=CAL.length-1;i>=0;i--)if(CAL[i].dev)CAL.splice(i,1);
+  list.forEach(x=>CAL.push({d:x.d,t:x.t||'',s:x.s||'(제목 없음)',p:x.p||'',m:(x.m||'').slice(0,300),dev:x.id}));
+  const now=new Date();DST.on=true;DST.last=`${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} · ${list.length}건`;dSave();calSave();route();
+  if(!quiet)gToast(`휴대폰 달력 일정 ${list.length}건을 불러왔습니다`)}
+ catch(e){if(!quiet)gToast('휴대폰 달력을 읽지 못했습니다. 잠시 뒤 다시 해 주세요')}}
+if(AND){document.documentElement.classList.add('inapp');
+ document.addEventListener('click',e=>{if(e.target.closest('[data-dsync]')){devSync(false);return}
+  if(e.target.closest('[data-doff]')){for(let i=CAL.length-1;i>=0;i--)if(CAL[i].dev)CAL.splice(i,1);DST={on:false,last:''};dSave();calSave();route();gToast('휴대폰 달력 연결을 끊었습니다')}});
+ if(DST.on)setTimeout(()=>devSync(true),400);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&DST.on)devSync(true)})}
+function gcalBox(){if(AND)return devBox();if(!GCID)return `<div class="gbox"><b>📅 휴대폰 구글 달력 불러오기</b><span>준비 중입니다. 곧 휴대폰에 있던 일정을 한 번에 가져올 수 있습니다.</span></div>`;
  return `<div class="gbox"><b>📅 휴대폰 구글 달력</b><span>${GST.on?`마지막으로 불러온 때: ${esc(GST.last)}`:'휴대폰(구글 계정)에 있는 일정을 한 번에 가져옵니다.'}</span><button type="button" data-gsync>${GST.on?'다시 불러오기':'구글 달력 불러오기'}</button>${GST.on?'<button type="button" class="ghost" data-goff>연결 끊기</button>':''}<details class="howg"><summary>📖 처음 연결하는 방법 (꼭 읽어 주세요)</summary><ol>
 <li><b>목회지기 담당자(JYC미디어)에게 구글 메일 주소를 먼저 알려 주세요.</b> 지금은 시험 단계라 등록된 구글 계정만 연결됩니다.</li>
 <li>위 파란 <b>[구글 달력 불러오기]</b> 버튼의 <b>가운데</b>를 짧게 누릅니다.</li>
@@ -1614,19 +1637,19 @@ function gcalBox(){if(!GCID)return `<div class="gbox"><b>📅 휴대폰 구글 �
 <li>목회지기로 돌아와 <b>“구글 달력 일정 ○건을 불러왔습니다”</b>가 뜨면 끝입니다.</li>
 </ol><p class="howp">새 일정을 구글 달력에 적은 뒤에는 <b>[다시 불러오기]</b>를 누르면 됩니다. 목회지기는 달력을 <b>보기만</b> 하고 고치거나 지우지 않습니다.</p></details></div>`}
 let gLoaded=null;const gLib=()=>gLoaded||(gLoaded=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)}));
-async function gSync(){try{await gLib()}catch(e){toast('구글 연결을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요');return}
- const tc=google.accounts.oauth2.initTokenClient({client_id:GCID,scope:'https://www.googleapis.com/auth/calendar.readonly',callback:async r=>{if(!r||!r.access_token){toast('구글 연결이 취소되었습니다');return}
+async function gSync(){try{await gLib()}catch(e){gToast('구글 연결을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요');return}
+ const tc=google.accounts.oauth2.initTokenClient({client_id:GCID,scope:'https://www.googleapis.com/auth/calendar.readonly',callback:async r=>{if(!r||!r.access_token){gToast('구글 연결이 취소되었습니다');return}
   try{const from=new Date(RT);from.setDate(from.getDate()-60);const to=new Date(RT);to.setDate(to.getDate()+180);
    const u='https://www.googleapis.com/calendar/v3/calendars/primary/events?singleEvents=true&orderBy=startTime&maxResults=2500&timeMin='+encodeURIComponent(from.toISOString())+'&timeMax='+encodeURIComponent(to.toISOString());
    const res=await fetch(u,{headers:{Authorization:'Bearer '+r.access_token}});if(!res.ok)throw res.status;const j=await res.json();
    for(let i=CAL.length-1;i>=0;i--)if(CAL[i].gid)CAL.splice(i,1);let n=0;
    (j.items||[]).forEach(it=>{if(it.status==='cancelled')return;const st=it.start||{};let d,t='';if(st.dateTime){const x=new Date(st.dateTime);d=rd(x);t=String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')}else if(st.date)d=st.date;else return;
     CAL.push({d,t,s:it.summary||'(제목 없음)',p:it.location||'',m:(it.description||'').replace(/<[^>]+>/g,' ').slice(0,300),gid:it.id});n++});
-   const now=new Date();GST.on=true;GST.last=`${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} · ${n}건`;gSave();calSave();route();toast(`구글 달력 일정 ${n}건을 불러왔습니다`)}
-  catch(e){toast('일정을 불러오지 못했습니다. 잠시 뒤 다시 해 주세요')}}});
+   const now=new Date();GST.on=true;GST.last=`${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} · ${n}건`;gSave();calSave();route();gToast(`구글 달력 일정 ${n}건을 불러왔습니다`)}
+  catch(e){gToast('일정을 불러오지 못했습니다. 잠시 뒤 다시 해 주세요')}}});
  tc.requestAccessToken({prompt:GST.on?'':'consent'})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-gsync]')){gSync();return}
- if(e.target.closest('[data-goff]')){for(let i=CAL.length-1;i>=0;i--)if(CAL[i].gid)CAL.splice(i,1);GST={on:false,last:''};gSave();calSave();route();toast('구글 달력 연결을 끊고 불러온 일정을 지웠습니다')}});
+ if(e.target.closest('[data-goff]')){for(let i=CAL.length-1;i>=0;i--)if(CAL[i].gid)CAL.splice(i,1);GST={on:false,last:''};gSave();calSave();route();gToast('구글 달력 연결을 끊고 불러온 일정을 지웠습니다')}});
 try{route()}catch(e){}
 </script>
 </body>
