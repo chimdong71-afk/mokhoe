@@ -1713,7 +1713,7 @@ try{route()}catch(e){}
 <script>
 /* 전광판 속도: 글 길이와 상관없이 일정한 속도로 흐르게 하고, 목사님이 느리게·보통·빠르게·멈춤을 고를 수 있게 */
 (function(){const K='mokhoe-tk';let st={lv:1,pause:false};try{st=Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
- const SP=[70,120,200,320]; /* 1초에 움직이는 거리(px) */
+ const SP=[140,240,400,640]; /* 1초에 움직이는 거리(px) */
  const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
  const note=m=>{const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(note.h);note.h=setTimeout(()=>t.classList.remove('on'),2200)};
  function fill(el){const box=el.closest('.ticker')||el.parentElement;const gs=el.querySelectorAll('.tkg');if(gs.length<2)return;
@@ -1721,7 +1721,7 @@ try{route()}catch(e){}
   const vw=box.clientWidth||window.innerWidth;if(el.dataset.vw==String(vw))return;el.dataset.vw=vw;
   gs[0].innerHTML=el.dataset.base;const one=gs[0].scrollWidth||1;const n=Math.max(1,Math.ceil(vw/one));
   const html=el.dataset.base.repeat(n);gs[0].innerHTML=html;gs[1].innerHTML=html}
- function apply(){document.querySelectorAll('.tkr').forEach(el=>{fill(el);const g=el.querySelector('.tkg');if(!g)return;const w=g.scrollWidth||600;const dur=Math.max(1.5,w/SP[st.lv]).toFixed(1)+'s';
+ function apply(){document.querySelectorAll('.tkr').forEach(el=>{fill(el);const g=el.querySelector('.tkg');if(!g)return;const w=g.scrollWidth||600;const dur=Math.max(0.8,w/SP[st.lv]).toFixed(1)+'s';
   if(el.style.getPropertyValue('--dur')!==dur)el.style.setProperty('--dur',dur);const ps=st.pause?'paused':'running';if(el.style.animationPlayState!==ps)el.style.animationPlayState=ps});
   document.querySelectorAll('[data-tks]').forEach(b=>b.classList.toggle('on',+b.dataset.tks===st.lv&&!st.pause));
   document.querySelectorAll('[data-tkp]').forEach(b=>{b.classList.toggle('on',st.pause);const tx=st.pause?'▶ 다시 흐르기':'⏸ 멈춤';if(b.textContent!==tx)b.textContent=tx})}
