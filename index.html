@@ -761,6 +761,18 @@ body,body *{word-break:keep-all;overflow-wrap:break-word}
 /* 휴대폰: 글자를 눌러도 크롬 '탭하여 검색'·글자 선택이 뜨지 않게 (입력칸은 그대로 입력 가능) */
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+
+/* 사용 설명서 */
+.howg{margin-top:4px;border-top:1px dashed #9cc3f5;padding-top:6px}
+.howg>summary,.manual>summary{cursor:pointer;font-weight:800;color:#1a5fb4;font-size:15px;list-style:none;padding:6px 0}
+.howg>summary::-webkit-details-marker,.manual>summary::-webkit-details-marker{display:none}
+.howg ol,.manual ol,.manual ul{margin:6px 0 4px;padding-left:22px;display:grid;gap:7px;font-size:15px;line-height:1.55;color:var(--ink)}
+.howg small{color:var(--mut);font-size:13px}
+.howp{margin:8px 0 2px;font-size:14px;color:var(--mut);line-height:1.55}
+.manual{max-width:720px;margin:6px auto 22px;padding:12px 16px;border-radius:16px;background:#f2f7ff;border:1.5px solid #9cc3f5}
+.manual>summary{font-size:17px;text-align:center}
+.manual h4{margin:14px 0 2px;font-size:16px;color:#2f5fa8}
+@media(max-width:600px){.manual{margin:6px 12px 22px}}
 </style>
 </head>
 <body>
@@ -806,6 +818,28 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 </header>
 <nav id="nav"></nav><div id="subnav" class="subnav"></div>
 <main id="view"></main>
+<details class="manual" id="manual"><summary>📖 목회지기 사용 설명서</summary>
+<h4>1. 휴대폰 홈 화면에 앱처럼 두기</h4><ol>
+<li>크롬(또는 삼성 인터넷)에서 <b>mokhoe.malsseumshorts.kr</b>을 엽니다.</li>
+<li>오른쪽 위 <b>⋮ 메뉴</b> → <b>[홈 화면에 추가]</b> 또는 <b>[앱 설치]</b>를 누릅니다.</li>
+<li>홈 화면에 파란 <b>‘목·회’ 아이콘</b>이 생기면, 다음부터는 그 아이콘으로 여시면 됩니다.</li></ol>
+<h4>2. 구글 달력 일정 불러오기</h4><ol>
+<li><b>목회일정</b> → 달력 아래 <b>[구글 달력 불러오기]</b>를 누릅니다.</li>
+<li>구글 계정을 고르고, <b>“Google에서 확인하지 않은 앱”</b>이 나오면 <b>왼쪽 [계속]</b> → <b>“Google 캘린더 보기”</b> 체크 → <b>[계속]</b>.</li>
+<li>처음 쓰시는 분은 먼저 담당자(JYC미디어)에게 구글 메일 주소를 알려 주셔야 연결됩니다.</li></ol>
+<h4>3. 휴대폰(삼성 캘린더) 일정도 함께 보려면</h4><ol>
+<li>목회지기는 <b>구글 계정에 저장된 일정</b>을 불러옵니다. 휴대폰에만 저장된 일정(‘내 캘린더’, ‘휴대폰’)은 불러오지 못합니다.</li>
+<li>삼성 캘린더 → 왼쪽 위 <b>☰</b> → <b>⚙ 설정</b> → <b>새 일정 저장 위치(기본 캘린더)</b>를 <b>구글 계정</b>으로 바꾸면, 앞으로 적는 일정은 모두 목회지기에 들어옵니다.</li>
+<li>이미 적어 둔 일정은 일정을 눌러 <b>편집</b> → 맨 위 <b>캘린더</b>를 <b>구글 계정</b>으로 바꾸고 저장하면 옮겨집니다.</li>
+<li>그다음 목회지기에서 <b>[다시 불러오기]</b>를 누릅니다.</li></ol>
+<h4>4. 일정 직접 적기</h4><ol>
+<li>달력에서 날짜를 누르거나 <b>[＋ 일정 적기]</b>를 누릅니다.</li>
+<li>“다음주 화요일 오후 2시 심방”처럼 말하듯 적어도 날짜와 시간을 알아서 넣습니다.</li></ol>
+<h4>5. 알아 두실 점</h4><ul>
+<li>적은 일정은 <b>이 휴대폰 안에만</b> 저장됩니다. 휴대폰을 바꾸거나 인터넷 사용 기록을 지우면 사라질 수 있습니다.</li>
+<li>화면이 예전 그대로 보이면 화면을 <b>아래로 당겨 새로고침</b>해 주세요.</li>
+<li>글씨가 작으면 맨 위 <b>[크게] · [아주 크게]</b>를 누르세요.</li></ul>
+<p class="howp">문의: JYC미디어 · 010-5915-0691</p></details>
 <p style="text-align:center;font-size:13px;color:var(--mut);margin:-10px 16px 30px;line-height:1.7">목회지기 · JYC미디어 무료 배포<br>적은 일정은 이 휴대폰 안에만 저장됩니다. 휴대폰을 바꾸거나 인터넷 기록을 지우면 사라질 수 있습니다.</p>
 
 <dialog id="dlg"><form id="dlgForm" method="dialog"></form></dialog>
@@ -1571,7 +1605,14 @@ const GCID='823909161997-82n0ikp94s5o6279cmkd0j16qmss82is.apps.googleusercontent
 const GKEY='mokhoe-gcal';let GST={on:false,last:''};try{GST=Object.assign(GST,JSON.parse(localStorage.getItem(GKEY)||'{}'))}catch(e){}
 const gSave=()=>{try{localStorage.setItem(GKEY,JSON.stringify(GST))}catch(e){}};
 function gcalBox(){if(!GCID)return `<div class="gbox"><b>📅 휴대폰 구글 달력 불러오기</b><span>준비 중입니다. 곧 휴대폰에 있던 일정을 한 번에 가져올 수 있습니다.</span></div>`;
- return `<div class="gbox"><b>📅 휴대폰 구글 달력</b><span>${GST.on?`마지막으로 불러온 때: ${esc(GST.last)}`:'휴대폰(구글 계정)에 있는 일정을 한 번에 가져옵니다.'}</span><button type="button" data-gsync>${GST.on?'다시 불러오기':'구글 달력 불러오기'}</button>${GST.on?'<button type="button" class="ghost" data-goff>연결 끊기</button>':''}</div>`}
+ return `<div class="gbox"><b>📅 휴대폰 구글 달력</b><span>${GST.on?`마지막으로 불러온 때: ${esc(GST.last)}`:'휴대폰(구글 계정)에 있는 일정을 한 번에 가져옵니다.'}</span><button type="button" data-gsync>${GST.on?'다시 불러오기':'구글 달력 불러오기'}</button>${GST.on?'<button type="button" class="ghost" data-goff>연결 끊기</button>':''}<details class="howg"><summary>📖 처음 연결하는 방법 (꼭 읽어 주세요)</summary><ol>
+<li><b>목회지기 담당자(JYC미디어)에게 구글 메일 주소를 먼저 알려 주세요.</b> 지금은 시험 단계라 등록된 구글 계정만 연결됩니다.</li>
+<li>위 파란 <b>[구글 달력 불러오기]</b> 버튼의 <b>가운데</b>를 짧게 누릅니다.</li>
+<li>구글 계정 고르는 창이 뜨면 <b>달력을 쓰시는 구글 계정</b>을 누릅니다.</li>
+<li><b>“Google에서 확인하지 않은 앱”</b> 화면이 나오면 <b>왼쪽 파란 글자 [계속]</b>을 누릅니다.<br><small>오른쪽 큰 버튼 ‘안전한 환경으로 돌아가기’는 누르지 마세요. 목회지기는 아직 구글 심사 전이라 이 안내가 뜹니다.</small></li>
+<li><b>“Google 캘린더 보기”</b>에 체크하고 <b>[계속]</b>을 누릅니다.</li>
+<li>목회지기로 돌아와 <b>“구글 달력 일정 ○건을 불러왔습니다”</b>가 뜨면 끝입니다.</li>
+</ol><p class="howp">새 일정을 구글 달력에 적은 뒤에는 <b>[다시 불러오기]</b>를 누르면 됩니다. 목회지기는 달력을 <b>보기만</b> 하고 고치거나 지우지 않습니다.</p></details></div>`}
 let gLoaded=null;const gLib=()=>gLoaded||(gLoaded=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)}));
 async function gSync(){try{await gLib()}catch(e){toast('구글 연결을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요');return}
  const tc=google.accounts.oauth2.initTokenClient({client_id:GCID,scope:'https://www.googleapis.com/auth/calendar.readonly',callback:async r=>{if(!r||!r.access_token){toast('구글 연결이 취소되었습니다');return}
