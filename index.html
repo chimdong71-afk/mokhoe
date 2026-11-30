@@ -757,6 +757,10 @@ body,body *{word-break:keep-all;overflow-wrap:break-word}
 
 /* 목회지기 제목 색: 아이콘과 같은 파랑 */
 .aiapp header h1.brand{color:#2F5FA8!important}
+
+/* 휴대폰: 글자를 눌러도 크롬 '탭하여 검색'·글자 선택이 뜨지 않게 (입력칸은 그대로 입력 가능) */
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 </style>
 </head>
 <body>
