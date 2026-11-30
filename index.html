@@ -859,6 +859,15 @@ form.aiform:hover{transform:none}
 
 @media(max-width:430px){.aiform .airow2 button{font-size:14.5px!important;padding:0 4px!important;letter-spacing:-.03em}}
 .msg .pc button+button{margin-left:6px}
+
+#navSheet{position:fixed;inset:0;z-index:300}
+#navSheet .nsb{position:absolute;inset:0;background:rgba(20,12,30,.45)}
+#navSheet .nsf{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(520px,100%);background:#fff;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:grid;gap:8px;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+#navSheet .nsf b{font-size:18px;color:#1d2944}#navSheet .nsf small{color:#666;font-size:14px;margin-top:-4px}
+#navSheet [data-nav]{min-height:54px;border-radius:14px;font-size:18px;font-weight:800;background:#f2f7ff!important;color:#1a5fb4!important;border:1.5px solid #9cc3f5!important}
+#navSheet [data-nav].on{background:#1a73e8!important;color:#fff!important;border-color:#1a73e8!important}
+#navSheet [data-nav] em{font-style:normal;font-size:12px;font-weight:700;opacity:.85;margin-left:6px}
+#navSheet .nsx{min-height:46px;border-radius:14px;background:#fff!important;color:#444!important;border:1px solid #ddd!important}
 </style>
 </head>
 <body>
@@ -1807,10 +1816,23 @@ try{route()}catch(e){}
  const lastQ=()=>{const v=(document.getElementById('aiI')||{}).value||'';if(v.trim())return v.trim();const me=[...document.querySelectorAll('#chat .msg.me')].pop();return me?me.innerText.trim():''};
  const clean=q=>q.replace(/(찾아\s*줘|찾아줘|알려\s*줘|추천해?\s*줘|해\s*줘|어디야\??|있어\??)/g,'').replace(/([월화수목금토일]요일|오늘|내일|모레|이번\s*주|다음\s*주|아침|점심|저녁|손님|\d+\s*(명|분|인)|[한두세네다섯여섯]\s*(명|분)|강사\s*목사님|목사님|대접할|대접|주변에|주변|근처에|근처|곳)/g,' ').replace(/\s+/g,' ').trim();
  const go=u=>{if(window.MokhoeAndroid)location.href=u;else window.open(u,'_blank','noopener')};
+
+ /* 길안내: 휴대폰의 내비 앱(네이버 지도·카카오맵·티맵)을 바로 엽니다. 앱이 없으면 웹 지도로 엽니다. */
+ const NAV={naver:['네이버 지도',q=>'nmap://search?query='+encodeURIComponent(q)+'&appname=kr.malsseumshorts.mokhoe',q=>'https://map.naver.com/p/search/'+encodeURIComponent(q)],
+  kakao:['카카오맵',q=>'kakaomap://search?q='+encodeURIComponent(q),q=>'https://map.kakao.com/link/search/'+encodeURIComponent(q)],
+  tmap:['티맵',q=>'tmap://search?name='+encodeURIComponent(q),q=>'https://map.naver.com/p/search/'+encodeURIComponent(q)]};
+ function openNav(k,q){const n=NAV[k];try{localStorage.setItem('mokhoe-nav',k)}catch(x){}
+  say(n[0]+'을(를) 엽니다. 장소를 누르고 [길찾기] → [안내 시작]을 누르세요');
+  let left=false;const onHide=()=>{if(document.hidden)left=true};document.addEventListener('visibilitychange',onHide);
+  location.href=n[1](q);
+  setTimeout(()=>{document.removeEventListener('visibilitychange',onHide);if(!left&&!document.hidden){say(n[0]+' 앱이 없어 웹 지도로 엽니다');go(n[2](q))}},1800)}
+ function navSheet(q){document.getElementById('navSheet')?.remove();let last='';try{last=localStorage.getItem('mokhoe-nav')||''}catch(x){}
+  const d=document.createElement('div');d.id='navSheet';d.innerHTML=`<div class="nsb"></div><div class="nsf"><b>🧭 어느 앱으로 길안내할까요?</b><small>“${q.replace(/[<>&"]/g,'')}”</small>${Object.keys(NAV).map(k=>`<button type="button" data-nav="${k}" class="${k===last?'on':''}">${NAV[k][0]}${k===last?' <em>지난번</em>':''}</button>`).join('')}<button type="button" class="nsx">닫기</button></div>`;
+  document.body.appendChild(d);d.addEventListener('click',e=>{const t=e.target.closest('[data-nav]');if(t){d.remove();openNav(t.dataset.nav,q);return}if(e.target.closest('.nsx,.nsb'))d.remove()})}
  document.addEventListener('click',e=>{const b=e.target.closest('[data-aib]');if(!b)return;e.preventDefault();
   const q=clean(lastQ());
   if(b.dataset.aib==='map'){if(!q){say('먼저 찾을 곳을 말하거나 적어 주세요. 예) 조용한 한정식');document.getElementById('aiI')?.focus();return}
-   say('네이버 지도에서 “'+q+'”를 엽니다. 원하는 곳을 누르고 [길찾기]를 누르면 길안내가 시작됩니다');setTimeout(()=>go('https://map.naver.com/p/search/'+encodeURIComponent(q)),400);return}
+   navSheet(q);return}
   if(b.dataset.aib==='book'){const last=[...document.querySelectorAll('#chat .pc')].filter(c=>/예약/.test(c.innerText));
    if(last.length){const tail=last.slice(-3);tail.forEach(c=>c.classList.add('hl'));setTimeout(()=>tail.forEach(c=>c.classList.remove('hl')),2500);tail[0].scrollIntoView({behavior:'smooth',block:'center'});say('원하시는 곳의 [이곳으로 예약]을 누르세요');return}
    if(!q){say('먼저 찾을 곳을 말하거나 적어 주세요. 예) 토요일 점심 4명 한정식');document.getElementById('aiI')?.focus();return}
