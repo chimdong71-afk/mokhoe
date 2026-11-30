@@ -856,6 +856,9 @@ form.aiform:hover{transform:none}
 
 .aiz b{white-space:nowrap}
 @media(max-width:430px){.aiz small{font-size:11.5px!important;letter-spacing:-.03em}}
+
+@media(max-width:430px){.aiform .airow2 button{font-size:14.5px!important;padding:0 4px!important;letter-spacing:-.03em}}
+.msg .pc button+button{margin-left:6px}
 </style>
 </head>
 <body>
@@ -1475,6 +1478,10 @@ let chat=[{t:'안녕하세요 목사님, AI 목회비서입니다. 카톡으로 
 let sched=[{d:'11/26(목) 14:00',t:'정소망 권사 병원 심방'},{d:'11/27(금) 10:30',t:'노회 임원회 (노회 사무실)'}];
 const bot=html=>chat.push({t:html}),me=t=>chat.push({me:1,t:esc(t)});
 const placeCards=k=>{const c=PL[k];return `${esc(c.q)} 후보입니다. 교회 위치와 조건을 보고 골랐습니다. <span style="font-size:12px;color:#888">(견본용 지어낸 가게)</span><div class="opts">${c.list.map((p,i)=>`<div class="pc"><b>${esc(p.n)}</b><div class="f">${esc(p.d)} · ${esc(p.f)}<br>예약 방법: ${esc(p.how)}</div>${p.how.includes('방문')?`<button class="ghost" data-book="${k}|${i}|go">길찾기</button>`:`<button data-book="${k}|${i}">이곳으로 예약</button>`}</div>`).join('')}</div>`};
+let BOOK=[];try{BOOK=JSON.parse(localStorage.getItem('mokhoe-book')||'[]')}catch(x){}
+const bSave=()=>{try{localStorage.setItem('mokhoe-book',JSON.stringify(BOOK))}catch(x){}};
+const showBooks=()=>{me('예약 취소할래');if(!BOOK.length){bot('지금 목회지기에 기록된 예약이 없습니다. 예약하신 뒤 [예약했어 → 일정에 넣기]를 누르시면 여기에서 취소할 수 있습니다.');drawChat();return}
+ bot('어느 예약을 취소할까요?<div class="opts">'+BOOK.map(r=>`<div class="pc"><b>${esc(r.n)}</b><div class="f">${r.d?(+r.d.slice(5,7))+'월 '+(+r.d.slice(8))+'일'+(r.t?' '+r.t:''):'날짜 미정'}${r.ppl?' · '+r.ppl+'명':''} · ${esc(r.how)}</div><button data-rcan="${r.id}">이 예약 취소</button></div>`).join('')+'</div>');drawChat()};
 const respond=q=>{me(q);const s=q.replace(/\s/g,'');
  if(/축하문자/.test(s)){bot(weekBirthdays().next.map(m=>`<div class="pc">${esc(m.name)} ${esc(m.role)}님, 생일을 진심으로 축하드립니다. 주님의 은혜가 한 해 내내 가득하시길 기도합니다. — ${esc(site.name)} 담임목사</div>`).join('')+`<div style="font-size:13px;margin-top:6px">보내기 전에 한 번 보시고 "보내" 하시면 발송합니다. (견본에서는 발송되지 않습니다)</div>`)}
  else if(/생일/.test(s)){const b=weekBirthdays().next;bot(`이번 주(${md(week.date)}~) 생일 성도는 ${b.length}분입니다.<br>${b.map(m=>`· ${esc(m.name)} ${esc(m.role)} — ${md('2026-'+m.birth)}`).join('<br>')}<div class="opts"><div><button data-say="생일 축하 문자 만들어 줘">축하 문자 만들기</button></div></div>`)}
@@ -1585,7 +1592,7 @@ const route=()=>{const NV=AIAPP?AINAV:(NAVS[ROLE]||NAV);const allow=NV.flatMap(x
  $('#heroX').innerHTML=AIAPP?`<div class="aiz"><a href="#home" class="z1 ${k==='home'?'on':''}"><span class="zi">📅</span><b>목회일정</b><small>이번 주 일정·달력</small></a><a href="#secretary" class="z2 ${k==='secretary'?'on':''}"><span class="zi">${PTC.secretary[1]}</span><b>AI 목회비서</b><small>식사·카페·<span style="white-space:nowrap">자주 가는 곳</span></small></a></div><div class="aitk">${tickerHTML(weekTasks())}</div>`:'';
  $('#view').innerHTML=V[k]();
  if(k==='members')drawMembers();if(k==='offering')drawOff();if(k==='intro')drawSite();if(k==='order')drawOrd();if(k==='bulletin')drawBul();if(k==='secretary')drawChat();if(k==='jigi')drawHP();ptWrap(g.k);
- if(AIAPP&&k==='secretary'){const src=document.querySelector('header .aibox'),pt=document.querySelector('#view .ptitle');if(src&&pt){const c=document.createElement('form');c.id='aiF';c.className='aibox aibox2 aiform';c.setAttribute('autocomplete','off');c.innerHTML=`<div class="aihd"><span class="ai-i">${src.querySelector('.ai-i').innerHTML}</span><span class="ai-t"><b>AI 목회비서</b><small>말로 하시거나 글자로 적어서 물어보세요</small></span></div><div class="airow"><input id="aiI" placeholder="예) 주변에 강사 목사님 대접할 카페" enterkeyhint="search"><button type="submit" class="aigo">찾기</button></div><div class="airow2"><button type="button" data-aib="book">📅 예약</button><button type="button" data-aib="map">🗺 지도·길안내</button></div>`;pt.after(c)}}};
+ if(AIAPP&&k==='secretary'){const src=document.querySelector('header .aibox'),pt=document.querySelector('#view .ptitle');if(src&&pt){const c=document.createElement('form');c.id='aiF';c.className='aibox aibox2 aiform';c.setAttribute('autocomplete','off');c.innerHTML=`<div class="aihd"><span class="ai-i">${src.querySelector('.ai-i').innerHTML}</span><span class="ai-t"><b>AI 목회비서</b><small>말로 하시거나 글자로 적어서 물어보세요</small></span></div><div class="airow"><input id="aiI" placeholder="예) 주변에 강사 목사님 대접할 카페" enterkeyhint="search"><button type="submit" class="aigo">찾기</button></div><div class="airow2"><button type="button" data-aib="book">📅 예약</button><button type="button" data-aib="cancel">❌ 예약 취소</button><button type="button" data-aib="map">🗺 지도·길안내</button></div>`;pt.after(c)}}};
 addEventListener('storage',e=>{if(window.FinCore&&e.key===FinCore.KEY){finSync();route()}if(window.MemCore&&e.key===MemCore.KEY){members=memLoadP();finSync();route()}});
 addEventListener('pageshow',()=>{if(window.MemCore)members=memLoadP();if(window.FinCore){finSync();if(typeof route==='function')route()}});
 const PTC={care:['#3d7a4f','♡'],report:['#b7791f','₩'],money:['#b7791f','₩'],offering:['#b7791f','₩'],finance:['#b7791f','₩'],seminary:['#7a5a1f','₩'],receipt:['#b7791f','₩'],sunday:['#a8323e','✓'],secretary:['#2f5fa8','<svg class="aisvg" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2.5c.5 3.9 2.6 6 6.5 6.5-3.9.5-6 2.6-6.5 6.5-.5-3.9-2.6-6-6.5-6.5 3.9-.5 6-2.6 6.5-6.5z" fill="currentColor"/><path d="M18.5 13c.3 2 1.3 3 3.3 3.3-2 .3-3 1.3-3.3 3.3-.3-2-1.3-3-3.3-3.3 2-.3 3-1.3 3.3-3.3z" fill="currentColor"/><path d="M5.5 16.5c.2 1.3.9 2 2.2 2.2-1.3.2-2 .9-2.2 2.2-.2-1.3-.9-2-2.2-2.2 1.3-.2 2-.9 2.2-2.2z" fill="currentColor" opacity=".8"/></svg>'],worship:['#6b4aa0','♪'],intro:['#1f7a78','✝']};
@@ -1653,18 +1660,32 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-brief]');i
  if(b.dataset.brief==='text')dlg(`<h2 style="font-size:20px">${esc(brief.time)}에 받을 브리핑</h2><textarea id="dt" style="min-height:300px;font-size:14px" readonly>${esc(briefText())}</textarea>`);
  if(b.dataset.brief==='speak'){try{const u=new SpeechSynthesisUtterance(briefSpeak());u.lang='ko-KR';u.rate=1;speechSynthesis.cancel();speechSynthesis.speak(u);toast('브리핑을 읽어 드립니다')}catch(_){toast('이 화면에서는 음성이 막혀 있습니다. 미리보기로 확인해 주세요')}}});
 document.addEventListener('change',e=>{const f=e.target.dataset&&e.target.dataset.bset;if(!f)return;brief[f]=e.target.value;route();toast('브리핑 설정을 저장했습니다')});
-document.addEventListener('submit',e=>{if(e.target.id==='aiF'){e.preventDefault();const v=$('#aiI').value.trim();if(v){$('#aiI').value='';respond(v);const ch=$('#chat');if(ch)ch.scrollIntoView({behavior:'smooth',block:'center'})}return}if(e.target.id==='heroF'){e.preventDefault();const v=$('#heroI').value.trim();if(v){location.hash='secretary';setTimeout(()=>respond(v),0)}return}if(e.target.id==='chatF'){e.preventDefault();const v=$('#chatI').value.trim();if(v){$('#chatI').value='';respond(v)}}});
+document.addEventListener('submit',e=>{if(e.target.id==='aiF'){e.preventDefault();const v=$('#aiI').value.trim();if(v){window.__lastQ=v;$('#aiI').value='';respond(v);const ch=$('#chat');if(ch)ch.scrollIntoView({behavior:'smooth',block:'center'})}return}if(e.target.id==='heroF'){e.preventDefault();const v=$('#heroI').value.trim();if(v){location.hash='secretary';setTimeout(()=>respond(v),0)}return}if(e.target.id==='chatF'){e.preventDefault();const v=$('#chatI').value.trim();if(v){$('#chatI').value='';respond(v)}}});
 document.addEventListener('click',e=>{const rb=e.target.closest('[data-role]');if(rb){ROLE=rb.dataset.role;try{localStorage.setItem('gj-role',ROLE)}catch(_){}location.hash='';route();toast(RLABEL[ROLE]+' 화면으로 바꿨습니다');return}
  const aq=e.target.closest('[data-aiq]');if(aq&&location.hash!=='#secretary'){e.preventDefault();location.hash='secretary';setTimeout(()=>respond(aq.dataset.aiq),0);return}if(aq&&aq.classList.contains('aibox2')){e.preventDefault();respond(aq.dataset.aiq);return}const hq=e.target.closest('[data-hq]');if(hq){location.hash='secretary';setTimeout(()=>respond(hq.dataset.hq+' 알려 줘'),0);return}
- const t=e.target.closest('[data-say],[data-cat],[data-book],[data-cfm],[data-rec]');if(!t)return;
+ if(e.target.closest('[data-aib="cancel"]')){showBooks();const ch=$('#chat');if(ch)ch.scrollIntoView({behavior:'smooth',block:'center'});return}
+ const t=e.target.closest('[data-say],[data-cat],[data-book],[data-cfm],[data-rec],[data-rcan],[data-rcanok]');if(!t)return;
  if(t.dataset.say)respond(t.dataset.say);
  if(t.dataset.cat&&location.hash!=='#secretary'){const k=t.dataset.cat;location.hash='secretary';setTimeout(()=>{const el=document.querySelector(`#view [data-cat="${k}"]`);if(el)el.click()},60);return}
  if(t.dataset.cat){const k=t.dataset.cat,c=CATS.find(x=>x[0]===k);if(PL[k])respond(c[1]+' 찾아 줘');else{me(c[1]+' 알려 줘');bot(`${esc(c[1])}: ${esc(c[2])}. 정식 서비스에서는 교회 주소를 기준으로 지도에서 찾아 드립니다. (견본에는 예시가 없습니다)`);drawChat()}}
  if(t.dataset.book){const [k,i,go]=t.dataset.book.split('|'),p=PL[k].list[+i];me(p.n+(go?' 길 알려 줘':' 으로 할게'));
-  if(go)bot(`${esc(p.n)}까지 ${esc(p.d)}입니다. 네이버 지도로 길찾기를 열어 드릴게요. (견본)`);
-  else bot(`<b>${esc(p.n)}</b> 예약 내용을 정리했습니다.<div class="pc">11월 28일(토) 낮 12시 · 4명 · ${k==='한정식'?'룸 요청':'자리 요청'}<br>예약자: ${esc(site.name)} 담임목사</div>${p.how==='전화 예약'?'이 가게는 전화 예약만 받습니다. 아래를 누르면 가게로 전화가 연결되고, 하실 말씀을 화면에 띄워 드립니다.':`${esc(p.how)} 예약 화면을 내용이 채워진 채로 열어 드립니다. 목사님이 '예약하기'만 누르시면 됩니다.`}<div><button data-cfm="${esc(p.n)}">${p.how==='전화 예약'?'전화 연결':'예약 화면 열기'}</button></div>`);
+  if(go){bot(`${esc(p.n)}까지 ${esc(p.d)}입니다. 위 빨간 상자의 [🗺 지도·길안내]를 누르시면 네이버 지도로 길안내를 시작합니다.`);drawChat();return}
+  const q=window.__lastQ||'';let ev=null;try{ev=parseEv(q)}catch(x){}
+  let d='',tm='';if(ev){d=ev.d;tm=ev.t||''}
+  if(d&&!tm){tm=/점심|낮/.test(q)?'12:00':/저녁/.test(q)?'18:00':/아침/.test(q)?'08:00':''}
+  const ppl=(q.match(/(\d+)\s*(명|분)/)||[])[1]||'';
+  const when=d?`${+d.slice(5,7)}월 ${+d.slice(8)}일(${'일월화수목금토'[new Date(d).getDay()]})${tm?' '+tm:''}`:'날짜·시간 미정';
+  bot(`<b>${esc(p.n)}</b> 예약 내용을 정리했습니다.<div class="pc">${when}${ppl?' · '+ppl+'명':''}<br>예약자: 담임목사</div>${p.how==='전화 예약'?'이 가게는 전화 예약만 받습니다. 가게와 통화로 예약하신 뒤 아래를 누르면 목회지기 일정에 넣어 드립니다.':`${esc(p.how)}에서 예약하신 뒤 아래를 누르면 목회지기 일정에 넣어 드립니다.`}<div><button data-cfm="${esc(p.n)}|${d}|${tm}|${ppl}|${esc(p.how)}">예약했어 → 일정에 넣기</button></div>`);
   drawChat()}
- if(t.dataset.cfm){me('예약했어');sched.push({d:'11/28(토) 12:00',t:t.dataset.cfm+' 손님 식사 4명'});bot(`일정에 넣었습니다: 11/28(토) 12:00 ${esc(t.dataset.cfm)}. 전날 저녁에 한 번 더 알려 드릴게요.<br>식사 후 결제는 목사님 휴대폰(카카오페이·교회 카드)으로 직접 하시고, 금액만 알려 주세요.<div><button data-rec="132000">132,000원 냈어 → 재정에 기록</button></div>`);drawChat()}
+ if(t.dataset.cfm){const [n,d,tm,ppl,how]=t.dataset.cfm.split('|');me('예약했어');
+  const id='r'+Date.now();BOOK.push({id,n,d,t:tm,ppl,how});bSave();
+  if(d){CAL.push({d,t:tm,s:'🍽 '+n+' 예약'+(ppl?' ('+ppl+'명)':''),p:n,rsv:id});calSave()}
+  bot(`예약을 기록했습니다: <b>${esc(n)}</b>${d?' · '+(+d.slice(5,7))+'/'+(+d.slice(8))+(tm?' '+tm:''):''}${d?'<br>목회일정 달력에도 넣었습니다.':'<br>날짜가 정해지면 달력에 적어 주세요.'}<br>취소하실 때는 위 빨간 상자의 <b>[❌ 예약 취소]</b>를 누르세요.`);drawChat()}
+ if(t.dataset.rcan){const r=BOOK.find(x=>x.id===t.dataset.rcan);if(!r)return;me(r.n+' 예약 취소할게');
+  bot(`<b>${esc(r.n)}</b>${r.d?' ('+(+r.d.slice(5,7))+'/'+(+r.d.slice(8))+(r.t?' '+r.t:'')+')':''} 예약을 취소할까요?<div><button data-rcanok="${r.id}">네, 취소합니다</button><button class="ghost" data-say="예약 취소 안 할게">아니요</button></div>`);drawChat()}
+ if(t.dataset.rcanok){const id=t.dataset.rcanok,r=BOOK.find(x=>x.id===id);if(!r)return;me('네, 취소합니다');
+  BOOK=BOOK.filter(x=>x.id!==id);bSave();for(let j=CAL.length-1;j>=0;j--)if(CAL[j].rsv===id)CAL.splice(j,1);calSave();
+  bot(`목회지기에서 <b>${esc(r.n)}</b> 예약을 지우고 달력에서도 뺐습니다.<br><b>가게에도 꼭 취소 연락을 해 주세요.</b> ${/전화/.test(r.how)?'가게에 전화로 취소를 말씀하시면 됩니다.':esc(r.how)+' 앱(또는 예약 문자)에서 [예약 취소]를 누르시면 됩니다.'}`);drawChat();route()}
  if(t.dataset.rec){const a=+t.dataset.rec;me(won(a)+' 냈어');expenses.push({date:'2026-11-28',m:'목회활동비(심방·접대)',amount:a,memo:'손님 식사 대접 (비서 기록)'});save();bot(`재정 장부에 기록했습니다.<div class="pc">2026-11-28 · 목회활동비(심방·접대) · ${won(a)}<br>적요: 손님 식사 대접</div>영수증 사진을 보내 주시면 함께 붙여 두겠습니다. 올해 목회활동비 집행률은 ${Math.round(sum(expenses.filter(x=>x.m==='목회활동비(심방·접대)'))/3600000*100)}%입니다.`);drawChat()}});
 $('#dlg').addEventListener('close',()=>{if(location.hash===''||location.hash==='#home')route()});
 route();
