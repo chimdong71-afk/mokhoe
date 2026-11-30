@@ -868,6 +868,23 @@ form.aiform:hover{transform:none}
 #navSheet [data-nav].on{background:#1a73e8!important;color:#fff!important;border-color:#1a73e8!important}
 #navSheet [data-nav] em{font-style:normal;font-size:12px;font-weight:700;opacity:.85;margin-left:6px}
 #navSheet .nsx{min-height:46px;border-radius:14px;background:#fff!important;color:#444!important;border:1px solid #ddd!important}
+
+.bhist{margin-top:12px;padding:12px;border-radius:16px;border:1.5px solid color-mix(in srgb,#2f5fa8 30%,var(--line));background:color-mix(in srgb,#2f5fa8 4%,var(--card))}
+.bhh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.bhh>b{font-size:16px;color:#2f5fa8}
+.btabs{display:flex;border:1.5px solid #2f5fa8;border-radius:12px;overflow:hidden}
+.btabs button{min-height:38px;border:0!important;border-radius:0;background:var(--card)!important;color:#2f5fa8!important;font-size:14px;font-weight:800;padding:0 12px}
+.btabs button.on{background:#2f5fa8!important;color:#fff!important}
+.btabs button+button{border-left:1.5px solid #2f5fa8!important}
+.bhist ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.bhist li{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.bhist li>div{flex:1;display:grid;gap:2px}.bhist li b{font-size:15px}.bhist li small{font-size:13px;color:var(--mut)}
+.bhist li.cx b{text-decoration:line-through;color:var(--mut)}
+.bhist li.none{justify-content:center;color:var(--mut);font-size:14px}
+.bhist li button{flex:none;min-height:36px;color:#b3232b!important;border-color:#e3b3b6!important}
+.bclr{margin-top:8px;width:100%;min-height:38px;color:var(--mut)!important}
+
+.bnote{margin:0 2px 8px;font-size:13px;color:var(--mut);line-height:1.5}
 </style>
 </head>
 <body>
@@ -1489,6 +1506,22 @@ const bot=html=>chat.push({t:html}),me=t=>chat.push({me:1,t:esc(t)});
 const placeCards=k=>{const c=PL[k];return `${esc(c.q)} 후보입니다. 교회 위치와 조건을 보고 골랐습니다. <span style="font-size:12px;color:#888">(견본용 지어낸 가게)</span><div class="opts">${c.list.map((p,i)=>`<div class="pc"><b>${esc(p.n)}</b><div class="f">${esc(p.d)} · ${esc(p.f)}<br>예약 방법: ${esc(p.how)}</div>${p.how.includes('방문')?`<button class="ghost" data-book="${k}|${i}|go">길찾기</button>`:`<button data-book="${k}|${i}">이곳으로 예약</button>`}</div>`).join('')}</div>`};
 let BOOK=[];try{BOOK=JSON.parse(localStorage.getItem('mokhoe-book')||'[]')}catch(x){}
 const bSave=()=>{try{localStorage.setItem('mokhoe-book',JSON.stringify(BOOK))}catch(x){}};
+let CANC=[];try{CANC=JSON.parse(localStorage.getItem('mokhoe-book-cancel')||'[]')}catch(x){}
+const cSave=()=>{try{localStorage.setItem('mokhoe-book-cancel',JSON.stringify(CANC))}catch(x){}};
+let BTAB='ok';
+const bTidy=()=>{const n=new Date(),today=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+ const b0=BOOK.length,c0=CANC.length;
+ BOOK=BOOK.filter(r=>!r.d||r.d>=today);                       /* 예약 날짜가 지나면(다음 날) 예약한 곳에서 뺌 */
+ CANC=CANC.filter(r=>!r.cTs||Date.now()-r.cTs<2*864e5);       /* 취소하고 2일(48시간)이 지나면 지움 */
+ if(BOOK.length!==b0)bSave();if(CANC.length!==c0)cSave()};
+bTidy();
+const bWhen=r=>r.d?`${+r.d.slice(5,7)}월 ${+r.d.slice(8)}일(${'일월화수목금토'[new Date(r.d).getDay()]})${r.t?' '+r.t:''}`:'날짜 미정';
+const bookHist=()=>{bTidy();const ok=[...BOOK].sort((a,b)=>(a.d||'9').localeCompare(b.d||'9')),cc=[...CANC].reverse();
+ const list=BTAB==='ok'?(ok.length?ok.map(r=>`<li><div><b>${esc(r.n)}</b><small>${bWhen(r)}${r.ppl?' · '+r.ppl+'명':''} · ${esc(r.how||'')}</small></div><button type="button" class="ghost sm" data-rcan="${r.id}">취소</button></li>`).join(''):'<li class="none">예약한 곳이 없습니다</li>')
+  :(cc.length?cc.map(r=>`<li class="cx"><div><b>${esc(r.n)}</b><small>${bWhen(r)}${r.ppl?' · '+r.ppl+'명':''} · ${r.cAt?r.cAt+' 취소':'취소함'}${r.cTs?' · '+(Math.max(0,Math.ceil((r.cTs+2*864e5-Date.now())/36e5)))+'시간 뒤 지워짐':''}</small></div></li>`).join(''):'<li class="none">취소한 곳이 없습니다</li>');
+ return `<div class="bhist" id="bhist"><div class="bhh"><b>🗂 예약 내역</b><div class="btabs"><button type="button" data-btab="ok" class="${BTAB==='ok'?'on':''}">예약한 곳 ${BOOK.length}</button><button type="button" data-btab="cx" class="${BTAB==='cx'?'on':''}">취소한 곳 ${CANC.length}</button></div></div><p class="bnote">${BTAB==='ok'?'예약한 곳은 <b>예약 당일까지</b> 여기에 두고, 다음 날 저절로 빠집니다.':'취소한 곳은 <b>취소 후 2일 동안</b> 보관하고, 그 뒤 저절로 지워집니다.'}</p><ul>${list}</ul>${BTAB==='cx'&&CANC.length?'<button type="button" class="ghost sm bclr" data-bclr>취소한 곳 기록 지우기</button>':''}</div>`};
+const drawHist=()=>{const h=document.getElementById('bhist');if(h)h.outerHTML=bookHist()};
+setInterval(drawHist,30*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')drawHist()});
 const showBooks=()=>{me('예약 취소할래');if(!BOOK.length){bot('지금 목회지기에 기록된 예약이 없습니다. 예약하신 뒤 [예약했어 → 일정에 넣기]를 누르시면 여기에서 취소할 수 있습니다.');drawChat();return}
  bot('어느 예약을 취소할까요?<div class="opts">'+BOOK.map(r=>`<div class="pc"><b>${esc(r.n)}</b><div class="f">${r.d?(+r.d.slice(5,7))+'월 '+(+r.d.slice(8))+'일'+(r.t?' '+r.t:''):'날짜 미정'}${r.ppl?' · '+r.ppl+'명':''} · ${esc(r.how)}</div><button data-rcan="${r.id}">이 예약 취소</button></div>`).join('')+'</div>');drawChat()};
 const respond=q=>{me(q);const s=q.replace(/\s/g,'');
@@ -1510,6 +1543,7 @@ const respond=q=>{me(q);const s=q.replace(/\s/g,'');
 const drawChat=()=>{const c=$('#chat');if(!c)return;c.innerHTML=chat.map(m=>`<div class="msg ${m.me?'me':''}">${m.me?'':'<div class="who">AI 목회비서</div>'}${m.t}</div>`).join('');c.scrollTop=c.scrollHeight};
 V.secretary=()=>`<h2>AI 목회비서</h2><p class="sub">카톡처럼 말을 걸면 교회지기 데이터를 보고 처리합니다. <b>글자를 치기 어려우시면 아래 [🎤 말하기] 버튼을 누르고 말씀하세요. 말이 글자로 바뀌어 들어갑니다.</b> 문자 발송·예약 확정·결제처럼 되돌리기 어려운 일은 목사님이 확인하신 뒤에만 합니다.</p>
  <div class="two"><div class="card" style="padding:10px"><div class="reshd">📍 찾은 결과 · 지도 보기 · 예약</div><div id="chat" class="chat"></div>
+  ${bookHist()}
   <div class="catrow"><b>목사님들이 자주 가는 곳</b><span class="note" style="margin:0"> · 누르면 비서가 교회 근처에서 찾아 드립니다</span><div class="cat cat6">${CATS.map(c=>`<div data-cat="${c[0]}"><b>${c[1]}</b><span>${c[2]}</span></div>`).join('')}</div></div></div>
  <div style="display:grid;gap:14px;align-content:start">${AIAPP?'':briefCard()}
  
@@ -1672,6 +1706,8 @@ document.addEventListener('change',e=>{const f=e.target.dataset&&e.target.datase
 document.addEventListener('submit',e=>{if(e.target.id==='aiF'){e.preventDefault();const v=$('#aiI').value.trim();if(v){window.__lastQ=v;$('#aiI').value='';respond(v);const ch=$('#chat');if(ch)ch.scrollIntoView({behavior:'smooth',block:'center'})}return}if(e.target.id==='heroF'){e.preventDefault();const v=$('#heroI').value.trim();if(v){location.hash='secretary';setTimeout(()=>respond(v),0)}return}if(e.target.id==='chatF'){e.preventDefault();const v=$('#chatI').value.trim();if(v){$('#chatI').value='';respond(v)}}});
 document.addEventListener('click',e=>{const rb=e.target.closest('[data-role]');if(rb){ROLE=rb.dataset.role;try{localStorage.setItem('gj-role',ROLE)}catch(_){}location.hash='';route();toast(RLABEL[ROLE]+' 화면으로 바꿨습니다');return}
  const aq=e.target.closest('[data-aiq]');if(aq&&location.hash!=='#secretary'){e.preventDefault();location.hash='secretary';setTimeout(()=>respond(aq.dataset.aiq),0);return}if(aq&&aq.classList.contains('aibox2')){e.preventDefault();respond(aq.dataset.aiq);return}const hq=e.target.closest('[data-hq]');if(hq){location.hash='secretary';setTimeout(()=>respond(hq.dataset.hq+' 알려 줘'),0);return}
+ const bt=e.target.closest('[data-btab]');if(bt){BTAB=bt.dataset.btab;drawHist();return}
+ const bc=e.target.closest('[data-bclr]');if(bc){if(bc.dataset.armed){CANC=[];cSave();drawHist()}else{bc.dataset.armed=1;bc.textContent='한 번 더 누르면 취소한 곳 기록이 지워집니다';bc.style.color='#b3232b';setTimeout(()=>{if(bc.isConnected){delete bc.dataset.armed;bc.textContent='취소한 곳 기록 지우기';bc.style.color=''}},4000)}return}
  if(e.target.closest('[data-aib="cancel"]')){showBooks();const ch=$('#chat');if(ch)ch.scrollIntoView({behavior:'smooth',block:'center'});return}
  const t=e.target.closest('[data-say],[data-cat],[data-book],[data-cfm],[data-rec],[data-rcan],[data-rcanok]');if(!t)return;
  if(t.dataset.say)respond(t.dataset.say);
@@ -1689,12 +1725,12 @@ document.addEventListener('click',e=>{const rb=e.target.closest('[data-role]');i
  if(t.dataset.cfm){const [n,d,tm,ppl,how]=t.dataset.cfm.split('|');me('예약했어');
   const id='r'+Date.now();BOOK.push({id,n,d,t:tm,ppl,how});bSave();
   if(d){CAL.push({d,t:tm,s:'🍽 '+n+' 예약'+(ppl?' ('+ppl+'명)':''),p:n,rsv:id});calSave()}
-  bot(`예약을 기록했습니다: <b>${esc(n)}</b>${d?' · '+(+d.slice(5,7))+'/'+(+d.slice(8))+(tm?' '+tm:''):''}${d?'<br>목회일정 달력에도 넣었습니다.':'<br>날짜가 정해지면 달력에 적어 주세요.'}<br>취소하실 때는 위 빨간 상자의 <b>[❌ 예약 취소]</b>를 누르세요.`);drawChat()}
+  bot(`예약을 기록했습니다: <b>${esc(n)}</b>${d?' · '+(+d.slice(5,7))+'/'+(+d.slice(8))+(tm?' '+tm:''):''}${d?'<br>목회일정 달력에도 넣었습니다.':'<br>날짜가 정해지면 달력에 적어 주세요.'}<br>취소하실 때는 위 빨간 상자의 <b>[❌ 예약 취소]</b>나 아래 <b>🗂 예약 내역</b>의 [취소]를 누르세요.`);drawChat();BTAB='ok';drawHist()}
  if(t.dataset.rcan){const r=BOOK.find(x=>x.id===t.dataset.rcan);if(!r)return;me(r.n+' 예약 취소할게');
   bot(`<b>${esc(r.n)}</b>${r.d?' ('+(+r.d.slice(5,7))+'/'+(+r.d.slice(8))+(r.t?' '+r.t:'')+')':''} 예약을 취소할까요?<div><button data-rcanok="${r.id}">네, 취소합니다</button><button class="ghost" data-say="예약 취소 안 할게">아니요</button></div>`);drawChat()}
  if(t.dataset.rcanok){const id=t.dataset.rcanok,r=BOOK.find(x=>x.id===id);if(!r)return;me('네, 취소합니다');
-  BOOK=BOOK.filter(x=>x.id!==id);bSave();for(let j=CAL.length-1;j>=0;j--)if(CAL[j].rsv===id)CAL.splice(j,1);calSave();
-  bot(`목회지기에서 <b>${esc(r.n)}</b> 예약을 지우고 달력에서도 뺐습니다.<br><b>가게에도 꼭 취소 연락을 해 주세요.</b> ${/전화/.test(r.how)?'가게에 전화로 취소를 말씀하시면 됩니다.':esc(r.how)+' 앱(또는 예약 문자)에서 [예약 취소]를 누르시면 됩니다.'}`);drawChat();route()}
+  BOOK=BOOK.filter(x=>x.id!==id);bSave();const nw=new Date();CANC.push(Object.assign({},r,{cTs:Date.now(),cAt:`${nw.getMonth()+1}/${nw.getDate()} ${String(nw.getHours()).padStart(2,'0')}:${String(nw.getMinutes()).padStart(2,'0')}`}));cSave();BTAB='cx';for(let j=CAL.length-1;j>=0;j--)if(CAL[j].rsv===id)CAL.splice(j,1);calSave();
+  bot(`목회지기에서 <b>${esc(r.n)}</b> 예약을 지우고 달력에서도 뺐습니다.<br><b>가게에도 꼭 취소 연락을 해 주세요.</b> ${/전화/.test(r.how)?'가게에 전화로 취소를 말씀하시면 됩니다.':esc(r.how)+' 앱(또는 예약 문자)에서 [예약 취소]를 누르시면 됩니다.'}`);drawChat();drawHist()}
  if(t.dataset.rec){const a=+t.dataset.rec;me(won(a)+' 냈어');expenses.push({date:'2026-11-28',m:'목회활동비(심방·접대)',amount:a,memo:'손님 식사 대접 (비서 기록)'});save();bot(`재정 장부에 기록했습니다.<div class="pc">2026-11-28 · 목회활동비(심방·접대) · ${won(a)}<br>적요: 손님 식사 대접</div>영수증 사진을 보내 주시면 함께 붙여 두겠습니다. 올해 목회활동비 집행률은 ${Math.round(sum(expenses.filter(x=>x.m==='목회활동비(심방·접대)'))/3600000*100)}%입니다.`);drawChat()}});
 $('#dlg').addEventListener('close',()=>{if(location.hash===''||location.hash==='#home')route()});
 route();
