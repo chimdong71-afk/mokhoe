@@ -833,6 +833,29 @@ form.aiform:hover{transform:none}
 .mvs{margin:6px 0;padding-left:20px;font-size:14px;line-height:1.55;display:grid;gap:4px}
 .mvbox button{width:100%;min-height:44px;margin:6px 0;border-radius:12px;font-weight:800;background:#b7791f!important;border-color:#b7791f!important;color:#fff!important}
 .mvbox textarea{min-height:64px;font-size:13px;border-radius:10px}
+
+/* 주간 AI 목회브리핑 제목 가운데 */
+.wkh{justify-content:center!important;text-align:center}
+.wkh>h2{margin-left:auto!important;margin-right:auto!important}
+.wkh .wkd{width:100%;text-align:center}
+/* 비서 화면: 파란 제목 구역 없애고 빨간 상자부터 */
+.aiapp #view .ptitle:has(+ .aiform){display:none!important}
+
+/* 전광판 줄: 글씨를 키워도 화면 밖으로 밀리지 않게 (100vw 대신 머리 여백만큼만 넓힘) */
+.aitk{width:auto!important;margin:8px calc(-1 * max(4vw,16px)) 4px!important}
+@media(max-width:600px){.aitk{margin:8px -14px 4px!important}}
+.tkctl{max-width:100%;padding:0 6px;box-sizing:border-box}
+/* 목회일정·AI 목회비서 박스: 조금 더 크게 */
+.aiz{gap:10px!important;max-width:520px!important;margin:10px auto 4px!important}
+.aiz a{padding:11px 10px!important;column-gap:10px!important;border-radius:16px!important}
+.aiz .zi{width:34px!important;height:34px!important;font-size:19px!important;border-radius:10px!important}
+.aiz .zi .aisvg{width:20px!important;height:20px!important}
+.aiz b{font-size:17px!important}
+.aiz small{font-size:12.5px!important;white-space:normal!important;word-break:keep-all}
+@media(max-width:380px){.aiz a{padding:9px 6px!important;column-gap:6px!important}.aiz .zi{width:28px!important;height:28px!important;font-size:16px!important}.aiz b{font-size:15.5px!important}.aiz small{font-size:11.5px!important}}
+
+.aiz b{white-space:nowrap}
+@media(max-width:430px){.aiz small{font-size:11.5px!important;letter-spacing:-.03em}}
 </style>
 </head>
 <body>
@@ -1559,7 +1582,7 @@ const route=()=>{const NV=AIAPP?AINAV:(NAVS[ROLE]||NAV);const allow=NV.flatMap(x
  const g=NV.find(x=>x.k===k||(x.subs&&x.subs.some(s=>s[0]===k)))||NV[0];
  $('#nav').innerHTML=NV.map(x=>`<a href="#${x.subs?x.subs[0][0]:x.k}" class="n-${x.k} ${x===g?'on':''}">${x.t}</a>`).join('');
  $('#subnav').innerHTML=g.subs&&g.subs.length>1?g.subs.map(s=>`<a href="#${s[0]}" class="${s[0]===k?'on':''}">${s[1]}</a>`).join(''):'';
- $('#heroX').innerHTML=AIAPP?`<div class="aiz"><a href="#home" class="z1 ${k==='home'?'on':''}"><span class="zi">📅</span><b>목회일정</b><small>이번 주 일정·달력</small></a><a href="#secretary" class="z2 ${k==='secretary'?'on':''}"><span class="zi">${PTC.secretary[1]}</span><b>AI 목회비서</b><small>식사·카페·자주 가는 곳</small></a></div><div class="aitk">${tickerHTML(weekTasks())}</div>`:'';
+ $('#heroX').innerHTML=AIAPP?`<div class="aiz"><a href="#home" class="z1 ${k==='home'?'on':''}"><span class="zi">📅</span><b>목회일정</b><small>이번 주 일정·달력</small></a><a href="#secretary" class="z2 ${k==='secretary'?'on':''}"><span class="zi">${PTC.secretary[1]}</span><b>AI 목회비서</b><small>식사·카페·<span style="white-space:nowrap">자주 가는 곳</span></small></a></div><div class="aitk">${tickerHTML(weekTasks())}</div>`:'';
  $('#view').innerHTML=V[k]();
  if(k==='members')drawMembers();if(k==='offering')drawOff();if(k==='intro')drawSite();if(k==='order')drawOrd();if(k==='bulletin')drawBul();if(k==='secretary')drawChat();if(k==='jigi')drawHP();ptWrap(g.k);
  if(AIAPP&&k==='secretary'){const src=document.querySelector('header .aibox'),pt=document.querySelector('#view .ptitle');if(src&&pt){const c=document.createElement('form');c.id='aiF';c.className='aibox aibox2 aiform';c.setAttribute('autocomplete','off');c.innerHTML=`<div class="aihd"><span class="ai-i">${src.querySelector('.ai-i').innerHTML}</span><span class="ai-t"><b>AI 목회비서</b><small>말로 하시거나 글자로 적어서 물어보세요</small></span></div><div class="airow"><input id="aiI" placeholder="예) 주변에 강사 목사님 대접할 카페" enterkeyhint="search"><button type="submit" class="aigo">찾기</button></div><div class="airow2"><button type="button" data-aib="book">📅 예약</button><button type="button" data-aib="map">🗺 지도·길안내</button></div>`;pt.after(c)}}};
