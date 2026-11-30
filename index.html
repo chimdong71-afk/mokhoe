@@ -1563,7 +1563,7 @@ document.documentElement.dataset.theme='light';
 <script>
 /* ---------- 구글 달력 불러오기 ----------
    GCID: 구글 클라우드에서 만든 'OAuth 클라이언트 ID'를 넣으면 켜집니다. 비어 있으면 버튼이 '준비 중'으로 보입니다. */
-const GCID='';
+const GCID='823909161997-82n0ikp94s5o6279cmkd0j16qmss82is.apps.googleusercontent.com';
 const GKEY='mokhoe-gcal';let GST={on:false,last:''};try{GST=Object.assign(GST,JSON.parse(localStorage.getItem(GKEY)||'{}'))}catch(e){}
 const gSave=()=>{try{localStorage.setItem(GKEY,JSON.stringify(GST))}catch(e){}};
 function gcalBox(){if(!GCID)return `<div class="gbox"><b>📅 휴대폰 구글 달력 불러오기</b><span>준비 중입니다. 곧 휴대폰에 있던 일정을 한 번에 가져올 수 있습니다.</span></div>`;
