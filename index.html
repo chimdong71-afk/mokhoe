@@ -606,7 +606,7 @@ ul.chk>li:nth-child(odd){background:color-mix(in srgb,#a8323e 8%,var(--card))!im
 
 /* 주간 AI 목회브리핑 전광판: 오른쪽→왼쪽으로 흐르며 반복 */
 .ticker{position:relative;overflow:hidden;margin:10px 0 6px;border-radius:12px;background:#1d1636;border:2px solid #3a2c5e;box-shadow:inset 0 0 18px rgba(0,0,0,.45);height:42px;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.tkr{display:flex;width:max-content;animation:tkmove var(--dur,40s) linear infinite}
+.tkr{display:flex;width:max-content;flex:none;min-width:max-content;will-change:transform;animation:tkmove var(--dur,40s) linear infinite}
 .ticker:hover .tkr{animation-play-state:paused}
 .tkg{display:flex;align-items:center;gap:34px;padding-right:34px;flex:none}
 .tk{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:#f7efd9;font-size:15px;font-weight:600}
@@ -1810,7 +1810,7 @@ try{route()}catch(e){}
 <script>
 /* 전광판 속도: 글 길이와 상관없이 일정한 속도로 흐르게 하고, 목사님이 느리게·보통·빠르게·멈춤을 고를 수 있게 */
 (function(){const K='mokhoe-tk';let st={lv:1,pause:false};try{st=Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
- const SP=[420,720,1200,1920]; /* 1초에 움직이는 거리(px) */
+ const SP=[40,70,110,170]; /* 1초에 움직이는 거리(px) */
  const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
  const note=m=>{const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(note.h);note.h=setTimeout(()=>t.classList.remove('on'),2200)};
  function fill(el){const box=el.closest('.ticker')||el.parentElement;const gs=el.querySelectorAll('.tkg');if(gs.length<2)return;
@@ -1819,7 +1819,7 @@ try{route()}catch(e){}
   gs[0].innerHTML=el.dataset.base;const one=gs[0].scrollWidth||1;const n=Math.max(1,Math.ceil(vw/one));
   const html=el.dataset.base.repeat(n);gs[0].innerHTML=html;gs[1].innerHTML=html}
  function apply(){document.querySelectorAll('.tkr').forEach(el=>{fill(el);const g=el.querySelector('.tkg');if(!g)return;const w=g.scrollWidth||600;const dur=Math.max(0.3,w/SP[st.lv]).toFixed(1)+'s';
-  if(el.style.getPropertyValue('--dur')!==dur)el.style.setProperty('--dur',dur);const ps=st.pause?'paused':'running';if(el.style.animationPlayState!==ps)el.style.animationPlayState=ps});
+  const od=parseFloat(el.style.getPropertyValue('--dur'))||0,nd=parseFloat(dur);if(!od||Math.abs(od-nd)/nd>0.05){const an=el.getAnimations?el.getAnimations()[0]:null;let ph=0;if(an&&od&&an.currentTime!=null)ph=(an.currentTime/1000%od)/od;el.style.setProperty('--dur',dur);if(ph)el.style.animationDelay=(-ph*nd).toFixed(2)+'s'}const ps=st.pause?'paused':'running';if(el.style.animationPlayState!==ps)el.style.animationPlayState=ps});
   document.querySelectorAll('[data-tks]').forEach(b=>b.classList.toggle('on',+b.dataset.tks===st.lv&&!st.pause));
   document.querySelectorAll('[data-tkp]').forEach(b=>{b.classList.toggle('on',st.pause);const tx=st.pause?'▶ 다시 흐르기':'⏸ 멈춤';if(b.textContent!==tx)b.textContent=tx})}
  document.addEventListener('click',e=>{const a=e.target.closest('[data-tks]');if(a){st.lv=+a.dataset.tks;st.pause=false;save();apply();note('전광판 속도를 ‘'+a.textContent+'’로 저장했습니다. 다음에도 이 속도로 흐릅니다');return}
