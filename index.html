@@ -956,7 +956,7 @@ details.bkd .bhh>b{display:none}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때 알아채고 새 판으로 다시 엽니다. */
-(function(){var V='202612011630';window.MOKHOE_VER=V;
+(function(){var V='202612011710';window.MOKHOE_VER=V;
  function check(){fetch('index.html?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/var V='(\d{12})'/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -1578,7 +1578,7 @@ const parseEv=txt=>{let s=' '+txt+' ',y=RT.getFullYear(),mo=null,d=null;const ba
  else if(/모레/.test(s)){const t=new Date(base);t.setDate(t.getDate()+2);mo=t.getMonth();d=t.getDate();s=s.replace('모레',' ')}
  else if(/내일/.test(s)){const t=new Date(base);t.setDate(t.getDate()+1);mo=t.getMonth();d=t.getDate();s=s.replace('내일',' ')}
  else if(/오늘/.test(s)){mo=RT.getMonth();d=RT.getDate();s=s.replace('오늘',' ')}
- else{const w=s.match(/(다음\s*주\s*)?([일월화수목금토])요일/);if(w){const t=new Date(base);let add=('일월화수목금토'.indexOf(w[2])-t.getDay()+7)%7;if(add===0)add=7;if(w[1])add+=7;t.setDate(t.getDate()+add);mo=t.getMonth();d=t.getDate();s=s.replace(w[0],' ')}}
+ else{const w=s.match(/(다음\s*주\s*)?([일월화수목금토])요일/);if(w){const t=new Date(base);const wd=('일월화수목금토'.indexOf(w[2]));let add;if(w[1]){const toMon=((8-t.getDay())%7)||7;add=toMon+((wd+6)%7)}else{add=(wd-t.getDay()+7)%7;if(add===0)add=7}t.setDate(t.getDate()+add);mo=t.getMonth();d=t.getDate();s=s.replace(w[0],' ')}}
  if(mo===null)return null;if(new Date(y,mo,d)<new Date(RT.getFullYear(),RT.getMonth()-1,1))y++;
  let hh=null,mm=0;const t1=s.match(/(오전|오후|저녁|아침|낮)?\s*(\d{1,2})\s*시\s*(?:(\d{1,2})\s*분|(반))?/)||s.match(/(오전|오후)?\s*(\d{1,2}):(\d{2})/);
  if(t1){hh=+t1[2];mm=t1[4]?30:+(t1[3]||0);if(/오후|저녁/.test(t1[1]||'')&&hh<12)hh+=12;if(!t1[1]&&hh>=1&&hh<=8&&!/새벽|아침/.test(txt))hh+=12;if(/새벽/.test(t1[1]||''))hh=hh;s=s.replace(t1[0],' ')}
@@ -1672,9 +1672,29 @@ const josa=(w,a,b)=>{const c=w.charCodeAt(w.length-1);return w+((c>=0xAC00&&c<=0
 const placeAns=(q,lab,raw)=>{const fd=(raw.match(FOODS)||[])[0];const word=fd&&q==='식당'?(fd==='중국집'?'중식':fd):q;const who=(raw.match(/(\d+)\s*(명|분)/)||[])[1];const room=/조용|룸|방|개별/.test(raw);const park=/주차/.test(raw);
  const query='근처 '+word+(room&&/식당|카페/.test(q)?' 룸':'');
  return `<b>${esc(josa(lab,'을','를'))}</b> 지금 계신 곳 근처에서 찾아 드릴게요.${who?` (${who}명)`:''}${room?' 조용한 방(룸)이 있는 곳 위주로':''}${park?' 주차되는 곳을 확인하세요':''}<br>아래에서 평소 쓰시는 지도를 누르면 <b>「${esc(query)}」</b> 검색 결과가 바로 열립니다. 거기서 전화·예약·길찾기까지 하실 수 있습니다.${mapBtns(query)}<span style="font-size:12px;color:#888">지도 앱에 위치 사용을 허용하시면 가까운 순서로 나옵니다.</span>`};
+/* 기간을 알아듣고 그 기간의 일정을 날짜별로 알려 줍니다: 오늘·내일·모레·○요일·○월 ○일·이번 주·다음 주·다다음 주·주말·이번 달·다음 달·○월 */
+const addD=(k,n)=>{const d=new Date(k+'T00:00');d.setDate(d.getDate()+n);return rd(d)};
+const periodAns=(raw,s)=>{let a=null,b=null,lab='';const wk=k=>'일월화수목금토'[new Date(k+'T00:00').getDay()];
+ const nm=RSUN?addD(RSUN,1):RTODAY;
+ if(/다다음주/.test(s)){a=addD(nm,7);b=addD(a,6);lab='다다음 주'}
+ else if(/(다음|담|차)주/.test(s)&&!/[월화수목금토일]요일/.test(s)){a=nm;b=addD(a,6);lab='다음 주'}
+ else if(/다음달/.test(s)){const t=new Date(RT.getFullYear(),RT.getMonth()+1,1);a=rd(t);b=rd(new Date(t.getFullYear(),t.getMonth()+1,0));lab=(t.getMonth()+1)+'월'}
+ else if(/이번달/.test(s)){a=RTODAY;b=rd(new Date(RT.getFullYear(),RT.getMonth()+1,0));lab='이번 달('+(RT.getMonth()+1)+'월)'}
+ else if(/주말/.test(s)){const sat=addD(RSUN,-1);a=sat<RTODAY?RTODAY:sat;b=RSUN;lab='이번 주말'}
+ else if(/(\d{1,2})월(?!\s*\d{1,2}일)/.test(s)&&!/(\d{1,2})월\d{1,2}일/.test(s)){const mo=+s.match(/(\d{1,2})월/)[1]-1;let y=RT.getFullYear();if(mo<RT.getMonth())y++;a=rd(new Date(y,mo,1));b=rd(new Date(y,mo+1,0));if(a<RTODAY&&b>=RTODAY)a=RTODAY;lab=(mo+1)+'월'}
+ else if(/오늘|내일|모레|[월화수목금토일]요일|\d{1,2}월\d{1,2}일|\d{1,2}[\/.]\d{1,2}/.test(s)){const ev=parseEv(raw.replace(/일정|스케줄/g,' ')+' 확인');if(ev){a=b=ev.d;lab=md(ev.d)+'('+wk(ev.d)+')'}}
+ else if(/이번주/.test(s)){a=RTODAY;b=RSUN;lab='이번 주'}
+ if(!a)return null;
+ const rng2=a===b?`${md(a)}(${wk(a)})`:`${md(a)}(${wk(a)}) ~ ${md(b)}(${wk(b)})`;
+ const list=CAL.filter(e=>e.d<=b&&EE(e)>=a);
+ if(!list.length)return `<b>${esc(lab)}</b> ${a===b?'':'('+rng2+')'}에는 적어 둔 일정이 없습니다.<br><span style="font-size:12px;color:#888">"${a===b?md(a).replace('/','월 ')+'일':'다음 주 화요일'} 오후 2시 심방"처럼 말씀하시면 바로 달력에 적어 드립니다.</span>`;
+ const days={};list.forEach(e=>{const k=e.d<a?a:e.d;(days[k]=days[k]||[]).push(e)});
+ const out=Object.keys(days).sort().map(k=>`<div style="margin-top:6px">${dBadge(k)}</div>`+days[k].sort((x,y)=>(x.t||'').localeCompare(y.t||'')).map(e=>`<div style="margin:3px 0 0 4px">${isLong(e)?`<span class="dtm tall">${rng(e)}</span>`:tBadge(e.t)} [${cat(e)[0]}] <b class="ttl">${esc(e.s)}</b>${e.p?' · '+esc(e.p):''}</div>`).join('')).join('');
+ return `<b>${esc(lab)}</b> ${a===b?'':'('+rng2+') '}일정은 <b>${list.length}건</b>입니다.${out}`};
 const respond=q=>{me(q);const raw=q.trim(),s=q.replace(/\s/g,'');
  if(/(\d{1,2}\s*월\s*\d{1,2}\s*일|오늘|내일|모레|[일월화수목금토]요일).*(심방|회의|예배|장례|발인|결혼|주례|모임|약속|일정|만남|면회|교육|노회|설교)/.test(raw)&&!/알려|뭐|무엇|있어|있나|보여/.test(raw)){
-  const ev=parseEv(raw);if(ev){CAL.push(ev);calSave();const dt=new Date(ev.d);bot(`달력에 적었습니다 📅<br><b>${dt.getMonth()+1}월 ${dt.getDate()}일(${'일월화수목금토'[dt.getDay()]}) ${ev.t||'종일'}</b> · ${esc(ev.s)}<br><span style="font-size:12px;color:#888">고치실 때는 아래 달력에서 그 날짜를 누르세요.</span>`);drawChat();return}}
+  const ev=parseEv(raw);if(ev&&!/^(일정|스케줄|약속|계획)\s*(은|이|좀|요)?$/.test(ev.s.trim())){CAL.push(ev);calSave();const dt=new Date(ev.d);bot(`달력에 적었습니다 📅<br><b>${dt.getMonth()+1}월 ${dt.getDate()}일(${'일월화수목금토'[dt.getDay()]}) ${ev.t||'종일'}</b> · ${esc(ev.s)}<br><span style="font-size:12px;color:#888">고치실 때는 아래 달력에서 그 날짜를 누르세요.</span>`);drawChat();return}}
+ if(/일정|스케줄|브리핑|뭐있|뭐야|약속|계획|오늘뭐|내일뭐|이번주|다음주|담주|차주|다다음주|이번달|다음달|주말/.test(s)&&/일정|스케줄|브리핑|뭐|무엇|있|알려|보여|약속|계획/.test(s)){const pa=periodAns(raw,s);if(pa){bot(pa);drawChat();return}}
  if(/일정|스케줄|브리핑|오늘뭐|내일뭐|이번주/.test(s)){bot(`<div style="white-space:pre-line">${esc(briefText().replace(/\n{3,}/g,'\n\n'))}</div>`+(CAL.length?'':`<br><span style="font-size:12px;color:#888">아직 적은 일정이 없습니다. "내일 오후 2시 정소망 집사 심방"처럼 말씀하시면 바로 달력에 적어 드립니다.</span>`));drawChat();return}
  if(/^(안녕|하이|반가|고마|감사|수고)/.test(s)){bot(/고마|감사|수고/.test(s)?'천만에요, 목사님. 필요하실 때 언제든 불러 주세요.':'안녕하세요, 목사님! 일정 적기, 이번 주 일정 보기, 근처 식당·카페·병원 찾기를 도와드립니다.');drawChat();return}
  /* 이름이 있는 곳(○○교회, ○○병원 등)이나 '길 알려줘'는 그곳을 지도에서 바로 찾기 */
@@ -1873,7 +1893,9 @@ document.addEventListener('click',e=>{const ex=e.target.closest('[data-ex]');if(
 document.addEventListener('submit',e=>{if(e.target.id==='aiF'){e.preventDefault();const v=$('#aiI').value.trim();if(v){$('#aiI').value='';
  let ev=null;try{ev=parseEv(v)}catch(x){}
  const find=/찾|추천|어디|알려|카페|커피|식당|식사|대접|맛집|한정식|사우나|목욕|꽃|화환|떡|답례|예약|길|가는/.test(v.replace(/\s/g,''));
- if(AIAPP&&ev&&!find){CAL.push(ev);calSave();calSel=ev.d;const dt=new Date(ev.d);calM=[dt.getFullYear(),dt.getMonth()];me(v);
+ let ask=/뭐|무엇|무슨|있어|있나|있니|있는지|있을까|있습니까|있죠|보여|확인|몇\s*(개|건|가지)|언제|\?|알려|어때/.test(v)||/(이번|다음|담|다다음|차)\s*(주|달)|주말/.test(v)&&!/\d\s*시/.test(v);
+ if(ev&&/^(일정|스케줄|약속|계획)\s*(은|이|좀|요)?$/.test(ev.s.trim()))ask=true;
+ if(AIAPP&&ev&&!find&&!ask){CAL.push(ev);calSave();calSel=ev.d;const dt=new Date(ev.d);calM=[dt.getFullYear(),dt.getMonth()];me(v);
   bot(`달력에 넣었습니다.<div class="pc"><b>${dt.getMonth()+1}월 ${dt.getDate()}일(${'일월화수목금토'[dt.getDay()]}) ${ev.t||'종일'}</b><br>[${esc(cat(ev)[0])}] ${esc(ev.s)}${ev.p?' · '+esc(ev.p):''}</div>틀렸으면 아래 달력에서 그 날짜를 눌러 고치시면 됩니다.`);route();setTimeout(()=>$('#aichatw')?.scrollIntoView({behavior:'smooth',block:'start'}),60);return}
  window.__lastQ=v;respond(v);const ch=$('#chat');if(ch)ch.scrollIntoView({behavior:'smooth',block:'center'})}return}if(e.target.id==='heroF'){e.preventDefault();const v=$('#heroI').value.trim();if(v){location.hash='secretary';setTimeout(()=>respond(v),0)}return}if(e.target.id==='chatF'){e.preventDefault();const v=$('#chatI').value.trim();if(v){$('#chatI').value='';respond(v)}}});
 document.addEventListener('click',e=>{const rb=e.target.closest('[data-role]');if(rb){ROLE=rb.dataset.role;try{localStorage.setItem('gj-role',ROLE)}catch(_){}location.hash='';route();toast(RLABEL[ROLE]+' 화면으로 바꿨습니다');return}
