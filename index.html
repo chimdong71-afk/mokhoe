@@ -294,7 +294,20 @@ nav a.n-home{--c:#b8694a}
 .calg em{font-style:normal;font-size:12px;color:var(--mut);padding:2px 0}.calg em.sun{color:#c62f3a}
 .cd{min-height:40px;padding:3px 0;border-radius:8px;background:transparent;border:1px solid transparent;color:var(--ink);font-weight:500;font-size:14px;display:grid;justify-items:center;gap:2px}
 .cd:hover{background:var(--pur2)}.cd.sun>span{color:#c62f3a}
-.cd i{display:flex;gap:2px;height:6px}.cd i b{width:6px;height:6px;border-radius:50%}
+.cd i{display:flex;gap:2px;height:8px;align-items:center;justify-content:center;flex-wrap:nowrap}.cd i b{width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.15)}.cd.sel i b{box-shadow:0 0 0 1px #fff}.cd i small{font-size:9px;color:var(--mut);line-height:1}
+.cd{position:relative;align-content:start}
+.cbar{display:grid;gap:2px;width:calc(100% + 3px);margin:0 -1.5px;text-decoration:none}
+.cbar s{display:block;height:13px;text-decoration:none;position:relative;overflow:visible}
+.cbar s.on{background:var(--k)}
+.cbar s.bs,.cbar s.rs{border-top-left-radius:6px;border-bottom-left-radius:6px;margin-left:3px}
+.cbar s.be,.cbar s.re{border-top-right-radius:6px;border-bottom-right-radius:6px;margin-right:3px}
+.cbar s em{position:absolute;left:4px;top:0;font-style:normal;font-size:10px;line-height:13px;color:#fff;font-weight:700;white-space:nowrap;z-index:2;pointer-events:none;text-shadow:0 0 2px rgba(0,0,0,.35)}
+
+.dday{display:inline-block;font-weight:800;font-size:.92em;padding:1px 6px;border-radius:6px;margin-right:2px;letter-spacing:-.2px;line-height:1.35;vertical-align:baseline}.dwd{font-weight:800;margin-right:4px}.dtil{font-weight:800;margin:0 2px}
+.dtm{display:inline-block;font-weight:800;font-size:.9em;padding:1px 6px;border-radius:6px;line-height:1.35;white-space:nowrap}.dtm.tam{background:#e3f5ea;color:#0b7a45;border:1px solid #57b07f}.dtm.tpm{background:#fde7f0;color:#b0124f;border:1px solid #e07aa3}.dtm.tall{background:#eceff3;color:#4a5160;border:1px solid #b7bdc8}
+.ttl{font-weight:800;color:var(--ink)}.tk .ttl{color:inherit}.cald .ev b{font-weight:800}
+.evr{font-size:13px;color:var(--k);font-weight:700;margin-top:2px}
+.csd{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cshint{font-size:12.5px;color:var(--mut);margin:2px 0 6px;line-height:1.45}
 .cd.today{background:#f3e3d6;border-color:#d08a64}.cd.sel{background:#7a2f66;border-color:#7a2f66}.cd.sel>span{color:#fff}
 .cd.today>span{color:#5a2e14;font-weight:800}
 .cd.today.sel>span,:root .cd.today.sel>span{color:#fff!important}
@@ -1411,7 +1424,7 @@ const NAVS={
  pastor:[{k:'home',t:'홈'},{k:'care',t:'교적·돌봄',subs:[['members','교적'],['attend','출석·심방']]},{k:'report',t:'재정 보고',subs:[['report','교회 재정'],['seminary','신학교 회계']]},{k:'sunday',t:'주일 준비',subs:[['prep','할 일'],['order','예배 순서'],['bulletin','모바일 주보']]},{k:'secretary',t:'AI 목회비서'},{k:'worship',t:'예배지기',subs:[['jigi','예배 진행 화면']]},{k:'intro',t:'교회 소개'}],
  finance:[{k:'fhome',t:'홈'},{k:'offering',t:'헌금 기록'},{k:'finance',t:'지출·결산 확인'},{k:'receipt',t:'기부금 증명서'},{k:'seminary',t:'신학교 회계'}]};
 const NAV=[{k:'home',t:'홈'},{k:'care',t:'교적·돌봄',subs:[['members','교적'],['attend','출석·심방']]},{k:'report',t:'재정 보고',subs:[['report','교회 재정'],['seminary','신학교 회계']]},{k:'sunday',t:'주일 준비',subs:[['prep','할 일'],['order','예배 순서'],['bulletin','모바일 주보']]},{k:'secretary',t:'AI 목회비서'},{k:'worship',t:'예배지기',subs:[['jigi','예배 진행 화면']]},{k:'intro',t:'교회 소개'}];
-const tickerHTML=T=>{if(!T.some(g=>g.items.length))return `<div class="ticker" aria-label="이번 주 일정 전광판"><div class="tkr" style="--dur:12s"><div class="tkg"><span class="tk" style="--k:#7a2f66"><i></i><b>안내</b>아직 적은 일정이 없습니다 · 아래 빨간 상자에 “12월 3일 오후 2시 심방”처럼 말해 보세요</span></div><div class="tkg" aria-hidden="true"><span class="tk" style="--k:#7a2f66"><i></i><b>안내</b>아직 적은 일정이 없습니다 · 아래 빨간 상자에 “12월 3일 오후 2시 심방”처럼 말해 보세요</span></div></div></div><div class="tkctl" role="group" aria-label="전광판 속도"><span>전광판</span><button type="button" data-tks="0">느리게</button><button type="button" data-tks="1">보통</button><button type="button" data-tks="2">빠르게</button><button type="button" data-tks="3">아주 빠르게</button><button type="button" data-tkp>⏸ 멈춤</button></div>`;const its=T.flatMap(g=>g.items.map(x=>`<span class="tk" style="--k:${g.c}"><i></i><b>${g.t}</b>${esc(x.t)}${x.s?`<small>${esc(x.s)}</small>`:''}</span>`)).join('');return its?`<div class="ticker" aria-label="이번 주 일정 전광판"><div class="tkr" style="--dur:10s"><div class="tkg">${its}</div><div class="tkg" aria-hidden="true">${its}</div></div></div><div class="tkctl" role="group" aria-label="전광판 속도"><span>전광판</span><button type="button" data-tks="0">느리게</button><button type="button" data-tks="1">보통</button><button type="button" data-tks="2">빠르게</button><button type="button" data-tks="3">아주 빠르게</button><button type="button" data-tkp>⏸ 멈춤</button></div>`:''};
+const tickerHTML=T=>{if(!T.some(g=>g.items.length))return `<div class="ticker" aria-label="이번 주 일정 전광판"><div class="tkr" style="--dur:12s"><div class="tkg"><span class="tk" style="--k:#7a2f66"><i></i><b>안내</b>아직 적은 일정이 없습니다 · 아래 빨간 상자에 “12월 3일 오후 2시 심방”처럼 말해 보세요</span></div><div class="tkg" aria-hidden="true"><span class="tk" style="--k:#7a2f66"><i></i><b>안내</b>아직 적은 일정이 없습니다 · 아래 빨간 상자에 “12월 3일 오후 2시 심방”처럼 말해 보세요</span></div></div></div><div class="tkctl" role="group" aria-label="전광판 속도"><span>전광판</span><button type="button" data-tks="0">느리게</button><button type="button" data-tks="1">보통</button><button type="button" data-tks="2">빠르게</button><button type="button" data-tks="3">아주 빠르게</button><button type="button" data-tkp>⏸ 멈춤</button></div>`;const its=T.flatMap(g=>g.items.map(x=>`<span class="tk" style="--k:${g.c}"><i></i><b>${g.t}</b>${x.dh||''}<b class="ttl">${esc(x.t)}</b>${x.s?`<small>${esc(x.s)}</small>`:''}</span>`)).join('');return its?`<div class="ticker" aria-label="이번 주 일정 전광판"><div class="tkr" style="--dur:10s"><div class="tkg">${its}</div><div class="tkg" aria-hidden="true">${its}</div></div></div><div class="tkctl" role="group" aria-label="전광판 속도"><span>전광판</span><button type="button" data-tks="0">느리게</button><button type="button" data-tks="1">보통</button><button type="button" data-tks="2">빠르게</button><button type="button" data-tks="3">아주 빠르게</button><button type="button" data-tkp>⏸ 멈춤</button></div>`:''};
 V.home=()=>{const left=CHECK.length-CHECK.filter(isDone).length,p=Math.round((CHECK.length-left)/CHECK.length*100);const bd=weekBirthdays().next,ab=absentees(),nc=newcomers();const ls=lastSun();
  const care=[...bd.map(m=>({m,t:'생일 '+md('2026-'+m.birth),c:'gold'})),...ab.map(a=>({m:a.m,t:'3주 결석',c:'red'})),...nc.map(m=>({m,t:'새가족',c:''}))];
  const wk=sum(offerings.filter(o=>o.date===ls));const w6=sundays.slice(-6).map(d=>({d,v:sum(offerings.filter(o=>o.date===d))}));const mx=Math.max(...w6.map(x=>x.v));
@@ -1420,7 +1433,7 @@ V.home=()=>{const left=CHECK.length-CHECK.filter(isDone).length,p=Math.round((CH
  ${AIAPP?'':tickerHTML(T)}
  <div class="wkg"><div>
  <div class="pri">${T.map(g=>`<span class="pc2" style="--k:${g.c}"><i></i>${g.t} <b>${g.items.length}</b>개</span>`).join('')}</div>
- <div class="tboard">${T.map((g,gi)=>`<details class="tcol" style="--k:${g.c}" ${!MOB()||gi===0?'open':''}><summary class="th2"><i></i>${g.t} · ${g.items.length}개<small>${g.d}</small></summary>${g.items.length?(gi===2?wkGroups(g.items):g.items.map((x,xi)=>`${xi&&x.g!==g.items[xi-1].g?'<hr class="tsep">':''}<a href="#${x.go}">${esc(x.t)}${x.s?`<small>${esc(x.s)}</small>`:''}</a>`).join('')):'<span class="none">없습니다</span>'}</details>`).join('')}</div></div>
+ <div class="tboard">${T.map((g,gi)=>`<details class="tcol" style="--k:${g.c}" ${!MOB()||gi===0?'open':''}><summary class="th2"><i></i>${g.t} · ${g.items.length}개<small>${g.d}</small></summary>${g.items.length?(gi===2?wkGroups(g.items):g.items.map((x,xi)=>`${xi&&x.g!==g.items[xi-1].g?'<hr class="tsep">':''}<a href="#${x.go}">${x.dh||''}<b class="ttl">${esc(x.t)}</b>${x.s?`<small>${esc(x.s)}</small>`:''}</a>`).join('')):'<span class="none">없습니다</span>'}</details>`).join('')}</div></div>
  ${MOB()&&!AIAPP?`<details class="calx"><summary>📅 달력 보기 · 일정 적기</summary><div class="calw" id="calw">${calHTML()}</div></details>`:`<div class="calw" id="calw">${calHTML()}</div>`}</div></section>${AIAPP?'':`<div class="simple">
   <a class="sq" style="--c:#3d7a4f" href="#members"><span class="sqh"><span class="sqi">♡</span><span class="sql">교적·돌봄</span></span><b class="sqn">${care.length}<small>명</small></b><span class="sqd">이번 주 살펴볼 성도</span><span class="sqs">생일 ${bd.length} · 결석 ${ab.length} · 새가족 ${nc.length}</span><span class="sqb">열기 ›</span></a>
   <a class="sq" style="--c:#b7791f" href="#${ROLE==='pastor'?'report':'offering'}"><span class="sqh"><span class="sqi">₩</span><span class="sql">재정 보고</span></span><b class="sqn sm">${won(wk)}</b><span class="sqd">지난 주일(${md(ls)}) 수입</span><span class="sqs">올해 잔액 ${won(sum(offerings)-sum(expenses))}</span><span class="sqb">열기 ›</span></a>
@@ -1491,13 +1504,23 @@ const CAL=[
 const CATS2=[['장례',/장례|발인|입관|조문|위로/,'#3b3b46'],['결혼',/결혼|예식|주례/,'#c2477a'],['회의',/회의|임원회|당회|제직회|노회|모임/,'#2f5fa8'],['심방',/심방/,'#3f7a45'],['예배',/예배|설교|기도회/,'#6b4aa0']];
 const KINDS=[['심방','#3f7a45'],['회의','#2f5fa8'],['예배','#6b4aa0'],['장례','#3b3b46'],['결혼','#c2477a'],['교육','#b7791f'],['개인','#0e8a7a'],['일정','#7a6a50']];
 const cat=e=>{if(e.kind){const k=KINDS.find(x=>x[0]===e.kind);if(k)return [k[0],null,k[1]]}return CATS2.find(c=>c[1].test(e.s))||['일정',null,'#7a6a50']};
+/* 요일 색: 일 빨강 · 월 파랑 · 화 노랑 · 수 검정 · 목 하늘 · 금 주황 · 토 보라 */
+const WKC=[['#d32f2f','#fff'],['#1a3fb0','#fff'],['#f5c400','#1d1d1d'],['#1d1d1d','#fff'],['#0a8fd6','#fff'],['#ef6c00','#fff'],['#7b1fa2','#fff']];
+const dBadge=k=>{const w=new Date(k+'T00:00').getDay(),c=WKC[w];return `<span class="dday" style="background:${c[0]};color:${c[1]}">${md(k)}(${'일월화수목금토'[w]})</span>`};
+/* 시간 색: 오전 초록 · 오후 자주 · 종일 회색 */
+const tTxt=t=>{if(!t)return '종일';const h=+t.slice(0,2),m=t.slice(3,5);return (h<12?'오전 ':'오후 ')+(h%12||12)+':'+m};
+const tBadge=t=>`<span class="dtm ${!t?'tall':(+t.slice(0,2)<12?'tam':'tpm')}">${tTxt(t)}</span>`;
+/* 여러 날 일정: e.e = 끝나는 날(없으면 하루 일정) */
+const EE=e=>e.e&&e.e>e.d?e.e:e.d,onDay=(e,d)=>e.d<=d&&d<=EE(e),isLong=e=>EE(e)!==e.d;
+const nDays=(a,b)=>Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/864e5)+1;
+const rng=e=>isLong(e)?md(e.d)+'~'+md(EE(e))+' ('+nDays(e.d,EE(e))+'일)':'';
 /* 달력 일정 저장 (이 기기) */
 const CALK='mokhoe-jigi-cal';CAL.length=0;try{const sv=JSON.parse(localStorage.getItem(CALK)||'null');if(Array.isArray(sv))sv.forEach(x=>CAL.push(x))}catch(e){}
 const calSave=()=>{try{localStorage.setItem(CALK,JSON.stringify(CAL))}catch(e){}};
 let brief={time:'오전 8:30',how:'카톡'};
-const calDay=d=>CAL.filter(e=>e.d===d).sort((a,b)=>a.t.localeCompare(b.t));
+const calDay=d=>CAL.filter(e=>onDay(e,d)).sort((a,b)=>(a.t||'').localeCompare(b.t||''));
 const briefText=()=>{const td=calDay(RTODAY),up=CAL.filter(e=>e.d>RTODAY&&e.d<=RSUN);
- return `목사님, 좋은 아침입니다.\n오늘 ${RT.getMonth()+1}월 ${RT.getDate()}일(${'일월화수목금토'[RT.getDay()]}) 일정은 ${td.length}건입니다.\n\n`+td.map(e=>`[${cat(e)[0]}] ${e.t||'종일'} ${e.s}${e.p?'\n   '+e.p:''}`).join('\n')+(up.length?`\n\n이번 주 미리 보기\n`+up.map(e=>`[${cat(e)[0]}] ${md(e.d)} ${e.t} ${e.s}`).join('\n'):'')+(td.some(e=>cat(e)[0]==='장례')?`\n\n장례 일정이 있으니 근조 화환과 위로 예배 순서를 확인하세요.`:'')+`\n오늘도 주님 안에서 평안하세요.`};
+ return `목사님, 좋은 아침입니다.\n오늘 ${RT.getMonth()+1}월 ${RT.getDate()}일(${'일월화수목금토'[RT.getDay()]}) 일정은 ${td.length}건입니다.\n\n`+td.map(e=>`[${cat(e)[0]}] ${isLong(e)?rng(e)+(e.d<RTODAY?' 중 '+nDays(e.d,RTODAY)+'일째':''):(e.t||'종일')} ${e.s}${e.p?'\n   '+e.p:''}`).join('\n')+(up.length?`\n\n이번 주 미리 보기\n`+up.map(e=>`[${cat(e)[0]}] ${rng(e)||md(e.d)+' '+(e.t||'종일')} ${e.s}`).join('\n'):'')+(td.some(e=>cat(e)[0]==='장례')?`\n\n장례 일정이 있으니 근조 화환과 위로 예배 순서를 확인하세요.`:'')+`\n오늘도 주님 안에서 평안하세요.`};
 const briefSpeak=()=>{const td=calDay(RTODAY);return `목사님, 좋은 아침입니다. 오늘 일정은 ${td.length}건입니다. `+td.map(e=>`${+e.t.slice(0,2)>12?'오후 '+(+e.t.slice(0,2)-12):'오전 '+(+e.t.slice(0,2))}시${e.t.slice(3)==='00'?'':' '+(+e.t.slice(3))+'분'}, ${cat(e)[0]}, ${e.s}.`).join(' ')};
 const briefCard=()=>{const td=calDay('2026-11-24');return `<div class="card brief"><div class="bh2"><span class="gcal2" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#fff"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#7a2f66"/><rect x="7" y="2.5" width="2" height="5" rx="1" fill="#7a2f66"/><rect x="15" y="2.5" width="2" height="5" rx="1" fill="#7a2f66"/><rect x="6.5" y="12.5" width="3" height="3" rx=".6" fill="#7a2f66"/><rect x="10.5" y="12.5" width="3" height="3" rx=".6" fill="#c9a9bd"/><rect x="14.5" y="12.5" width="3" height="3" rx=".6" fill="#c9a9bd"/></svg></span><div><b>매일 아침 ${esc(brief.time)} 브리핑</b><div class="note" style="margin:0">구글 캘린더 연결됨 · ${esc(brief.how)}(으)로 받기</div></div></div>
  <div class="evs">${td.map(e=>{const c=cat(e);return `<div class="ev" style="--k:${c[2]}"><span class="et">${e.t}</span><span class="ek">${c[0]}</span><div><b>${esc(e.s)}</b><div>${esc(e.p)}</div></div></div>`}).join('')}</div>
@@ -1509,28 +1532,36 @@ const wkGroups=items=>{const ad=(k,n)=>{const d=new Date(k+'T00:00');d.setDate(d
  const st=ad(RSUN,1),day=k=>Math.round((new Date(k+'T00:00')-new Date(st+'T00:00'))/864e5),W={};
  items.forEach(x=>{const w=Math.max(0,Math.floor(day(x.d)/7));(W[w]=W[w]||[]).push(x)});
  const C=['#fff4cc','#dcebff','#ffe1ea','#e6f6df','#efe4ff','#ffe9d6'];
- return Object.keys(W).map(Number).sort((a,b)=>a-b).map(w=>{const a=ad(st,w*7),b=ad(st,w*7+6);return `<div class="twk" style="--wb:${C[w%C.length]}"><div class="twh">${md(a)}(월) – ${md(b)}(주일)</div>${W[w].map(x=>`<a href="#${x.go}">${esc(x.t)}${x.s?`<small>${esc(x.s)}</small>`:''}</a>`).join('')}</div>`}).join('')};
-const weekTasks=()=>{const it=e=>({g:'cal',t:`${e.d===RTODAY?'오늘':e.d===RTMR?'내일':md(e.d)} ${e.t||'종일'} ${e.s}`,s:cat(e)[0]+(e.p?' · '+e.p:''),go:'home',d:e.d});
- const srt=a=>a.slice().sort((x,y)=>(x.d+(x.t||'')).localeCompare(y.d+(y.t||'')));
- const red=srt(CAL.filter(e=>e.d===RTODAY||e.d===RTMR)).map(it),blue=srt(CAL.filter(e=>e.d>RTMR&&e.d<=RSUN)).map(it),green=srt(CAL.filter(e=>e.d>RSUN&&e.d<=RMONTH)).map(it);
+ return Object.keys(W).map(Number).sort((a,b)=>a-b).map(w=>{const a=ad(st,w*7),b=ad(st,w*7+6);return `<div class="twk" style="--wb:${C[w%C.length]}"><div class="twh">${md(a)}(월) – ${md(b)}(주일)</div>${W[w].map(x=>`<a href="#${x.go}">${x.dh||''}<b class="ttl">${esc(x.t)}</b>${x.s?`<small>${esc(x.s)}</small>`:''}</a>`).join('')}</div>`}).join('')};
+const weekTasks=()=>{const ef=e=>e.d<RTODAY&&EE(e)>=RTODAY?RTODAY:e.d;const it=e=>({g:'cal',dh:isLong(e)?`${dBadge(e.d)}<span class="dtil">~</span>${dBadge(EE(e))} ${e.t?tBadge(e.t)+' ':''}`:`${e.d===RTODAY?'<span class="dwd">오늘</span>':e.d===RTMR?'<span class="dwd">내일</span>':''}${dBadge(e.d)} ${tBadge(e.t)} `,t:isLong(e)?`(${nDays(e.d,EE(e))}일) ${e.s}`:e.s,s:cat(e)[0]+(isLong(e)?' · 여러 날':'')+(e.p?' · '+e.p:''),go:'home',d:ef(e)});
+ const srt=a=>a.slice().sort((x,y)=>(ef(x)+(x.t||'')).localeCompare(ef(y)+(y.t||'')));
+ const red=srt(CAL.filter(e=>ef(e)===RTODAY||ef(e)===RTMR)).map(it),blue=srt(CAL.filter(e=>ef(e)>RTMR&&ef(e)<=RSUN)).map(it),green=srt(CAL.filter(e=>ef(e)>RSUN&&ef(e)<=RMONTH)).map(it);
  return [{t:'급함',d:'오늘·내일',c:'#c62f3a',items:red},{t:'이번 주',d:'주일까지',c:'#2f5fa8',items:blue},{t:'여유 있게',d:'한 달 안',c:'#3f8a4a',items:green}]};
 /* ---------- 달력 ---------- */
 let calM=[RT.getFullYear(),RT.getMonth()],calSel=RTODAY;
 const ymd2=(y,m,d)=>y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
-const dayEvents=d=>CAL.filter(e=>e.d===d).sort((a,b)=>(a.t||'').localeCompare(b.t||'')).map(e=>({...e,k:cat(e)}));
+const dayEvents=d=>CAL.filter(e=>onDay(e,d)).sort((a,b)=>(a.t||'').localeCompare(b.t||'')).map(e=>({...e,k:cat(e)}));
 const calHTML=()=>{const [y,m]=calM,first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();const cells=[];for(let i=0;i<first;i++)cells.push('<span></span>');
- for(let d=1;d<=n;d++){const k=ymd2(y,m,d),ev=dayEvents(k),wd=(first+d-1)%7;cells.push(`<button type="button" class="cd${k===RTODAY?' today':''}${k===calSel?' sel':''}${wd===0?' sun':''}" data-cday="${k}"><span>${d}</span><i>${ev.slice(0,3).map(e=>`<b style="background:${e.k[2]}"></b>`).join('')}</i></button>`)}
+ const DOTC=['#e53935','#fb8c00','#fdd400','#1e88e5','#43a047'];
+ const m0=ymd2(y,m,1),m1=ymd2(y,m,n),LN=[],lanes=[];
+ CAL.filter(e=>isLong(e)&&e.d<=m1&&EE(e)>=m0).sort((a,b)=>a.d.localeCompare(b.d)||EE(b).localeCompare(EE(a))).forEach(e=>{let l=lanes.findIndex(end=>end<e.d);if(l<0){l=lanes.length;lanes.push('')}lanes[l]=EE(e);LN.push([e,l])});
+ const NL=Math.min(lanes.length,3);
+ for(let d=1;d<=n;d++){const k=ymd2(y,m,d),ev=dayEvents(k),wd=(first+d-1)%7,one=ev.filter(e=>!isLong(e)),more=LN.filter(([e,l])=>l>=3&&onDay(e,k)).length;
+  const bars=NL?`<u class="cbar">${[...Array(NL)].map((_,l)=>{const h=LN.find(([e,ll])=>ll===l&&onDay(e,k));if(!h)return '<s></s>';const e=h[0],c=cat(e)[2],st=e.d===k,en=EE(e)===k,lab=st||wd===0||d===1;
+   return `<s class="on${st?' bs':''}${en?' be':''}${wd===0?' rs':''}${wd===6?' re':''}" style="--k:${c}" title="${esc(e.s)} ${rng(e)}">${lab?`<em>${esc(e.s)}</em>`:''}</s>`}).join('')}</u>`:'';
+  cells.push(`<button type="button" class="cd${k===RTODAY?' today':''}${k===calSel?' sel':''}${wd===0?' sun':''}" data-cday="${k}"><span>${d}</span>${bars}<i>${one.slice(0,5).map((e,j)=>`<b style="background:${DOTC[j]}"></b>`).join('')}${one.length>5||more?`<small>+${Math.max(0,one.length-5)+more}</small>`:''}</i></button>`)}
  const sel=dayEvents(calSel),sd=new Date(calSel);
  return `<div class="calh"><button type="button" class="ghost sm" data-cmove="-1" aria-label="이전 달">‹</button><span class="cym"><label class="cy"><select id="calY" aria-label="연도">${(()=>{const ys=new Set([y-2,y-1,y,y+1,y+2]);CAL.forEach(e=>ys.add(+e.d.slice(0,4)));return [...ys].sort((a,b)=>a-b).map(v=>`<option value="${v}" ${v===y?"selected":""}>${v}년</option>`).join("")})()}</select></label><label class="cmo"><select id="calMo" aria-label="월">${[...Array(12)].map((_,i)=>`<option value="${i}" ${i===m?"selected":""}>${i+1}월</option>`).join("")}</select></label></span><button type="button" class="ghost sm" data-cmove="1" aria-label="다음 달">›</button></div>
  <div class="calg">${'일월화수목금토'.split('').map((w,i)=>`<em class="${i===0?'sun':''}">${w}</em>`).join('')}${cells.join('')}</div>
- <form class="calf" id="calF" style="margin-top:6px"><input id="calI" placeholder="한 줄로 적기 — 예: 12월 3일 오후 2시 정소망 집사 심방" autocomplete="off"><button>기록</button></form>
- <div class="cald"><div class="cdt">${sd.getMonth()+1}월 ${sd.getDate()}일 (${'일월화수목금토'[sd.getDay()]}) · ${sel.length}건</div>${sel.length?sel.map(e=>`<div class="ev${e.fixed?'':' evx'}" style="--k:${e.k[2]}" ${e.fixed?'':`data-cedit="${CAL.indexOf(CAL.find(x=>x.d===e.d&&x.t===e.t&&x.s===e.s))}"`}><span class="et">${e.t||'종일'}</span><span class="ek">${e.k[0]}</span><div><b>${esc(e.s)}</b>${e.p?`<div class="evp">📍 ${esc(e.p)}</div>`:''}${e.m?`<div class="evm">📝 ${esc(e.m)}</div>`:''}</div></div>`).join(''):'<p class="note" style="margin:4px 0">일정이 없습니다.</p>'}<button type="button" class="caladd" data-cnew="${calSel}">＋ ${sd.getMonth()+1}월 ${sd.getDate()}일 일정 적기</button>${typeof gcalBox==='function'?gcalBox():''}${typeof moveBox==='function'?moveBox():''}</div>`};
+ <form class="calf" id="calF" style="margin-top:6px"><input id="calI" placeholder="한 줄로 적기 — 예: 12월 3일 오후 2시 심방 / 12월 8일~10일 수련회" autocomplete="off"><button>기록</button></form>
+ <div class="cald"><div class="cdt">${sd.getMonth()+1}월 ${sd.getDate()}일 (${'일월화수목금토'[sd.getDay()]}) · ${sel.length}건</div>${sel.length?sel.map(e=>`<div class="ev${e.fixed?'':' evx'}" style="--k:${e.k[2]}" ${e.fixed?'':`data-cedit="${CAL.indexOf(CAL.find(x=>x.d===e.d&&x.t===e.t&&x.s===e.s))}"`}><span class="et">${isLong(e)?`<span class="dtm tall">${nDays(e.d,calSel)}일째</span>`:tBadge(e.t)}</span><span class="ek">${e.k[0]}</span><div><b>${esc(e.s)}</b>${isLong(e)?`<div class="evr">🗓 ${rng(e)}${e.t?' · '+tTxt(e.t)+' 시작':''}</div>`:''}${e.p?`<div class="evp">📍 ${esc(e.p)}</div>`:''}${e.m?`<div class="evm">📝 ${esc(e.m)}</div>`:''}</div></div>`).join(''):'<p class="note" style="margin:4px 0">일정이 없습니다.</p>'}<button type="button" class="caladd" data-cnew="${calSel}">＋ ${sd.getMonth()+1}월 ${sd.getDate()}일 일정 적기</button>${typeof gcalBox==='function'?gcalBox():''}${typeof moveBox==='function'?moveBox():''}</div>`};
 /* 날짜를 누르면 여는 일정 적기 양식 */
 const calForm=(d,i)=>{const e=i!=null&&i>=0?CAL[i]:null,dt=new Date(d),kd=e?cat(e)[0]:'일정';
  let el=$('#calSheet');if(!el){el=document.createElement('div');el.id='calSheet';document.body.appendChild(el)}
  el.innerHTML=`<div class="csb" data-cclose></div><form class="csf" id="csF" data-i="${e?i:''}">
  <div class="csh"><b>${e?'일정 고치기':'일정 적기'}</b><button type="button" class="ghost sm" data-cclose aria-label="닫기">✕</button></div>
- <label>날짜<input type="date" id="cs_d" value="${d}" required></label>
+ <div class="cs2 csd"><label>시작 날<input type="date" id="cs_d" value="${e?e.d:d}" required></label><label>끝나는 날<input type="date" id="cs_e" value="${e?EE(e):d}" min="${e?e.d:d}"></label></div>
+ <p class="cshint">수련회·출장·집회처럼 며칠 이어지는 일정은 <b>끝나는 날</b>만 바꾸시면 달력에 색 띠로 이어서 보입니다.</p>
  <div class="cs2"><label>일정시간<input type="time" id="cs_t" value="${e&&e.t?e.t:'10:00'}" ${e&&!e.t?'disabled':''}></label><label class="csc"><input type="checkbox" id="cs_all" ${e&&!e.t?'checked':''}> 종일</label></div>
  <div class="cslab">종류</div><div class="cskind">${KINDS.map(k=>`<label style="--k:${k[1]}"><input type="radio" name="cs_k" value="${k[0]}" ${k[0]===kd?'checked':''}><span>${k[0]}</span></label>`).join('')}</div>
  <label>일정명<input id="cs_s" required placeholder="예: 정소망 집사 병원 심방" value="${e?esc(e.s):''}"></label>
@@ -1539,6 +1570,10 @@ const calForm=(d,i)=>{const e=i!=null&&i>=0?CAL[i]:null,dt=new Date(d),kd=e?cat(
  el.classList.add('on');setTimeout(()=>{const f=$('#cs_s');if(f&&!e)f.focus()},60)};
 const calClose=()=>{const el=$('#calSheet');if(el)el.classList.remove('on')};
 const parseEv=txt=>{let s=' '+txt+' ',y=RT.getFullYear(),mo=null,d=null;const base=new Date(RT);
+ let eMo=null,eD=null,nd=0;
+ const rg=s.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일?\s*(?:~|-|–|부터)\s*(?:(\d{1,2})\s*월\s*)?(\d{1,2})\s*일\s*(?:까지)?/);
+ if(rg){eMo=rg[3]?+rg[3]-1:+rg[1]-1;eD=+rg[4];s=s.replace(rg[0],' '+rg[1]+'월 '+rg[2]+'일 ')}
+ const bk=s.match(/(\d{1,2})\s*박\s*(\d{1,2})\s*일/);if(bk){nd=+bk[2];s=s.replace(bk[0],' ')}else{const dd=s.match(/(\d{1,2})\s*일\s*간/);if(dd){nd=+dd[1];s=s.replace(dd[0],' ')}}
  let m=s.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/)||s.match(/\s(\d{1,2})[\/.](\d{1,2})(?!\d)/);if(m){mo=+m[1]-1;d=+m[2];s=s.replace(m[0],' ')}
  else if(/모레/.test(s)){const t=new Date(base);t.setDate(t.getDate()+2);mo=t.getMonth();d=t.getDate();s=s.replace('모레',' ')}
  else if(/내일/.test(s)){const t=new Date(base);t.setDate(t.getDate()+1);mo=t.getMonth();d=t.getDate();s=s.replace('내일',' ')}
@@ -1549,20 +1584,23 @@ const parseEv=txt=>{let s=' '+txt+' ',y=RT.getFullYear(),mo=null,d=null;const ba
  if(t1){hh=+t1[2];mm=t1[4]?30:+(t1[3]||0);if(/오후|저녁/.test(t1[1]||'')&&hh<12)hh+=12;if(!t1[1]&&hh>=1&&hh<=8&&!/새벽|아침/.test(txt))hh+=12;if(/새벽/.test(t1[1]||''))hh=hh;s=s.replace(t1[0],' ')}
  let place='';const pm=s.match(/(?:@|장소[:：]?)\s*([^\s].*)$/);if(pm){place=pm[1].trim();s=s.replace(pm[0],' ')}
  const title=s.replace(/\s+/g,' ').replace(/^(에|에는)\s*/,'').trim();if(!title)return null;
- return{d:ymd2(y,mo,d),t:hh===null?'':String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'),s:title,p:place}};
+ const r={d:ymd2(y,mo,d),t:hh===null?'':String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'),s:title,p:place};
+ if(eD!==null){let ey=y;if(eMo<mo)ey++;const ee=ymd2(ey,eMo,eD);if(ee>r.d)r.e=ee}else if(nd>1){const t=new Date(y,mo,d+nd-1);r.e=rd(t)}
+ return r};
 document.addEventListener('submit',e=>{if(e.target.id!=='calF')return;e.preventDefault();const v=$('#calI').value.trim();if(!v)return;const ev=parseEv(v);
  if(!ev){toast('날짜를 찾지 못했습니다. 예: 12월 3일 오후 2시 심방');return}CAL.push(ev);calSave();calSel=ev.d;const dt=new Date(ev.d);calM=[dt.getFullYear(),dt.getMonth()];route();
- toast(`${dt.getMonth()+1}/${dt.getDate()}(${'일월화수목금토'[dt.getDay()]}) ${ev.t||'종일'} [${cat(ev)[0]}] 으로 정리했습니다`)});
+ toast(ev.e?`${rng(ev)} [${cat(ev)[0]}] 여러 날 일정으로 정리했습니다`:`${dt.getMonth()+1}/${dt.getDate()}(${'일월화수목금토'[dt.getDay()]}) ${ev.t||'종일'} [${cat(ev)[0]}] 으로 정리했습니다`)});
 document.addEventListener('click',e=>{const x=e.target.closest('[data-cnew],[data-cedit],[data-cclose],[data-cdel]');if(!x)return;
- if(x.dataset.cnew){calForm(x.dataset.cnew);return}if(x.dataset.cedit!=null){calForm(calSel,+x.dataset.cedit);return}
+ if(x.dataset.cnew){calForm(x.dataset.cnew);return}if(x.dataset.cedit!=null){const i=+x.dataset.cedit;calForm(CAL[i]?CAL[i].d:calSel,i);return}
  if(x.hasAttribute('data-cclose')){calClose();return}
  if(x.hasAttribute('data-cdel')){const i=+$('#csF').dataset.i;if(!x.dataset.sure){x.dataset.sure=1;x.textContent='한 번 더 누르면 지워집니다';return}CAL.splice(i,1);calSave();calClose();route();toast('일정을 지웠습니다');return}});
 document.addEventListener('change',e=>{if(e.target.id==='cs_all'){$('#cs_t').disabled=e.target.checked}
+ if(e.target.id==='cs_d'){const x=$('#cs_e');if(x){x.min=e.target.value;if(!x.value||x.value<e.target.value)x.value=e.target.value}}
  if(e.target.id==='calY'||e.target.id==='calMo'){calM=[+$('#calY').value,+$('#calMo').value];const n=new Date(calM[0],calM[1]+1,0).getDate(),dd=Math.min(+calSel.slice(8,10)||1,n);calSel=ymd2(calM[0],calM[1],dd);$('#calw').innerHTML=calHTML()}});
 document.addEventListener('submit',e=>{if(e.target.id!=='csF')return;e.preventDefault();const f=e.target,s=$('#cs_s').value.trim(),d=$('#cs_d').value;if(!s||!d){toast('날짜와 일정명을 적어 주세요');return}
- const e0p=f.dataset.i!==''&&CAL[+f.dataset.i]?(CAL[+f.dataset.i].p||''):'';const ev={d,t:$('#cs_all').checked?'':$('#cs_t').value,s,p:e0p,m:$('#cs_m').value.trim(),kind:(document.querySelector('input[name="cs_k"]:checked')||{}).value||'일정'};if(ev.kind==='일정'){const g=CATS2.find(c=>c[1].test(ev.s));if(g)ev.kind=g[0]}
- if(f.dataset.i!=='')CAL[+f.dataset.i]=ev;else CAL.push(ev);calSave();calSel=d;const dt=new Date(d);calM=[dt.getFullYear(),dt.getMonth()];calClose();route();
- toast(`${dt.getMonth()+1}/${dt.getDate()}(${'일월화수목금토'[dt.getDay()]}) ${ev.t||'종일'} [${ev.kind}] 저장했습니다`)});
+ const e0p=f.dataset.i!==''&&CAL[+f.dataset.i]?(CAL[+f.dataset.i].p||''):'';const ce=$('#cs_e')?$('#cs_e').value:'';if(ce&&ce<d){toast('끝나는 날이 시작 날보다 앞설 수 없습니다');return}const ev={d,t:$('#cs_all').checked?'':$('#cs_t').value,s,p:e0p,m:$('#cs_m').value.trim(),kind:(document.querySelector('input[name="cs_k"]:checked')||{}).value||'일정'};if(ev.kind==='일정'){const g=CATS2.find(c=>c[1].test(ev.s));if(g)ev.kind=g[0]}
+ if(ce&&ce>d)ev.e=ce;if(f.dataset.i!=='')CAL[+f.dataset.i]=ev;else CAL.push(ev);calSave();calSel=d;const dt=new Date(d);calM=[dt.getFullYear(),dt.getMonth()];calClose();route();
+ toast(ev.e?`${rng(ev)} [${ev.kind}] 여러 날 일정으로 저장했습니다`:`${dt.getMonth()+1}/${dt.getDate()}(${'일월화수목금토'[dt.getDay()]}) ${ev.t||'종일'} [${ev.kind}] 저장했습니다`)});
 document.addEventListener('click',e=>{const c=e.target.closest('[data-cday],[data-cmove]');if(!c)return;
  if(c.dataset.cday){const same=calSel===c.dataset.cday;calSel=c.dataset.cday;$('#calw').innerHTML=calHTML();if(same||!dayEvents(calSel).length)calForm(calSel)}
  if(c.dataset.cmove){let [y,m]=calM;m+=+c.dataset.cmove;if(m<0){m=11;y--}if(m>11){m=0;y++}calM=[y,m];$('#calw').innerHTML=calHTML()}});
@@ -1899,7 +1937,7 @@ function devSync(quiet){if(!AND)return;
   const from=new Date(RT);from.setDate(from.getDate()-60);const to=new Date(RT);to.setDate(to.getDate()+365);
   const list=JSON.parse(AND.getEvents(from.getTime(),to.getTime())||'[]');
   for(let i=CAL.length-1;i>=0;i--)if(CAL[i].dev)CAL.splice(i,1);
-  list.forEach(x=>CAL.push({d:x.d,t:x.t||'',s:x.s||'(제목 없음)',p:x.p||'',m:(x.m||'').slice(0,300),dev:x.id}));
+  list.forEach(x=>{const ev={d:x.d,t:x.t||'',s:x.s||'(제목 없음)',p:x.p||'',m:(x.m||'').slice(0,300),dev:x.id};if(x.e&&x.e>x.d)ev.e=x.e;CAL.push(ev)});
   const now=new Date();DST.on=true;DST.last=`${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} · ${list.length}건`;dSave();calSave();route();
   if(!quiet)gToast(`휴대폰 달력 일정 ${list.length}건을 불러왔습니다`)}
  catch(e){if(!quiet)gToast('휴대폰 달력을 읽지 못했습니다. 잠시 뒤 다시 해 주세요')}}
@@ -1925,7 +1963,8 @@ async function gSync(){try{await gLib()}catch(e){gToast('구글 연결을 불러
    const res=await fetch(u,{headers:{Authorization:'Bearer '+r.access_token}});if(!res.ok)throw res.status;const j=await res.json();
    for(let i=CAL.length-1;i>=0;i--)if(CAL[i].gid)CAL.splice(i,1);let n=0;
    (j.items||[]).forEach(it=>{if(it.status==='cancelled')return;const st=it.start||{};let d,t='';if(st.dateTime){const x=new Date(st.dateTime);d=rd(x);t=String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')}else if(st.date)d=st.date;else return;
-    CAL.push({d,t,s:it.summary||'(제목 없음)',p:it.location||'',m:(it.description||'').replace(/<[^>]+>/g,' ').slice(0,300),gid:it.id});n++});
+    const en=it.end||{};let e='';if(en.date){const z=new Date(en.date+'T00:00');z.setDate(z.getDate()-1);e=rd(z)}else if(en.dateTime){const z=new Date(en.dateTime);if(z.getHours()===0&&z.getMinutes()===0)z.setMinutes(-1);e=rd(z)}
+    const ev={d,t,s:it.summary||'(제목 없음)',p:it.location||'',m:(it.description||'').replace(/<[^>]+>/g,' ').slice(0,300),gid:it.id};if(e>d)ev.e=e;CAL.push(ev);n++});
    const now=new Date();GST.on=true;GST.last=`${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} · ${n}건`;gSave();calSave();route();gToast(`구글 달력 일정 ${n}건을 불러왔습니다`)}
   catch(e){gToast('일정을 불러오지 못했습니다. 잠시 뒤 다시 해 주세요')}}});
  tc.requestAccessToken({prompt:GST.on?'':'consent'})}
@@ -2022,7 +2061,7 @@ function moveBox(){return `<details class="mvbox"><summary>📦 일정 옮기기
  const enc=o=>'MOKHOE1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
  const dec=t=>{const m=String(t||'').match(/MOKHOE1:([A-Za-z0-9+/=]+)/);if(!m)return null;try{return JSON.parse(decodeURIComponent(escape(atob(m[1]))))}catch(e){return null}};
  document.addEventListener('click',async e=>{const b=e.target.closest('[data-mv]');if(!b)return;e.preventDefault();const CAL=window.CAL;if(!CAL)return;const ta=document.getElementById('mvT');
-  if(b.dataset.mv==='copy'){const mine=CAL.filter(x=>!x.gid&&!x.dev).map(x=>({d:x.d,t:x.t||'',s:x.s,p:x.p||'',m:x.m||'',kind:x.kind||''}));
+  if(b.dataset.mv==='copy'){const mine=CAL.filter(x=>!x.gid&&!x.dev).map(x=>({d:x.d,t:x.t||'',s:x.s,p:x.p||'',m:x.m||'',kind:x.kind||'',e:x.e||''}));
    if(!mine.length){say('직접 적어 두신 일정이 없습니다');return}
    const code=enc(mine);if(ta){ta.value=code}
    let ok=false;try{await navigator.clipboard.writeText(code);ok=true}catch(x){}
@@ -2031,7 +2070,7 @@ function moveBox(){return `<details class="mvbox"><summary>📦 일정 옮기기
   if(b.dataset.mv==='paste'){let txt=ta?ta.value:'';if(!/MOKHOE1:/.test(txt)){try{txt=await navigator.clipboard.readText()}catch(x){}}
    const list=dec(txt);if(!Array.isArray(list)){say('붙여 넣은 내용을 읽지 못했습니다. [① 내 일정 복사]로 만든 글을 그대로 붙여 넣어 주세요');return}
    const key=x=>x.d+'|'+(x.t||'')+'|'+x.s;const have=new Set(CAL.map(key));let n=0;
-   list.forEach(x=>{if(x&&x.d&&x.s&&!have.has(key(x))){const ev={d:x.d,t:x.t||'',s:x.s,p:x.p||'',m:x.m||''};if(x.kind)ev.kind=x.kind;CAL.push(ev);have.add(key(x));n++}});
+   list.forEach(x=>{if(x&&x.d&&x.s&&!have.has(key(x))){const ev={d:x.d,t:x.t||'',s:x.s,p:x.p||'',m:x.m||''};if(x.kind)ev.kind=x.kind;if(x.e&&x.e>x.d)ev.e=x.e;CAL.push(ev);have.add(key(x));n++}});
    window.calSave();window.route();say(n?`일정 ${n}건을 가져왔습니다`:'새로 가져올 일정이 없습니다 (모두 이미 있습니다)')}})})();
 </script>
 <script>document.addEventListener('click',e=>{const f=e.target.closest('[data-fill]');if(!f)return;const i=document.getElementById('aiI');if(i){i.value=f.dataset.fill;i.focus();i.scrollIntoView({block:'center',behavior:'smooth'})}});</script>
