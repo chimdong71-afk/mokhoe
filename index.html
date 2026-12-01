@@ -1166,10 +1166,21 @@ details.bkd .bhh>b{display:none}
 .aiapp .ticker .dday,.aiapp .ticker .dtm,.aiapp .ticker .tk>b{padding:1px 8px!important}
 .aiapp .ticker{height:44px!important}
 .aiapp .ticker .dday,.aiapp .ticker .dtm,.aiapp .ticker .tk>b{padding:0 7px!important;line-height:1.25!important}
+
+/* 같은 일정은 바짝 붙이고, 일정과 일정 사이는 넉넉히 */
+.aiapp .ticker .tk{gap:3px!important;margin-right:30px!important}
+.aiapp .ticker .tk>i{margin-right:4px!important}
+.aiapp .ticker .tk .ttl{margin-left:2px}
+.aiapp .ticker .tkg{gap:0!important}
+
+.aiapp .ticker .dday,.aiapp .ticker .dtm,.aiapp .ticker .tk>b{padding:0 4px!important;margin:0!important;border-radius:7px!important}
+.aiapp .ticker .tk>b.ttl{background:none!important;box-shadow:none!important;padding:0 0 0 3px!important}
+.aiapp .ticker .tk .dwd{margin-right:2px!important}
+.aiapp .ticker .tk small{margin-left:4px!important}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때 알아채고 새 판으로 다시 엽니다. */
-(function(){var V='202612020040';window.MOKHOE_VER=V;
+(function(){var V='202612020055';window.MOKHOE_VER=V;
  function check(){fetch('index.html?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/var V='(\d{12})'/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
