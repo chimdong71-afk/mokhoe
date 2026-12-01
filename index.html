@@ -907,6 +907,7 @@ form.aiform:hover{transform:none}
 /* 목회지기 한 화면 */
 .aiapp header form.aiform{display:flex!important;margin:10px auto 8px;max-width:520px;text-align:left}
 .aiapp .aitk{margin-top:4px}
+.aiapp .aitk+form.aiform{margin-top:12px}
 .aiapp .calf{display:none!important}
 .aichatw{margin:0 0 14px;padding:10px;border-radius:16px;background:var(--card);border:2px solid #e3b3b6}
 .aichatw[hidden]{display:none!important}
@@ -942,7 +943,7 @@ details.bkd .bhh>b{display:none}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때 알아채고 새 판으로 다시 엽니다. */
-(function(){var V='202612011150';window.MOKHOE_VER=V;
+(function(){var V='202612011200';window.MOKHOE_VER=V;
  function check(){fetch('index.html?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/var V='(\d{12})'/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -1740,7 +1741,7 @@ const route=()=>{const NV=AIAPP?AINAV:(NAVS[ROLE]||NAV);const allow=NV.flatMap(x
  const g=NV.find(x=>x.k===k||(x.subs&&x.subs.some(s=>s[0]===k)))||NV[0];
  $('#nav').innerHTML=NV.map(x=>`<a href="#${x.subs?x.subs[0][0]:x.k}" class="n-${x.k} ${x===g?'on':''}">${x.t}</a>`).join('');
  $('#subnav').innerHTML=g.subs&&g.subs.length>1?g.subs.map(s=>`<a href="#${s[0]}" class="${s[0]===k?'on':''}">${s[1]}</a>`).join(''):'';
- $('#heroX').innerHTML=AIAPP?`${aiFormHTML()}<div class="aitk">${tickerHTML(weekTasks())}</div>`:'';
+ $('#heroX').innerHTML=AIAPP?`<div class="aitk">${tickerHTML(weekTasks())}</div>${aiFormHTML()}`:'';
  $('#view').innerHTML=V[k]();
  if(k==='members')drawMembers();if(k==='offering')drawOff();if(k==='intro')drawSite();if(k==='order')drawOrd();if(k==='bulletin')drawBul();if(k==='secretary')drawChat();if(k==='jigi')drawHP();ptWrap(g.k);
 };
