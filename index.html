@@ -913,6 +913,10 @@ form.aiform:hover{transform:none}
 .twk+.twk::before{content:"";position:absolute;left:0;right:0;top:-6px;border-top:2px solid color-mix(in srgb,var(--k) 55%,#999)}
 .twh{font-size:12px;font-weight:700;color:#4a4a4a;padding:0 4px}
 .twk a{background:rgba(255,255,255,.75)!important}
+.titem{position:relative;margin:0 0 4px}.titem>a{padding-bottom:24px!important}
+.titem .tdel{position:absolute;right:6px;bottom:4px;font-size:12px!important;font-weight:700;padding:1px 8px!important;min-height:0!important;min-width:0!important;width:auto!important;height:auto!important;margin:0!important;border-radius:7px;border:1px solid #d9a3a8;background:#fff;color:#b3261e;cursor:pointer;line-height:1.5!important;z-index:2;pointer-events:auto;box-shadow:none!important}
+.titem .tdel.sure{background:#b3261e;color:#fff;border-color:#b3261e}
+:root[data-theme=dark] .tdel{background:#2a1a1a;color:#ff9b94}
 :root[data-theme=dark] .twk{background:color-mix(in srgb,var(--wb) 18%,#1b1b22)}
 :root[data-theme=dark] .twh{color:#ddd}
 :root[data-theme=dark] .twk a{background:rgba(0,0,0,.25)!important}
@@ -956,7 +960,7 @@ details.bkd .bhh>b{display:none}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때 알아채고 새 판으로 다시 엽니다. */
-(function(){var V='202612011900';window.MOKHOE_VER=V;
+(function(){var V='202612011910';window.MOKHOE_VER=V;
  function check(){fetch('index.html?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/var V='(\d{12})'/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -1433,7 +1437,7 @@ V.home=()=>{const left=CHECK.length-CHECK.filter(isDone).length,p=Math.round((CH
  ${AIAPP?'':tickerHTML(T)}
  <div class="wkg"><div>
  <div class="pri">${T.map(g=>`<span class="pc2" style="--k:${g.c}"><i></i>${g.t} <b>${g.items.length}</b>개</span>`).join('')}</div>
- <div class="tboard">${T.map((g,gi)=>`<details class="tcol" style="--k:${g.c}" ${!MOB()||gi===0?'open':''}><summary class="th2"><i></i>${g.t} · ${g.items.length}개<small>${g.d}</small></summary>${g.items.length?(gi===2?wkGroups(g.items):g.items.map((x,xi)=>`${xi&&x.g!==g.items[xi-1].g?'<hr class="tsep">':''}<a href="#${x.go}">${x.dh||''}<b class="ttl">${esc(x.t)}</b>${x.s?`<small>${esc(x.s)}</small>`:''}</a>`).join('')):'<span class="none">없습니다</span>'}</details>`).join('')}</div></div>
+ <div class="tboard">${T.map((g,gi)=>`<details class="tcol" style="--k:${g.c}" ${!MOB()||gi===0?'open':''}><summary class="th2"><i></i>${g.t} · ${g.items.length}개<small>${g.d}</small></summary>${g.items.length?(gi===2?wkGroups(g.items):g.items.map((x,xi)=>`${xi&&x.g!==g.items[xi-1].g?'<hr class="tsep">':''}<div class="titem"><a href="#${x.go}">${x.dh||''}<b class="ttl">${esc(x.t)}</b>${x.s?`<small>${esc(x.s)}</small>`:''}</a>${x.ix!=null&&x.ix>=0?`<button type="button" class="tdel" data-tdel="${x.ix}" aria-label="이 일정 삭제">🗑 삭제</button>`:''}</div>`).join('')):'<span class="none">없습니다</span>'}</details>`).join('')}</div></div>
  ${MOB()&&!AIAPP?`<details class="calx"><summary>📅 달력 보기 · 일정 적기</summary><div class="calw" id="calw">${calHTML()}</div></details>`:`<div class="calw" id="calw">${calHTML()}</div>`}</div></section>${AIAPP?'':`<div class="simple">
   <a class="sq" style="--c:#3d7a4f" href="#members"><span class="sqh"><span class="sqi">♡</span><span class="sql">교적·돌봄</span></span><b class="sqn">${care.length}<small>명</small></b><span class="sqd">이번 주 살펴볼 성도</span><span class="sqs">생일 ${bd.length} · 결석 ${ab.length} · 새가족 ${nc.length}</span><span class="sqb">열기 ›</span></a>
   <a class="sq" style="--c:#b7791f" href="#${ROLE==='pastor'?'report':'offering'}"><span class="sqh"><span class="sqi">₩</span><span class="sql">재정 보고</span></span><b class="sqn sm">${won(wk)}</b><span class="sqd">지난 주일(${md(ls)}) 수입</span><span class="sqs">올해 잔액 ${won(sum(offerings)-sum(expenses))}</span><span class="sqb">열기 ›</span></a>
@@ -1510,6 +1514,9 @@ const dBadge=k=>{const w=new Date(k+'T00:00').getDay(),c=WKC[w];return `<span cl
 /* 시간 색: 오전 초록 · 오후 자주 · 종일 회색 */
 const tTxt=t=>{if(!t)return '종일';const h=+t.slice(0,2),m=t.slice(3,5);return (h<12?'오전 ':'오후 ')+(h%12||12)+':'+m};
 const tBadge=t=>`<span class="dtm ${!t?'tall':(+t.slice(0,2)<12?'tam':'tpm')}">${tTxt(t)}</span>`;
+/* 브리핑에서 지운 휴대폰·구글 달력 일정: 다시 불러와도 목회지기에는 안 보이게 기억 */
+let HIDE=[];try{HIDE=JSON.parse(localStorage.getItem('mokhoe-hide')||'[]')}catch(x){}
+const hideSave=()=>{try{localStorage.setItem('mokhoe-hide',JSON.stringify(HIDE.slice(-500)))}catch(x){}};
 /* 여러 날 일정: e.e = 끝나는 날(없으면 하루 일정) */
 const EE=e=>e.e&&e.e>e.d?e.e:e.d,onDay=(e,d)=>e.d<=d&&d<=EE(e),isLong=e=>EE(e)!==e.d;
 const nDays=(a,b)=>Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/864e5)+1;
@@ -1532,8 +1539,8 @@ const wkGroups=items=>{const ad=(k,n)=>{const d=new Date(k+'T00:00');d.setDate(d
  const st=ad(RSUN,1),day=k=>Math.round((new Date(k+'T00:00')-new Date(st+'T00:00'))/864e5),W={};
  items.forEach(x=>{const w=Math.max(0,Math.floor(day(x.d)/7));(W[w]=W[w]||[]).push(x)});
  const C=['#fff4cc','#dcebff','#ffe1ea','#e6f6df','#efe4ff','#ffe9d6'];
- return Object.keys(W).map(Number).sort((a,b)=>a-b).map(w=>{const a=ad(st,w*7),b=ad(st,w*7+6);return `<div class="twk" style="--wb:${C[w%C.length]}"><div class="twh">${md(a)}(월) – ${md(b)}(주일)</div>${W[w].map(x=>`<a href="#${x.go}">${x.dh||''}<b class="ttl">${esc(x.t)}</b>${x.s?`<small>${esc(x.s)}</small>`:''}</a>`).join('')}</div>`}).join('')};
-const weekTasks=()=>{const ef=e=>e.d<RTODAY&&EE(e)>=RTODAY?RTODAY:e.d;const it=e=>({g:'cal',dh:isLong(e)?`${dBadge(e.d)}<span class="dtil">~</span>${dBadge(EE(e))} ${e.t?tBadge(e.t)+' ':''}`:`${e.d===RTODAY?'<span class="dwd">오늘</span>':e.d===RTMR?'<span class="dwd">내일</span>':''}${dBadge(e.d)} ${tBadge(e.t)} `,t:isLong(e)?`(${nDays(e.d,EE(e))}일) ${e.s}`:e.s,s:cat(e)[0]+(isLong(e)?' · 여러 날':'')+(e.p?' · '+e.p:''),go:'home',d:ef(e)});
+ return Object.keys(W).map(Number).sort((a,b)=>a-b).map(w=>{const a=ad(st,w*7),b=ad(st,w*7+6);return `<div class="twk" style="--wb:${C[w%C.length]}"><div class="twh">${md(a)}(월) – ${md(b)}(주일)</div>${W[w].map(x=>`<div class="titem"><a href="#${x.go}">${x.dh||''}<b class="ttl">${esc(x.t)}</b>${x.s?`<small>${esc(x.s)}</small>`:''}</a>${x.ix!=null&&x.ix>=0?`<button type="button" class="tdel" data-tdel="${x.ix}" aria-label="이 일정 삭제">🗑 삭제</button>`:''}</div>`).join('')}</div>`}).join('')};
+const weekTasks=()=>{const ef=e=>e.d<RTODAY&&EE(e)>=RTODAY?RTODAY:e.d;const it=e=>({ix:CAL.indexOf(e),g:'cal',dh:isLong(e)?`${dBadge(e.d)}<span class="dtil">~</span>${dBadge(EE(e))} ${e.t?tBadge(e.t)+' ':''}`:`${e.d===RTODAY?'<span class="dwd">오늘</span>':e.d===RTMR?'<span class="dwd">내일</span>':''}${dBadge(e.d)} ${tBadge(e.t)} `,t:isLong(e)?`(${nDays(e.d,EE(e))}일) ${e.s}`:e.s,s:cat(e)[0]+(isLong(e)?' · 여러 날':'')+(e.p?' · '+e.p:''),go:'home',d:ef(e)});
  const srt=a=>a.slice().sort((x,y)=>(ef(x)+(x.t||'')).localeCompare(ef(y)+(y.t||'')));
  const red=srt(CAL.filter(e=>ef(e)===RTODAY||ef(e)===RTMR)).map(it),blue=srt(CAL.filter(e=>ef(e)>RTMR&&ef(e)<=RSUN)).map(it),green=srt(CAL.filter(e=>ef(e)>RSUN&&ef(e)<=RMONTH)).map(it);
  return [{t:'급함',d:'오늘·내일',c:'#c62f3a',items:red},{t:'이번 주',d:'주일까지',c:'#2f5fa8',items:blue},{t:'여유 있게',d:'한 달 안',c:'#3f8a4a',items:green}]};
@@ -1597,6 +1604,11 @@ const doSave=v=>{const ev=saveParse(v);if(!ev)return false;delete ev._t;const td
 document.addEventListener('submit',e=>{if(e.target.id!=='calF')return;e.preventDefault();const v=$('#calI').value.trim();if(!v)return;const ev=parseEv(v);
  if(!ev){toast('날짜를 찾지 못했습니다. 예: 12월 3일 오후 2시 심방');return}CAL.push(ev);calSave();calSel=ev.d;const dt=new Date(ev.d);calM=[dt.getFullYear(),dt.getMonth()];route();
  toast(ev.e?`${rng(ev)} [${cat(ev)[0]}] 여러 날 일정으로 정리했습니다`:`${dt.getMonth()+1}/${dt.getDate()}(${'일월화수목금토'[dt.getDay()]}) ${ev.t||'종일'} [${cat(ev)[0]}] 으로 정리했습니다`)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tdel]');if(!b)return;e.preventDefault();e.stopPropagation();
+ const ev=CAL[+b.dataset.tdel];if(!ev){route();return}
+ if(!b.dataset.sure){b.dataset.sure=1;b.classList.add('sure');b.textContent='한 번 더 누르면 삭제';clearTimeout(b._t);b._t=setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.classList.remove('sure');b.textContent='🗑 삭제'}},4000);return}
+ const i=CAL.indexOf(ev);if(i<0)return;if(ev.dev)HIDE.push(ev.dev);if(ev.gid)HIDE.push(ev.gid);if(ev.dev||ev.gid)hideSave();
+ CAL.splice(i,1);calSave();route();toast(`「${ev.s}」 일정을 지웠습니다 · 달력에서도 지웠습니다${ev.dev?' (휴대폰 달력에는 그대로 있습니다)':ev.gid?' (구글 달력에는 그대로 있습니다)':''}`)},true);
 document.addEventListener('click',e=>{const x=e.target.closest('[data-cnew],[data-cedit],[data-cclose],[data-cdel]');if(!x)return;
  if(x.dataset.cnew){calForm(x.dataset.cnew);return}if(x.dataset.cedit!=null){const i=+x.dataset.cedit;calForm(CAL[i]?CAL[i].d:calSel,i);return}
  if(x.hasAttribute('data-cclose')){calClose();return}
@@ -1989,7 +2001,7 @@ function devSync(quiet){if(!AND)return;
   const from=new Date(RT);from.setDate(from.getDate()-60);const to=new Date(RT);to.setDate(to.getDate()+365);
   const list=JSON.parse(AND.getEvents(from.getTime(),to.getTime())||'[]');
   for(let i=CAL.length-1;i>=0;i--)if(CAL[i].dev)CAL.splice(i,1);
-  list.forEach(x=>{const ev={d:x.d,t:x.t||'',s:x.s||'(제목 없음)',p:x.p||'',m:(x.m||'').slice(0,300),dev:x.id};if(x.e&&x.e>x.d)ev.e=x.e;CAL.push(ev)});
+  const HD=(()=>{try{return JSON.parse(localStorage.getItem('mokhoe-hide')||'[]')}catch(x){return[]}})();list.forEach(x=>{if(HD.includes(x.id))return;const ev={d:x.d,t:x.t||'',s:x.s||'(제목 없음)',p:x.p||'',m:(x.m||'').slice(0,300),dev:x.id};if(x.e&&x.e>x.d)ev.e=x.e;CAL.push(ev)});
   const now=new Date();DST.on=true;DST.last=`${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} · ${list.length}건`;dSave();calSave();route();
   if(!quiet)gToast(`휴대폰 달력 일정 ${list.length}건을 불러왔습니다`)}
  catch(e){if(!quiet)gToast('휴대폰 달력을 읽지 못했습니다. 잠시 뒤 다시 해 주세요')}}
@@ -2016,7 +2028,7 @@ async function gSync(){try{await gLib()}catch(e){gToast('구글 연결을 불러
    for(let i=CAL.length-1;i>=0;i--)if(CAL[i].gid)CAL.splice(i,1);let n=0;
    (j.items||[]).forEach(it=>{if(it.status==='cancelled')return;const st=it.start||{};let d,t='';if(st.dateTime){const x=new Date(st.dateTime);d=rd(x);t=String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')}else if(st.date)d=st.date;else return;
     const en=it.end||{};let e='';if(en.date){const z=new Date(en.date+'T00:00');z.setDate(z.getDate()-1);e=rd(z)}else if(en.dateTime){const z=new Date(en.dateTime);if(z.getHours()===0&&z.getMinutes()===0)z.setMinutes(-1);e=rd(z)}
-    const ev={d,t,s:it.summary||'(제목 없음)',p:it.location||'',m:(it.description||'').replace(/<[^>]+>/g,' ').slice(0,300),gid:it.id};if(e>d)ev.e=e;CAL.push(ev);n++});
+    if((()=>{try{return JSON.parse(localStorage.getItem('mokhoe-hide')||'[]')}catch(x){return[]}})().includes(it.id))return;const ev={d,t,s:it.summary||'(제목 없음)',p:it.location||'',m:(it.description||'').replace(/<[^>]+>/g,' ').slice(0,300),gid:it.id};if(e>d)ev.e=e;CAL.push(ev);n++});
    const now=new Date();GST.on=true;GST.last=`${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} · ${n}건`;gSave();calSave();route();gToast(`구글 달력 일정 ${n}건을 불러왔습니다`)}
   catch(e){gToast('일정을 불러오지 못했습니다. 잠시 뒤 다시 해 주세요')}}});
  tc.requestAccessToken({prompt:GST.on?'':'consent'})}
