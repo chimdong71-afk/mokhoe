@@ -956,7 +956,7 @@ details.bkd .bhh>b{display:none}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때 알아채고 새 판으로 다시 엽니다. */
-(function(){var V='202612011600';window.MOKHOE_VER=V;
+(function(){var V='202612011620';window.MOKHOE_VER=V;
  function check(){fetch('index.html?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/var V='(\d{12})'/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -2074,5 +2074,29 @@ function moveBox(){return `<details class="mvbox"><summary>📦 일정 옮기기
    window.calSave();window.route();say(n?`일정 ${n}건을 가져왔습니다`:'새로 가져올 일정이 없습니다 (모두 이미 있습니다)')}})})();
 </script>
 <script>document.addEventListener('click',e=>{const f=e.target.closest('[data-fill]');if(!f)return;const i=document.getElementById('aiI');if(i){i.value=f.dataset.fill;i.focus();i.scrollIntoView({block:'center',behavior:'smooth'})}});</script>
+<script>
+/* 앱 업데이트 안내: 예전 목회지기 앱(버전이 NEWEST보다 낮음)에서만 맨 위에 노란 안내를 띄웁니다.
+   새 앱을 만들 때마다 MainActivity의 MokhoeApp/버전과 아래 NEWEST를 같이 올리면 됩니다. */
+(function(){const NEWEST='1.1';
+ const m=navigator.userAgent.match(/MokhoeApp\/([\d.]+)/);if(!m||!window.MokhoeAndroid)return;
+ const lt=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d<0}return false};
+ if(!lt(m[1],NEWEST))return;
+ const K='mokhoe-upd-later';try{const t=+localStorage.getItem(K)||0;if(Date.now()-t<864e5)return}catch(e){}
+ /* 앱 안에서는 파일 받기가 안 되므로, 다른 주소로 열어 휴대폰 인터넷(크롬 등)이 받게 합니다 */
+ const URL_APK='https://raw.githubusercontent.com/chimdong71-afk/mokhoe/main/mokhoe-apk/mokhoe.apk';
+ const st=document.createElement('style');st.textContent=`.upd{background:#ffe14d;color:#1d1d1d;border-bottom:3px solid #e0a800;padding:14px 16px 16px;font-size:17px;line-height:1.5;position:relative;z-index:50}
+.upd b.h{display:block;font-size:20px;margin-bottom:2px}.upd p{margin:0 0 10px}
+.upd .ub{display:block;width:100%;font-size:20px;font-weight:800;padding:14px;border:0;border-radius:12px;background:#c62f3a;color:#fff;margin:6px 0 8px}
+.upd .ul{background:none;border:0;color:#5a4a00;text-decoration:underline;font-size:15px;padding:4px 0}
+.upd ol{margin:6px 0 4px 20px;padding:0}.upd ol li{margin:4px 0}`;document.head.appendChild(st);
+ const el=document.createElement('div');el.className='upd';el.innerHTML=`<b class="h">🔔 새 목회지기가 나왔습니다</b>
+<p>삼성 캘린더에 적은 며칠짜리 일정(수련회·출장 등)도 달력에 색 띠로 보입니다. 적어 두신 일정은 그대로 남습니다.</p>
+<button type="button" class="ub" data-upd>👉 눌러서 업데이트</button>
+<div class="us" hidden><b>이렇게 하시면 됩니다</b><ol><li>화면 아래나 위에 <b>‘mokhoe.apk 다운로드 완료’</b>가 뜨면 누릅니다.</li><li><b>[업데이트]</b> 또는 <b>[설치]</b>를 누릅니다.</li><li>‘이 출처 허용’이 나오면 켜고, ‘Play 프로텍트’가 나오면 <b>[무시하고 설치]</b>를 누릅니다.</li><li><b>[열기]</b>를 누르면 끝입니다.</li></ol></div>
+<button type="button" class="ul" data-updl>나중에 하기 (내일 다시 알려 드림)</button>`;
+ document.body.prepend(el);
+ el.addEventListener('click',e=>{if(e.target.closest('[data-upd]')){el.querySelector('.us').hidden=false;e.target.closest('[data-upd]').textContent='⏳ 받는 중… 아래 순서대로 해 주세요';location.href=URL_APK}
+  if(e.target.closest('[data-updl]')){try{localStorage.setItem(K,String(Date.now()))}catch(x){}el.remove()}})})();
+</script>
 </body>
 </html>
