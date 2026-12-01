@@ -1144,10 +1144,32 @@ details.bkd .bhh>b{display:none}
 .aiapp .ticker .tk>b,.aiapp .ticker .dday,.aiapp .ticker .dtm{font-size:21px!important;letter-spacing:-.04em!important;padding:2px 9px!important}
 .aiapp .ticker .tk small{font-size:20px!important;letter-spacing:-.04em!important}
 .aiapp .ticker .tk>i{width:12px!important;height:12px!important}
+
+/* 전광판 글씨 조금 작게, 글자 간격 더 좁게 */
+.aiapp .ticker{height:62px!important}
+.aiapp .ticker .tk{font-size:22px!important;letter-spacing:-.055em!important;gap:7px!important}
+.aiapp .ticker .tk>b,.aiapp .ticker .dday,.aiapp .ticker .dtm{font-size:19.5px!important;letter-spacing:-.055em!important;padding:2px 8px!important}
+.aiapp .ticker .tk small{font-size:18.5px!important;letter-spacing:-.055em!important}
+
+/* 전광판: 살짝 빛 + 살짝 그림자 */
+.aiapp .ticker{position:relative;box-shadow:0 4px 10px -6px rgba(60,30,5,.35),inset 0 1px 0 rgba(255,250,235,.55)!important}
+.aiapp .ticker::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,252,240,.32) 0%,rgba(255,252,240,.08) 45%,rgba(0,0,0,0) 55%,rgba(80,40,10,.08) 100%);border-radius:inherit}
+.aiapp .ticker .tk,.aiapp .ticker .tk .ttl,.aiapp .ticker .tk small,.aiapp .ticker .tk span:not(.dday):not(.dtm){text-shadow:0 1px 0 rgba(255,245,225,.45)!important}
+.aiapp .ticker .dday,.aiapp .ticker .dtm,.aiapp .ticker .tk>b{text-shadow:0 1px 0 rgba(255,245,225,.5)!important;box-shadow:inset 0 1px 2px rgba(80,40,10,.18)!important}
+
+/* 나무에 글씨가 파인 느낌: 글자 위쪽 안에 그늘, 아래쪽에 빛 */
+.aiapp .ticker .tk,.aiapp .ticker .tk .ttl,.aiapp .ticker .tk small,.aiapp .ticker .tk span:not(.dday):not(.dtm){color:rgba(62,28,6,.88)!important;text-shadow:0 -1px 0 rgba(40,15,0,.55),0 1px 0 rgba(255,240,210,.85),0 2px 1px rgba(255,240,210,.35)!important}
+.aiapp .ticker .dday,.aiapp .ticker .dtm,.aiapp .ticker .tk>b{text-shadow:0 -1px 0 rgba(40,15,0,.45),0 1px 0 rgba(255,245,225,.85)!important;box-shadow:inset 0 2px 3px rgba(70,35,8,.35),inset 0 -1px 0 rgba(255,245,225,.6)!important;background:rgba(120,70,30,.10)!important}
+.aiapp .ticker .tk>i{box-shadow:inset 0 2px 2px rgba(0,0,0,.45),0 1px 0 rgba(255,240,210,.8)!important}
+/* 나무판 높이(위아래 간격) 조금 줄이기 */
+.aiapp .ticker{height:52px!important}
+.aiapp .ticker .dday,.aiapp .ticker .dtm,.aiapp .ticker .tk>b{padding:1px 8px!important}
+.aiapp .ticker{height:44px!important}
+.aiapp .ticker .dday,.aiapp .ticker .dtm,.aiapp .ticker .tk>b{padding:0 7px!important;line-height:1.25!important}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때 알아채고 새 판으로 다시 엽니다. */
-(function(){var V='202612020015';window.MOKHOE_VER=V;
+(function(){var V='202612020040';window.MOKHOE_VER=V;
  function check(){fetch('index.html?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/var V='(\d{12})'/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
