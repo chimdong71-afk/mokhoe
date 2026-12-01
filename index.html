@@ -943,7 +943,7 @@ details.bkd .bhh>b{display:none}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때 알아채고 새 판으로 다시 엽니다. */
-(function(){var V='202612011220';window.MOKHOE_VER=V;
+(function(){var V='202612011300';window.MOKHOE_VER=V;
  function check(){fetch('index.html?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/var V='(\d{12})'/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -1613,7 +1613,7 @@ const showBooks=()=>{me('예약 취소할래');if(!BOOK.length){bot('지금 목�
  bot('어느 예약을 취소할까요?<div class="opts">'+BOOK.map(r=>`<div class="pc"><b>${esc(r.n)}</b><div class="f">${r.d?(+r.d.slice(5,7))+'월 '+(+r.d.slice(8))+'일'+(r.t?' '+r.t:''):'날짜 미정'}${r.ppl?' · '+r.ppl+'명':''} · ${esc(r.how)}</div><button data-rcan="${r.id}">이 예약 취소</button></div>`).join('')+'</div>');drawChat()};
 /* 목회지기 AI 목회비서: 말을 알아듣는 범위를 넓히고, 장소는 휴대폰 지도 앱에서 '진짜로' 찾아 줍니다 */
 const PINT=[
- [/한정식|한식|중식|중국집|짜장|일식|초밥|회|횟집|고기|갈비|삼겹|불고기|오리|국밥|해장|칼국수|냉면|추어탕|백반|뷔페|맛집|음식|식당|밥집|밥|점심|저녁|아침식사|식사|대접|외식/,'식당','식사 대접할 식당'],
+ [/한정식|한식|중식|중국집|짜장|일식|초밥|생선회|회먹|횟집|고기|갈비|삼겹|불고기|오리|국밥|해장|칼국수|냉면|추어탕|백반|뷔페|맛집|음식|식당|밥집|밥|점심|저녁|아침식사|식사|대접|외식/,'식당','식사 대접할 식당'],
  [/카페|커피|찻집|디저트|빵집|베이커리|상담|만남/,'카페','조용히 이야기 나눌 카페'],
  [/사우나|목욕|찜질/,'사우나','사우나·목욕탕'],
  [/꽃|화환|조화|화분/,'꽃집','꽃집·화환'],
@@ -1628,7 +1628,7 @@ const PINT=[
  [/정비|세차|타이어|카센터|엔진오일/,'자동차정비','자동차 정비·세차'],
  [/문구|사무용품|토너/,'문구점','사무·문구'],
  [/노회|모임장소|세미나실|단체석|회의실/,'세미나실','모임·회의 장소']];
-const FOODS=/한정식|한식|중식|중국집|일식|초밥|횟집|회|고기|갈비|삼겹|불고기|오리|국밥|해장|칼국수|냉면|추어탕|백반|뷔페/;
+const FOODS=/한정식|한식|중식|중국집|일식|초밥|횟집|생선회|고기|갈비|삼겹|불고기|오리|국밥|해장|칼국수|냉면|추어탕|백반|뷔페/;
 const mapBtns=q=>{const e=encodeURIComponent(q);return `<div class="mapgo"><a href="https://map.naver.com/p/search/${e}" target="_blank" rel="noopener">네이버지도</a><a href="https://map.kakao.com/link/search/${e}" target="_blank" rel="noopener">카카오맵</a><a href="tmap://search?name=${e}">T맵</a></div>`};
 const josa=(w,a,b)=>{const c=w.charCodeAt(w.length-1);return w+((c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?a:b)};
 const placeAns=(q,lab,raw)=>{const fd=(raw.match(FOODS)||[])[0];const word=fd&&q==='식당'?(fd==='중국집'?'중식':fd):q;const who=(raw.match(/(\d+)\s*(명|분)/)||[])[1];const room=/조용|룸|방|개별/.test(raw);const park=/주차/.test(raw);
@@ -1639,6 +1639,16 @@ const respond=q=>{me(q);const raw=q.trim(),s=q.replace(/\s/g,'');
   const ev=parseEv(raw);if(ev){CAL.push(ev);calSave();const dt=new Date(ev.d);bot(`달력에 적었습니다 📅<br><b>${dt.getMonth()+1}월 ${dt.getDate()}일(${'일월화수목금토'[dt.getDay()]}) ${ev.t||'종일'}</b> · ${esc(ev.s)}<br><span style="font-size:12px;color:#888">고치실 때는 아래 달력에서 그 날짜를 누르세요.</span>`);drawChat();return}}
  if(/일정|스케줄|브리핑|오늘뭐|내일뭐|이번주/.test(s)){bot(`<div style="white-space:pre-line">${esc(briefText().replace(/\n{3,}/g,'\n\n'))}</div>`+(CAL.length?'':`<br><span style="font-size:12px;color:#888">아직 적은 일정이 없습니다. "내일 오후 2시 정소망 집사 심방"처럼 말씀하시면 바로 달력에 적어 드립니다.</span>`));drawChat();return}
  if(/^(안녕|하이|반가|고마|감사|수고)/.test(s)){bot(/고마|감사|수고/.test(s)?'천만에요, 목사님. 필요하실 때 언제든 불러 주세요.':'안녕하세요, 목사님! 일정 적기, 이번 주 일정 보기, 근처 식당·카페·병원 찾기를 도와드립니다.');drawChat();return}
+ /* 이름이 있는 곳(○○교회, ○○병원 등)이나 '길 알려줘'는 그곳을 지도에서 바로 찾기 */
+ {const GO=/(가는\s*길|길\s*(좀\s*)?(알려|안내|찾아)|길\s*안내|어떻게\s*가|위치|어디(야|에\s*있|있)|내비|네비|기다려\s*줘|가\s*줘|가자|데려다)/;
+  const SUF=/(교회|성당|병원|의원|요양원|요양병원|장례식장|웨딩홀|예식장|학교|신학교|대학교|역|터미널|공항|시청|구청|군청|행정복지센터|센터|아파트|호텔|기도원|수양관|회관|빌딩|타워|마트|백화점|공원|노회|총회)$/;
+  const GEN=/^(근처|주변|가까운|조용한|좋은|큰|작은|우리|이|그|저)$/;
+  const name=raw.replace(GO,' ').replace(/(으로|로|까지|에서|좀|빨리|지금|목회비서|비서야?|찾아\s*줘|알려\s*줘|안내해?\s*줘|해\s*줘|줘)/g,' ').replace(/[?!.~]/g,' ').replace(/\s+/g,' ').trim();
+  const toks=name.split(' ').filter(Boolean);
+  const named=toks.some(t=>SUF.test(t)&&t.replace(SUF,'').length>=2&&!GEN.test(t.replace(SUF,'')));
+  if(name&&(named||(GO.test(raw)&&toks.length&&!toks.every(t=>GEN.test(t))))){
+   window.__lastQ=name;
+   bot(`<b>「${esc(name)}」</b>${GO.test(raw)?'까지 길을 찾아 드릴게요.':'을(를) 지도에서 찾아 드릴게요.'}<br>아래에서 평소 쓰시는 지도를 누르시면 그곳이 바로 열립니다. 지도에서 <b>[길찾기] → [안내 시작]</b>을 누르세요.${mapBtns(name)}<span style="font-size:12px;color:#888">이름이 다르게 들어갔으면 칸에 고쳐 적어 다시 보내 주세요.</span>`);drawChat();return}}
  const hit=PINT.find(p=>p[0].test(s));
  if(hit){bot(placeAns(hit[1],hit[2],raw));drawChat();return}
  if(/생일|결석|헌금|재정|주보|성도|교인|출석/.test(s)){bot(`목회지기는 목사님 개인 일정 도우미라서 성도 명단·헌금·주보 자료는 들어 있지 않습니다.<br>일정을 적고 보시거나, 식당·카페·병원 같은 장소를 찾으실 때 불러 주세요.`);drawChat();return}
@@ -1746,7 +1756,7 @@ const route=()=>{const NV=AIAPP?AINAV:(NAVS[ROLE]||NAV);const allow=NV.flatMap(x
  $('#subnav').innerHTML=g.subs&&g.subs.length>1?g.subs.map(s=>`<a href="#${s[0]}" class="${s[0]===k?'on':''}">${s[1]}</a>`).join(''):'';
  $('#heroX').innerHTML=AIAPP?`<div class="aitk">${tickerHTML(weekTasks())}</div>${aiFormHTML()}`:'';
  $('#view').innerHTML=V[k]();
- if(k==='members')drawMembers();if(k==='offering')drawOff();if(k==='intro')drawSite();if(k==='order')drawOrd();if(k==='bulletin')drawBul();if(k==='secretary')drawChat();if(k==='jigi')drawHP();ptWrap(g.k);
+ if(k==='members')drawMembers();if(k==='offering')drawOff();if(k==='intro')drawSite();if(k==='order')drawOrd();if(k==='bulletin')drawBul();if(k==='secretary'||AIAPP)drawChat();if(k==='jigi')drawHP();ptWrap(g.k);
 };
 addEventListener('storage',e=>{if(window.FinCore&&e.key===FinCore.KEY){finSync();route()}if(window.MemCore&&e.key===MemCore.KEY){members=memLoadP();finSync();route()}});
 addEventListener('pageshow',()=>{if(window.MemCore)members=memLoadP();if(window.FinCore){finSync();if(typeof route==='function')route()}});
