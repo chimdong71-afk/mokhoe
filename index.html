@@ -1177,6 +1177,15 @@ details.bkd .bhh>b{display:none}
 .aiapp .ticker .tk>b.ttl{background:none!important;box-shadow:none!important;padding:0 0 0 3px!important}
 .aiapp .ticker .tk .dwd{margin-right:2px!important}
 .aiapp .ticker .tk small{margin-left:4px!important}
+
+/* ===== 달력 색깔 점 크게 (2026-12-06) ===== */
+.calw .cd i{height:auto!important;min-height:10px;gap:3px!important;flex-wrap:wrap!important;max-width:100%;padding:0 2px;row-gap:2px!important}
+.calw .cd i b{width:9px!important;height:9px!important;flex:none;box-shadow:0 0 0 1.5px rgba(0,0,0,.28)!important}
+.calw .cd.sel i b,.calw .cd.today i b{box-shadow:0 0 0 1.5px #fff!important}
+.calw .cd i small{font-size:11px!important;font-weight:700;color:var(--ink)}
+.calw .cd{min-height:44px!important;gap:2px!important;padding-bottom:4px!important}
+.calw .calg{row-gap:8px!important}
+@media(max-width:600px){.calw .cd i b{width:8px!important;height:8px!important}.calw .cd i{gap:2px!important;padding:0}}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때 알아채고 새 판으로 다시 엽니다. */
