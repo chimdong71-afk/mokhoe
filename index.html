@@ -1200,7 +1200,7 @@ details.bkd .bhh>b{display:none}
 <!-- 맛보기 5번 (2026-12-07 대표): 말씀스튜디오 [목회지기 맛보기]로 들어온 분(주소에 ?trial=1)만 셉니다.
      하루에 여러 번 열어도 1번으로 셈. 5번을 다 쓰면 안내 화면. 정식 회원(구독 2개월 이상)은 말씀스튜디오에서 [목회지기 받기]로 들어오면(?full=1) 제한이 풀림.
      원래부터 쓰시던 분(맛보기로 들어오지 않은 분)은 아무 제한 없이 그대로. -->
-<div id="mokGateBox" hidden style="position:fixed;inset:0;z-index:99999;background:#f6ede8;display:flex;align-items:center;justify-content:center;padding:24px;font-family:'Noto Sans KR',system-ui,sans-serif">
+<div id="mokGateBox" style="position:fixed;inset:0;z-index:99999;background:#f6ede8;display:none;align-items:center;justify-content:center;padding:24px;font-family:'Noto Sans KR',system-ui,sans-serif">
  <div style="max-width:420px;background:#fff;border-radius:18px;padding:26px 22px;box-shadow:0 8px 30px rgba(47,95,168,.18);text-align:center;line-height:1.65">
   <img src="icons/icon-192.png" alt="" width="72" height="72" style="border-radius:16px">
   <h2 style="margin:12px 0 6px;font-size:22px;color:#2f5fa8">목회지기 맛보기 5번을 모두 쓰셨습니다</h2>
@@ -1218,7 +1218,7 @@ details.bkd .bhh>b{display:none}
     const k=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);  /* 한국 날짜 */
     let days=[]; try{ days=JSON.parse(localStorage.getItem(D)||"[]"); }catch(e){}
     if(!days.includes(k)){
-      if(days.length>=MAX){ document.getElementById("mokGateBox").hidden=false; return; }
+      if(days.length>=MAX){ document.getElementById("mokGateBox").style.display="flex"; return; }
       days.push(k); localStorage.setItem(D,JSON.stringify(days));
     }
     const left=MAX-days.length;
