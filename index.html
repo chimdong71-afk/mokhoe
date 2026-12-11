@@ -1364,7 +1364,7 @@ html.aiapp body{padding-bottom:24px!important}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때 알아채고 새 판으로 다시 엽니다. */
-(function(){var V='202612112030';window.MOKHOE_VER=V;
+(function(){var V='202612112050';window.MOKHOE_VER=V;
  function check(){fetch('index.html?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/var V='(\d{12})'/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -2457,12 +2457,24 @@ const showPrev=res=>{const el=$('#fkPrev');if(!el)return;if(res.err){FPREV=null;
  <table class="fkt"><thead><tr><th>이름</th><th>직분</th><th>생일</th><th>휴대폰</th><th>구역</th></tr></thead><tbody>${L.slice(0,5).map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.role)}</td><td>${m.birth?(m.lunar?'음 ':'')+(m.by?m.by+'.'+(+m.birth.slice(0,2))+'.'+(+m.birth.slice(3)):lunMD(m.birth)):''}</td><td>${esc(m.phone)}</td><td>${esc(m.group)}</td></tr>`).join('')}</tbody></table>${L.length>5?`<small>… 외 ${L.length-5}명</small>`:''}
  <div class="row" style="margin:8px 0 0">${FLOCK.length?`<button type="button" data-fkgo="merge">기존 명단에 더하기</button><button type="button" class="ghost" data-fkgo="replace">새 명단으로 바꾸기</button>`:`<button type="button" data-fkgo="replace">이 명단 불러오기</button>`}<button type="button" class="ghost" data-fkgo="cancel">취소</button></div></div>`};
 /* 엑셀 파일을 고르면 미리보기 없이 바로 넣기 (2026-12-11 대표): 처음이면 그대로, 이미 있으면 같은 분(이름+직분)은 빈칸만 채우고 새 분은 더함 */
-const fkAuto=res=>{if(res.err){showPrev(res);return}const L=res.list;if(!L.length){showPrev({err:'성도 이름을 찾지 못했습니다. 첫 줄에 <b>이름</b> 칸 제목이 있는지 확인해 주세요.'});return}
- let add=0,upd=0;if(!FLOCK.length){FLOCK=L;add=L.length}else{const has=new Set(FLOCK.map(m=>m.name+'|'+m.role));L.forEach(m=>{const k=m.name+'|'+m.role;if(has.has(k)){const o=FLOCK.find(x=>x.name+'|'+x.role===k);Object.keys(m).forEach(f=>{if(f!=='id'&&m[f]&&!o[f])o[f]=m[f]});upd++}else{FLOCK.push(m);add++}})}
- FPREV=null;fSave();memEvents();calSave();route();
- toast(`✅ 교적부를 불러왔습니다 — 새로 ${add}명${upd?` · 이미 있던 ${upd}명은 빈칸만 채움`:''}. 생일·기념일이 달력에 들어갔습니다`)};
-document.addEventListener('change',async e=>{if(e.target.id!=='fkFile')return;const f=e.target.files&&e.target.files[0];if(!f)return;const el=$('#fkPrev');if(el)el.innerHTML='<p class="note">읽는 중입니다…</p>';
- try{fkAuto(rowsToFlock(await fileRows(f)))}catch(x){showPrev({err:'파일을 읽지 못했습니다. 엑셀에서 <b>다른 이름으로 저장 → CSV</b>로 저장하시거나, 표를 복사해 아래 칸에 붙여 넣어 주세요.'})}e.target.value=''});
+/* 같은 분 알아보기 (2026-12-11 대표): 교적부를 여러 개 올려도 한 분은 한 줄로.
+   이름이 같고 ① 휴대폰이 같거나 ② 생일이 같거나 ③ 서로 어긋나는 정보(다른 휴대폰·다른 생일·다른 직분)가 없으면 같은 분 → 빈칸만 채움.
+   이름이 같아도 휴대폰·생일이 서로 다르면 동명이인으로 따로 둠 */
+const pNm=v=>String(v||'').replace(/\s/g,''),pPh=v=>String(v||'').replace(/\D/g,''),pRl=v=>String(v||'').replace(/\s/g,'');
+const sameP=(a,b)=>{if(pNm(a.name)!==pNm(b.name))return false;const pa=pPh(a.phone),pb=pPh(b.phone);if(pa&&pb)return pa===pb;
+ if(a.birth&&b.birth&&a.by&&b.by)return a.birth===b.birth&&String(a.by)===String(b.by);if(a.birth&&b.birth)return a.birth===b.birth;
+ const ra=pRl(a.role),rb=pRl(b.role);return !ra||!rb||ra===rb||ra.includes(rb)||rb.includes(ra)};
+const mergeP=(o,m)=>{Object.keys(m).forEach(f=>{if(f!=='id'&&m[f]!==''&&m[f]!=null&&(o[f]===''||o[f]==null))o[f]=m[f]});if(m.role&&o.role&&pRl(m.role).length>pRl(o.role).length&&pRl(m.role).includes(pRl(o.role)))o.role=m.role};
+const mergeList=(L)=>{let add=0,upd=0;L.forEach(m=>{const o=FLOCK.find(x=>sameP(x,m));if(o){mergeP(o,m);upd++}else{FLOCK.push(m);add++}});return {add,upd}};
+const dedupFlock=()=>{const out=[];let n=0;FLOCK.forEach(m=>{const o=out.find(x=>sameP(x,m));if(o){mergeP(o,m);n++}else out.push(m)});FLOCK=out;return n};
+/* 엑셀 파일을 고르면 미리보기 없이 바로 넣기 (여러 파일을 한 번에 골라도 됨) */
+const fkAuto=(res,quiet)=>{if(res.err){if(!quiet)showPrev(res);return null}const L=res.list;if(!L.length){if(!quiet)showPrev({err:'성도 이름을 찾지 못했습니다. 첫 줄에 <b>이름</b> 칸 제목이 있는지 확인해 주세요.'});return null}
+ const r=mergeList(L);r.upd+=dedupFlock();FPREV=null;fSave();memEvents();calSave();if(!quiet){route();
+ toast(`✅ 교적부를 불러왔습니다 — 새로 ${r.add}명${r.upd?` · 같은 분 ${r.upd}명은 한 분으로 합침`:''}. 생일·기념일이 달력에 들어갔습니다`)}return r};
+document.addEventListener('change',async e=>{if(e.target.id!=='fkFile')return;const fs=[...(e.target.files||[])];if(!fs.length)return;const el=$('#fkPrev');if(el)el.innerHTML='<p class="note">읽는 중입니다…</p>';
+ if(fs.length===1){try{fkAuto(rowsToFlock(await fileRows(fs[0])))}catch(x){showPrev({err:'파일을 읽지 못했습니다. 엑셀에서 <b>다른 이름으로 저장 → CSV</b>로 저장하시거나, 표를 복사해 아래 칸에 붙여 넣어 주세요.'})}e.target.value='';return}
+ let add=0,upd=0,bad=[];for(const f of fs){try{const r=fkAuto(rowsToFlock(await fileRows(f)),true);if(r){add+=r.add;upd+=r.upd}else bad.push(f.name)}catch(x){bad.push(f.name)}}
+ e.target.value='';route();toast(`✅ 교적부 ${fs.length-bad.length}개를 불러왔습니다 — 새로 ${add}명${upd?` · 같은 분 ${upd}명은 한 분으로 합침`:''}${bad.length?` · 읽지 못한 파일: ${bad.join(', ')}`:''}`)});
 /* ---------- 축하·위로 문자 샘플 12가지 ({이름} {직분} {보내는분} 자리에 자동으로 들어갑니다) ---------- */
 const CELE={
  '생일':`🎂 {이름} {직분}님, 생일을 진심으로 축하드립니다!
@@ -2581,7 +2593,7 @@ document.addEventListener('click',e=>{
   try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,fb);else fb()}catch(x){fb()}return}
  const go=e.target.closest('[data-fkgo]');if(go){const a=go.dataset.fkgo;if(a==='cancel'||!FPREV){FPREV=null;$('#fkPrev').innerHTML='';return}
   if(a==='replace'){if(FLOCK.length&&!go.dataset.sure){go.dataset.sure=1;go.textContent='한 번 더 누르면 바꿈';return}FLOCK=FPREV}
-  else{const has=new Set(FLOCK.map(m=>m.name+'|'+m.role));FPREV.forEach(m=>{const k=m.name+'|'+m.role;if(has.has(k)){const o=FLOCK.find(x=>x.name+'|'+x.role===k);Object.keys(m).forEach(f=>{if(f!=='id'&&m[f]&&!o[f])o[f]=m[f]})}else FLOCK.push(m)})}
+  else{mergeList(FPREV)}dedupFlock();
   const n=FPREV.length;FPREV=null;fSave();memEvents();calSave();route();toast(`성도 ${n}명을 불러왔습니다. 생일·기념일이 달력에 들어갔습니다`);return}
  const rd2=e.target.closest('[data-fkread]');if(rd2){const t=$('#fkPaste').value;if(!t.trim()){toast('표를 먼저 붙여 넣어 주세요');return}showPrev(rowsToFlock(csvRows(t)));return}
  if(e.target.closest('[data-fkcopy]')){showText('교적 옮기기 (이 글을 복사해 다른 쪽 AI목회지기에 붙여 넣으세요)',['이름\t직분\t생일\t결혼기념일\t휴대폰\t구역\t주소\t메모',...FLOCK.map(m=>[m.name,m.role,m.birth?(m.lunar?'음 ':'')+(m.by?m.by+'.':'')+m.birth.replace('-','.'):'',m.wed?m.wed.replace('-','.'):'',m.phone,m.group,m.addr,m.memo].map(v=>String(v||'').replace(/[\t\n]/g,' ')).join('\t'))].join('\n'));return}
@@ -2629,7 +2641,7 @@ const celeCard=()=>{if(!FLOCK.length)return `<div class="celec"><b>이번 주 �
  const L=soonCele(7);return `<div class="celec"><b>이번 주 생일·기념일 <small>${L.length}명 · 오늘부터 일주일</small></b>${L.length?`<div class="celist${L.length>4?' many':''}">`+L.map(({e,m})=>`<div class="cel${e.d===RTODAY?' today':''}${SENT[ceKey(e)]?' sent':''}"><span class="celd">${e.d===RTODAY?'<span class="dwd">🎉 오늘</span>':''}${dBadge(e.d).replace(md(e.d)+'(',(+e.d.slice(8))+'일(')}</span><div><b>${esc(m.name)}${e.kind==='생일'&&e.age?`<span class="cage">(${e.age})</span>`:''}${m.role?`<span class="crole"> ${esc(m.role)}</span>`:''}</b><small>${e.kind==='생일'?'생일'+(m.lunar?' (음력 '+lunMD(m.birth)+')':'')+(ageTxt(e.age)?` · <b class="agec">${ageTxt(e.age)}</b>`:''):'결혼기념일'}</small></div><span class="celbtn"><button type="button" class="sm" data-cele="${m.id}" data-kind="${e.kind==='생일'?'생일':'결혼기념일'}" data-ckey="${ceKey(e)}">${SENT[ceKey(e)]?'✓ 보냈음':'💬 축하 문자'}</button></span></div>`).join('')+`</div>${L.length>4?`<div class="celmore">↕ 박스 안을 위아래로 밀면 더 보입니다 (모두 ${L.length}명)</div>`:''}`:'<p class="none">이번 주에는 생일·기념일인 성도가 없습니다.</p>'}</div>`};
 const flockHTML=()=>{const G=[...new Set(FLOCK.map(m=>m.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}));const app=!!window.MokhoeAndroid;
  const imp=`<div class="fkimp"><b>📥 교적부 불러오기</b><p class="note" style="margin:4px 0 8px">교회에서 쓰시던 교적부(웹청지기 등)를 <b>엑셀로 내려받은 파일</b>을 고르시거나, 엑셀 표를 통째로 복사해 아래 칸에 붙여 넣으세요. 첫 줄에 <b>이름·직분·생일·휴대폰·구역</b> 같은 칸 제목이 있으면 알아서 맞춥니다. <b>주민등록번호 칸은 읽지 않습니다.</b></p>
- ${app&&!(MokhoeAndroid.canPickFile&&MokhoeAndroid.canPickFile())?'<p class="note" style="margin:0 0 6px">이 앱은 예전 버전이라 파일 고르기가 안 됩니다. 새 앱으로 설치하시거나, 표를 복사해 아래 칸에 붙여 넣으세요.</p>':`<label class="fkfile big">📂 휴대폰에서 엑셀 교적부 불러오기<small>누르고 파일만 고르시면 한 번에 들어갑니다</small><input type="file" id="fkFile"></label>`}
+ ${app&&!(MokhoeAndroid.canPickFile&&MokhoeAndroid.canPickFile())?'<p class="note" style="margin:0 0 6px">이 앱은 예전 버전이라 파일 고르기가 안 됩니다. 새 앱으로 설치하시거나, 표를 복사해 아래 칸에 붙여 넣으세요.</p>':`<label class="fkfile big">📂 휴대폰에서 엑셀 교적부 불러오기<small>누르고 파일만 고르시면 한 번에 들어갑니다 · 여러 개를 골라도 같은 분은 한 분으로 합칩니다</small><input type="file" id="fkFile" multiple></label>`}
  <textarea id="fkPaste" rows="3" placeholder="여기에 엑셀 표를 붙여 넣기 (첫 줄: 이름 직분 생일 휴대폰 구역 …)"></textarea><button type="button" class="ghost sm" data-fkread>붙여 넣은 표 읽기</button><div id="fkPrev"></div></div>`;
  return `<section class="flock"><h3 class="tabh">👥 교적부 <small>${FLOCK.length}명 · 이 휴대폰에만 저장</small></h3>
  ${FLOCK.length?`<div class="fktool"><input id="fkQ" placeholder="이름·초성·전화로 찾기 (예: ㄱㅇㅎ)" value="${esc(FQ)}" autocomplete="off">${G.length?`<select id="fkG"><option value="">구역 전체</option>${G.map(g=>`<option ${g===FG?'selected':''}>${esc(g)}</option>`).join('')}</select>`:''}</div>
