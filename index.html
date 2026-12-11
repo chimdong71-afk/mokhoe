@@ -1297,6 +1297,14 @@ html.aiapp body{padding-bottom:24px!important}
 .cel .crole{font-weight:500;color:#8a909b}
 .cel button{background:#12a38a!important;border-color:#12a38a!important;color:#fff!important;box-shadow:0 3px 8px -4px rgba(18,163,138,.6)}
 .cel.today{background:#eefaf6!important;border:1px solid #bfe8dc!important}.cel.today .dwd{color:#0e8a74!important}
+.celbtn{display:grid;gap:3px;justify-items:center}
+.sentt{background:none!important;border:0!important;box-shadow:none!important;min-height:0!important;padding:1px 4px!important;font-size:12.5px!important;font-weight:800;cursor:pointer}
+.sentt.y{color:#8a909b!important;font-weight:600;text-decoration:underline}.sentt.n{color:#c0392b!important}
+.cel.sent button[data-cele]{background:#fff!important;color:#5b6472!important;border:1.5px solid #cfd5df!important;box-shadow:none!important}
+.cel.sent{opacity:.92}.cel.sent>div b{color:#5b6472}
+.cel .celbtn button.sentt{background:none!important;border:0!important;box-shadow:none!important;min-height:0!important;padding:0 4px!important;font-size:12.5px!important}
+.cel .celbtn button.sentt.n{color:#c0392b!important;font-weight:800}.cel .celbtn button.sentt.y{color:#8a909b!important;font-weight:600}
+.cel.sent .celbtn button[data-cele]{background:#fff!important;color:#1f7a4d!important;border:1.5px solid #9fd5bf!important;box-shadow:none!important;font-weight:800}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때 알아채고 새 판으로 다시 엽니다. */
@@ -2302,7 +2310,6 @@ const memEvents=()=>{for(let i=CAL.length-1;i>=0;i--)if(CAL[i].mem)CAL.splice(i,
   (lunar?[y0-1,y0,y0+1]:[y0,y0+1]).forEach(y=>{let k;if(lunar){k=lunarToSolar(y,mm,dd);if(!k)return}else{let d2=dd;if(mm===2&&d2===29&&new Date(y,1,29).getMonth()!==1)d2=28;k=ymd2(y,mm-1,d2)}if(k<lo||k>hi)return;
   const age=kind==='생일'&&m.by?y-m.by:0;CAL.push({d:k,t:'',s:`${kind==='생일'?nameAge(m,age>0?age:0):fName(m)}${kind==='생일'?(lunar?` 생일(음력 ${lunMD(md0)})`:' 생일'):' 결혼기념일'}${age>0&&ageTxt(age)?' · '+ageTxt(age):''}`,p:'',m:(m.phone?'📞 '+m.phone:''),kind,mem:m.id,fixed:true,age:age>0?age:0})})};
  FLOCK.forEach(m=>{if(FO.bday)put(m,m.birth,'생일','생일');if(FO.wed)put(m,m.wed,'결혼기념일','기념일')})};
-memEvents();
 const nextBday=m=>{const e=CAL.filter(x=>x.mem===m.id&&x.kind==='생일'&&x.d>=RTODAY).sort((a,b)=>a.d.localeCompare(b.d))[0];return e?e.d:''};
 const soonCele=(days)=>{const hi=addD(RTODAY,days);return CAL.filter(e=>e.mem&&e.d>=RTODAY&&e.d<=hi).sort((a,b)=>a.d.localeCompare(b.d)).map(e=>({e,m:FLOCK.find(x=>x.id===e.mem)})).filter(x=>x.m)};
 /* 교적부 이름으로 사람 알아듣기: "김 집사님" → 교적에 김씨 집사가 한 분이면 그분 */
@@ -2470,13 +2477,13 @@ document.addEventListener('focusin',e=>{if(e.target.id==='celeN'||e.target.id===
 document.addEventListener('change',e=>{if(e.target.name==='celek'){CS.kind=e.target.value;if(CS.dirty&&!e.target.dataset.ok){}celeRefill(true)}});
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-celex]')){$('#celeSheet')?.classList.remove('on');return}
- const cs=e.target.closest('[data-cele]');if(cs){e.preventDefault();celeSheet(cs.dataset.cele,cs.dataset.kind);return}
+ const cs=e.target.closest('[data-cele]');if(cs){e.preventDefault();celeSheet(cs.dataset.cele,cs.dataset.kind);CS.key=cs.dataset.ckey||'';return}
  if(e.target.closest('[data-celereset]')){celeRefill(true);toast('샘플 글로 되돌렸습니다');return}
  if(e.target.closest('[data-celebulk]')){toast('준비 중입니다. 여러 명에게 한 번에·예약 발송은 문자 충전 서비스로 곧 열립니다');return}
  if(e.target.closest('[data-celesms]')){const t=$('#celeT').value,ph=($('#celeP').value||'').replace(/[^\d]/g,'');if(!ph){toast('휴대폰 번호를 넣어 주세요. 번호가 없으면 [글 복사]로 카톡에 보내세요');$('#celeP').focus();return}
   if(CS.mid){const m=FLOCK.find(x=>x.id===CS.mid);if(m&&!m.phone){m.phone=phoneOk(ph);fSave()}}
-  location.href='sms:'+ph+'?body='+encodeURIComponent(t);return}
- if(e.target.closest('[data-celecopy]')){const ta=$('#celeT'),t=ta.value;const ok=()=>toast('복사했습니다. 카톡을 열어 붙여 넣으세요');const fb=()=>{ta.select();try{document.execCommand('copy')}catch(y){}ok()};
+  if(CS.key)markSent(CS.key,true);location.href='sms:'+ph+'?body='+encodeURIComponent(t);return}
+ if(e.target.closest('[data-celecopy]')){if(CS.key)markSent(CS.key,true);const ta=$('#celeT'),t=ta.value;const ok=()=>toast('복사했습니다. 카톡을 열어 붙여 넣으세요');const fb=()=>{ta.select();try{document.execCommand('copy')}catch(y){}ok()};
   try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,fb);else fb()}catch(x){fb()}return}
  const go=e.target.closest('[data-fkgo]');if(go){const a=go.dataset.fkgo;if(a==='cancel'||!FPREV){FPREV=null;$('#fkPrev').innerHTML='';return}
   if(a==='replace'){if(FLOCK.length&&!go.dataset.sure){go.dataset.sure=1;go.textContent='한 번 더 누르면 바꿈';return}FLOCK=FPREV}
@@ -2518,8 +2525,14 @@ document.addEventListener('click',e=>{
   fSave();memEvents();calSave();route();setTimeout(()=>{const l=$('#fkList');if(!l)return;const b=l.querySelector(`[data-fedit="${m.id}"]`);if(b){const d=b.closest('details');d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}},60);
   toast(`${name}${m.by&&m.birth?'('+curAge(m)+')':''}님을 저장했습니다`);return}
 });
+/* 축하 문자 보냄 표시: [문자 보내기]나 [글 복사]를 누르면 '보냈음'으로 바뀝니다. 아래 글씨를 누르면 직접 바꿀 수 있습니다. */
+const SK='mokhoe-cele-sent';let SENT={};try{SENT=JSON.parse(localStorage.getItem(SK)||'{}')}catch(x){SENT={}}
+const sentSave=()=>{try{const lo=addD(RTODAY,-400);Object.keys(SENT).forEach(k=>{if((k.split('|')[2]||'')<lo)delete SENT[k]});localStorage.setItem(SK,JSON.stringify(SENT))}catch(x){}};
+const ceKey=e=>e.mem+'|'+e.kind+'|'+e.d;
+const markSent=(k,on)=>{if(!k)return;if(on)SENT[k]=Date.now();else delete SENT[k];sentSave();const c=document.querySelector('.celec');if(c)c.outerHTML=celeCard()};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-sentt]');if(!t)return;const k=t.dataset.sentt;markSent(k,!SENT[k]);toast(SENT[k]?'보냈음으로 표시했습니다':'안 보냈음으로 바꿨습니다')});
 const celeCard=()=>{if(!FLOCK.length)return `<div class="celec"><b>🎂 이번 주 생일·기념일</b><p class="note" style="margin:4px 0 0">교적부를 불러오시면 성도 생일·결혼기념일이 여기와 달력에 자동으로 나옵니다. <a href="#flock">👥 교적 불러오기 ›</a></p></div>`;
- const L=soonCele(7);return `<div class="celec"><b>🎂 이번 주 생일·기념일 <small>${L.length}명 · 오늘부터 일주일</small></b>${L.length?`<div class="celist${L.length>4?' many':''}">`+L.map(({e,m})=>`<div class="cel${e.d===RTODAY?' today':''}"><span class="celd">${e.d===RTODAY?'<span class="dwd">🎉 오늘</span>':''}${dBadge(e.d).replace(md(e.d)+'(',(+e.d.slice(8))+'일(')}</span><div><b>${esc(m.name)}${e.kind==='생일'&&e.age?'('+e.age+')':''}${m.role?`<span class="crole"> ${esc(m.role)}</span>`:''}</b><small>${e.kind==='생일'?'생일'+(m.lunar?' (음력 '+lunMD(m.birth)+')':'')+(ageTxt(e.age)?` · <b class="agec">${ageTxt(e.age)}</b>`:''):'결혼기념일'}</small></div><button type="button" class="sm" data-cele="${m.id}" data-kind="${e.kind==='생일'?'생일':'결혼기념일'}">💬 축하 문자</button></div>`).join('')+`</div>${L.length>4?`<div class="celmore">↕ 박스 안을 위아래로 밀면 더 보입니다 (모두 ${L.length}명)</div>`:''}`:'<p class="none">이번 주에는 생일·기념일인 성도가 없습니다.</p>'}</div>`};
+ const L=soonCele(7);return `<div class="celec"><b>🎂 이번 주 생일·기념일 <small>${L.length}명 · 오늘부터 일주일</small></b>${L.length?`<div class="celist${L.length>4?' many':''}">`+L.map(({e,m})=>`<div class="cel${e.d===RTODAY?' today':''}${SENT[ceKey(e)]?' sent':''}"><span class="celd">${e.d===RTODAY?'<span class="dwd">🎉 오늘</span>':''}${dBadge(e.d).replace(md(e.d)+'(',(+e.d.slice(8))+'일(')}</span><div><b>${esc(m.name)}${e.kind==='생일'&&e.age?'('+e.age+')':''}${m.role?`<span class="crole"> ${esc(m.role)}</span>`:''}</b><small>${e.kind==='생일'?'생일'+(m.lunar?' (음력 '+lunMD(m.birth)+')':'')+(ageTxt(e.age)?` · <b class="agec">${ageTxt(e.age)}</b>`:''):'결혼기념일'}</small></div><span class="celbtn"><button type="button" class="sm" data-cele="${m.id}" data-kind="${e.kind==='생일'?'생일':'결혼기념일'}" data-ckey="${ceKey(e)}">${SENT[ceKey(e)]?'✓ 보냈음':'💬 축하 문자'}</button><button type="button" class="sentt ${SENT[ceKey(e)]?'y':'n'}" data-sentt="${ceKey(e)}">${SENT[ceKey(e)]?'되돌리기':'(안 보냈음)'}</button></span></div>`).join('')+`</div>${L.length>4?`<div class="celmore">↕ 박스 안을 위아래로 밀면 더 보입니다 (모두 ${L.length}명)</div>`:''}`:'<p class="none">이번 주에는 생일·기념일인 성도가 없습니다.</p>'}</div>`};
 const flockHTML=()=>{const G=[...new Set(FLOCK.map(m=>m.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}));const app=!!window.MokhoeAndroid;
  const imp=`<div class="fkimp"><b>📥 교적부 불러오기</b><p class="note" style="margin:4px 0 8px">교회에서 쓰시던 교적부(웹청지기 등)를 <b>엑셀로 내려받은 파일</b>을 고르시거나, 엑셀 표를 통째로 복사해 아래 칸에 붙여 넣으세요. 첫 줄에 <b>이름·직분·생일·휴대폰·구역</b> 같은 칸 제목이 있으면 알아서 맞춥니다. <b>주민등록번호 칸은 읽지 않습니다.</b></p>
  ${app?'<p class="note" style="margin:0 0 6px">앱에서는 파일 고르기가 안 됩니다. 크롬에서 불러온 뒤 <b>[교적 옮기기]</b>로 붙여 넣으시거나, 표를 복사해 붙여 넣으세요.</p>':`<label class="fkfile">📂 엑셀·CSV 파일 고르기<input type="file" id="fkFile" accept=".xlsx,.xls,.csv,.txt,.tsv"></label>`}
@@ -2530,6 +2543,7 @@ const flockHTML=()=>{const G=[...new Set(FLOCK.map(m=>m.group).filter(Boolean))]
  <button type="button" class="ghost sm fkadd" data-fedit="new">＋ 성도 한 분 넣기</button><div id="fenew" class="fedit" hidden></div><div id="fkList" class="fklist">${flockRows()}</div>
  <details class="fold"><summary>📥 교적부 다시 불러오기 · 옮기기 · 지우기</summary>${imp}<div class="row" style="margin:8px 0 0"><button type="button" class="ghost sm" data-fkcopy>📦 교적 옮기기 (크롬 ↔ 앱)</button><button type="button" class="ghost sm csdel" data-fkclear>교적 모두 지우기</button></div></details>`:imp}</section>`};
 
+memEvents();
 const respond=q=>{if(careTry(q))return;if(SAVEW.test(q)&&!FINDW.test(q)){try{const ev=saveParse(q);if(ev){const td=ev._today;delete ev._today;CAL.push(ev);calSave();me(q);ev._today=td;bot(saveSay(ev));delete ev._today;drawChat();return}}catch(x){}}
  me(q);const raw=q.trim(),s=q.replace(/\s/g,'');
  if(/(\d{1,2}\s*월\s*\d{1,2}\s*일|오늘|내일|모레|[일월화수목금토]요일).*(심방|회의|예배|장례|발인|결혼|주례|모임|약속|일정|만남|면회|교육|노회|설교)/.test(raw)&&!/알려|뭐|무엇|있어|있나|보여/.test(raw)){
