@@ -1349,7 +1349,7 @@ html.aiapp body{padding-bottom:24px!important}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때 알아채고 새 판으로 다시 엽니다. */
-(function(){var V='202612111600';window.MOKHOE_VER=V;
+(function(){var V='202612111630';window.MOKHOE_VER=V;
  function check(){fetch('index.html?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/var V='(\d{12})'/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -1445,6 +1445,7 @@ html.aiapp body{padding-bottom:24px!important}
 <li>그 뒤에도 일정·브리핑·달력·교적·축하 문자는 무료이고, <b>🎤 음성 입력은 하루 5번</b>까지 무료입니다.</li>
 <li><b>플러스(월 5,900원):</b> 🎤 음성 입력 무제한, 성도별 심방 기록장, 기도제목 무제한, 기록 내려받기, 문자 30건 포함(문자 보내기 곧 시작). <b>말씀스튜디오(malsseumshorts.kr)</b>에서 카드로 결제하시면 <b>플러스 코드</b>가 바로 나오고 문자로도 옵니다.</li><li><b>말씀스튜디오 기본·프리미엄 요금제</b>를 구독하시는 동안에는 <b>플러스가 무료</b>입니다. 말씀스튜디오 [내 정보]에서 코드를 받으세요.</li></ul>
 <h4>7. 설치와 알아 두실 점</h4><ul>
+<li><b>목회지기는 스마트폰 전용</b>입니다. 컴퓨터에서는 쓰지 않습니다. 휴대폰에 대고 말씀하시는 음성 입력에 맞춰 만들었습니다.</li>
 <li><b>홈 화면에 두기:</b> 크롬(또는 삼성 인터넷)에서 <b>mokhoe.malsseumshorts.kr</b>을 열고 오른쪽 위 <b>⋮ 메뉴 → [홈 화면에 추가]</b>를 누르세요. 다음부터는 홈 화면 아이콘으로 여시면 됩니다.</li>
 <li>적어 두신 내용은 <b>이 휴대폰 안에만</b> 저장됩니다. 휴대폰을 바꾸거나 인터넷 기록을 지우면 사라질 수 있습니다.</li>
 <li>크롬과 앱 사이, 또는 새 휴대폰으로 옮기실 때는 <b>[📦 일정 옮기기]</b>(달력 아래)와 <b>[📦 교적 옮기기]</b>(교적 아래)로 옮기세요.</li>
