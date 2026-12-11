@@ -1310,6 +1310,7 @@ html.aiapp body{padding-bottom:24px!important}
 .cel .dday{background:color-mix(in srgb,var(--wt) 9%,#fff)!important;color:color-mix(in srgb,var(--wt) 75%,#fff)!important;border:1px solid color-mix(in srgb,var(--wt) 22%,#fff);font-weight:700!important}
 .aihelp>b{font-size:16px}.aihsub{display:block;font-size:12.5px;color:#5b6478;margin:2px 0 6px}
 .aihelp>b.aihh{display:block;text-align:center;line-height:1.45}.aihelp .aihsub{text-align:center}
+.tabsub{text-align:center;font-size:14px;color:#5b6472;margin:-4px 0 10px;background:#f3f6fb;border-radius:10px;padding:8px 10px}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때 알아채고 새 판으로 다시 엽니다. */
@@ -2591,7 +2592,7 @@ if(AIAPP){const H0=V.home;
  const chatW=()=>`<div class="aichatw" id="aichatw" ${chat.some(m=>m.me)?'':'hidden'}><div class="aichh"><b>💬 AI 목회비서 대답</b><button type="button" class="ghost sm" data-chatclr>지우기</button></div><div id="chat" class="chat"></div></div>`;
  /* 맨 위 칸을 누르면 그 화면만 보입니다 (쭉 내려 보지 않아도 됨) */
  V.home=V.secretary=()=>chatW()+celeCard()+H0();
- V.cal=()=>chatW()+`<section class="wk"><h3 class="tabh">📅 달력 <small>날짜를 <b>두 번</b> 누르면 그 날짜에 말로 일정을 넣습니다</small></h3><div class="calw" id="calw">${calHTML()}</div></section>`;
+ V.cal=()=>chatW()+`<section class="wk"><h3 class="tabh">📅 달력</h3><p class="tabsub">날짜를 <b>두 번</b> 누르면 음성으로 일정을 넣습니다</p><div class="calw" id="calw">${calHTML()}</div></section>`;
  V.care=()=>chatW()+careHTML();
  V.flock=()=>chatW()+flockHTML();
  V.places=()=>chatW()+`<section class="flock"><h3 class="tabh">📍 자주 가는 곳 · 예약 <small>누르면 비서가 근처에서 찾아 드립니다</small></h3><div class="catrow"><div class="cat cat6">${CATS.map(c=>`<div data-cat="${c[0]}"><b>${c[1]}</b><span>${c[2]}</span></div>`).join('')}</div></div><div style="margin-top:12px">${bookHist()}</div></section>`;
