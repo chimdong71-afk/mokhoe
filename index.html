@@ -2321,7 +2321,7 @@ const rowsToFlock=R=>{const hi=findHead(R);if(hi<0)return {err:'표 맨 위에 <
  if(!out.length)return {err:'성도 줄을 찾지 못했습니다.'};return {list:out,cols:Object.keys(M).filter(k=>k!=='lunarc')}};
 const CNAME={name:'이름',role:'직분',birth:'생일',wed:'결혼기념일',phone:'휴대폰',group:'구역',addr:'주소',memo:'메모'};
 let FPREV=null;
-const loadXLSX=()=>new Promise((ok,no)=>{if(window.XLSX)return ok(window.XLSX);const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>no();document.head.appendChild(s)});
+const loadXLSX=()=>new Promise((ok,no)=>{if(window.XLSX)return ok(window.XLSX);const add=(u,next)=>{const s=document.createElement('script');s.src=u;s.onload=()=>window.XLSX?ok(window.XLSX):next();s.onerror=next;document.head.appendChild(s)};add('xlsx.full.min.js',()=>add('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',no))});
 const fileRows=async f=>{const nm=f.name.toLowerCase();if(/\.(csv|txt|tsv)$/.test(nm)){const buf=await f.arrayBuffer();let t=new TextDecoder('utf-8').decode(buf);if(t.includes('�'))try{t=new TextDecoder('euc-kr').decode(buf)}catch(x){}return csvRows(t)}
  const X=await loadXLSX();const wb=X.read(await f.arrayBuffer(),{type:'array'});let best=[];wb.SheetNames.forEach(n=>{const R=X.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,dateNF:'yyyy-mm-dd',defval:''});if(findHead(R)>=0&&R.length>best.length)best=R});return best};
 const showPrev=res=>{const el=$('#fkPrev');if(!el)return;if(res.err){FPREV=null;el.innerHTML=`<div class="pluslock">${res.err}</div>`;return}FPREV=res.list;const L=res.list;
