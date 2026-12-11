@@ -1364,7 +1364,7 @@ html.aiapp body{padding-bottom:24px!important}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때 알아채고 새 판으로 다시 엽니다. */
-(function(){var V='202612111920';window.MOKHOE_VER=V;
+(function(){var V='202612111950';window.MOKHOE_VER=V;
  function check(){fetch('index.html?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/var V='(\d{12})'/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -2339,7 +2339,7 @@ window.MOKHOE_PLUS={isPlus,voiceLeft,useVoice,voiceLockMsg,FREE_VOICE};
  const IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent), AND=/Android/i.test(navigator.userAgent);
  if(window.MokhoeAndroid)return;                                   /* 이미 안드로이드 앱 안 */
  try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(x){}
- let dp=null;const want=new URLSearchParams(location.search).get('install')==='1';
+ let dp=null;const want=new URLSearchParams(location.search).get('install')==='1'&&new URLSearchParams(location.search).get('from')!=='app';
  const st=document.createElement('style');st.textContent=`#instBar{position:fixed;left:10px;right:10px;bottom:12px;z-index:9998;display:none;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:#1f4fb5;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25);font:700 15px 'Noto Sans KR',sans-serif}
 #instBar img{width:40px;height:40px;border-radius:10px;flex:none}#instBar span{flex:1;line-height:1.35}#instBar small{display:block;font-weight:500;opacity:.85;font-size:12.5px}
 #instBar button{border:0;border-radius:12px;font:900 16px 'Noto Sans KR',sans-serif;padding:11px 16px;background:#ffe27a;color:#1f1530;cursor:pointer}#instBar .x{background:transparent;color:#fff;font-size:20px;padding:4px 6px}
@@ -3066,27 +3066,58 @@ function moveBox(){return `<details class="mvbox"><summary>📦 일정 옮기기
 <script>
 /* 앱 업데이트 안내: 예전 AI목회지기 앱(버전이 NEWEST보다 낮음)에서만 맨 위에 노란 안내를 띄웁니다.
    새 앱을 만들 때마다 MainActivity의 MokhoeApp/버전과 아래 NEWEST를 같이 올리면 됩니다. */
-(function(){const NEWEST='1.2';
- const m=navigator.userAgent.match(/MokhoeApp\/([\d.]+)/);if(!m||!window.MokhoeAndroid)return;
- const lt=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d<0}return false};
- if(!lt(m[1],NEWEST))return;
- const K='mokhoe-upd-later';try{const t=+localStorage.getItem(K)||0;if(Date.now()-t<864e5)return}catch(e){}
- /* 앱 안에서는 파일 받기가 안 되므로, 다른 주소로 열어 휴대폰 인터넷(크롬 등)이 받게 합니다 */
+(function(){
+ /* 2026-12-11 대표: APK(설치 파일) 앱은 업데이트 때마다 '다운로드→설치'를 해야 해서 어르신들이 불편 →
+    '바로 설치' 방식(크롬이 설치, 업데이트 자동)으로 옮기도록 안내. 적어 둔 기록은 클립보드로 한 번에 옮김(인터넷으로 보내지 않음) */
+ if(!window.MokhoeAndroid)return;
+ const K='mokhoe-upd-later';try{const t=+localStorage.getItem(K)||0;if(Date.now()-t<3*864e5)return}catch(e){}
  const URL_APK='https://raw.githubusercontent.com/chimdong71-afk/mokhoe/main/mokhoe.apk';
  const st=document.createElement('style');st.textContent=`.upd{background:#ffe14d;color:#1d1d1d;border-bottom:3px solid #e0a800;padding:14px 16px 16px;font-size:17px;line-height:1.5;position:relative;z-index:50}
 .upd b.h{display:block;font-size:20px;margin-bottom:2px}.upd p{margin:0 0 10px}
-.upd .ub{display:block;width:100%;font-size:20px;font-weight:800;padding:14px;border:0;border-radius:12px;background:#c62f3a;color:#fff;margin:6px 0 8px}
-.upd .ul{background:none;border:0;color:#5a4a00;text-decoration:underline;font-size:15px;padding:4px 0}
-.upd ol{margin:6px 0 4px 20px;padding:0}.upd ol li{margin:4px 0}.upd small{font-size:14px;color:#4a3d00}.upd .u0{margin-bottom:8px}`;document.head.appendChild(st);
- const el=document.createElement('div');el.className='upd';el.innerHTML=`<b class="h">🔔 새 AI목회지기가 나왔습니다</b>
-<p>이제 <b>엑셀 교적부를 휴대폰에서 바로 불러올 수 있고</b>, 이름과 아이콘이 <b>AI목회지기</b>로 바뀝니다. 적어 두신 일정·교적은 그대로 남습니다.</p>
-<button type="button" class="ub" data-upd>👉 눌러서 업데이트</button>
-<div class="us"><b>먼저 꼭 해 주세요 (갤럭시)</b><ol class="u0"><li>휴대폰 <b>설정 → 보안 및 개인정보 보호 → 자동 차단</b>을 <b>끕니다</b>.<br><small>(설정 맨 위 🔍에 ‘자동 차단’을 적으면 바로 나옵니다. 끄지 않으면 ‘출처를 알 수 없는 앱 차단됨’이 뜨고 설치가 안 됩니다)</small></li></ol>
-<b>그다음</b><ol start="2"><li>위 빨간 <b>[눌러서 업데이트]</b>를 누릅니다.</li><li>‘mokhoe.apk 다운로드 완료’가 뜨면 누르고, <b>[업데이트]</b>를 누릅니다.<br><small>(‘이 출처 허용’이 나오면 켜고, ‘Play 프로텍트’가 나오면 [무시하고 설치])</small></li><li><b>[열기]</b>를 누릅니다.</li><li>끝나면 <b>자동 차단을 다시 켭니다</b>. 휴대폰 보안을 위해 꼭 켜 주세요.</li></ol></div>
-<button type="button" class="ul" data-updl>나중에 하기 (내일 다시 알려 드림)</button>`;
+.upd .ub{display:block;width:100%;font-size:20px;font-weight:800;padding:14px;border:0;border-radius:12px;background:#d9536a;color:#fff;margin:6px 0 8px}
+.upd .ul{background:none;border:0;color:#5a4a00;text-decoration:underline;font-size:15px;padding:4px 0;margin-right:14px}
+.upd ol{margin:6px 0 4px 20px;padding:0}.upd ol li{margin:4px 0}.upd small{font-size:14px;color:#4a3d00}.upd details{margin-top:6px;font-size:15px}`;document.head.appendChild(st);
+ const el=document.createElement('div');el.className='upd';el.innerHTML=`<b class="h">🔔 AI목회지기를 '자동 업데이트' 방식으로 바꿔 주세요</b>
+<p>한 번만 바꾸시면 <b>앞으로 업데이트를 따로 하지 않으셔도 늘 새것</b>으로 열립니다. 엑셀 교적부 불러오기도 됩니다. <b>적어 두신 일정·교적·심방 기록은 그대로 옮겨 갑니다.</b></p>
+<button type="button" class="ub" data-move>📲 눌러서 바꾸기 (1분)</button>
+<small>누르시면 크롬이 열립니다. 크롬에서 <b>[📋 예전 기록 가져오기]</b> → <b>[설치]</b>만 누르시면 끝입니다. 홈 화면에 새 AI목회지기 아이콘이 생기면, 예전 앱은 지우셔도 됩니다.</small><br>
+<button type="button" class="ul" data-updl>나중에 하기</button><details><summary>예전 방식(설치 파일)으로 업데이트</summary><p style="margin:6px 0">설치 파일을 받아 직접 설치합니다. (갤럭시: 설정 → 보안 → 자동 차단을 잠시 끄셔야 합니다)</p><button type="button" class="ul" data-upd>설치 파일 받기</button></details>`;
  document.body.prepend(el);
- el.addEventListener('click',e=>{if(e.target.closest('[data-upd]')){e.target.closest('[data-upd]').textContent='⏳ 받는 중… 아래 순서대로 해 주세요';location.href=URL_APK}
+ const pack=()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(mokhoe|mok-)/.test(k)&&!/upd-later|inst-later|mok-trial/.test(k))o[k]=localStorage.getItem(k)}
+  return 'AIMOK1:'+btoa(unescape(encodeURIComponent(JSON.stringify({t:Date.now(),d:o}))))};
+ const copy=t=>{try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:-1000px;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);const ok=document.execCommand('copy');a.remove();return ok}catch(x){return false}};
+ el.addEventListener('click',e=>{
+  if(e.target.closest('[data-move]')){const ok=copy(pack());try{localStorage.setItem('mokhoe-moved',String(Date.now()))}catch(x){}
+   location.href='intent://'+location.host+'/?install=1&from=app#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://'+location.host+'/?install=1&from=app')+';end';
+   if(!ok)setTimeout(()=>alert('기록 복사가 되지 않았습니다. 교적 아래 [교적 옮기기], 달력 아래 [일정 옮기기]로 옮겨 주세요.'),800);return}
+  if(e.target.closest('[data-upd]')){location.href=URL_APK;return}
   if(e.target.closest('[data-updl]')){try{localStorage.setItem(K,String(Date.now()))}catch(x){}el.remove()}})})();
+/* 크롬 쪽: 예전 앱에서 넘어왔을 때(?from=app) 기록 가져오기 */
+(function(){
+ if(window.MokhoeAndroid)return;
+ const q=new URLSearchParams(location.search);if(q.get('from')!=='app')return;
+ const has=()=>['mokhoe-jigi-cal','mokhoe-flock','mokhoe-visit-log','mokhoe-prayer'].some(k=>{try{const v=localStorage.getItem(k);return v&&v!=='[]'&&v!=='{}'}catch(x){return false}});
+ const put=txt=>{const m=String(txt||'').trim().match(/AIMOK1:([A-Za-z0-9+/=]+)/);if(!m)return -1;
+  const o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));const d=o.d||{};const ks=Object.keys(d);
+  if(has()&&!confirm('이 크롬에 이미 적어 둔 기록이 있습니다. 예전 앱의 기록으로 바꿀까요?'))return 0;
+  ks.forEach(k=>{try{localStorage.setItem(k,d[k])}catch(x){}});return ks.length};
+ const st=document.createElement('style');st.textContent=`#mvSheet{position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center;font-family:'Noto Sans KR',sans-serif}
+#mvSheet .b{background:#fff;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:22px 20px 26px;text-align:center;line-height:1.6;color:#1e293b}
+#mvSheet h3{margin:6px 0;font-size:21px;color:#1f4fb5}#mvSheet .go{display:block;width:100%;border:0;border-radius:14px;background:#1f4fb5;color:#fff;font:900 19px 'Noto Sans KR',sans-serif;padding:15px;margin:12px 0 8px}
+#mvSheet textarea{width:100%;height:70px;margin-top:6px;font-size:14px}#mvSheet .no{border:0;background:none;color:#64748b;font:600 14px 'Noto Sans KR',sans-serif}`;document.head.appendChild(st);
+ const done=n=>{const u=new URLSearchParams(location.search);u.delete('from');location.replace(location.pathname+'?'+(u.toString()||'install=1'))};
+ addEventListener('DOMContentLoaded',()=>{
+  const sh=document.createElement('div');sh.id='mvSheet';sh.innerHTML=`<div class="b"><img src="icons/ai-192.png" alt="" width="60" height="60" style="border-radius:14px"><h3>예전 앱의 기록 가져오기</h3>
+<p>아래 단추를 누르세요. <b>‘붙여넣기 허용’</b>이 나오면 <b>[허용]</b>을 눌러 주세요.</p><button type="button" class="go" data-mvgo>📋 예전 기록 가져오기</button>
+<details><summary style="font-size:14px;color:#475569">단추로 안 되면</summary><p style="font-size:14px;margin:6px 0 0">아래 칸을 길게 눌러 <b>[붙여넣기]</b>를 누르세요.</p><textarea id="mvT" placeholder="여기를 길게 누르고 붙여넣기"></textarea></details>
+<button type="button" class="no" data-mvno>가져올 기록이 없어요 (처음 시작)</button></div>`;document.body.appendChild(sh);
+  const fin=n=>{if(n<0){alert('예전 기록을 찾지 못했습니다. 예전 앱에서 [눌러서 바꾸기]를 다시 눌러 주세요.');return}if(n>0)alert('✅ 예전 앱의 기록을 모두 가져왔습니다. 이제 [설치]를 눌러 홈 화면에 아이콘을 만드세요.');done()};
+  sh.addEventListener('click',async e=>{
+   if(e.target.closest('[data-mvgo]')){try{fin(put(await navigator.clipboard.readText()))}catch(x){const d=sh.querySelector('details');d.open=true;alert('아래 칸을 길게 눌러 [붙여넣기]를 해 주세요.')}return}
+   if(e.target.closest('[data-mvno]'))done()});
+  sh.addEventListener('input',e=>{if(e.target.id==='mvT'&&/AIMOK1:/.test(e.target.value))fin(put(e.target.value))});
+ });
+})();
 </script>
 </body>
 </html>
