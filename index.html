@@ -3066,7 +3066,7 @@ function moveBox(){return `<details class="mvbox"><summary>📦 일정 옮기기
 <script>
 /* 앱 업데이트 안내: 예전 AI목회지기 앱(버전이 NEWEST보다 낮음)에서만 맨 위에 노란 안내를 띄웁니다.
    새 앱을 만들 때마다 MainActivity의 MokhoeApp/버전과 아래 NEWEST를 같이 올리면 됩니다. */
-(function(){const NEWEST='1.1';
+(function(){const NEWEST='1.2';
  const m=navigator.userAgent.match(/MokhoeApp\/([\d.]+)/);if(!m||!window.MokhoeAndroid)return;
  const lt=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d<0}return false};
  if(!lt(m[1],NEWEST))return;
@@ -3079,7 +3079,7 @@ function moveBox(){return `<details class="mvbox"><summary>📦 일정 옮기기
 .upd .ul{background:none;border:0;color:#5a4a00;text-decoration:underline;font-size:15px;padding:4px 0}
 .upd ol{margin:6px 0 4px 20px;padding:0}.upd ol li{margin:4px 0}.upd small{font-size:14px;color:#4a3d00}.upd .u0{margin-bottom:8px}`;document.head.appendChild(st);
  const el=document.createElement('div');el.className='upd';el.innerHTML=`<b class="h">🔔 새 AI목회지기가 나왔습니다</b>
-<p>삼성 캘린더에 적은 며칠짜리 일정(수련회·출장 등)도 달력에 색 띠로 보입니다. 적어 두신 일정은 그대로 남습니다.</p>
+<p>이제 <b>엑셀 교적부를 휴대폰에서 바로 불러올 수 있고</b>, 이름과 아이콘이 <b>AI목회지기</b>로 바뀝니다. 적어 두신 일정·교적은 그대로 남습니다.</p>
 <button type="button" class="ub" data-upd>👉 눌러서 업데이트</button>
 <div class="us"><b>먼저 꼭 해 주세요 (갤럭시)</b><ol class="u0"><li>휴대폰 <b>설정 → 보안 및 개인정보 보호 → 자동 차단</b>을 <b>끕니다</b>.<br><small>(설정 맨 위 🔍에 ‘자동 차단’을 적으면 바로 나옵니다. 끄지 않으면 ‘출처를 알 수 없는 앱 차단됨’이 뜨고 설치가 안 됩니다)</small></li></ol>
 <b>그다음</b><ol start="2"><li>위 빨간 <b>[눌러서 업데이트]</b>를 누릅니다.</li><li>‘mokhoe.apk 다운로드 완료’가 뜨면 누르고, <b>[업데이트]</b>를 누릅니다.<br><small>(‘이 출처 허용’이 나오면 켜고, ‘Play 프로텍트’가 나오면 [무시하고 설치])</small></li><li><b>[열기]</b>를 누릅니다.</li><li>끝나면 <b>자동 차단을 다시 켭니다</b>. 휴대폰 보안을 위해 꼭 켜 주세요.</li></ol></div>
