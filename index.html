@@ -1077,7 +1077,7 @@ details.bkd .bhh>b{display:none}
 .csf>.csh{position:sticky;top:-16px;z-index:8;margin:-16px -16px 0;padding:12px 16px 10px;background:var(--card,#fff);border-radius:20px 20px 0 0;box-shadow:0 6px 10px -8px rgba(0,0,0,.25)}
 .csh [aria-label="닫기"]{width:42px!important;height:42px!important;min-height:0!important;padding:0!important;border-radius:50%!important;font-size:21px!important;font-weight:900;border:2px solid #4a5578!important;background:#fff!important;color:#1e2a4a!important;flex:none;display:flex;align-items:center;justify-content:center}
 #dlgForm .dlgx{position:sticky;top:8px;float:right;margin:8px 8px -50px auto;z-index:9;width:42px;height:42px;min-height:0;padding:0;border-radius:50%;font-size:21px;font-weight:900;border:2px solid #4a5578;background:#fff;color:#1e2a4a;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.pldf{color:#d9536a!important;font-weight:800}td.pldf{background:#fff1f3}a.pc1{text-decoration:none;color:inherit;cursor:pointer}a.pc1:active{transform:scale(.98)}.pcgo{font-style:normal;font-size:13px;font-weight:800;color:#d9536a;justify-self:end}
+.pldf{color:#d9536a!important;font-weight:800}td.pldf{background:#fff1f3}a.pc1{text-decoration:none;color:inherit;cursor:pointer}a.pc1:active{transform:scale(.98)}.pcgo{font-style:normal;font-size:13px;font-weight:800;color:#111;justify-self:end}
 .gcadd{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:700;color:#1a73e8;text-decoration:none;border:1px solid #c6dafc;border-radius:99px;padding:2px 9px;background:#f4f8ff}
 .gcall{display:block;width:100%;margin:10px 0 0;padding:11px;border-radius:12px;border:1.5px solid #c6dafc;background:#f4f8ff;color:#1a56c4;font-weight:800;font-size:15px}.gcall small{font-weight:600;color:#7a2434}
 .fm summary .fbap{color:#2563eb;font-weight:700}
@@ -1091,7 +1091,7 @@ html.aiapp nav#nav#nav a{grid-column:span 4}html.aiapp nav#nav#nav a.n-flock,htm
 html.aiapp nav#nav#nav a.n-places{white-space:normal!important;line-height:1.15!important;padding:4px 1px!important;font-size:14px!important}
 @media(min-width:761px){html.aiapp nav#nav#nav{grid-template-columns:repeat(7,minmax(0,1fr))!important}html.aiapp nav#nav#nav a,html.aiapp nav#nav#nav a.n-flock,html.aiapp nav#nav#nav a.n-places,html.aiapp nav#nav#nav a.n-manual,html.aiapp nav#nav#nav a.n-pay{grid-column:auto}}
 .paycards{display:grid;gap:8px;margin:10px 0}.pc1{display:grid;gap:2px;padding:12px 14px;border-radius:14px;background:#fff;border:1.5px solid #f3c4cd}
-.pc1 b{font-size:16px;color:#7a2434}.pc1 span{font-size:15px}.pc1 em{font-style:normal;font-size:21px;font-weight:900;color:#d9536a}.pc1 small{color:#475569;font-size:13.5px;line-height:1.5}.pc1 i{font-style:normal;color:#c2410c}
+.pc1 b{font-size:16px;color:#111}.pc1 span{font-size:15px;color:#111}.pc1 em{font-style:normal;font-size:21px;font-weight:900;color:#d9536a}.pc1 small{color:#111;font-size:13.5px;line-height:1.5}.pc1 i{font-style:normal;color:#111}
 .pc1.best{border:2px solid #f59f00;background:#fffbeb;position:relative}.pc1.best::after{content:"가장 이득";position:absolute;top:-9px;right:12px;background:#f59f00;color:#fff;font-size:12px;font-weight:800;padding:1px 8px;border-radius:99px}
 .paygo{display:block;text-align:center;background:#d9536a;color:#fff!important;font-weight:900;font-size:18px;padding:14px;border-radius:14px;text-decoration:none;margin-top:4px}
 .payin{background:#fff;border-radius:14px;padding:12px;border:1px solid #e2e8f0}.payin h2{font-size:18px!important;margin:0 0 4px}
@@ -1374,7 +1374,7 @@ html.aiapp body{padding-bottom:24px!important}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때 알아채고 새 판으로 다시 엽니다. */
-(function(){var V='202612112300';window.MOKHOE_VER=V;
+(function(){var V='202612112320';window.MOKHOE_VER=V;
  function check(){fetch('index.html?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/var V='(\d{12})'/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -2320,9 +2320,9 @@ const plusInfo=()=>`<h2 style="font-size:20px">⭐ AI목회지기 플러스</h2>
   <p style="margin:10px 0 4px"><b>요금:</b> 월 5,900원 (문자 30건 포함) · 말씀스튜디오 기본·프리미엄 구독 중이시면 <b>무료</b></p><p class="note" style="margin:0">처음 쓰시는 날부터 <b>한 달(30일)은 누구나 무료</b>로 플러스를 쓰실 수 있습니다. 체험이 끝나도 적어 두신 기록은 지워지지 않습니다.</p><p style="margin:8px 0 0"><a href="https://malsseumshorts.kr/?mokhoe=1" target="_blank" rel="noopener" style="display:block;text-align:center;background:#2f5fa8;color:#fff;font-weight:800;padding:11px;border-radius:12px;text-decoration:none">말씀스튜디오에서 플러스 받기</a></p><p class="note" style="margin:6px 0 0">결제하시면 플러스 코드가 바로 나옵니다. 아래 칸에 넣어 주세요. (1년 결제·문의: 010-5195-0691)</p><div class="row" style="margin:8px 0 0"><input id="plCodeI" placeholder="플러스 코드 (예: 20271231-K3F9QZ)" autocomplete="off" style="flex:1" value="${esc(PLUS.code||'')}"><button type="button" data-plcode>코드 넣기</button></div>${PLUS.paid?`<p class="note" style="margin:6px 0 0">⭐ 플러스 이용 중 · ${ymdK(PLUS.paid)}까지</p>`:''}`;
 /* ---------- 결제 칸 (2026-12-11 대표): 요금 · 말씀스튜디오에서 결제 · 플러스 코드 넣기 ---------- */
 const payHTML=()=>`<section class="flock paysec"><h3 class="tabh">💳 결제 · 플러스 <small>처음 한 달은 누구나 무료</small></h3>${authBox()}${plusBar()}
- <div class="paycards"><a class="pc1" href="https://malsseumshorts.kr/?mokhoe=plus" target="_blank" rel="noopener"><b>AI목회지기 플러스</b><span>월 <em>5,900원</em></span><small><b class="pldf">음성 무제한 · 심방 기록장 · 기도제목 무제한 · 기록·교적부 내려받기 · 문자 30건</b></small><i class="pcgo">눌러서 결제하기 ›</i></a>
- <a class="pc1" href="https://malsseumshorts.kr/?mokhoe=sms" target="_blank" rel="noopener"><b>플러스 문자</b><span>월 <em>9,900원</em></span><small>플러스 전부 + <b class="pldf">문자 100건 · 생일 자동 발송</b> <i>(곧 시작)</i></small><i class="pcgo">눌러서 결제하기 ›</i></a>
- <a class="pc1 best" href="https://malsseumshorts.kr/?mokhoe=studio" target="_blank" rel="noopener"><b>말씀스튜디오 기본</b><span>월 <em>14,900원</em></span><small>설교 쇼츠 매월 30회 + <b class="pldf">AI목회지기 플러스 문자 무료</b></small><i class="pcgo">눌러서 보기 ›</i></a></div>
+ <div class="paycards"><a class="pc1" href="https://malsseumshorts.kr/?mokhoe=plus" target="_blank" rel="noopener"><b>AI목회지기 플러스</b><span>월 <em>5,900원</em></span><small><b>음성 무제한 · 심방 기록장 · 기도제목 무제한 · 기록·교적부 내려받기 · 문자 30건</b></small><i class="pcgo">눌러서 결제하기 ›</i></a>
+ <a class="pc1" href="https://malsseumshorts.kr/?mokhoe=sms" target="_blank" rel="noopener"><b>플러스 문자</b><span>월 <em>9,900원</em></span><small>플러스 전부 + <b>문자 100건 · 생일 자동 발송</b> <i>(곧 시작)</i></small><i class="pcgo">눌러서 결제하기 ›</i></a>
+ <a class="pc1 best" href="https://malsseumshorts.kr/?mokhoe=studio" target="_blank" rel="noopener"><b>말씀스튜디오 기본</b><span>월 <em>14,900원</em></span><small>설교 쇼츠 매월 30회 + <b>AI목회지기 플러스 문자 무료</b></small><i class="pcgo">눌러서 보기 ›</i></a></div>
  <a class="paygo" href="https://malsseumshorts.kr/?mokhoe=1" target="_blank" rel="noopener">💳 말씀스튜디오에서 결제하기</a>
  <p class="note" style="margin:6px 0 12px;text-align:center">결제하시면 <b>플러스 코드</b>가 바로 나오고 문자로도 옵니다. 아래 칸에 넣어 주세요.</p>
  <div class="payin">${plusInfo()}</div></section>`;
