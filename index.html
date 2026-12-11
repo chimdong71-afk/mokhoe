@@ -1278,6 +1278,12 @@ html.aiapp body{padding-bottom:24px!important}
 #celeSheet .chint{font-size:13px;font-weight:500;color:#4f6b4a;display:block;margin:2px 0 4px}
 #celeSheet .cs2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:start}#celeSheet .cs2 label{min-width:0}#celeSheet .clab{line-height:1.45!important;height:auto!important;white-space:nowrap}#celeSheet .celemsg label,#celeSheet .celebox label{line-height:1.4}
 #celeSheet .clab.ctop{background:#2f5fa8}
+.fklist .fm .fage{color:#1d6b3a;font-weight:800;background:#e3f4e6;border-radius:999px;padding:1px 8px}
+.agec{color:#c24e00}
+.fedit{margin-top:8px}.fef{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fff8ee;border:1.5px solid #f0d6b0;border-radius:12px;padding:10px}
+.fef label{display:grid;gap:3px;font-size:14px;font-weight:700}.fef .w2{grid-column:1/-1}.fef input:not([type=checkbox]){min-height:44px;font-size:16px;padding:0 10px;border:1px solid var(--line);border-radius:10px;font-weight:400}
+.fef .chk{display:flex;align-items:center;gap:6px;grid-column:1/-1}.fkadd{margin:0 0 8px}
+.celd{display:grid;gap:2px;justify-items:start}.cel.today{background:#ffe9cc;border-radius:12px;padding:8px;border-top:0;margin:4px 0}.cel.today .dwd{color:#c24e00;font-size:13px}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때 알아채고 새 판으로 다시 엽니다. */
@@ -1383,7 +1389,7 @@ html.aiapp body{padding-bottom:24px!important}
 <li>성도 <b>생일·결혼기념일이 달력에 자동으로</b> 들어가고, <b>🏠 오늘</b> 화면에 이번 주 생일·기념일이 보입니다.</li>
 <li><b>[💬 축하 문자]</b>를 누르면 생일·임직·은퇴·결혼·개업 등 <b>12가지 샘플</b> 중에서 고르실 수 있습니다. 이름·직분을 바꾸면 글에 바로 들어가고, 글도 고치실 수 있습니다.</li>
 <li><b>[📱 내 휴대폰 문자로 보내기]</b>를 누르면 문자 앱이 열립니다. [보내기]만 누르세요. 카톡은 <b>[📋 글 복사]</b> 후 붙여 넣으세요.</li>
-<li>교적은 <b>이 휴대폰 안에만</b> 저장되며, 주민등록번호 칸은 읽지 않습니다.</li></ol>
+<li>생년월일에 <b>태어난 해</b>가 있으면 <b>만 나이</b>가 나오고, 환갑·칠순·팔순 같은 해는 따로 표시됩니다. 연도가 없는 분은 성도 이름을 누르고 <b>[✏️ 고치기]</b>에서 생년월일(예: 1958-12-14)을 넣으세요. <b>[＋ 성도 한 분 넣기]</b>로 새 성도도 넣을 수 있습니다.</li><li>교적은 <b>이 휴대폰 안에만</b> 저장되며, 주민등록번호 칸은 읽지 않습니다.</li></ol>
 <h4>★ 무료와 플러스</h4><ul>
 <li>처음 쓰시는 날부터 <b>3개월은 모든 기능이 무료</b>입니다.</li>
 <li>그 뒤에도 일정·브리핑·달력·교적·축하 문자는 무료이고, <b>🎤 음성 입력은 하루 5번</b>까지 무료입니다.</li>
@@ -2275,7 +2281,7 @@ const memEvents=()=>{for(let i=CAL.length-1;i>=0;i--)if(CAL[i].mem)CAL.splice(i,
  const y0=RT.getFullYear(),lo=addD(RTODAY,-7),hi=addD(RTODAY,366);
  const put=(m,md0,lab,kind)=>{if(!md0)return;let [mm,dd]=md0.split('-').map(Number);const lunar=kind==='생일'&&m.lunar;
   (lunar?[y0-1,y0,y0+1]:[y0,y0+1]).forEach(y=>{let k;if(lunar){k=lunarToSolar(y,mm,dd);if(!k)return}else{let d2=dd;if(mm===2&&d2===29&&new Date(y,1,29).getMonth()!==1)d2=28;k=ymd2(y,mm-1,d2)}if(k<lo||k>hi)return;
-  CAL.push({d:k,t:'',s:`${fName(m)}${kind==='생일'?(lunar?` 생일(음력 ${lunMD(md0)})`:' 생일'):' 결혼기념일'}`,p:'',m:(m.phone?'📞 '+m.phone:''),kind,mem:m.id,fixed:true})})};
+  const age=kind==='생일'&&m.by?y-m.by:0;CAL.push({d:k,t:'',s:`${fName(m)}${kind==='생일'?(lunar?` 생일(음력 ${lunMD(md0)})`:' 생일'):' 결혼기념일'}${age>0?' · '+ageTxt(age):''}`,p:'',m:(m.phone?'📞 '+m.phone:''),kind,mem:m.id,fixed:true,age:age>0?age:0})})};
  FLOCK.forEach(m=>{if(FO.bday)put(m,m.birth,'생일','생일');if(FO.wed)put(m,m.wed,'결혼기념일','기념일')})};
 memEvents();
 const nextBday=m=>{const e=CAL.filter(x=>x.mem===m.id&&x.kind==='생일'&&x.d>=RTODAY).sort((a,b)=>a.d.localeCompare(b.d))[0];return e?e.d:''};
@@ -2304,6 +2310,12 @@ const mapCols=h=>{const M={},used=new Set();h=h.map(x=>String(x||'').trim());
  [0,1].forEach(pass=>COLS.forEach(([k,ex,lo])=>{if(M[k]!=null)return;const j=h.findIndex((c,j)=>!used.has(j)&&!BAD.test(c)&&(pass?lo:ex).test(c.replace(/\s/g,'')));if(j>=0){M[k]=j;used.add(j)}}));
  /* 휴대폰 칸이 있으면 집 전화보다 우선 */
  const hp=h.findIndex(c=>/휴대|핸드폰|핸폰|HP/i.test(c));if(hp>=0&&!BAD.test(h[hp]))M.phone=hp;return M};
+const parseY=v=>{const s=String(v??'').replace(/\((음|양)\)|음력|양력/g,'').trim();let m;const cy=new Date().getFullYear();
+ if(m=s.match(/^(19\d{2}|20\d{2})\s*[.\-\/년]?\s*\d{1,2}/))return +m[1];
+ if(m=s.match(/^(\d{2})\s*[.\-\/]\s*\d{1,2}\s*[.\-\/]\s*\d{1,2}\.?$/)||s.match(/^(\d{2})\d{4}$/)){const yy=+m[1];return yy>cy%100?1900+yy:2000+yy}return ''};
+const SPECIAL={60:'환갑',70:'칠순',77:'희수',80:'팔순',88:'미수',90:'구순',100:'백수'};
+const ageTxt=a=>a?`만 ${a}세${SPECIAL[a]?' · '+SPECIAL[a]:''}`:'';
+const curAge=m=>{if(!m.by)return '';const e=CAL.filter(x=>x.mem===m.id&&x.kind==='생일'&&x.d>=RTODAY).sort((a,b)=>a.d.localeCompare(b.d))[0];if(e&&e.age)return e.d===RTODAY?e.age:e.age-1;const n=new Date();return n.getFullYear()-m.by-1};
 const parseMD=v=>{let s=String(v??'').trim();if(!s)return '';s=s.replace(/\((음|양)\)|음력|양력|[음양]\s*$/g,'').trim();let m;
  if(m=s.match(/(\d{4})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})/))return mdOk(m[2],m[3]);
  if(m=s.match(/^(\d{2})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})\.?$/))return mdOk(m[2],m[3]);
@@ -2317,7 +2329,7 @@ const rowsToFlock=R=>{const hi=findHead(R);if(hi<0)return {err:'표 맨 위에 <
  R.slice(hi+1).forEach((r,i)=>{let name=String(r[M.name]??'').trim().replace(/\s*님$/,'');if(!name||/^(합계|계|소계)$/.test(name))return;let role=M.role!=null?String(r[M.role]??'').trim():'';
   const rm=name.match(RL);if(rm&&!role){name=rm[1].trim();role=rm[2]}name=name.replace(/\s+/g,'');if(name.length>10)return;
   const braw=M.birth!=null?String(r[M.birth]??''):'',lr=M.lunarc!=null?String(r[M.lunarc]??''):'';
-  out.push({id:'f'+Date.now().toString(36)+i,name,role,birth:parseMD(braw),lunar:/음|lunar|^L$/i.test(lr.trim())||/\(음\)|음력|\s음$/.test(braw),wed:M.wed!=null?parseMD(r[M.wed]):'',phone:M.phone!=null?phoneOk(r[M.phone]):'',group:M.group!=null?String(r[M.group]??'').trim():'',addr:M.addr!=null?String(r[M.addr]??'').trim().slice(0,80):'',memo:M.memo!=null?String(r[M.memo]??'').trim().slice(0,200):''})});
+  out.push({id:'f'+Date.now().toString(36)+i,name,role,birth:parseMD(braw),by:parseY(braw),lunar:/음|lunar|^L$/i.test(lr.trim())||/\(음\)|음력|\s음$/.test(braw),wed:M.wed!=null?parseMD(r[M.wed]):'',phone:M.phone!=null?phoneOk(r[M.phone]):'',group:M.group!=null?String(r[M.group]??'').trim():'',addr:M.addr!=null?String(r[M.addr]??'').trim().slice(0,80):'',memo:M.memo!=null?String(r[M.memo]??'').trim().slice(0,200):''})});
  if(!out.length)return {err:'성도 줄을 찾지 못했습니다.'};return {list:out,cols:Object.keys(M).filter(k=>k!=='lunarc')}};
 const CNAME={name:'이름',role:'직분',birth:'생일',wed:'결혼기념일',phone:'휴대폰',group:'구역',addr:'주소',memo:'메모'};
 let FPREV=null;
@@ -2326,7 +2338,7 @@ const fileRows=async f=>{const nm=f.name.toLowerCase();if(/\.(csv|txt|tsv)$/.tes
  const X=await loadXLSX();const wb=X.read(await f.arrayBuffer(),{type:'array'});let best=[];wb.SheetNames.forEach(n=>{const R=X.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,dateNF:'yyyy-mm-dd',defval:''});if(findHead(R)>=0&&R.length>best.length)best=R});return best};
 const showPrev=res=>{const el=$('#fkPrev');if(!el)return;if(res.err){FPREV=null;el.innerHTML=`<div class="pluslock">${res.err}</div>`;return}FPREV=res.list;const L=res.list;
  el.innerHTML=`<div class="fkp"><b>✅ 성도 ${L.length}명을 찾았습니다.</b><small>알아들은 칸: ${res.cols.map(c=>CNAME[c]).filter(Boolean).join(' · ')} · 생일 ${L.filter(m=>m.birth).length}명 · 결혼기념일 ${L.filter(m=>m.wed).length}명 · 휴대폰 ${L.filter(m=>m.phone).length}명</small>
- <table class="fkt"><thead><tr><th>이름</th><th>직분</th><th>생일</th><th>휴대폰</th><th>구역</th></tr></thead><tbody>${L.slice(0,5).map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.role)}</td><td>${m.birth?(m.lunar?'음 ':'')+lunMD(m.birth):''}</td><td>${esc(m.phone)}</td><td>${esc(m.group)}</td></tr>`).join('')}</tbody></table>${L.length>5?`<small>… 외 ${L.length-5}명</small>`:''}
+ <table class="fkt"><thead><tr><th>이름</th><th>직분</th><th>생일</th><th>휴대폰</th><th>구역</th></tr></thead><tbody>${L.slice(0,5).map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.role)}</td><td>${m.birth?(m.lunar?'음 ':'')+(m.by?m.by+'.'+(+m.birth.slice(0,2))+'.'+(+m.birth.slice(3)):lunMD(m.birth)):''}</td><td>${esc(m.phone)}</td><td>${esc(m.group)}</td></tr>`).join('')}</tbody></table>${L.length>5?`<small>… 외 ${L.length-5}명</small>`:''}
  <div class="row" style="margin:8px 0 0">${FLOCK.length?`<button type="button" data-fkgo="merge">기존 명단에 더하기</button><button type="button" class="ghost" data-fkgo="replace">새 명단으로 바꾸기</button>`:`<button type="button" data-fkgo="replace">이 명단 불러오기</button>`}<button type="button" class="ghost" data-fkgo="cancel">취소</button></div></div>`};
 document.addEventListener('change',async e=>{if(e.target.id!=='fkFile')return;const f=e.target.files&&e.target.files[0];if(!f)return;const el=$('#fkPrev');if(el)el.innerHTML='<p class="note">읽는 중입니다…</p>';
  try{showPrev(rowsToFlock(await fileRows(f)))}catch(x){showPrev({err:'파일을 읽지 못했습니다. 엑셀에서 <b>다른 이름으로 저장 → CSV</b>로 저장하시거나, 표를 복사해 아래 칸에 붙여 넣어 주세요.'})}e.target.value=''});
@@ -2451,7 +2463,7 @@ document.addEventListener('click',e=>{
   else{const has=new Set(FLOCK.map(m=>m.name+'|'+m.role));FPREV.forEach(m=>{const k=m.name+'|'+m.role;if(has.has(k)){const o=FLOCK.find(x=>x.name+'|'+x.role===k);Object.keys(m).forEach(f=>{if(f!=='id'&&m[f]&&!o[f])o[f]=m[f]})}else FLOCK.push(m)})}
   const n=FPREV.length;FPREV=null;fSave();memEvents();calSave();route();toast(`성도 ${n}명을 불러왔습니다. 생일·기념일이 달력에 들어갔습니다`);return}
  const rd2=e.target.closest('[data-fkread]');if(rd2){const t=$('#fkPaste').value;if(!t.trim()){toast('표를 먼저 붙여 넣어 주세요');return}showPrev(rowsToFlock(csvRows(t)));return}
- if(e.target.closest('[data-fkcopy]')){showText('교적 옮기기 (이 글을 복사해 다른 쪽 목회지기에 붙여 넣으세요)',['이름\t직분\t생일\t결혼기념일\t휴대폰\t구역\t주소\t메모',...FLOCK.map(m=>[m.name,m.role,m.birth?(m.lunar?'음 ':'')+m.birth.replace('-','.'):'',m.wed?m.wed.replace('-','.'):'',m.phone,m.group,m.addr,m.memo].map(v=>String(v||'').replace(/[\t\n]/g,' ')).join('\t'))].join('\n'));return}
+ if(e.target.closest('[data-fkcopy]')){showText('교적 옮기기 (이 글을 복사해 다른 쪽 목회지기에 붙여 넣으세요)',['이름\t직분\t생일\t결혼기념일\t휴대폰\t구역\t주소\t메모',...FLOCK.map(m=>[m.name,m.role,m.birth?(m.lunar?'음 ':'')+(m.by?m.by+'.':'')+m.birth.replace('-','.'):'',m.wed?m.wed.replace('-','.'):'',m.phone,m.group,m.addr,m.memo].map(v=>String(v||'').replace(/[\t\n]/g,' ')).join('\t'))].join('\n'));return}
  const fc=e.target.closest('[data-fkclear]');if(fc){if(!fc.dataset.sure){fc.dataset.sure=1;fc.textContent='한 번 더 누르면 교적을 모두 지웁니다';return}FLOCK=[];fSave();memEvents();calSave();route();toast('교적을 지웠습니다');return}
  const fl=e.target.closest('[data-flunar]');if(fl){const m=FLOCK.find(x=>x.id===fl.dataset.flunar);if(m){m.lunar=!m.lunar;fSave();memEvents();calSave();const l=$('#fkList');const op=m.id;if(l){l.innerHTML=flockRows();const d=[...l.querySelectorAll('[data-flunar]')].find(b=>b.dataset.flunar===op);if(d)d.closest('details').open=true}toast(m.lunar?`${m.name}님 생일을 음력으로 바꿨습니다. 달력에 양력 날짜로 들어갑니다`:`${m.name}님 생일을 양력으로 바꿨습니다`)}return}
  const fo=e.target.closest('[data-fopt]');if(fo){const k=fo.dataset.fopt;FO[k]=!FO[k];foSave();memEvents();calSave();route();return}
@@ -2464,12 +2476,30 @@ document.addEventListener('change',e=>{if(e.target.id==='fkG'){FG=e.target.value
 const flockRows=()=>{const GL=[...new Set(FLOCK.map(m=>m.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}));const L=FLOCK.filter(m=>(!FG||m.group===FG)&&(!FQ||match(m.name,FQ)||(m.role||'').includes(FQ)||(m.phone||'').replace(/-/g,'').includes(FQ.replace(/-/g,'')))).sort((a,b)=>a.name.localeCompare(b.name,'ko'));
  if(!L.length)return '<p class="none">찾는 성도가 없습니다.</p>';
  return L.slice(0,300).map(m=>{const nv=VLOG.filter(v=>v.who===fName(m)).sort((a,b)=>b.d.localeCompare(a.d)),np=PRAY.filter(p=>!p.done&&p.who===fName(m));
-  const gi=GL.indexOf(m.group);return `<details class="fm" data-g="${gi<0?0:gi%8}"><summary><b>${esc(m.name)}</b> <span class="tag">${esc(m.role||'성도')}</span>${m.group?`<small>${esc(m.group)}</small>`:''}${m.birth?`<small class="fbd${m.lunar?' lun':''}">🎂 ${m.lunar?'음력 '+lunMD(m.birth)+(nextBday(m)?' → 양력 '+md(nextBday(m)):''):md('2026-'+m.birth)}</small>`:''}</summary>
-  <div class="fmb">${m.birth?`<div>🎂 생일 ${m.lunar?'<b>음력</b> '+lunMD(m.birth)+(nextBday(m)?` (다가오는 생일: 양력 ${md(nextBday(m))})`:''):'<b>양력</b> '+lunMD(m.birth)} <button type="button" class="ghost sm" data-flunar="${m.id}">${m.lunar?'☀️ 양력으로 바꾸기':'🌙 음력으로 바꾸기'}</button></div>`:''}${m.phone?`<div>📞 <a href="tel:${esc(m.phone.replace(/[^\d]/g,''))}">${esc(m.phone)}</a></div>`:''}${m.wed?`<div>💐 결혼기념일 ${md('2026-'+m.wed)}</div>`:''}${m.addr?`<div>🏠 ${esc(m.addr)}</div>`:''}${m.memo?`<div>📝 ${esc(m.memo)}</div>`:''}
+  const gi=GL.indexOf(m.group);return `<details class="fm" data-g="${gi<0?0:gi%8}"><summary><b>${esc(m.name)}</b> <span class="tag">${esc(m.role||'성도')}</span>${m.group?`<small>${esc(m.group)}</small>`:''}${m.birth?`<small class="fbd${m.lunar?' lun':''}">🎂 ${m.lunar?'음력 '+lunMD(m.birth)+(nextBday(m)?' → 양력 '+md(nextBday(m)):''):md('2026-'+m.birth)}</small>`:''}${m.by?`<small class="fage">만 ${curAge(m)}세</small>`:''}</summary>
+  <div class="fmb">${m.birth?`<div>🎂 생일 ${m.lunar?'<b>음력</b> '+(m.by?m.by+'년 ':'')+(+m.birth.slice(0,2))+'월 '+(+m.birth.slice(3))+'일'+(nextBday(m)?` (다가오는 생일: 양력 ${md(nextBday(m))})`:''):'<b>양력</b> '+(m.by?m.by+'년 ':'')+(+m.birth.slice(0,2))+'월 '+(+m.birth.slice(3))+'일'}${m.by?` · <b>만 ${curAge(m)}세</b>`:''} <button type="button" class="ghost sm" data-flunar="${m.id}">${m.lunar?'☀️ 양력으로 바꾸기':'🌙 음력으로 바꾸기'}</button></div>`:''}${m.phone?`<div>📞 <a href="tel:${esc(m.phone.replace(/[^\d]/g,''))}">${esc(m.phone)}</a></div>`:''}${m.wed?`<div>💐 결혼기념일 ${md('2026-'+m.wed)}</div>`:''}${m.addr?`<div>🏠 ${esc(m.addr)}</div>`:''}${m.memo?`<div>📝 ${esc(m.memo)}</div>`:''}
   ${isPlus()&&nv.length?`<div>심방 ${nv.length}번 · 마지막 ${md(nv[0].d)}${nv[0].note?' — '+esc(nv[0].note):''}</div>`:''}${np.length?`<div>🙏 ${np.map(p=>esc(p.text)).join(' · ')}</div>`:''}
-  <div class="fmbtn"><button type="button" class="sm" data-cele="${m.id}" data-kind="${m.birth&&soonCele(7).some(x=>x.m.id===m.id&&x.e.kind==='생일')?'생일':'생일'}">💬 문자</button><button type="button" class="ghost sm" data-fvisit="${m.id}">📝 심방 기록</button><button type="button" class="ghost sm" data-fpray="${m.id}">🙏 기도제목</button></div></div></details>`}).join('')+(L.length>300?`<p class="note">300명까지 보여 드립니다. 위에서 이름으로 찾아 주세요.</p>`:'')};
+  <div class="fmbtn"><button type="button" class="sm" data-cele="${m.id}" data-kind="${m.birth&&soonCele(7).some(x=>x.m.id===m.id&&x.e.kind==='생일')?'생일':'생일'}">💬 문자</button><button type="button" class="ghost sm" data-fvisit="${m.id}">📝 심방 기록</button><button type="button" class="ghost sm" data-fpray="${m.id}">🙏 기도제목</button><button type="button" class="ghost sm" data-fedit="${m.id}">✏️ 고치기</button></div><div class="fedit" id="fe_${m.id}" hidden></div></div></details>`}).join('')+(L.length>300?`<p class="note">300명까지 보여 드립니다. 위에서 이름으로 찾아 주세요.</p>`:'')};
+
+/* ✏️ 성도 고치기 · 한 분 넣기 (생년월일을 넣으면 만 나이가 나옵니다) */
+const feForm=m=>{const bd=m&&m.birth?(m.by?m.by+'-':'')+m.birth:'';return `<div class="fef"><label>이름<input data-fe="name" value="${esc(m?m.name:'')}" placeholder="예: 김은혜"></label><label>직분<input data-fe="role" value="${esc(m?m.role:'')}" placeholder="예: 권사"></label>
+ <label class="w2">생년월일<input data-fe="birth" value="${esc(bd)}" placeholder="예: 1958-12-14 (연도 없이 12-14도 됨)" inputmode="numeric"></label><label class="chk"><input type="checkbox" data-fe="lunar" ${m&&m.lunar?'checked':''}> 음력 생일</label>
+ <label>휴대폰<input data-fe="phone" value="${esc(m?m.phone:'')}" placeholder="010-0000-0000" inputmode="tel"></label><label>구역<input data-fe="group" value="${esc(m?m.group:'')}"></label>
+ <label class="w2">결혼기념일<input data-fe="wed" value="${esc(m&&m.wed?m.wed:'')}" placeholder="예: 04-20"></label>
+ <div class="w2 row" style="margin:0"><button type="button" data-fesave="${m?m.id:'new'}">저장</button><button type="button" class="ghost" data-fecancel="${m?m.id:'new'}">취소</button>${m?`<span style="flex:1"></span><button type="button" class="ghost csdel" data-fedel="${m.id}">이 성도 지우기</button>`:''}</div></div>`};
+document.addEventListener('click',e=>{
+ const ed=e.target.closest('[data-fedit]');if(ed){const id=ed.dataset.fedit;const box=id==='new'?$('#fenew'):$('#fe_'+id);if(!box)return;const m=id==='new'?null:FLOCK.find(x=>x.id===id);box.innerHTML=feForm(m);box.hidden=false;const f=box.querySelector('input');if(f&&!m)f.focus();return}
+ const cc=e.target.closest('[data-fecancel]');if(cc){const id=cc.dataset.fecancel;const box=id==='new'?$('#fenew'):$('#fe_'+id);if(box){box.hidden=true;box.innerHTML=''}return}
+ const dl=e.target.closest('[data-fedel]');if(dl){if(!dl.dataset.sure){dl.dataset.sure=1;dl.textContent='한 번 더 누르면 지움';return}FLOCK=FLOCK.filter(x=>x.id!==dl.dataset.fedel);fSave();memEvents();calSave();const l=$('#fkList');if(l)l.innerHTML=flockRows();toast('성도를 지웠습니다');return}
+ const sv=e.target.closest('[data-fesave]');if(sv){const id=sv.dataset.fesave;const box=sv.closest('.fedit');const g=k=>{const i=box.querySelector(`[data-fe="${k}"]`);return i?(i.type==='checkbox'?i.checked:i.value.trim()):''};
+  const name=g('name').replace(/\s+/g,'');if(!name){toast('이름을 넣어 주세요');return}const braw=g('birth');const birth=parseMD(braw);if(braw&&!birth){toast('생년월일을 알아듣지 못했습니다. 예: 1958-12-14');return}
+  let m=id==='new'?null:FLOCK.find(x=>x.id===id);if(!m){m={id:'f'+Date.now().toString(36),memo:'',addr:''};FLOCK.push(m)}
+  Object.assign(m,{name,role:g('role'),birth,by:parseY(braw),lunar:!!g('lunar'),phone:phoneOk(g('phone')),group:g('group'),wed:parseMD(g('wed'))});
+  fSave();memEvents();calSave();route();setTimeout(()=>{const l=$('#fkList');if(!l)return;const b=l.querySelector(`[data-fedit="${m.id}"]`);if(b){const d=b.closest('details');d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}},60);
+  toast(`${name}님을 저장했습니다${m.by&&m.birth?' · 만 '+curAge(m)+'세':''}`);return}
+});
 const celeCard=()=>{if(!FLOCK.length)return `<div class="celec"><b>🎂 이번 주 생일·기념일</b><p class="note" style="margin:4px 0 0">교적부를 불러오시면 성도 생일·결혼기념일이 여기와 달력에 자동으로 나옵니다. <a href="#flock">👥 교적 불러오기 ›</a></p></div>`;
- const L=soonCele(7);return `<div class="celec"><b>🎂 이번 주 생일·기념일 <small>${L.length}명 · 오늘부터 일주일</small></b>${L.length?L.map(({e,m})=>`<div class="cel">${e.d===RTODAY?'<span class="dwd">오늘</span>':''}${dBadge(e.d)}<div><b>${esc(fName(m))}</b><small>${e.kind==='생일'?'생일'+(m.lunar?' (음력 '+lunMD(m.birth)+')':''):'결혼기념일'}</small></div><button type="button" class="sm" data-cele="${m.id}" data-kind="${e.kind==='생일'?'생일':'결혼기념일'}">💬 축하 문자</button></div>`).join(''):'<p class="none">이번 주에는 생일·기념일인 성도가 없습니다.</p>'}</div>`};
+ const L=soonCele(7);return `<div class="celec"><b>🎂 이번 주 생일·기념일 <small>${L.length}명 · 오늘부터 일주일</small></b>${L.length?L.map(({e,m})=>`<div class="cel${e.d===RTODAY?' today':''}"><span class="celd">${e.d===RTODAY?'<span class="dwd">🎉 오늘</span>':''}${dBadge(e.d)}</span><div><b>${esc(fName(m))}</b><small>${e.kind==='생일'?'생일'+(m.lunar?' (음력 '+lunMD(m.birth)+')':'')+(e.age?` · <b class="agec">${ageTxt(e.age)}</b>`:''):'결혼기념일'}</small></div><button type="button" class="sm" data-cele="${m.id}" data-kind="${e.kind==='생일'?'생일':'결혼기념일'}">💬 축하 문자</button></div>`).join(''):'<p class="none">이번 주에는 생일·기념일인 성도가 없습니다.</p>'}</div>`};
 const flockHTML=()=>{const G=[...new Set(FLOCK.map(m=>m.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}));const app=!!window.MokhoeAndroid;
  const imp=`<div class="fkimp"><b>📥 교적부 불러오기</b><p class="note" style="margin:4px 0 8px">교회에서 쓰시던 교적부(웹청지기 등)를 <b>엑셀로 내려받은 파일</b>을 고르시거나, 엑셀 표를 통째로 복사해 아래 칸에 붙여 넣으세요. 첫 줄에 <b>이름·직분·생일·휴대폰·구역</b> 같은 칸 제목이 있으면 알아서 맞춥니다. <b>주민등록번호 칸은 읽지 않습니다.</b></p>
  ${app?'<p class="note" style="margin:0 0 6px">앱에서는 파일 고르기가 안 됩니다. 크롬에서 불러온 뒤 <b>[교적 옮기기]</b>로 붙여 넣으시거나, 표를 복사해 붙여 넣으세요.</p>':`<label class="fkfile">📂 엑셀·CSV 파일 고르기<input type="file" id="fkFile" accept=".xlsx,.xls,.csv,.txt,.tsv"></label>`}
@@ -2477,7 +2507,7 @@ const flockHTML=()=>{const G=[...new Set(FLOCK.map(m=>m.group).filter(Boolean))]
  return `<section class="flock"><h3 class="tabh">👥 교적 <small>${FLOCK.length}명 · 이 휴대폰에만 저장</small></h3>
  ${FLOCK.length?`<div class="fktool"><input id="fkQ" placeholder="이름·초성·전화로 찾기 (예: ㄱㅇㅎ)" value="${esc(FQ)}" autocomplete="off">${G.length?`<select id="fkG"><option value="">구역 전체</option>${G.map(g=>`<option ${g===FG?'selected':''}>${esc(g)}</option>`).join('')}</select>`:''}</div>
  <div class="fkopt"><button type="button" class="${FO.bday?'on':''}" data-fopt="bday">🎂 생일 달력에 ${FO.bday?'보임':'안 보임'}</button><button type="button" class="${FO.wed?'on':''}" data-fopt="wed">💐 결혼기념일 달력에 ${FO.wed?'보임':'안 보임'}</button></div>
- <div id="fkList" class="fklist">${flockRows()}</div>
+ <button type="button" class="ghost sm fkadd" data-fedit="new">＋ 성도 한 분 넣기</button><div id="fenew" class="fedit" hidden></div><div id="fkList" class="fklist">${flockRows()}</div>
  <details class="fold"><summary>📥 교적부 다시 불러오기 · 옮기기 · 지우기</summary>${imp}<div class="row" style="margin:8px 0 0"><button type="button" class="ghost sm" data-fkcopy>📦 교적 옮기기 (크롬 ↔ 앱)</button><button type="button" class="ghost sm csdel" data-fkclear>교적 모두 지우기</button></div></details>`:imp}</section>`};
 
 const respond=q=>{if(careTry(q))return;if(SAVEW.test(q)&&!FINDW.test(q)){try{const ev=saveParse(q);if(ev){const td=ev._today;delete ev._today;CAL.push(ev);calSave();me(q);ev._today=td;bot(saveSay(ev));delete ev._today;drawChat();return}}catch(x){}}
