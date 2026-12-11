@@ -1367,7 +1367,7 @@ html.aiapp body{padding-bottom:24px!important}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때 알아채고 새 판으로 다시 엽니다. */
-(function(){var V='202612112140';window.MOKHOE_VER=V;
+(function(){var V='202612112150';window.MOKHOE_VER=V;
  function check(){fetch('index.html?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/var V='(\d{12})'/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -2589,13 +2589,15 @@ const CELE={
 {보내는분} 드림`};
 const CELEK=Object.keys(CELE);
 const PNAME=()=>FO.sign||'담임목사';
-const celeFill=(k,nm,rl)=>CELE[k].replace(/\{이름\}/g,nm||'○○○').replace(/ ?\{직분\}님/g,rl?' '+rl+'님':'님').replace(/\{직분\}/g,rl||'').replace(/\{보내는분\}/g,PNAME());
+/* 호칭 (2026-12-11 대표): 직분이 없거나 세례·입교·원입·학습 등이면 '성도님', 직분이 있으면 그대로 '권사님·장로님·장립집사님·은퇴권사님' */
+const honor=r=>{r=String(r||'').trim();return !r||/^(세례|세례교인|세례자|입교|입교인|원입|원입교인|학습|학습교인|유아세례|유아|성도|교인|신자|새가족|등록교인)$/.test(r.replace(/\s/g,''))?'성도':r};
+const celeFill=(k,nm,rl)=>CELE[k].replace(/\{이름\}/g,nm||'○○○').replace(/ ?\{직분\}님/g,' '+honor(rl)+'님').replace(/\{직분\}/g,rl||'').replace(/\{보내는분\}/g,PNAME());
 let CS={mid:'',kind:'생일',dirty:false};
 const celeSheet=(mid,kind)=>{const m=mid?FLOCK.find(x=>x.id===mid):null;CS={mid:m?m.id:'',kind:CELE[kind]?kind:'생일',dirty:false};
  let el=$('#celeSheet');if(!el){el=document.createElement('div');el.id='celeSheet';document.body.appendChild(el)}
  el.innerHTML=`<div class="csb" data-celex></div><div class="csf"><div class="csh"><b>💬 축하·위로 문자</b><button type="button" class="ghost sm" data-celex aria-label="닫기">✕</button></div>
  <div class="celetop"><span class="clab ctop">💌 어떤 문자인가요?</span><div class="cskind cele">${CELEK.map(k=>`<label><input type="radio" name="celek" value="${k}" ${k===CS.kind?'checked':''}><span>${k}</span></label>`).join('')}</div></div><div class="celebox">
- <div class="cs2"><label><span class="clab">👤 받는 분 이름</span><input id="celeN" value="${esc(m?m.name:'')}" placeholder="예: 김은혜"></label><label><span class="clab">🏷 직분·호칭</span><input id="celeR" value="${esc(m?m.role:'')}" placeholder="예: 권사 (비워도 됨)"></label></div>
+ <div class="cs2"><label><span class="clab">👤 받는 분 이름</span><input id="celeN" value="${esc(m?m.name:'')}" placeholder="예: 김은혜"></label><label><span class="clab">🏷 직분·호칭</span><input id="celeR" value="${esc(m?honor(m.role):'')}" placeholder="예: 권사 (비우면 성도님)"></label></div>
  <label><span class="clab">📱 휴대폰 번호</span><input id="celeP" type="tel" value="${esc(m?m.phone:'')}" placeholder="예: 010-1234-5678"></label>
  </div><div class="celemsg"><label><span class="clab big">✉️ 보낼 글</span><small class="chint">이름이 자동으로 들어갑니다 · 글은 마음대로 고치세요</small><textarea id="celeT" rows="9" style="min-height:220px"></textarea></label>
  </div><div class="row" style="margin:0"><label style="flex:1"><span class="clab">✍️ 보내는 분</span><input id="celeS" value="${esc(FO.sign||'')}" placeholder="예: 대구예광교회 이동희 목사"></label><button type="button" class="ghost sm" data-celereset style="align-self:end">↺ 샘플로 되돌리기</button></div>
