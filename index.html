@@ -1261,7 +1261,8 @@ section.flock{background:var(--card,#fff);border:1px solid var(--line);border-ra
 #celeSheet .csdel{color:#b3232b;border-color:#e3b3b6}
 #celeSheet .cskind span{--k:#2f5fa8}#celeSheet .cskind{gap:5px}#celeSheet .cskind span{padding:7px 11px;font-size:14px}
 #celeSheet .cele3{display:grid;grid-template-columns:1fr;gap:8px}#celeSheet .cele3 button{min-height:50px;font-size:16px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}#celeSheet .cele3 button small{font-size:12px;font-weight:500;opacity:.85}
-#celeSheet [data-celesms]{background:#2f5fa8;border-color:#2f5fa8;color:#fff}#celeSheet .csoon{opacity:.7}#celeSheet textarea{line-height:1.6}
+#celeSheet .cleg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:6px 2px 2px;font-size:12.5px;color:#4a5568}.cleg span{display:inline-flex;align-items:center;gap:4px}.cleg span.off{opacity:.45}.cleg b{width:10px;height:10px;border-radius:50%;display:inline-block}
+[data-celesms]{background:#2f5fa8;border-color:#2f5fa8;color:#fff}#celeSheet .csoon{opacity:.7}#celeSheet textarea{line-height:1.6}
 
 html.aiapp nav#nav{position:sticky!important;top:0!important;bottom:auto!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;padding:8px 10px!important;background:#fff!important;border-bottom:1px solid #e3e6ee!important;border-top:0!important;box-shadow:0 4px 10px -8px rgba(0,0,0,.35)!important;z-index:30!important}
 html.aiapp nav#nav a{display:flex!important;align-items:center!important;justify-content:center!important;font-size:16px!important;letter-spacing:0!important;padding:12px 2px!important;border:2px solid color-mix(in srgb,var(--c) 40%,transparent)!important;border-radius:12px!important;background:color-mix(in srgb,var(--c) 9%,#fff)!important;color:var(--c)!important;font-weight:800!important;min-height:48px;overflow:visible!important}
@@ -1304,6 +1305,16 @@ html.aiapp body{padding-bottom:24px!important}
 #celeSheet .chint{font-size:13px;font-weight:500;color:#4f6b4a;display:block;margin:2px 0 4px}
 #celeSheet .cs2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:start}#celeSheet .cs2 label{min-width:0}#celeSheet .clab{line-height:1.45!important;height:auto!important;white-space:nowrap}#celeSheet .celemsg label,#celeSheet .celebox label{line-height:1.4}
 #celeSheet .clab.ctop{background:#2f5fa8}
+.fklist{gap:10px}.ffam{border:1.5px solid #cfdcf3;border-radius:14px;padding:6px;background:#f7faff;display:grid;gap:5px}.ffam.one{border:0;padding:0;background:none}
+.ffh{font-size:15px;color:#2f5fa8;padding:3px 6px 1px}.ffh small{color:#7a8597;margin-left:4px}
+.fklist .fm summary{row-gap:6px}.fklist .fm summary .fnm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.frel{font-size:12.5px;padding:1px 8px;border-radius:999px;background:#eef2f8;color:#4a5568;font-weight:700;margin-left:4px}.frel.head{background:#2f5fa8;color:#fff}
+.fklist .fm .fbd.none{color:#b0b6c0}
+.fph{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;width:100%}.fnum{font-size:15px;font-weight:700;color:#1d2f55;letter-spacing:.2px}.fnum.none{color:#b0b6c0;font-weight:500;font-size:13px}
+.fbtns{margin-left:auto;display:flex;gap:6px}
+.fcall,.fsms{display:inline-flex;align-items:center;gap:3px;padding:7px 11px;min-height:36px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;cursor:pointer;font-family:inherit}
+.fcall{background:#e8f6ec;color:#1f7a3a;border:1px solid #b9e2c5}.fsms{background:#fff4e6;color:#b35c00;border:1px solid #f1d2a8}
+.fcall.ic{padding:6px 9px;margin-right:4px}.celbtn{display:flex;align-items:center}
 .fklist .fm .fage{font-weight:600;font-size:.82em;color:#4a5568;margin-left:1px}
 .agec{color:#c24e00}
 .fedit{margin-top:8px}.fef{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fff8ee;border:1.5px solid #f0d6b0;border-radius:12px;padding:10px}
@@ -1435,7 +1446,7 @@ html.aiapp body{padding-bottom:24px!important}
 <p>적어 두신 내용은 모두 <b>목사님 휴대폰 안에만</b> 저장되어 밖으로 나가지 않습니다.</p></div>
 <h4>1. AI 목회비서 (맨 위 상자)</h4><ol>
 <li><b>[🎤 음성 입력]</b>을 누르고 말씀하시면 됩니다. 글자로 적으실 때는 흰 칸에 적고 <b>[보내기]</b>를 누르세요.</li>
-<li>이렇게 말씀하시면 됩니다.<br>· 일정 적기: “12월 3일 오후 2시 정소망 집사 심방”<br>· 여러 날 일정: “15일부터 17일까지 기도원 방문”<br>· 일정 확인: “이번 주 일정 알려줘”<br>· 장소 찾기: “근처 한정식 찾아줘”<br>· 심방 기록: “오늘 김은혜 권사님 심방했어, 무릎 수술 후 회복 중”<br>· 기도제목: “정소망 집사 기도제목, 아들 취업”<br>· 생일·문자: “이번 주 생일 알려줘”, “김은혜 권사님께 생일 축하 문자 보내줘”</li>
+<li>이렇게 말씀하시면 됩니다.<br>· 일정 적기: “12월 3일 오후 2시 정소망 집사 심방”<br>· 여러 날 일정: “15일부터 17일까지 기도원 방문”<br>· 일정 확인: “이번 주 일정 알려줘”<br>· 장소 찾기: “근처 한정식 찾아줘”<br>· 심방 기록: “오늘 김은혜 권사님 심방했어, 무릎 수술 후 회복 중”<br>· 기도제목: “정소망 집사 기도제목, 아들 취업”<br>· 생일·문자: “이번 주 생일 알려줘”, “김은혜 권사님께 생일 축하 문자 보내줘”<br>· 전화 걸기: “김은혜 권사님께 전화 걸어줘”, “집으로 전화 걸어줘”, “김은혜 권사 전화번호 알려줘”<br>· 교적 찾기 (어느 칸에서든 위 🎤): “김은혜 찾아줘”, “권사님들 보여줘”, “3구역 성도 보여줘”, “교적 전체 보여줘”<br>· 문자 만들기: “정소망 집사님께 내일 오후 2시에 심방 간다고 문자 보내줘”, “수요예배 때 뵙자는 내용으로 문자 만들어줘”</li>
 <li>상자 안의 예시 칸을 누르면 그 말이 바로 들어갑니다.</li>
 <li><b>음성 대답:</b> 비서가 대답을 소리로 읽어 드립니다. 소리가 싫으시면 <b>[🔊 음성 대답 켜짐]</b>을 눌러 끄세요. 다시 누르면 켜집니다.</li>
 <li><b>[📅 장소 예약]</b>은 찾은 곳에 전화·네이버로 직접 예약할 때, <b>[❌ 예약 취소]</b>는 적어 둔 예약을 지울 때, <b>[🗺 길안내]</b>는 네이버 지도·카카오맵·티맵을 열 때 씁니다. 결제는 목사님 휴대폰에서 직접 하십니다.</li></ol>
@@ -1462,6 +1473,8 @@ html.aiapp body{padding-bottom:24px!important}
 <h4>5. 교적 · 생일 · 축하 문자</h4><ol>
 <li><b>🎂 생일·교적</b>에서 교회 교적부 엑셀(웹청지기 등에서 내려받은 파일)을 고르거나, 엑셀 표를 복사해 붙여 넣습니다. 첫 줄에 이름·직분·생년월일·휴대폰·구역 같은 칸 제목이 있으면 됩니다. 주민등록번호 칸은 읽지 않습니다.</li>
 <li>성도 생일과 결혼기념일이 달력에 자동으로 들어가고, <b>🏠 오늘</b>에 이번 주 생일·기념일이 보입니다. 음력 생일은 그해 양력 날짜로 바꿔 넣습니다.</li>
+<li>교적은 <b>한 가정이 한 상자</b>로 묶여 <b>호주(세대주) 이름 가나다순</b>으로 나오고, 가정 안에서는 호주 → 배우자 → 자녀 순입니다. 교적부에 <b>관계(세대주와의 관계)·세대주·가정번호</b> 칸이 있으면 그대로 묶고, 없으면 같은 주소끼리 묶습니다. 잘못 묶인 분은 ✏️ 고치기에서 호주 이름과 관계를 고치시면 됩니다.</li>
+<li>줄마다 <b>[📞 전화걸기]</b>를 누르면 바로 전화가 걸리고, <b>[💬 문자보내기]</b>를 누르면 문자 창이 열립니다.</li>
 <li>생년월일에 태어난 해가 있으면 <b>김은혜(67)</b>처럼 나이가 함께 나오고, 환갑·칠순·팔순 같은 해는 따로 표시됩니다.</li>
 <li><b>[💬 축하 문자]</b>를 누르면 생일·결혼·임직·은퇴·개업 등 12가지 문자 중에서 고르실 수 있습니다. 받는 분 이름과 직분이 글에 자동으로 들어가고, 글도 고치실 수 있습니다.</li>
 <li><b>[📱 내 휴대폰 문자로 보내기]</b>를 누르면 문자 앱이 열립니다. [보내기]만 누르세요. 카톡으로 보내실 때는 <b>[📋 글 복사]</b> 후 붙여 넣으세요. 보내신 분은 <b>[✓ 보냈음]</b>으로 바뀝니다.</li>
@@ -1944,8 +1957,11 @@ const CAL=[
  {d:'2026-11-24',t:'16:30',s:'정소망 집사 병원 심방',p:'○○대학병원 702호'},
  {d:'2026-11-28',t:'12:00',s:'한루디아 자매 결혼식 (주례)',p:'○○웨딩홀 3층'},
  {d:'2026-11-25',t:'19:30',s:'수요예배 설교',p:'본당'}];
-const CATS2=[['장례',/장례|발인|입관|조문|위로/,'#3b3b46'],['결혼',/결혼|예식|주례/,'#c2477a'],['회의',/회의|임원회|당회|제직회|노회|모임/,'#2f5fa8'],['심방',/심방/,'#3f7a45'],['예배',/예배|설교|기도회/,'#6b4aa0']];
+const CATS2=[['장례',/장례|발인|입관|조문|위로/,'#3b3b46'],['결혼',/결혼|예식|주례/,'#c2477a'],['회의',/회의|임원회|당회|제직회|노회|모임/,'#2f5fa8'],['심방',/심방/,'#3f7a45'],['예배',/예배|설교|기도회/,'#6b4aa0'],['교육',/교육|세미나|강의|훈련|성경공부|공부/,'#b7791f']];
 const KINDS=[['생일','#e0791f'],['기념일','#d14d8b'],['심방','#3f7a45'],['회의','#2f5fa8'],['예배','#6b4aa0'],['장례','#3b3b46'],['결혼','#c2477a'],['교육','#b7791f'],['개인','#0e8a7a'],['일정','#7a6a50']];
+/* 달력 동그라미 색 (2026-12-11 대표): 생일 초록 · 심방 주황 · 회의 파랑 · 예배 보라 · 장례 검정 · 결혼 빨강 · 기념일 분홍 · 교육 노랑 · 개인 하늘 · 기타 일정 갈색 */
+const DOTL=[['생일','#2e9e44'],['심방','#fb8c00'],['회의','#1e88e5'],['예배','#8e24aa'],['장례','#37373f'],['결혼','#e53935'],['기념일','#ec4f9c'],['교육','#f2c200'],['개인','#00acc1'],['일정','#8d6e63']];
+const DOTK=Object.fromEntries(DOTL),dotC=k=>DOTK[k]||DOTK['일정'];
 const cat=e=>{if(e.kind){const k=KINDS.find(x=>x[0]===e.kind);if(k)return [k[0],null,k[1]]}return CATS2.find(c=>c[1].test(e.s))||['일정',null,'#7a6a50']};
 /* 요일 색: 일 빨강 · 월 파랑 · 화 노랑 · 수 검정 · 목 하늘 · 금 주황 · 토 보라 */
 const WKC=[['#d32f2f','#fff'],['#1a3fb0','#fff'],['#f5c400','#1d1d1d'],['#1d1d1d','#fff'],['#0a8fd6','#fff'],['#ef6c00','#fff'],['#7b1fa2','#fff']];
@@ -1988,17 +2004,18 @@ let calM=[RT.getFullYear(),RT.getMonth()],calSel=RTODAY;
 const ymd2=(y,m,d)=>y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
 const dayEvents=d=>CAL.filter(e=>onDay(e,d)).sort((a,b)=>(a.t||'').localeCompare(b.t||'')).map(e=>({...e,k:cat(e)}));
 const calHTML=()=>{const [y,m]=calM,first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();const cells=[];for(let i=0;i<first;i++)cells.push('<span></span>');
- const DOTC=['#e53935','#fb8c00','#fdd400','#1e88e5','#43a047'];
+ const BDC=DOTK['생일'];/* 생일은 늘 초록 동그라미, 다른 일정은 종류마다 정해진 색 (초록은 생일만) */
  const m0=ymd2(y,m,1),m1=ymd2(y,m,n),LN=[],lanes=[];
  CAL.filter(e=>isLong(e)&&e.d<=m1&&EE(e)>=m0).sort((a,b)=>a.d.localeCompare(b.d)||EE(b).localeCompare(EE(a))).forEach(e=>{let l=lanes.findIndex(end=>end<e.d);if(l<0){l=lanes.length;lanes.push('')}lanes[l]=EE(e);LN.push([e,l])});
  const NL=Math.min(lanes.length,3);
  for(let d=1;d<=n;d++){const k=ymd2(y,m,d),ev=dayEvents(k),wd=(first+d-1)%7,one=ev.filter(e=>!isLong(e)),more=LN.filter(([e,l])=>l>=3&&onDay(e,k)).length;
   const bars=NL?`<u class="cbar">${[...Array(NL)].map((_,l)=>{const h=LN.find(([e,ll])=>ll===l&&onDay(e,k));if(!h)return '<s></s>';const e=h[0],c=cat(e)[2],st=e.d===k,en=EE(e)===k,lab=st||wd===0||d===1;
    return `<s class="on${st?' bs':''}${en?' be':''}${wd===0?' rs':''}${wd===6?' re':''}" style="--k:${c}" title="${esc(e.s)} ${rng(e)}">${lab?`<em>${esc(e.s)}</em>`:''}</s>`}).join('')}</u>`:'';
-  cells.push(`<button type="button" class="cd${k===RTODAY?' today':''}${k===calSel?' sel':''}${wd===0?' sun':''}" data-cday="${k}"><span>${d}</span>${bars}<i>${one.slice(0,5).map((e,j)=>`<b style="background:${DOTC[j]}"></b>`).join('')}${one.length>5||more?`<small>+${Math.max(0,one.length-5)+more}</small>`:''}</i></button>`)}
- const sel=dayEvents(calSel),sd=new Date(calSel);
+  cells.push(`<button type="button" class="cd${k===RTODAY?' today':''}${k===calSel?' sel':''}${wd===0?' sun':''}" data-cday="${k}"><span>${d}</span>${bars}<i>${(()=>{let n=0;return one.slice().sort((x,y)=>(y.k[0]==='생일')-(x.k[0]==='생일')).slice(0,5).map(e=>`<b style="background:${dotC(e.k[0])}"${e.k[0]==='생일'?' class="bd"':''}></b>`).join('')})()}${one.length>5||more?`<small>+${Math.max(0,one.length-5)+more}</small>`:''}</i></button>`)}
+ const sel=dayEvents(calSel),sd=new Date(calSel);const usedK=new Set(CAL.filter(e=>!isLong(e)&&e.d>=m0&&e.d<=m1).map(e=>cat(e)[0]));
  return `<div class="calh"><button type="button" class="ghost sm" data-cmove="-1" aria-label="이전 달">‹</button><span class="cym"><label class="cy"><select id="calY" aria-label="연도">${(()=>{const ys=new Set([y-2,y-1,y,y+1,y+2]);CAL.forEach(e=>ys.add(+e.d.slice(0,4)));return [...ys].sort((a,b)=>a-b).map(v=>`<option value="${v}" ${v===y?"selected":""}>${v}년</option>`).join("")})()}</select></label><label class="cmo"><select id="calMo" aria-label="월">${[...Array(12)].map((_,i)=>`<option value="${i}" ${i===m?"selected":""}>${i+1}월</option>`).join("")}</select></label></span><button type="button" class="ghost sm" data-cmove="1" aria-label="다음 달">›</button></div>
  <div class="calg">${'일월화수목금토'.split('').map((w,i)=>`<em class="${i===0?'sun':''}">${w}</em>`).join('')}${cells.join('')}</div>
+ <div class="cleg">${DOTL.map(([k,c])=>`<span class="${usedK.has(k)?'':'off'}"><b style="background:${c}"></b>${k}</span>`).join('')}</div>
  <form class="calf" id="calF" style="margin-top:6px"><input id="calI" placeholder="한 줄로 적기 — 예: 12월 3일 오후 2시 심방 / 12월 8일~10일 수련회" autocomplete="off"><button>기록</button></form>
  <div class="cald"><div class="cdt">${sd.getMonth()+1}월 ${sd.getDate()}일 (${'일월화수목금토'[sd.getDay()]}) · ${sel.length}건</div>${sel.length?sel.map(e=>`<div class="ev${e.fixed?'':' evx'}" style="--k:${e.k[2]}" ${e.fixed?'':`data-cedit="${CAL.indexOf(CAL.find(x=>x.d===e.d&&x.t===e.t&&x.s===e.s))}"`}><span class="et">${isLong(e)?`<span class="dtm tall">${nDays(e.d,calSel)}일째</span>`:tBadge(e.t)}</span><span class="ek">${e.k[0]}</span><div><b>${esc(e.s)}</b>${isLong(e)?`<div class="evr">🗓 ${rng(e)}${e.t?' · '+tTxt(e.t)+' 시작':''}</div>`:''}${e.p?`<div class="evp">📍 ${esc(e.p)}</div>`:''}${e.m?`<div class="evm">📝 ${esc(e.m)}</div>`:''}<a class="gcadd" href="${gcLink(e)}" target="_blank" rel="noopener">📤 구글 달력에 넣기</a></div></div>`).join(''):'<p class="note" style="margin:4px 0">일정이 없습니다.</p>'}<button type="button" class="caladd" data-cnew="${calSel}">＋ ${sd.getMonth()+1}월 ${sd.getDate()}일 일정 적기</button>${typeof gcalBox==='function'?gcalBox():''}<button type="button" class="gcall" data-gcall>📤 구글 달력으로 모두 내보내기 <small>⭐ 플러스</small></button>${typeof moveBox==='function'?moveBox():''}</div>`};
 /* 날짜를 누르면 여는 일정 적기 양식 */
@@ -2263,8 +2280,60 @@ const careTry=q=>{const raw=String(q||'').trim();if(!raw)return false;const s=ra
  /* ⓪ 생일·기념일 묻기 */
  if(/생일|기념일/.test(s)&&/알려|누구|있|보여|언제|명단/.test(s)&&!/축하|문자/.test(s)){me(raw);if(!FLOCK.length){bot('교적부가 아직 없습니다. 위 <b>[🎂 생일·교적]</b>에서 교적부를 불러오시면 생일·결혼기념일을 알려 드립니다.');drawChat();return true}
   const L=soonCele(/이번\s*달|한\s*달/.test(raw)?31:7);bot(L.length?`${/한\s*달|이번\s*달/.test(raw)?'한 달':'일주일'} 안에 생일·기념일인 성도 <b>${L.length}명</b>입니다 🎂`+L.map(({e,m})=>`<div class="pc">${dBadge(e.d)} <b class="ttl">${esc(e.kind==='생일'?nameAge(m,e.age):fName(m))}</b> ${e.kind==='생일'?'생일'+(ageTxt(e.age)?' · '+ageTxt(e.age):''):'결혼기념일'}<br><button type="button" class="sm" data-cele="${m.id}" data-kind="${e.kind==='생일'?'생일':'결혼기념일'}">💬 축하 문자</button></div>`).join(''):'일주일 안에 생일·기념일인 성도가 없습니다.');drawChat();return true}
+
+ /* 📞 음성으로 전화 걸기·번호 찾기 (2026-12-11 대표): "김은혜 권사님께 전화 걸어줘", "김은혜 권사 전화번호 알려줘" */
+ {const wantNum=/(전화번호|번호|연락처)/.test(s)&&/(알려|뭐|보여|찾아|몇번)/.test(s),wantCall=/전화|통화/.test(s)&&/(걸어|걸자|걸래|걸어라|연결|해줘|해주|해달|드려|부탁|할래|해라|하자)/.test(s);
+ if((wantNum||wantCall)&&!/문자|메시지|메세지|카톡/.test(s)){me(raw);
+  if(!FLOCK.length){bot('교적부가 아직 없습니다. 위 <b>[🎂 생일·교적]</b>에서 교적부를 불러오시면 이름만 말씀하셔도 전화를 걸어 드립니다.');drawChat();return true}
+  const w=whoFlock(raw);let m=w&&w.mid?FLOCK.find(x=>x.id===w.mid):null;
+  if(!m){bot(`${w?'<b>'+esc(String(w.raw||w.name).replace(/\s*님$/,''))+'</b>님을':'말씀하신 분을'} 교적부에서 찾지 못했습니다. 이름을 또박또박 다시 말씀해 주세요. 예) “김은혜 권사님께 전화 걸어줘”`);drawChat();return true}
+  const same=FLOCK.filter(x=>x.name===m.name);
+  if(same.length>1&&!same.some(x=>x.role&&raw.includes(x.role))){bot(`<b>${esc(m.name)}</b>님이 교적부에 ${same.length}분 계십니다. 누르시면 전화가 걸립니다.`+same.map(x=>{const n=x.phone||x.home;return `<div class="pc"><b class="ttl">${esc(fName(x))}</b>${x.group?' · 구역 '+esc(x.group):''}<br>${n?`<a class="fcall" href="tel:${telD(n)}">📞 ${esc(n)}</a>`:'전화번호 없음'}</div>`}).join(''));drawChat();return true}
+  const home=/집(으로|전화|에|번호)/.test(s),num=home?(m.home||m.phone):(m.phone||m.home);
+  if(!num){bot(`<b>${esc(fName(m))}</b>님은 교적부에 전화번호가 없습니다. 아래 교적부의 ✏️ 고치기에서 번호를 넣어 주세요.`);drawChat();return true}
+  if(wantNum&&!wantCall){bot(`<b>${esc(m.name)} ${esc(honor(m.role))}님</b> ${num===m.home?'집전화':'휴대폰'}은 <b>${esc(num)}</b>입니다.${m.phone&&m.home?` (${num===m.home?'휴대폰 '+esc(m.phone):'집전화 '+esc(m.home)})`:''}<br><a class="fcall" href="tel:${telD(num)}">📞 전화걸기</a>`);drawChat();return true}
+  bot(`<b>${esc(m.name)} ${esc(honor(m.role))}님</b>께 전화를 겁니다 📞 ${esc(num)}<br><a class="fcall" href="tel:${telD(num)}">📞 전화걸기</a> <small>전화가 바로 안 걸리면 이 단추를 누르세요</small>`);drawChat();
+  setTimeout(()=>{try{ttsStop()}catch(x){}try{location.href='tel:'+telD(num)}catch(x){}},1800);return true}}
  /* 축하·위로 문자 보내기 */
- {const K=(raw.match(/생일|결혼기념일|결혼|임직|은퇴|개업|출산|합격|졸업|새가족|이사|입주|쾌유|병문안|위로|조문/)||[])[0];if(K&&/문자|메시지|카톡/.test(s)&&/보내|써|만들|축하/.test(s)){const w=whoFlock(raw);const kk={합격:'합격·졸업',졸업:'합격·졸업',이사:'이사·입주',입주:'이사·입주',병문안:'쾌유',조문:'위로'}[K]||K;me(raw);bot(`${w?esc(w.key)+'님께 ':''}${esc(kk)} 문자를 준비했습니다. 열린 창에서 글을 고치신 뒤 보내세요.`);drawChat();if(w&&w.mid)celeSheet(w.mid,kk);else{celeSheet('',kk);if(w){$('#celeN').value=w.name;$('#celeR').value=w.role;celeRefill(true)}}return true}}
+ {const K=(raw.match(/생일|결혼기념일|결혼|임직|은퇴|개업|출산|합격|졸업|새가족|이사|입주|쾌유|병문안|위로|조문/)||[])[0];if(K&&/문자|메시지|카톡/.test(s)&&/보내|써|만들|축하/.test(s)&&!/(라고|다고|자고|냐고|내용|이런|라는|다는|뜻으로)/.test(s)){const w=whoFlock(raw);const kk={합격:'합격·졸업',졸업:'합격·졸업',이사:'이사·입주',입주:'이사·입주',병문안:'쾌유',조문:'위로'}[K]||K;me(raw);bot(`${w?esc(w.key)+'님께 ':''}${esc(kk)} 문자를 준비했습니다. 열린 창에서 글을 고치신 뒤 보내세요.`);drawChat();if(w&&w.mid)celeSheet(w.mid,kk);else{celeSheet('',kk);if(w){$('#celeN').value=w.name;$('#celeR').value=w.role;celeRefill(true)}}return true}}
+
+ /* ✉️ 음성으로 문자 만들기 (2026-12-11 대표): "김은혜 권사님께 내일 오후 2시에 심방 간다고 문자 보내줘", "정소망 집사에게 수요예배 때 뵙자는 내용으로 문자 만들어줘" */
+ if(/문자|메시지|메세지|카톡/.test(s)&&/(만들|써|쓰자|보내|작성|전해|남겨)/.test(s)){me(raw);
+  const w=FLOCK.length?whoFlock(raw):null;const m=w&&w.mid?FLOCK.find(x=>x.id===w.mid):null;
+  let body=raw,nm=m?m.name:(w?w.name:''),rl=m?m.role:(w?w.role:'');
+  const ci=Math.max(...['문자','메시지','메세지','카톡'].map(k=>body.lastIndexOf(k)));if(ci>0)body=body.slice(0,ci);
+  if(m||w){const N=(m?m.name:w.name).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const ni=body.search(new RegExp(N));if(ni>=0){const rest=body.slice(ni+(m?m.name:w.name).length).replace(/^\s*([가-힣]{0,6}?)\s*(님|씨)?\s*(께서|께는|께|에게도|에게|한테)/,'').replace(/^\s*(님|씨)\s*/,'');body=body.slice(0,ni)+' '+rest}}
+  else{const mm=body.match(/^\s*([가-힣]{2,4})\s*([가-힣]{0,5}?)\s*(님|씨)?\s*(께|에게|한테)\s+/);if(mm){nm=mm[1];rl=mm[2]||'';body=body.slice(mm[0].length)}}
+  body=body.replace(/^\s*(님|씨)?\s*(께서|께는|께|에게도|에게|한테)\s*/,'').replace(/["'“”‘’]/g,' ').replace(/[ \t]+/g,' ').trim();
+  for(let k=0;k<4;k++)body=body.replace(/\s*(좀|하나|한\s*통|를|을|로|으로|에)$/,'').trim();
+  body=body.replace(/\s*(이런|이러한|그런|다음과\s*같은)\s*(내용|뜻|말|얘기|이야기)?\s*(으로|로|이라고|라고)?$/,'').replace(/(다|자|라)는\s*(내용|뜻|말|얘기)\s*(으로|로)?$/,'$1').replace(/\s*(내용|뜻|말)\s*(으로|로)$/,'')
+   .replace(/다고$/,'다').replace(/자고$/,'자').replace(/냐고$/,'냐').replace(/(이)?라고$/,'').trim();
+  const P=[[/(갈게요?|갈께요?|간다|갈\s*거야|갈게)$/,'가겠습니다'],[/(올게요?|온다|올\s*거야)$/,'오겠습니다'],[/(드릴게요?|드린다)$/,'드리겠습니다'],[/(할게요?|할께요?|한다|할\s*거야)$/,'하겠습니다'],
+   [/(있어요?|있다|있음)$/,'있습니다'],[/(없어요?|없다|없음)$/,'없습니다'],[/(했어요?|했다|했음)$/,'했습니다'],[/(됐어요?|됐다|되었다)$/,'되었습니다'],[/(된다|돼요?)$/,'됩니다'],
+   [/(와\s*줘|와라|와)$/,'와 주세요'],[/(알려\s*줘)$/,'알려 주세요'],[/(해\s*줘|해라)$/,'해 주세요'],[/줘$/,'주세요'],[/(부탁해|부탁한다)$/,'부탁드립니다'],
+   [/(고마워|고맙다|감사해|감사하다)$/,'감사합니다'],[/(축하해|축하한다)$/,'축하드립니다'],[/(미안해|미안하다|죄송해)$/,'죄송합니다'],[/(보고\s*싶어|보고\s*싶다)$/,'뵙고 싶습니다'],
+   [/(뵙자|보자)$/,'뵙겠습니다'],[/(하자)$/,'하시지요'],[/(이야|이다)$/,'입니다'],[/([가-힣])야$/,'$1입니다']];
+  const pol=t=>t.split(/(?<=[.!?])\s+|\n+/).map(x=>{x=x.trim().replace(/[.!?]+$/,'');if(!x)return '';for(const [a,b] of P)if(a.test(x)){x=x.replace(a,b);break}return x+(/[다요까죠]$|니다$/.test(x)?'.':'.')}).filter(Boolean).join('\n');
+  const txt=body?pol(body):'';const who=nm?`${nm} ${honor(rl)}님`:'';
+  const msg=`${who?who+', ':''}안녕하세요.\n${txt?'\n'+txt+'\n':'\n\n'}\n${PNAME()} 드림`;
+  celeSheet(m?m.id:'','생일');const T=$('#celeT');if(T){T.value=msg;CS.dirty=true}
+  if(!m&&nm){const a=$('#celeN'),b=$('#celeR');if(a)a.value=nm;if(b)b.value=honor(rl)}
+  const hd=document.querySelector('#celeSheet .csh b');if(hd)hd.textContent='✉️ 문자 보내기';document.querySelectorAll('#celeSheet input[name="celek"]').forEach(r=>r.checked=false);
+  bot(`${who?'<b>'+esc(who)+'</b>께 보낼 ':''}문자를 만들었습니다.${txt?'':' 보낼 내용을 글 칸에 이어서 적어 주세요.'}${m&&!m.phone?' (교적부에 휴대폰 번호가 없어 번호를 넣으셔야 합니다)':''}${!m&&nm&&FLOCK.length?' 교적부에서 이 분을 찾지 못해 번호를 직접 넣으셔야 합니다.':''} 글을 확인하신 뒤 <b>[📱 내 휴대폰 문자로 보내기]</b>를 누르세요.`);drawChat();return true}
+
+ /* 🔎 음성으로 교적부 찾기 (2026-12-11 대표): 어느 칸에서든 위 마이크로 "김은혜 찾아줘", "권사님들 보여줘", "3구역 성도 보여줘", "교적 전체 보여줘" */
+ if(FLOCK.length&&/(찾아|찾기|보여|검색|열어|어디|누구야|누구지)/.test(s)&&!/(일정|기도제목|심방|근처|맛집|식당|카페|장소|생일|기념일|예약|길안내|번호|전화|문자)/.test(s)){
+  const all=/(교적|성도|명단|전체|모두)/.test(s)&&/(전체|모두|다)(보여|열어|찾아)/.test(s);
+  const w=all?null:whoFlock(raw),wm=w&&w.mid?FLOCK.find(x=>x.id===w.mid):null;
+  const rm=!wm&&!all&&/(들|교적|성도|명단|분)/.test(s)?(raw.match(/(원로장로|은퇴장로|장로|은퇴권사|권사|안수집사|서리집사|집사|전도사|목사|사모|청년|학생|새가족)/)||[])[0]:'';
+  const gn=!wm&&!all?(raw.match(/(\d+)\s*(구역|교구|목장|셀)/)||[])[1]:'';const gv=gn?[...new Set(FLOCK.map(m=>m.group).filter(Boolean))].find(g=>g.replace(/\D/g,'')===gn):'';
+  if(all||wm||rm||gv){me(raw);FQ=wm?wm.name:(rm||'');FG=gv||'';
+   const L=FLOCK.filter(m=>(!FG||m.group===FG)&&(!FQ||m.name===FQ||(m.role||'').includes(FQ)));
+   if(wm){const f=famOf(wm),num=wm.phone||wm.home;bot(`<b>${esc(wm.name)} ${esc(honor(wm.role))}님</b>을 찾았습니다.${wm.birth?' 생일 '+(wm.lunar?'음력 ':'')+(+wm.birth.slice(0,2))+'월 '+(+wm.birth.slice(3))+'일.':''}${f&&f.ms.length>1?` ${esc(f.head.name)} ${esc(honor(f.head.role))}님 가정(가족 ${f.ms.length}명)입니다.`:''}<br>${num?`<a class="fcall" href="tel:${telD(num)}">📞 전화걸기 ${esc(num)}</a> `:''}${wm.phone?`<button type="button" class="fsms" data-cele="${wm.id}" data-kind="생일">💬 문자보내기</button>`:''}`)}
+   else bot(all?`교적부 전체 <b>${FLOCK.length}명</b>을 가정별로 보여 드립니다.`:`${gv?esc(gv)+' ':''}${rm?esc(rm)+' ':''}<b>${L.length}명</b>을 찾았습니다. 아래 교적부에 보여 드립니다.${L.length?'':' 다른 말로 다시 말씀해 보세요.'}`);
+   drawChat();if(location.hash!=='#flock')location.hash='#flock';else route();
+   setTimeout(()=>{const q=$('#fkQ');if(q)q.value=FQ;const g=$('#fkG');if(g)g.value=FG;const l=$('#fkList');if(!l)return;
+    if(wm){const b=l.querySelector(`[data-fedit="${wm.id}"]`);if(b){const d=b.closest('details');d.open=true;(d.closest('.ffam')||d).scrollIntoView({behavior:'smooth',block:'start'})}}else l.scrollIntoView({behavior:'smooth',block:'start'})},350);return true}}
  /* ① 기도제목 보기 */
  if(PRAY_ASK.test(raw)&&!/추가|적어|기록해|넣어|저장/.test(s)&&(/보여|알려|확인|뭐|목록|모아|있어|정리/.test(s)||s.replace(/기도제목(들)?$/,'').replace(NAMEX,'').length<=2)){me(raw);const who=whoFlock(raw);const L=PRAY.filter(p=>!p.done&&(!who||p.who===who.key));
   bot(L.length?`${who?`<b>${esc(who.key)}님</b> `:''}기도제목 <b>${L.length}건</b>입니다 🙏`+L.slice().sort((a,b)=>b.d.localeCompare(a.d)).slice(0,12).map(p=>`<div class="pc">${dBadge(p.d)} <b class="ttl">${esc(p.who?p.who+'님':'교회·공동')}</b><br>${esc(p.text)}</div>`).join('')+`<span style="font-size:12px;color:#888">전체 목록과 [응답됨] 표시는 위 <b>[📒 심방·기도]</b> 칸에 있습니다.</span>`
@@ -2330,7 +2399,7 @@ const careHTML=()=>`<section class="cared flock" id="cared"><h3 class="tabh">�
  ${plusBar()}<div class="ctabs" role="tablist">${[['v','📝 심방 기록'],['p','🙏 기도제목'],['x','📤 내려받기']].map(([k,t])=>`<button type="button" role="tab" data-ctab="${k}" class="${CTAB===k?'on':''}" aria-selected="${CTAB===k}">${t}</button>`).join('')}</div>
  <div class="cbody">${CTAB==='p'?prayTab():CTAB==='x'?xTab():visitTab()}</div></section>`;
 /* ---------- 내려받기 ---------- */
-const X={flock:{t:'교적부',h:['이름','직분','세례','생일','음력','휴대폰','구역','주소','결혼기념일','메모'],r:()=>FLOCK.slice().sort((a,b)=>a.name.localeCompare(b.name,'ko')).map(m=>[m.name,m.role||'',m.bap||'',m.birth?(m.by?m.by+'-':'')+m.birth:'',m.lunar?'음력':'',m.phone||'',m.group||'',m.addr||'',m.wed||'',m.memo||''])},cal:{t:'일정',h:['날짜','끝나는 날','시간','종류','일정명','장소','내용'],r:()=>CAL.slice().sort((a,b)=>(a.d+(a.t||'')).localeCompare(b.d+(b.t||''))).map(e=>[e.d,isLong(e)?EE(e):'',e.t||'종일',cat(e)[0],e.s,e.p||'',e.m||''])},
+const X={flock:{t:'교적부',h:['호주','관계','이름','직분','세례','생일','음력','휴대폰','집전화','구역','주소','결혼기념일','메모'],r:()=>famOrder().map(({m,f})=>[f.head.name,m===f.head?'본인':(m.rel||''),m.name,m.role||'',m.bap||'',m.birth?(m.by?m.by+'-':'')+m.birth:'',m.lunar?'음력':'',m.phone||'',m.home||'',m.group||'',m.addr||'',m.wed||'',m.memo||''])},cal:{t:'일정',h:['날짜','끝나는 날','시간','종류','일정명','장소','내용'],r:()=>CAL.slice().sort((a,b)=>(a.d+(a.t||'')).localeCompare(b.d+(b.t||''))).map(e=>[e.d,isLong(e)?EE(e):'',e.t||'종일',cat(e)[0],e.s,e.p||'',e.m||''])},
  visit:{t:'심방 기록',h:['날짜','성도','메모'],r:()=>VLOG.slice().sort((a,b)=>a.d.localeCompare(b.d)).map(v=>[v.d,v.who||'',v.note||''])},
  pray:{t:'기도제목',h:['적은 날','성도','기도제목','응답된 날'],r:()=>PRAY.slice().sort((a,b)=>a.d.localeCompare(b.d)).map(p=>[p.d,p.who||'교회·공동',p.text,p.done||''])}};
 const csvQ=v=>{v=String(v??'');return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
@@ -2470,6 +2539,7 @@ const csvRows=t=>{t=String(t).replace(/^﻿/,'');const L15=t.split(/\r?\n/).slic
 const COLS=[['name',/^(이름|성명|성도명|교인명|성도\s*이름|교인\s*이름|이\s*름|성\s*명)$/,/이름|성명|성도명|교인명/],['role',/^(직분|직책|직위)$/,/직분|직책|직위/],['bap',/^(세례|신급|세례\s*여부|세례\s*구분|세례\s*유무)$/,/세례|신급/],
  ['birth',/^(생일|생년월일|생년\s*월일)$/,/생일|생년|출생/],['lunarc',/^(음양|음력\/양력|양력\/음력|음\/양|양\/음)$/,/음력|양력|음양/],['wed',/결혼\s*기념일|결혼일|혼인일/,/결혼|혼인/],
  ['phone',/^(휴대폰|휴대전화|핸드폰|휴대폰\s*번호|HP|H\.P|핸폰|연락처|휴대번호)$/i,/휴대|핸드폰|핸폰|HP|연락처|전화/i],['group',/^(구역|교구|목장|순|소속|부서)$/,/구역|교구|목장|소속|부서|셀/],
+ ['home',/^(집전화|자택전화|자택|전화|전화번호|일반전화)$/,/집전화|자택/],['rel',/^(관계|가족관계|세대주와의관계|호주와의관계|세대주관계|호주관계)$/,/관계/],['hname',/^(세대주|호주|세대주명|호주명|세대주이름|호주이름|가장)$/,/세대주|호주/],['hno',/^(가정번호|세대번호|가족번호|가구번호|가정|세대|가족)$/,/가정번호|세대번호|가족번호|가구번호/],
  ['addr',/^(주소|집\s*주소)$/,/주소/],['memo',/^(메모|비고|특이사항)$/,/메모|비고|특이/]];
 const BAD=/주민|등록번호|계좌|카드/;
 const findHead=R=>{for(let i=0;i<Math.min(R.length,12);i++){if(R[i].some(c=>/이름|성명|성도명|교인명/.test(String(c).replace(/\s/g,''))))return i}return -1};
@@ -2493,12 +2563,28 @@ const mdOk=(a,b)=>{a=+a;b=+b;return a>=1&&a<=12&&b>=1&&b<=31?String(a).padStart(
 const phoneOk=v=>{const d=String(v??'').replace(/[^\d]/g,'');if(d.length===10&&d[0]==='1')return '0'+d.replace(/^(\d{2})(\d{4})(\d{4})$/,'$1-$2-$3');if(/^01\d{8,9}$/.test(d))return d.replace(/^(\d{3})(\d{3,4})(\d{4})$/,'$1-$2-$3');if(/^0\d{8,10}$/.test(d))return d.replace(/^(0\d{1,2})(\d{3,4})(\d{4})$/,'$1-$2-$3');return String(v??'').trim()};
 const rowsToFlock=R=>{const hi=findHead(R);if(hi<0)return {err:'표 맨 위에 <b>이름(성명)</b> 칸이 있어야 합니다. 첫 줄에 이름·직분·생일·휴대폰 같은 칸 제목이 있는지 확인해 주세요.'};
  const M=mapCols(R[hi]);if(M.name==null)return {err:'이름 칸을 찾지 못했습니다.'};
- const out=[];const RL=new RegExp('^(.+?)\\s*('+RROLES+')$');
+ const out=[];const RL=new RegExp('^(.+?)\\s*('+RROLES+')$');const pref='h'+Date.now().toString(36)+'_';let cur='';
  R.slice(hi+1).forEach((r,i)=>{let name=String(r[M.name]??'').trim().replace(/\s*님$/,'');if(!name||/^(합계|계|소계)$/.test(name))return;let role=M.role!=null?String(r[M.role]??'').trim():'';
   const rm=name.match(RL);if(rm&&!role){name=rm[1].trim();role=rm[2]}name=name.replace(/\s+/g,'');if(name.length>10)return;
   const braw=M.birth!=null?String(r[M.birth]??''):'',lr=M.lunarc!=null?String(r[M.lunarc]??''):'';
-  out.push({id:'f'+Date.now().toString(36)+i,name,role,birth:parseMD(braw),by:parseY(braw),lunar:/음|lunar|^L$/i.test(lr.trim())||/\(음\)|음력|\s음$/.test(braw),wed:M.wed!=null?parseMD(r[M.wed]):'',phone:M.phone!=null?phoneOk(r[M.phone]):'',group:M.group!=null?String(r[M.group]??'').trim():'',addr:M.addr!=null?String(r[M.addr]??'').trim().slice(0,80):'',memo:M.memo!=null?String(r[M.memo]??'').trim().slice(0,200):'',bap:M.bap!=null?String(r[M.bap]??'').trim().slice(0,20):''})});
+  /* 가정 묶기 (2026-12-11 대표): 가정번호 → 호주 이름 → 관계 칸(본인·세대주가 나오면 새 가정) → 같은 주소 순서로 */
+  let rel=M.rel!=null?String(r[M.rel]??'').replace(/\s/g,''):'',hn=M.hname!=null?String(r[M.hname]??'').replace(/\s/g,'').replace(/님$/,''):'';
+  if(hn&&RELW.test(hn)){if(!rel)rel=hn;hn=''}const hno=M.hno!=null?String(r[M.hno]??'').trim():'',ad=M.addr!=null?String(r[M.addr]??'').replace(/\s/g,''):'';
+  let hh='';if(hno)hh=pref+'n'+hno;else if(hn){hh=pref+'p'+hn;if(hn===name&&!rel)rel='본인'}else if(rel){if(HEADW.test(rel))cur=pref+'r'+i;hh=cur}
+  if(!hh&&ad)hh=pref+'a'+ad;if(!hh)hh=pref+'s'+i;
+  out.push({id:'f'+Date.now().toString(36)+i,name,role,birth:parseMD(braw),by:parseY(braw),lunar:/음|lunar|^L$/i.test(lr.trim())||/\(음\)|음력|\s음$/.test(braw),wed:M.wed!=null?parseMD(r[M.wed]):'',phone:M.phone!=null?phoneOk(r[M.phone]):'',group:M.group!=null?String(r[M.group]??'').trim():'',addr:M.addr!=null?String(r[M.addr]??'').trim().slice(0,80):'',memo:M.memo!=null?String(r[M.memo]??'').trim().slice(0,200):'',bap:M.bap!=null?String(r[M.bap]??'').trim().slice(0,20):'',home:M.home!=null?phoneOk(r[M.home]):'',rel,hh})});
  if(!out.length)return {err:'성도 줄을 찾지 못했습니다.'};return {list:out,cols:Object.keys(M).filter(k=>k!=='lunarc')}};
+/* ---------- 가정 묶음: 호주(세대주) 이름 가나다순, 가정 안에서는 호주 → 배우자 → 부모 → 자녀(큰 순) → 며느리·사위 → 손주 ---------- */
+const relRank=r=>{r=r||'';if(HEADW.test(r))return 0;if(/^(처|아내|부인|남편|배우자)$/.test(r))return 1;if(/^(부|모|부친|모친|아버지|어머니|시부|시모|장인|장모|조부|조모)$/.test(r))return 2;
+ if(/^장[남녀]$/.test(r))return 3;if(/^차[남녀]$/.test(r))return 4;if(/^[삼사오][남녀]$/.test(r))return 5;if(/아들|딸|자녀|^자$|^녀$|[남녀]$/.test(r))return 6;if(/며느리|자부|사위/.test(r))return 7;if(/손/.test(r))return 8;return 9};
+const hhKey=m=>m.hh||(m.addr?'a'+m.addr.replace(/\s/g,''):'s'+m.id);
+const famList=()=>{const G=new Map();FLOCK.forEach(m=>{const k=hhKey(m);if(!G.has(k))G.set(k,[]);G.get(k).push(m)});
+ return [...G.values()].map(ms=>{const head=ms.find(m=>HEADW.test(m.rel||''))||ms[0];
+  const o=ms.slice().sort((a,b)=>(a===head?-1:b===head?1:0)||relRank(a.rel)-relRank(b.rel)||((a.by||9999)-(b.by||9999))||a.name.localeCompare(b.name,'ko'));return {head,ms:o}})
+ .sort((a,b)=>a.head.name.localeCompare(b.head.name,'ko')||String(a.head.role||'').localeCompare(String(b.head.role||''),'ko'))};
+const famOf=m=>famList().find(f=>f.ms.includes(m))||null;
+const famOrder=()=>famList().flatMap(f=>f.ms.map(m=>({m,f})));
+const telD=v=>String(v||'').replace(/[^\d]/g,'');
 const CNAME={name:'이름',role:'직분',bap:'세례',birth:'생일',wed:'결혼기념일',phone:'휴대폰',group:'구역',addr:'주소',memo:'메모'};
 let FPREV=null;
 const loadXLSX=()=>new Promise((ok,no)=>{if(window.XLSX)return ok(window.XLSX);const add=(u,next)=>{const s=document.createElement('script');s.src=u;s.onload=()=>window.XLSX?ok(window.XLSX):next();s.onerror=next;document.head.appendChild(s)};add('xlsx.full.min.js',()=>add('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',no))});
@@ -2512,6 +2598,7 @@ const showPrev=res=>{const el=$('#fkPrev');if(!el)return;if(res.err){FPREV=null;
 /* 같은 분 알아보기 (2026-12-11 대표): 교적부를 여러 개 올려도 한 분은 한 줄로.
    이름이 같고 ① 휴대폰이 같거나 ② 생일이 같거나 ③ 서로 어긋나는 정보(다른 휴대폰·다른 생일·다른 직분)가 없으면 같은 분 → 빈칸만 채움.
    이름이 같아도 휴대폰·생일이 서로 다르면 동명이인으로 따로 둠 */
+const HEADW=/^(본인|세대주|호주|가장|세대주본인)$/,RELW=/^(본인|세대주|호주|가장|처|아내|부인|남편|배우자|부|모|부친|모친|아버지|어머니|장남|차남|삼남|사남|아들|장녀|차녀|삼녀|사녀|딸|자녀|자|녀|며느리|자부|사위|손자|손녀|손|형|오빠|누나|언니|동생|제|매|조부|조모|시부|시모|장인|장모|기타|동거인)$/;
 const pNm=v=>String(v||'').replace(/\s/g,''),pPh=v=>String(v||'').replace(/\D/g,''),pRl=v=>String(v||'').replace(/\s/g,'');
 const sameP=(a,b)=>{if(pNm(a.name)!==pNm(b.name))return false;const pa=pPh(a.phone),pb=pPh(b.phone);if(pa&&pb)return pa===pb;
  if(a.birth&&b.birth&&a.by&&b.by)return a.birth===b.birth&&String(a.by)===String(b.by);if(a.birth&&b.birth)return a.birth===b.birth;
@@ -2656,7 +2743,7 @@ document.addEventListener('click',e=>{
  const rd2=e.target.closest('[data-fkread]');if(rd2){const t=$('#fkPaste').value;if(!t.trim()){toast('표를 먼저 붙여 넣어 주세요');return}showPrev(rowsToFlock(csvRows(t)));return}
  if(e.target.closest('[data-fkcopy]')&&!isPlus()){toast('교적부 내려받기·옮기기는 ⭐ 플러스 기능입니다');location.hash='pay';return}
  if(e.target.closest('[data-fkx]')){if(!isPlus()){toast('교적부 내려받기는 ⭐ 플러스 기능입니다');location.hash='pay';return}CTAB='x';location.hash='care';return}
- if(e.target.closest('[data-fkcopy]')){showText('교적 옮기기 (이 글을 복사해 다른 쪽 AI목회지기에 붙여 넣으세요)',['이름\t직분\t생일\t결혼기념일\t휴대폰\t구역\t주소\t메모',...FLOCK.map(m=>[m.name,m.role,m.birth?(m.lunar?'음 ':'')+(m.by?m.by+'.':'')+m.birth.replace('-','.'):'',m.wed?m.wed.replace('-','.'):'',m.phone,m.group,m.addr,m.memo].map(v=>String(v||'').replace(/[\t\n]/g,' ')).join('\t'))].join('\n'));return}
+ if(e.target.closest('[data-fkcopy]')){showText('교적 옮기기 (이 글을 복사해 다른 쪽 AI목회지기에 붙여 넣으세요)',['이름\t직분\t생일\t결혼기념일\t휴대폰\t구역\t주소\t메모\t호주\t관계\t집전화',...famOrder().map(({m,f})=>[m.name,m.role,m.birth?(m.lunar?'음 ':'')+(m.by?m.by+'.':'')+m.birth.replace('-','.'):'',m.wed?m.wed.replace('-','.'):'',m.phone,m.group,m.addr,m.memo,f.head.name,m===f.head?'본인':(m.rel||''),m.home].map(v=>String(v||'').replace(/[\t\n]/g,' ')).join('\t'))].join('\n'));return}
  const fc=e.target.closest('[data-fkclear]');if(fc){if(!fc.dataset.sure){fc.dataset.sure=1;fc.textContent='한 번 더 누르면 교적을 모두 지웁니다';return}FLOCK=[];fSave();memEvents();calSave();route();toast('교적을 지웠습니다');return}
  const fl=e.target.closest('[data-flunar]');if(fl){const m=FLOCK.find(x=>x.id===fl.dataset.flunar);if(m){m.lunar=!m.lunar;fSave();memEvents();calSave();const l=$('#fkList');const op=m.id;if(l){l.innerHTML=flockRows();const d=[...l.querySelectorAll('[data-flunar]')].find(b=>b.dataset.flunar===op);if(d)d.closest('details').open=true}toast(m.lunar?`${m.name}님 생일을 음력으로 바꿨습니다. 달력에 양력 날짜로 들어갑니다`:`${m.name}님 생일을 양력으로 바꿨습니다`)}return}
  const fo=e.target.closest('[data-fopt]');if(fo){const k=fo.dataset.fopt;FO[k]=!FO[k];foSave();memEvents();calSave();route();return}
@@ -2666,18 +2753,30 @@ document.addEventListener('click',e=>{
 let FQ='',FG='';
 document.addEventListener('input',e=>{if(e.target.id==='fkQ'){FQ=e.target.value.trim();const l=$('#fkList');if(l)l.innerHTML=flockRows()}});
 document.addEventListener('change',e=>{if(e.target.id==='fkG'){FG=e.target.value;const l=$('#fkList');if(l)l.innerHTML=flockRows()}});
-const flockRows=()=>{const GL=[...new Set(FLOCK.map(m=>m.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}));const L=FLOCK.filter(m=>(!FG||m.group===FG)&&(!FQ||match(m.name,FQ)||(m.role||'').includes(FQ)||(m.phone||'').replace(/-/g,'').includes(FQ.replace(/-/g,'')))).sort((a,b)=>a.name.localeCompare(b.name,'ko'));
- if(!L.length)return '<p class="none">찾는 성도가 없습니다.</p>';
- return L.slice(0,300).map(m=>{const nv=VLOG.filter(v=>v.who===fName(m)).sort((a,b)=>b.d.localeCompare(a.d)),np=PRAY.filter(p=>!p.done&&p.who===fName(m));
-  const gi=GL.indexOf(m.group);return `<details class="fm" data-g="${gi<0?0:gi%8}"><summary><b>${esc(m.name)}${m.by?`<span class="fage">(${curAge(m)})</span>`:''}</b> <span class="tag">${esc(m.role||'성도')}</span>${m.bap?`<small class="fbap">${esc(m.bap)}</small>`:''}${m.birth?`<small class="fbd${m.lunar?' lun':''}">🎂 ${m.lunar?'음력 '+lunMD(m.birth)+(nextBday(m)?' → 양력 '+md(nextBday(m)):''):md('2026-'+m.birth)}</small>`:''}</summary>
-  <div class="fmb">${m.birth?`<div>🎂 생일 ${m.lunar?'<b>음력</b> '+(m.by?m.by+'년 ':'')+(+m.birth.slice(0,2))+'월 '+(+m.birth.slice(3))+'일'+(nextBday(m)?` (다가오는 생일: 양력 ${md(nextBday(m))})`:''):'<b>양력</b> '+(m.by?m.by+'년 ':'')+(+m.birth.slice(0,2))+'월 '+(+m.birth.slice(3))+'일'}${m.by?` (${curAge(m)})`:''} <button type="button" class="ghost sm" data-flunar="${m.id}">${m.lunar?'☀️ 양력으로 바꾸기':'🌙 음력으로 바꾸기'}</button></div>`:''}${m.bap?`<div>💧 신급(세례): ${esc(m.bap)}</div>`:''}${m.group?`<div>🏘 구역 ${esc(m.group)}</div>`:''}${m.phone?`<div>📞 <a href="tel:${esc(m.phone.replace(/[^\d]/g,''))}">${esc(m.phone)}</a></div>`:''}${m.wed?`<div>💐 결혼기념일 ${md('2026-'+m.wed)}</div>`:''}${m.addr?`<div>🏠 ${esc(m.addr)}</div>`:''}${m.memo?`<div>📝 ${esc(m.memo)}</div>`:''}
+const flockRows=()=>{const GL=[...new Set(FLOCK.map(m=>m.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}));
+ const ok=m=>(!FG||m.group===FG)&&(!FQ||match(m.name,FQ)||(m.role||'').includes(FQ)||(m.rel||'').includes(FQ)||telD(m.phone).includes(telD(FQ)||'~')||telD(m.home).includes(telD(FQ)||'~'));
+ const F=famList().map(f=>({...f,show:FQ&&f.ms.some(m=>m.name===FQ)&&(!FG||f.ms.some(m=>m.group===FG))?f.ms:f.ms.filter(ok)})).filter(f=>f.show.length);
+ if(!F.length)return '<p class="none">찾는 성도가 없습니다.</p>';
+ let n=0;const tot=F.reduce((a,f)=>a+f.show.length,0),out=[];
+ for(const f of F){if(n>=300)break;n+=f.show.length;const many=f.ms.length>1;const rows=f.show.map(m=>memRow(m,GL,f,many)).join('');
+  out.push(many?`<div class="ffam"><div class="ffh">🏠 <b>${esc(f.head.name)}</b>${f.head.role?' '+esc(f.head.role):''} 가정 <small>가족 ${f.ms.length}명</small></div>${rows}</div>`:`<div class="ffam one">${rows}</div>`)}
+ return out.join('')+(tot>300?`<p class="note">300명까지 보여 드립니다. 위에서 이름으로 찾아 주세요.</p>`:'')};
+const memRow=(m,GL,f,many)=>{const nv=VLOG.filter(v=>v.who===fName(m)).sort((a,b)=>b.d.localeCompare(a.d)),np=PRAY.filter(p=>!p.done&&p.who===fName(m));
+  const gi=GL.indexOf(m.group);const rl=many?(m===f.head?'<span class="frel head">호주</span>':(m.rel?`<span class="frel">${esc(m.rel)}</span>`:'')):(m.rel&&!HEADW.test(m.rel)?`<span class="frel">${esc(m.rel)}</span>`:'');
+  const fam=many?f.ms.filter(x=>x!==m).map(x=>esc(x.name)+(x===f.head?'(호주)':x.rel?'('+esc(x.rel)+')':'')).join(', '):'';
+  return `<details class="fm" data-g="${gi<0?0:gi%8}"><summary><span class="fnm"><b>${esc(m.name)}${m.by?`<span class="fage">(${curAge(m)})</span>`:''}</b>${rl} <span class="tag">${esc(m.role||'성도')}</span>${m.bap?`<small class="fbap">${esc(m.bap)}</small>`:''}</span>${m.birth?`<small class="fbd${m.lunar?' lun':''}">🎂 ${m.lunar?'음력 '+lunMD(m.birth)+(nextBday(m)?' → 양력 '+md(nextBday(m)):''):md('2026-'+m.birth)}</small>`:'<small class="fbd none">🎂 생일 없음</small>'}
+  <span class="fph">${m.phone?`<span class="fnum">📱 ${esc(m.phone)}</span>`:(m.home?`<span class="fnum">☎️ ${esc(m.home)}</span>`:'<span class="fnum none">전화번호 없음</span>')}<span class="fbtns">${m.phone||m.home?`<a class="fcall" href="tel:${telD(m.phone||m.home)}">📞 전화걸기</a>`:''}${m.phone?`<button type="button" class="fsms" data-cele="${m.id}" data-kind="생일">💬 문자보내기</button>`:''}</span></span></summary>
+  <div class="fmb">${fam?`<div>👪 가족: ${fam}</div>`:''}${m.birth?`<div>🎂 생일 ${m.lunar?'<b>음력</b> '+(m.by?m.by+'년 ':'')+(+m.birth.slice(0,2))+'월 '+(+m.birth.slice(3))+'일'+(nextBday(m)?` (다가오는 생일: 양력 ${md(nextBday(m))})`:''):'<b>양력</b> '+(m.by?m.by+'년 ':'')+(+m.birth.slice(0,2))+'월 '+(+m.birth.slice(3))+'일'}${m.by?` (${curAge(m)})`:''} <button type="button" class="ghost sm" data-flunar="${m.id}">${m.lunar?'☀️ 양력으로 바꾸기':'🌙 음력으로 바꾸기'}</button></div>`:''}${m.bap?`<div>💧 신급(세례): ${esc(m.bap)}</div>`:''}${m.group?`<div>🏘 구역 ${esc(m.group)}</div>`:''}${m.phone?`<div>📱 휴대폰 <a href="tel:${telD(m.phone)}">${esc(m.phone)}</a></div>`:''}${m.home?`<div>☎️ 집전화 <a href="tel:${telD(m.home)}">${esc(m.home)}</a></div>`:''}${m.wed?`<div>💐 결혼기념일 ${md('2026-'+m.wed)}</div>`:''}${m.addr?`<div>🏠 ${esc(m.addr)}</div>`:''}${m.memo?`<div>📝 ${esc(m.memo)}</div>`:''}
   ${isPlus()&&nv.length?`<div>심방 ${nv.length}번 · 마지막 ${md(nv[0].d)}${nv[0].note?' — '+esc(nv[0].note):''}</div>`:''}${np.length?`<div>🙏 ${np.map(p=>esc(p.text)).join(' · ')}</div>`:''}
-  <div class="fmbtn"><button type="button" class="sm" data-cele="${m.id}" data-kind="${m.birth&&soonCele(7).some(x=>x.m.id===m.id&&x.e.kind==='생일')?'생일':'생일'}">💬 문자</button><button type="button" class="ghost sm" data-fvisit="${m.id}">📝 심방 기록</button><button type="button" class="ghost sm" data-fpray="${m.id}">🙏 기도제목</button><button type="button" class="ghost sm" data-fedit="${m.id}">✏️ 고치기</button></div><div class="fedit" id="fe_${m.id}" hidden></div></div></details>`}).join('')+(L.length>300?`<p class="note">300명까지 보여 드립니다. 위에서 이름으로 찾아 주세요.</p>`:'')};
+  <div class="fmbtn"><button type="button" class="sm" data-cele="${m.id}" data-kind="생일">💬 문자</button><button type="button" class="ghost sm" data-fvisit="${m.id}">📝 심방 기록</button><button type="button" class="ghost sm" data-fpray="${m.id}">🙏 기도제목</button><button type="button" class="ghost sm" data-fedit="${m.id}">✏️ 고치기</button></div><div class="fedit" id="fe_${m.id}" hidden></div></div></details>`};
+/* 줄 위의 [전화걸기]·[문자보내기]를 눌러도 칸이 펼쳐지거나 접히지 않게 */
+document.addEventListener('click',e=>{const a=e.target.closest('summary .fcall,summary .fsms');if(!a)return;const d=a.closest('details');if(!d)return;const o=d.open;setTimeout(()=>{d.open=o},0)},true);
 
 /* ✏️ 성도 고치기 · 한 분 넣기 (생년월일을 넣으면 만 나이가 나옵니다) */
-const feForm=m=>{const bd=m&&m.birth?(m.by?m.by+'-':'')+m.birth:'';return `<div class="fef"><label>이름<input data-fe="name" value="${esc(m?m.name:'')}" placeholder="예: 김은혜"></label><label>직분<input data-fe="role" value="${esc(m?m.role:'')}" placeholder="예: 권사"></label><label>세례<input data-fe="bap" value="${esc(m&&m.bap?m.bap:'')}" placeholder="예: 세례, 학습, 유아세례"></label>
+const feForm=m=>{const bd=m&&m.birth?(m.by?m.by+'-':'')+m.birth:'';const ff=m?famOf(m):null,hnow=ff&&ff.ms.length>1?ff.head.name:'';return `<div class="fef"><label>이름<input data-fe="name" value="${esc(m?m.name:'')}" placeholder="예: 김은혜"></label><label>직분<input data-fe="role" value="${esc(m?m.role:'')}" placeholder="예: 권사"></label><label>세례<input data-fe="bap" value="${esc(m&&m.bap?m.bap:'')}" placeholder="예: 세례, 학습, 유아세례"></label>
  <label class="w2">생년월일<input data-fe="birth" value="${esc(bd)}" placeholder="예: 1958-12-14 (연도 없이 12-14도 됨)" inputmode="numeric"></label><label class="chk"><input type="checkbox" data-fe="lunar" ${m&&m.lunar?'checked':''}> 음력 생일</label>
- <label>휴대폰<input data-fe="phone" value="${esc(m?m.phone:'')}" placeholder="010-0000-0000" inputmode="tel"></label><label>구역<input data-fe="group" value="${esc(m?m.group:'')}"></label>
+ <label>휴대폰<input data-fe="phone" value="${esc(m?m.phone:'')}" placeholder="010-0000-0000" inputmode="tel"></label><label>집전화<input data-fe="home" value="${esc(m&&m.home?m.home:'')}" placeholder="053-000-0000" inputmode="tel"></label><label>구역<input data-fe="group" value="${esc(m?m.group:'')}"></label>
+ <label>호주(세대주) 이름<input data-fe="hname" data-old="${esc(hnow)}" value="${esc(hnow)}" placeholder="예: 이동희 (본인이 호주면 본인 이름)"></label><label>호주와의 관계<input data-fe="rel" value="${esc(m&&m.rel&&!(ff&&ff.head===m&&ff.ms.length>1&&HEADW.test(m.rel))?m.rel:'')}" placeholder="예: 아내, 장남, 차녀"></label>
  <label class="w2">결혼기념일<input data-fe="wed" value="${esc(m&&m.wed?m.wed:'')}" placeholder="예: 04-20"></label>
  <div class="w2 row" style="margin:0"><button type="button" data-fesave="${m?m.id:'new'}">저장</button><button type="button" class="ghost" data-fecancel="${m?m.id:'new'}">취소</button>${m?`<span style="flex:1"></span><button type="button" class="ghost csdel" data-fedel="${m.id}">이 성도 지우기</button>`:''}</div></div>`};
 document.addEventListener('click',e=>{
@@ -2687,7 +2786,12 @@ document.addEventListener('click',e=>{
  const sv=e.target.closest('[data-fesave]');if(sv){const id=sv.dataset.fesave;const box=sv.closest('.fedit');const g=k=>{const i=box.querySelector(`[data-fe="${k}"]`);return i?(i.type==='checkbox'?i.checked:i.value.trim()):''};
   const name=g('name').replace(/\s+/g,'');if(!name){toast('이름을 넣어 주세요');return}const braw=g('birth');const birth=parseMD(braw);if(braw&&!birth){toast('생년월일을 알아듣지 못했습니다. 예: 1958-12-14');return}
   let m=id==='new'?null:FLOCK.find(x=>x.id===id);if(!m){m={id:'f'+Date.now().toString(36),memo:'',addr:''};FLOCK.push(m)}
-  Object.assign(m,{name,role:g('role'),bap:g('bap'),birth,by:parseY(braw),lunar:!!g('lunar'),phone:phoneOk(g('phone')),group:g('group'),wed:parseMD(g('wed'))});
+  const hEl=box.querySelector('[data-fe="hname"]'),hOld=hEl?hEl.dataset.old||'':'',hn=g('hname').replace(/\s+/g,'').replace(/님$/,'');let relIn=g('rel').replace(/\s+/g,'');
+  Object.assign(m,{name,role:g('role'),bap:g('bap'),birth,by:parseY(braw),lunar:!!g('lunar'),phone:phoneOk(g('phone')),home:phoneOk(g('home')),group:g('group'),wed:parseMD(g('wed'))});
+  if(relIn||!HEADW.test(m.rel||''))m.rel=relIn;
+  if(hn!==hOld){if(!hn||hn===name){m.hh='h'+m.id+Date.now().toString(36);if(!relIn)m.rel='본인'}
+   else{const H=FLOCK.find(x=>x!==m&&pNm(x.name)===hn);if(!H)toast(`'${hn}' 성도를 교적에서 찾지 못해 가정은 그대로 두었습니다`);else{if(!H.hh)H.hh=hhKey(H);if(!HEADW.test(H.rel||''))H.rel='본인';m.hh=H.hh;if(HEADW.test(m.rel||''))m.rel=''}}}
+  else if(hn&&hn===name&&!m.rel)m.rel='본인';
   fSave();memEvents();calSave();route();setTimeout(()=>{const l=$('#fkList');if(!l)return;const b=l.querySelector(`[data-fedit="${m.id}"]`);if(b){const d=b.closest('details');d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}},60);
   toast(`${name}${m.by&&m.birth?'('+curAge(m)+')':''}님을 저장했습니다`);return}
 });
@@ -2698,7 +2802,7 @@ const ceKey=e=>e.mem+'|'+e.kind+'|'+e.d;
 const markSent=(k,on)=>{if(!k)return;if(on)SENT[k]=Date.now();else delete SENT[k];sentSave();const c=document.querySelector('.celec');if(c)c.outerHTML=celeCard()};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-sentt]');if(!t)return;const k=t.dataset.sentt;markSent(k,!SENT[k]);toast(SENT[k]?'보냈음으로 표시했습니다':'안 보냈음으로 바꿨습니다')});
 const celeCard=()=>{if(!FLOCK.length)return `<div class="celec"><b>이번 주 생일·기념일</b><p class="note" style="margin:4px 0 0">교적부를 불러오시면 성도 생일·결혼기념일이 여기와 달력에 자동으로 나옵니다. 아래 <b>교적부</b>에서 불러오세요.</p></div>`;
- const L=soonCele(7);return `<div class="celec"><b>이번 주 생일·기념일 <small>${L.length}명 · 오늘부터 일주일</small></b>${L.length?`<div class="celist${L.length>4?' many':''}">`+L.map(({e,m})=>`<div class="cel${e.d===RTODAY?' today':''}${SENT[ceKey(e)]?' sent':''}"><span class="celd">${e.d===RTODAY?'<span class="dwd">🎉 오늘</span>':''}${dBadge(e.d).replace(md(e.d)+'(',(+e.d.slice(8))+'일(')}</span><div><b>${esc(m.name)}${e.kind==='생일'&&e.age?`<span class="cage">(${e.age})</span>`:''}${m.role?`<span class="crole"> ${esc(m.role)}</span>`:''}</b><small>${e.kind==='생일'?'생일'+(m.lunar?' (음력 '+lunMD(m.birth)+')':'')+(ageTxt(e.age)?` · <b class="agec">${ageTxt(e.age)}</b>`:''):'결혼기념일'}</small></div><span class="celbtn"><button type="button" class="sm" data-cele="${m.id}" data-kind="${e.kind==='생일'?'생일':'결혼기념일'}" data-ckey="${ceKey(e)}">${SENT[ceKey(e)]?'✓ 보냈음':'💬 축하 문자'}</button></span></div>`).join('')+`</div>${L.length>4?`<div class="celmore">↕ 박스 안을 위아래로 밀면 더 보입니다 (모두 ${L.length}명)</div>`:''}`:'<p class="none">이번 주에는 생일·기념일인 성도가 없습니다.</p>'}</div>`};
+ const L=soonCele(7);return `<div class="celec"><b>이번 주 생일·기념일 <small>${L.length}명 · 오늘부터 일주일</small></b>${L.length?`<div class="celist${L.length>4?' many':''}">`+L.map(({e,m})=>`<div class="cel${e.d===RTODAY?' today':''}${SENT[ceKey(e)]?' sent':''}"><span class="celd">${e.d===RTODAY?'<span class="dwd">🎉 오늘</span>':''}${dBadge(e.d).replace(md(e.d)+'(',(+e.d.slice(8))+'일(')}</span><div><b>${esc(m.name)}${e.kind==='생일'&&e.age?`<span class="cage">(${e.age})</span>`:''}${m.role?`<span class="crole"> ${esc(m.role)}</span>`:''}</b><small>${e.kind==='생일'?'생일'+(m.lunar?' (음력 '+lunMD(m.birth)+')':'')+(ageTxt(e.age)?` · <b class="agec">${ageTxt(e.age)}</b>`:''):'결혼기념일'}</small></div><span class="celbtn">${m.phone||m.home?`<a class="fcall ic" href="tel:${telD(m.phone||m.home)}" aria-label="전화걸기">📞</a>`:''}<button type="button" class="sm" data-cele="${m.id}" data-kind="${e.kind==='생일'?'생일':'결혼기념일'}" data-ckey="${ceKey(e)}">${SENT[ceKey(e)]?'✓ 보냈음':'💬 축하 문자'}</button></span></div>`).join('')+`</div>${L.length>4?`<div class="celmore">↕ 박스 안을 위아래로 밀면 더 보입니다 (모두 ${L.length}명)</div>`:''}`:'<p class="none">이번 주에는 생일·기념일인 성도가 없습니다.</p>'}</div>`};
 const flockHTML=()=>{const G=[...new Set(FLOCK.map(m=>m.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}));const app=!!window.MokhoeAndroid;
  const imp=`<div class="fkimp"><b>📥 교적부 불러오기</b><p class="note" style="margin:4px 0 8px">교회에서 쓰시던 교적부(웹청지기 등)를 <b>엑셀로 내려받은 파일</b>을 고르시거나, 엑셀 표를 통째로 복사해 아래 칸에 붙여 넣으세요. 첫 줄에 <b>이름·직분·생일·휴대폰·구역</b> 같은 칸 제목이 있으면 알아서 맞춥니다. <b>주민등록번호 칸은 읽지 않습니다.</b></p>
  ${app&&!(MokhoeAndroid.canPickFile&&MokhoeAndroid.canPickFile())?'<p class="note" style="margin:0 0 6px">이 앱은 예전 버전이라 파일 고르기가 안 됩니다. 새 앱으로 설치하시거나, 표를 복사해 아래 칸에 붙여 넣으세요.</p>':`<label class="fkfile big">📂 휴대폰에서 엑셀 교적부 불러오기<small>누르고 파일만 고르시면 한 번에 들어갑니다 · 여러 개를 골라도 같은 분은 한 분으로 합칩니다</small><input type="file" id="fkFile" multiple></label>`}
@@ -2730,10 +2834,10 @@ const respond=q=>{if(careTry(q))return;if(SAVEW.test(q)&&!FINDW.test(q)){try{con
  const hit=PINT.find(p=>p[0].test(s));
  if(hit){bot(placeAns(hit[1],hit[2],raw));drawChat();return}
  if(/생일|결석|헌금|재정|주보|성도|교인|출석/.test(s)){bot(`성도 명단과 생일은 위 <b>[🎂 생일·교적]</b> 칸에서 보실 수 있습니다. 헌금·재정·주보는 교회 컴퓨터용 프로그램에서 관리합니다.<br>“이번 주 생일 알려줘”, “김은혜 권사 심방 기록 보여줘”처럼 말씀해 보세요.`);drawChat();return}
- bot(`말씀을 정확히 알아듣지 못했습니다. 이렇게 말씀해 보세요.<br>· "내일 오후 2시 정소망 집사 심방" (일정 적기)<br>· "이번 주 일정 알려줘"<br>· "오늘 김은혜 권사님 심방했어" (심방 기록)<br>· "정소망 집사 기도제목, 아들 취업"<br>· "이번 주 생일 알려줘"<br>· "근처 한정식 찾아줘"<br><span style="font-size:12px;color:#888">장소는 위 <b>[📍 자주 가는 곳]</b> 칸에 있는 종류를 찾아 드립니다.</span>`);
+ bot(`말씀을 정확히 알아듣지 못했습니다. 이렇게 말씀해 보세요.<br>· "내일 오후 2시 정소망 집사 심방" (일정 적기)<br>· "이번 주 일정 알려줘"<br>· "오늘 김은혜 권사님 심방했어" (심방 기록)<br>· "정소망 집사 기도제목, 아들 취업"<br>· "이번 주 생일 알려줘"<br>· "김은혜 권사님께 전화 걸어줘"<br>· "정소망 집사님께 내일 심방 간다고 문자 보내줘"<br>· "근처 한정식 찾아줘"<br><span style="font-size:12px;color:#888">장소는 위 <b>[📍 자주 가는 곳]</b> 칸에 있는 종류를 찾아 드립니다.</span>`);
  drawChat()};
 const AILOGO='<svg class="ailogo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ailg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fa3ff"/><stop offset="1" stop-color="#1f4fb5"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#ailg)"/><g fill="#fff" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="7.6" text-anchor="middle" opacity=".95"><text x="6.4" y="26.8">A</text><text x="40.3" y="26.8">I</text></g><g stroke="#fff" stroke-linecap="round" stroke-width="2.8"><path d="M12.6 21.5v5"/><path d="M18.3 19v10"/><path d="M29.7 19v10"/><path d="M35.4 21.5v5"/><path d="M24 9.5v29" stroke-width="3.2"/><path d="M19.6 15.2h8.8" stroke-width="3"/></g></svg>';
-const aiFormHTML=()=>{return `<form id="aiF" class="aibox aibox2 aiform" autocomplete="off"><div class="aihd"><span class="ai-i ailg">${AILOGO}</span><span class="ai-t"><b>AI 목회비서</b></span></div><div class="aihelp"><b class="aihh">🎤 목회자의 음성 명령으로<br>모든 것이 실행됩니다</b><small class="aihsub">아래를 누르면 예시가 들어갑니다</small><div class="aiex"><button type="button" data-ex="12월 3일 오후 2시 정소망 집사 심방">📅 일정 적기<small>예) 12월 3일 오후 2시 심방</small></button><button type="button" data-ex="이번 주 일정 알려줘" data-go>🗓 일정 확인<small>예) 이번 주 일정 알려줘</small></button><button type="button" data-ex="근처 한정식 찾아줘" data-go>📍 장소 찾기<small>예) 근처 한정식 찾아줘</small></button><button type="button" data-ex="오늘 김은혜 권사님 심방했어, 무릎 수술 후 회복 중">📝 심방 기록<small>예) 오늘 김 권사님 심방했어</small></button><button type="button" data-ex="정소망 집사 기도제목, 아들 취업">🙏 기도제목<small>예) 정소망 집사 기도제목, 취업</small></button><button type="button" data-ex="이번 주 생일 알려줘" data-go>🎂 생일·문자<small>예) 이번 주 생일 알려줘</small></button></div><a href="#manual" data-manual>자세한 사용법 보기 ›</a></div><button type="button" class="vtog ${VOICE?'on':''}" data-voice aria-pressed="${VOICE}">${VOICE?'🔊 음성 대답 켜짐 · 누르면 끄기':'🔇 음성 대답 꺼짐 · 누르면 켜기'}</button><div class="airow"><input id="aiI" placeholder="예) 12월 3일 오후 2시 정소망 집사 심방" enterkeyhint="send"><button type="submit" class="aigo">보내기</button></div><div class="airow2"><button type="button" data-aib="book">📅 장소 예약</button><button type="button" data-aib="cancel">❌ 예약 취소</button><button type="button" data-aib="map">🗺 길안내</button></div></form>`};
+const aiFormHTML=()=>{return `<form id="aiF" class="aibox aibox2 aiform" autocomplete="off"><div class="aihd"><span class="ai-i ailg">${AILOGO}</span><span class="ai-t"><b>AI 목회비서</b></span></div><div class="aihelp"><b class="aihh">🎤 목회자의 음성 명령으로<br>모든 것이 실행됩니다</b><small class="aihsub">아래를 누르면 예시가 들어갑니다</small><div class="aiex"><button type="button" data-ex="12월 3일 오후 2시 정소망 집사 심방">📅 일정 적기<small>예) 12월 3일 오후 2시 심방</small></button><button type="button" data-ex="이번 주 일정 알려줘" data-go>🗓 일정 확인<small>예) 이번 주 일정 알려줘</small></button><button type="button" data-ex="근처 한정식 찾아줘" data-go>📍 장소 찾기<small>예) 근처 한정식 찾아줘</small></button><button type="button" data-ex="오늘 김은혜 권사님 심방했어, 무릎 수술 후 회복 중">📝 심방 기록<small>예) 오늘 김 권사님 심방했어</small></button><button type="button" data-ex="정소망 집사 기도제목, 아들 취업">🙏 기도제목<small>예) 정소망 집사 기도제목, 취업</small></button><button type="button" data-ex="이번 주 생일 알려줘" data-go>🎂 생일·문자<small>예) 이번 주 생일 알려줘</small></button><button type="button" data-ex="김은혜 권사님께 전화 걸어줘">📞 전화 걸기<small>예) 김 권사님께 전화 걸어줘</small></button><button type="button" data-ex="정소망 집사님께 내일 오후 2시에 심방 간다고 문자 보내줘">✉️ 문자 만들기<small>예) ~라고 문자 보내줘</small></button><button type="button" data-ex="김은혜 권사 찾아줘" data-go>🔎 교적 찾기<small>예) 김 권사 찾아줘</small></button></div><a href="#manual" data-manual>자세한 사용법 보기 ›</a></div><button type="button" class="vtog ${VOICE?'on':''}" data-voice aria-pressed="${VOICE}">${VOICE?'🔊 음성 대답 켜짐 · 누르면 끄기':'🔇 음성 대답 꺼짐 · 누르면 켜기'}</button><div class="airow"><input id="aiI" placeholder="예) 12월 3일 오후 2시 정소망 집사 심방" enterkeyhint="send"><button type="submit" class="aigo">보내기</button></div><div class="airow2"><button type="button" data-aib="book">📅 장소 예약</button><button type="button" data-aib="cancel">❌ 예약 취소</button><button type="button" data-aib="map">🗺 길안내</button></div></form>`};
 let HELPOFF=false;try{HELPOFF=localStorage.getItem('mokhoe-help')==='off'}catch(x){}
 const drawChat=()=>{const w=$('#aichatw');if(w)w.hidden=!chat.some(m=>m.me);const c=$('#chat');if(!c)return;c.innerHTML=chat.map(m=>`<div class="msg ${m.me?'me':''}">${m.me?'':'<div class="who">AI 목회비서</div>'}${m.t}</div>`).join('');c.scrollTop=c.scrollHeight};
 V.secretary=()=>`<h2>AI 목회비서</h2><p class="sub">카톡처럼 말을 걸면 교회지기 데이터를 보고 처리합니다. <b>글자를 치기 어려우시면 아래 [🎤 음성 입력] 버튼을 누르고 말씀하세요. 말이 글자로 바뀌어 들어갑니다.</b> 문자 발송·예약 확정·결제처럼 되돌리기 어려운 일은 목사님이 확인하신 뒤에만 합니다.</p>
