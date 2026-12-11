@@ -1317,7 +1317,12 @@ html.aiapp body{padding-bottom:24px!important}
 #celeSheet .chint{font-size:13px;font-weight:500;color:#4f6b4a;display:block;margin:2px 0 4px}
 #celeSheet .cs2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:start}#celeSheet .cs2 label{min-width:0}#celeSheet .clab{line-height:1.45!important;height:auto!important;white-space:nowrap}#celeSheet .celemsg label,#celeSheet .celebox label{line-height:1.4}
 #celeSheet .clab.ctop{background:#2f5fa8}
-.fklist{gap:10px}.ffam{border:1.5px solid #cfdcf3;border-radius:14px;padding:6px;background:#f7faff;display:grid;gap:5px}.ffam.one{border:0;padding:0;background:none}
+.fklist{gap:10px}.ffam{border:1.5px solid #cfdcf3;border-radius:14px;padding:6px;background:#f7faff;display:grid;gap:5px}.ffam.one{padding:5px}
+/* 가정마다 배경색을 번갈아 (2026-12-11 대표): 파랑 가정 → 살구 가정 → 파랑 … */
+.fklist>.ffam:nth-child(odd){background:#eaf1ff;border-color:#bcd0f2}
+.fklist>.ffam:nth-child(even){background:#fff0dc;border-color:#efc994}
+.fklist>.ffam:nth-child(even) .fm{background:#fffaf2;border-color:#f3dcb8}.fklist>.ffam:nth-child(even) .fm[open]{background:#fff}
+.fklist>.ffam:nth-child(even) .ffh{color:#9a5b12}
 .ffh{font-size:15px;color:#2f5fa8;padding:3px 6px 1px}.ffh small{color:#7a8597;margin-left:4px}
 .fklist .fm summary{row-gap:6px}.fklist .fm summary .fnm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
 .frel{font-size:12.5px;padding:1px 8px;border-radius:999px;background:#eef2f8;color:#4a5568;font-weight:700;margin-left:4px}.frel.head{background:#2f5fa8;color:#fff}
@@ -1398,7 +1403,7 @@ html.aiapp body{padding-bottom:24px!important}
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)를 반드시 올려야 휴대폰이 새 판을 알아챕니다. */
-(function(){var V='202612112356';window.MOKHOE_VER=V;
+(function(){var V='202612112358';window.MOKHOE_VER=V;
  function check(){fetch('index.html?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/var V='(\d{12})'/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
