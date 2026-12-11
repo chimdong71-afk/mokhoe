@@ -1323,6 +1323,24 @@ html.aiapp body{padding-bottom:24px!important}
 #qdSheet .qdgo{width:100%;min-height:56px!important;font-size:19px!important;background:#2f5fa8!important;border-color:#2f5fa8!important;color:#fff!important}
 #qdSheet .qdgo.ready{background:#12a38a!important;border-color:#12a38a!important;box-shadow:0 6px 16px -8px rgba(18,163,138,.8)}
 #qdSheet .qdrow .micb{flex:1 1 100%!important}
+/* 날짜 두 번 터치 창: 따뜻하고 산뜻한 색 */
+#qdSheet .csf{background:#fffaf4!important}
+#qdSheet .csh b{color:#4a2c20}
+#qdSheet .qdrec{background:linear-gradient(160deg,#fff4ea,#ffe9dc)!important;border:1.5px solid #ffd4bf!important}
+#qdSheet .qdrec b{color:#4a2c20!important}#qdSheet .qdrec small{color:#8a6a5c!important}
+#qdSheet .qdpulse{border-color:#ff8a5b!important;background:#fff!important}
+#qdSheet .qdrec.on{background:linear-gradient(160deg,#fff0e8,#ffdccc)!important;border-color:#ffb79c!important}#qdSheet .qdrec.on b{color:#e8553d!important}
+#qdSheet .qdrec.on .qdpulse{background:linear-gradient(135deg,#ff9a6b,#ff5f6d)!important;border-color:transparent!important;animation:qdp2 1.2s ease-out infinite}
+@keyframes qdp2{0%{box-shadow:0 0 0 0 rgba(255,107,95,.5)}100%{box-shadow:0 0 0 20px rgba(255,107,95,0)}}
+#qdSheet .qdrec.ok{background:linear-gradient(160deg,#f1fbf4,#e2f7ea)!important;border-color:#b9e8c9!important}#qdSheet .qdrec.ok b{color:#1f8a5b!important}#qdSheet .qdrec.ok .qdpulse{border-color:#3cc48a!important}
+#qdSheet #qdI{background:#fff!important;border-color:#f3d9c9!important}
+#qdSheet .qdrow .micb{background:linear-gradient(135deg,#ff9a6b,#ff5f6d)!important;border:0!important;color:#fff!important;box-shadow:0 6px 14px -8px rgba(255,95,109,.8)}
+#qdSheet .qdrow .micb.on{background:linear-gradient(135deg,#ff7a59,#e8435a)!important}
+#qdSheet .qdgo{background:linear-gradient(135deg,#ffb15c,#ff7a45)!important;border:0!important;color:#fff!important;box-shadow:0 6px 16px -8px rgba(255,122,69,.8)}
+#qdSheet .qdgo.ready{background:linear-gradient(135deg,#ff9f43,#ff6b3d)!important;box-shadow:0 0 0 3px rgba(255,159,67,.35),0 6px 16px -8px rgba(255,122,69,.8)!important}
+@keyframes qdg{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+#qdSheet [data-qdform]{border-color:#f0d6c4!important;color:#7a5240!important;background:#fff!important}
+.mslogan{text-align:center;font-size:19px;line-height:1.55;font-weight:800;color:#4a2c20;background:linear-gradient(160deg,#fff4ea,#ffe4d4);border:1.5px solid #ffd2bd;border-radius:16px;padding:16px 12px;margin:0 0 12px}.mslogan b{color:#e8553d}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때 알아채고 새 판으로 다시 엽니다. */
@@ -1409,7 +1427,7 @@ html.aiapp body{padding-bottom:24px!important}
 <nav id="nav"></nav><div id="subnav" class="subnav"></div>
 <main id="view"></main>
 <details class="manual" id="manual"><summary>📖 목회지기 사용 설명서</summary>
-<div class="mintro"><h4>📱 목회지기는 이런 도구입니다</h4><p>목사님 스마트폰에서 <b>성도들을 더 잘 돌보시도록</b> 돕는 무료 목회 도구입니다. 글자를 치기 어려우시면 <b>🎤 음성 입력</b>을 누르고 말씀만 하시면 됩니다.</p><ul>
+<div class="mslogan">손바닥에 놓인 <b>AI 목회비서</b>,<br>마음껏 목회를 위해 사용하세요.</div><div class="mintro"><h4>📱 목회지기는 이런 도구입니다</h4><p>목사님 스마트폰에서 <b>성도들을 더 잘 돌보시도록</b> 돕는 무료 목회 도구입니다. 글자를 치기 어려우시면 <b>🎤 음성 입력</b>을 누르고 말씀만 하시면 됩니다.</p><ul>
 <li><b>📅 일정</b> — “내일 오후 2시 심방”이라고 말하면 달력에 들어가고, 매일 아침 오늘 할 일을 알려 드립니다.</li>
 <li><b>📒 심방·기도</b> — 다녀온 심방과 성도들의 기도제목을 말로 남겨 두고, 응답된 기도도 함께 기억합니다.</li>
 <li><b>👥 교적·생일</b> — 성도 생일과 결혼기념일을 챙겨 드리고, 축하·위로 문자를 바로 보낼 수 있습니다.</li>
@@ -1454,7 +1472,7 @@ html.aiapp body{padding-bottom:24px!important}
 <li>그다음 목회지기에서 <b>[다시 불러오기]</b>를 누릅니다.</li></ol>
 <h4>4. 일정 직접 적기</h4><ol>
 <li>맨 위 빨간 상자에 날짜를 넣어 말하거나, 달력에서 날짜를 누르고 <b>[＋ 일정 적기]</b>를 누릅니다.</li>
-<li>“다음주 화요일 오후 2시 심방”처럼 말하듯 적어도 날짜와 시간을 알아서 넣습니다.</li></ol>
+<li>“다음주 화요일 오후 2시 심방”처럼 말하듯 적어도 날짜와 시간을 알아서 넣습니다.</li><li><b>여러 날 일정:</b> “15일부터 17일까지 기도원 방문”, “1월 5일부터 2박 3일 수양회”처럼 말하면 그 기간이 달력에 색 띠로 이어집니다. 달력 날짜를 두 번 터치한 뒤 “17일까지 기도원”이라고만 말해도 됩니다.</li></ol>
 <h4>5. 알아 두실 점</h4><ul>
 <li>적은 일정은 <b>이 휴대폰 안에만</b> 저장됩니다. 휴대폰을 바꾸거나 인터넷 사용 기록을 지우면 사라질 수 있습니다.</li><li>홈 화면 목회지기(크롬)에서 앱으로 바꾸실 때는 달력 아래 <b>📦 일정 옮기기</b>로 직접 적은 일정을 옮기세요. ① 크롬 쪽에서 [내 일정 복사] → ② 앱에서 붙여넣기 후 [가져오기].</li>
 <li>화면이 예전 그대로 보이면 화면을 <b>아래로 당겨 새로고침</b>해 주세요.</li>
@@ -1996,7 +2014,12 @@ const calForm=(d,i)=>{const e=i!=null&&i>=0?CAL[i]:null,dt=new Date(d),kd=e?cat(
  <div class="csbtn">${e?'<button type="button" class="ghost csdel" data-cdel>지우기</button>':''}<span style="flex:1"></span><button type="button" class="ghost" data-cclose>취소</button><button class="cssave">저장</button></div></form>`;
  el.classList.add('on');setTimeout(()=>{const f=$('#cs_s');if(f&&!e)f.focus()},60)};
 const calClose=()=>{const el=$('#calSheet');if(el)el.classList.remove('on')};
-const parseEv=txt=>{let s=' '+txt+' ',y=RT.getFullYear(),mo=null,d=null;const base=new Date(RT);
+/* '15일부터 17일까지'처럼 달 없이 말한 기간: 달을 채워 넣습니다 (bm: 기준 달 1~12, 없으면 이번 달) */
+const dayRange=(t,bm,bd)=>{const RX=/(?<!\d\s*월\s*)(?<!\d)(\d{1,2})\s*일\s*(?:부터|~|-|–|에서)\s*(?!\d{1,2}\s*월)(\d{1,2})\s*일(?:\s*까지)?/;const m=String(t).match(RX);
+ if(m){let mA=bm||RT.getMonth()+1;if(!bm&&+m[1]<RT.getDate()-7)mA=mA%12+1;let mB=+m[2]<+m[1]?mA%12+1:mA;return t.replace(m[0],`${mA}월 ${+m[1]}일부터 ${mB}월 ${+m[2]}일까지`)}
+ if(bm&&bd&&!/\d\s*월/.test(t)){const u=String(t).match(/(?<!\d)(\d{1,2})\s*일\s*까지/);if(u){const mB=+u[1]<bd?bm%12+1:bm;return t.replace(u[0],`${bm}월 ${bd}일부터 ${mB}월 ${+u[1]}일까지`)}}
+ return t};
+const parseEv=txt=>{txt=dayRange(txt);let s=' '+txt+' ',y=RT.getFullYear(),mo=null,d=null;const base=new Date(RT);
  let eMo=null,eD=null,nd=0;
  const rg=s.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일?\s*(?:~|-|–|부터)\s*(?:(\d{1,2})\s*월\s*)?(\d{1,2})\s*일\s*(?:까지)?/);
  if(rg){eMo=rg[3]?+rg[3]-1:+rg[1]-1;eD=+rg[4];s=s.replace(rg[0],' '+rg[1]+'월 '+rg[2]+'일 ')}
@@ -2010,7 +2033,7 @@ const parseEv=txt=>{let s=' '+txt+' ',y=RT.getFullYear(),mo=null,d=null;const ba
  let hh=null,mm=0;const t1=s.match(/(오전|오후|저녁|아침|낮)?\s*(\d{1,2})\s*시\s*(?:(\d{1,2})\s*분|(반))?/)||s.match(/(오전|오후)?\s*(\d{1,2}):(\d{2})/);
  if(t1){hh=+t1[2];mm=t1[4]?30:+(t1[3]||0);if(/오후|저녁/.test(t1[1]||'')&&hh<12)hh+=12;if(!t1[1]&&hh>=1&&hh<=8&&!/새벽|아침/.test(txt))hh+=12;if(/새벽/.test(t1[1]||''))hh=hh;s=s.replace(t1[0],' ')}
  let place='';const pm=s.match(/(?:@|장소[:：]?)\s*([^\s].*)$/);if(pm){place=pm[1].trim();s=s.replace(pm[0],' ')}
- const title=s.replace(/\s+/g,' ').replace(/^(에|에는)\s*/,'').trim();if(!title)return null;
+ const title=s.replace(/\s+/g,' ').replace(/^(에|에는)\s*/,'').replace(/^(부터|에서|까지)\s+/,'').trim();if(!title)return null;
  const r={d:ymd2(y,mo,d),t:hh===null?'':String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'),s:title,p:place};
  if(eD!==null){let ey=y;if(eMo<mo)ey++;const ee=ymd2(ey,eMo,eD);if(ee>r.d)r.e=ee}else if(nd>1){const t=new Date(y,mo,d+nd-1);r.e=rd(t)}
  return r};
@@ -2058,13 +2081,13 @@ window.onQdVoice=(st,t)=>{const r=$('#qdRec'),m=$('#qdMsg'),sub=$('#qdSub'),g=$(
  else{m.textContent='말씀해 주세요';sub.textContent='빨간 [🎤 음성 입력]을 누르고 말씀하세요'}};
 const qdClose=()=>{const el=$('#qdSheet');if(el)el.classList.remove('on')};
 document.addEventListener('click',e=>{if(e.target.closest('[data-qdx]')){qdClose();return}const f=e.target.closest('[data-qdform]');if(f){qdClose();calForm(f.dataset.qdform)}});
-document.addEventListener('submit',e=>{if(e.target.id!=='qdF')return;e.preventDefault();const d=e.target.dataset.d,v=$('#qdI').value.trim();if(!v){toast('넣을 내용을 말씀하시거나 적어 주세요');return}
- const dt=new Date(d+'T00:00'),pre=`${dt.getMonth()+1}월 ${dt.getDate()}일 `;
+document.addEventListener('submit',e=>{if(e.target.id!=='qdF')return;e.preventDefault();const d=e.target.dataset.d;let v=$('#qdI').value.trim();if(!v){toast('넣을 내용을 말씀하시거나 적어 주세요');return}
+ const dt=new Date(d+'T00:00'),pre=`${dt.getMonth()+1}월 ${dt.getDate()}일 `;const v0=v;v=dayRange(v,dt.getMonth()+1,dt.getDate());
  if(VISIT_REC.test(v)||PRAY_W.test(v)){qdClose();careTry(/\d{1,2}\s*월\s*\d{1,2}\s*일|오늘|어제|그제|그저께|[일월화수목금토]요일/.test(v)?v:pre+v);setTimeout(()=>$('#aichatw')?.scrollIntoView({behavior:'smooth',block:'start'}),80);return}
  let ev=null;try{ev=parseEv(/\d{1,2}\s*월\s*\d{1,2}\s*일|오늘|내일|모레|[일월화수목금토]요일/.test(v)?v:pre+v)}catch(x){}
  if(!ev){toast('알아듣지 못했습니다. 예) 오후 2시 정소망 집사 심방');return}
  CAL.push(ev);calSave();calSel=ev.d;{const x=new Date(ev.d+'T00:00');calM=[x.getFullYear(),x.getMonth()]}qdClose();route();
- const x=new Date(ev.d+'T00:00');toast(`${x.getMonth()+1}/${x.getDate()}(${'일월화수목금토'[x.getDay()]}) ${ev.t?tTxt(ev.t):'종일'} [${cat(ev)[0]}] ${ev.s} — 달력에 넣었습니다`)});
+ const x=new Date(ev.d+'T00:00');toast(ev.e?`${rng(ev)} ${ev.s} — 여러 날 일정으로 달력에 넣었습니다`:`${x.getMonth()+1}/${x.getDate()}(${'일월화수목금토'[x.getDay()]}) ${ev.t?tTxt(ev.t):'종일'} [${cat(ev)[0]}] ${ev.s} — 달력에 넣었습니다`)});
 const MOB=()=>{try{return matchMedia('(max-width:600px)').matches}catch(e){return false}};
 let mobPrev=MOB();try{matchMedia('(max-width:600px)').addEventListener('change',()=>{if(MOB()!==mobPrev){mobPrev=MOB();route()}})}catch(e){}
 /* ---------- 목회 비서 ---------- */
