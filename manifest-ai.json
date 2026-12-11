@@ -1,6 +1,6 @@
 {
-  "name": "목회지기",
-  "short_name": "목회지기",
+  "name": "AI 목회지기",
+  "short_name": "AI 목회지기",
   "description": "목사님 스마트폰 속 목회 비서 — 일정·심방·기도제목·성도 생일을 말로 챙기는, 성도들을 위해 마음껏 쓰는 무료 도구",
   "lang": "ko",
   "start_url": "./index.html#home",
