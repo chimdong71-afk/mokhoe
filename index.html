@@ -1266,6 +1266,9 @@ section.flock{background:var(--card,#fff);border:1px solid var(--line);border-ra
 html.aiapp .ffam,html.aiapp .fm,html.aiapp #fkList{scroll-margin-top:140px}
 #vfab .vfi{font-size:26px;line-height:1}#vfab small{font-size:11px;font-weight:800;line-height:1.1;margin-top:1px}
 #vfab.on{background:#1e7a3a;animation:vfp 1s ease-in-out infinite}@keyframes vfp{0%,100%{box-shadow:0 0 0 0 rgba(30,122,58,.55)}50%{box-shadow:0 0 0 12px rgba(30,122,58,0)}}
+/* 위 칸 (2026-12-11 대표): 휴대폰에서는 첫 줄 3칸(오늘·달력·생일교적), 둘째 줄 4칸(심방기도·자주 가는 곳·사용법·결제) */
+@media(max-width:760px){html.aiapp nav#nav{grid-template-columns:repeat(12,minmax(0,1fr))!important}html.aiapp nav#nav>a:nth-child(-n+3){grid-column:span 4!important}html.aiapp nav#nav>a:nth-child(n+4){grid-column:span 3!important;font-size:14.5px!important}}
+@media(max-width:380px){html.aiapp nav#nav>a:nth-child(n+4){font-size:13px!important;padding:10px 1px!important}}
 /* 태블릿 (2026-12-11 대표): 가운데 알맞은 폭으로, 달력 글씨·점은 크게 */
 @media (min-width:700px){html.aiapp main#view,html.aiapp #manual{max-width:880px!important;margin-left:auto!important;margin-right:auto!important}
  html.aiapp .calg .cd{min-height:66px}html.aiapp .calg .cd>span{font-size:18px!important}html.aiapp .calg em{font-size:14px!important;padding:4px 0!important}
@@ -1395,7 +1398,7 @@ html.aiapp body{padding-bottom:24px!important}
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)를 반드시 올려야 휴대폰이 새 판을 알아챕니다. */
-(function(){var V='202612112352';window.MOKHOE_VER=V;
+(function(){var V='202612112356';window.MOKHOE_VER=V;
  function check(){fetch('index.html?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/var V='(\d{12})'/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
