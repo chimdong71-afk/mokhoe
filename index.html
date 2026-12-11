@@ -1073,6 +1073,8 @@ details.bkd .bhh>b{display:none}
 .aiapp header h1.brand #brandT,.aiapp header h1.brand span{color:#fff!important;-webkit-text-fill-color:#fff!important}
 .aiapp header h1.brand em{color:#ffe27a!important;-webkit-text-fill-color:#ffe27a!important}
 .aiapp #view{min-height:100vh}
+.gcadd{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:700;color:#1a73e8;text-decoration:none;border:1px solid #c6dafc;border-radius:99px;padding:2px 9px;background:#f4f8ff}
+.gcall{display:block;width:100%;margin:10px 0 0;padding:11px;border-radius:12px;border:1.5px solid #c6dafc;background:#f4f8ff;color:#1a56c4;font-weight:800;font-size:15px}.gcall small{font-weight:600;color:#7a2434}
 .fm summary .fbap{color:#2563eb;font-weight:700}
 .aubox{display:grid;gap:4px;text-align:center;padding:14px;border-radius:14px;background:#eef4ff;border:1.5px solid #bcd0f5;margin:4px 0 10px}.aubox b{font-size:16px;color:#1f3f8f}.aubox small{color:#475569;font-size:13px;line-height:1.45}.aubox span{font-size:14.5px;font-weight:700;color:#7a2434}
 .aubox.on{background:#f0fdf4;border-color:#a7e3bd}.aubtn{display:block;margin:6px 0 2px;padding:13px;border-radius:12px;background:#1f4fb5;color:#fff!important;font-weight:900;font-size:17px;text-decoration:none}
@@ -1367,7 +1369,7 @@ html.aiapp body{padding-bottom:24px!important}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때 알아채고 새 판으로 다시 엽니다. */
-(function(){var V='202612112210';window.MOKHOE_VER=V;
+(function(){var V='202612112230';window.MOKHOE_VER=V;
  function check(){fetch('index.html?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/var V='(\d{12})'/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -1993,7 +1995,7 @@ const calHTML=()=>{const [y,m]=calM,first=new Date(y,m,1).getDay(),n=new Date(y,
  return `<div class="calh"><button type="button" class="ghost sm" data-cmove="-1" aria-label="이전 달">‹</button><span class="cym"><label class="cy"><select id="calY" aria-label="연도">${(()=>{const ys=new Set([y-2,y-1,y,y+1,y+2]);CAL.forEach(e=>ys.add(+e.d.slice(0,4)));return [...ys].sort((a,b)=>a-b).map(v=>`<option value="${v}" ${v===y?"selected":""}>${v}년</option>`).join("")})()}</select></label><label class="cmo"><select id="calMo" aria-label="월">${[...Array(12)].map((_,i)=>`<option value="${i}" ${i===m?"selected":""}>${i+1}월</option>`).join("")}</select></label></span><button type="button" class="ghost sm" data-cmove="1" aria-label="다음 달">›</button></div>
  <div class="calg">${'일월화수목금토'.split('').map((w,i)=>`<em class="${i===0?'sun':''}">${w}</em>`).join('')}${cells.join('')}</div>
  <form class="calf" id="calF" style="margin-top:6px"><input id="calI" placeholder="한 줄로 적기 — 예: 12월 3일 오후 2시 심방 / 12월 8일~10일 수련회" autocomplete="off"><button>기록</button></form>
- <div class="cald"><div class="cdt">${sd.getMonth()+1}월 ${sd.getDate()}일 (${'일월화수목금토'[sd.getDay()]}) · ${sel.length}건</div>${sel.length?sel.map(e=>`<div class="ev${e.fixed?'':' evx'}" style="--k:${e.k[2]}" ${e.fixed?'':`data-cedit="${CAL.indexOf(CAL.find(x=>x.d===e.d&&x.t===e.t&&x.s===e.s))}"`}><span class="et">${isLong(e)?`<span class="dtm tall">${nDays(e.d,calSel)}일째</span>`:tBadge(e.t)}</span><span class="ek">${e.k[0]}</span><div><b>${esc(e.s)}</b>${isLong(e)?`<div class="evr">🗓 ${rng(e)}${e.t?' · '+tTxt(e.t)+' 시작':''}</div>`:''}${e.p?`<div class="evp">📍 ${esc(e.p)}</div>`:''}${e.m?`<div class="evm">📝 ${esc(e.m)}</div>`:''}</div></div>`).join(''):'<p class="note" style="margin:4px 0">일정이 없습니다.</p>'}<button type="button" class="caladd" data-cnew="${calSel}">＋ ${sd.getMonth()+1}월 ${sd.getDate()}일 일정 적기</button>${typeof gcalBox==='function'?gcalBox():''}${typeof moveBox==='function'?moveBox():''}</div>`};
+ <div class="cald"><div class="cdt">${sd.getMonth()+1}월 ${sd.getDate()}일 (${'일월화수목금토'[sd.getDay()]}) · ${sel.length}건</div>${sel.length?sel.map(e=>`<div class="ev${e.fixed?'':' evx'}" style="--k:${e.k[2]}" ${e.fixed?'':`data-cedit="${CAL.indexOf(CAL.find(x=>x.d===e.d&&x.t===e.t&&x.s===e.s))}"`}><span class="et">${isLong(e)?`<span class="dtm tall">${nDays(e.d,calSel)}일째</span>`:tBadge(e.t)}</span><span class="ek">${e.k[0]}</span><div><b>${esc(e.s)}</b>${isLong(e)?`<div class="evr">🗓 ${rng(e)}${e.t?' · '+tTxt(e.t)+' 시작':''}</div>`:''}${e.p?`<div class="evp">📍 ${esc(e.p)}</div>`:''}${e.m?`<div class="evm">📝 ${esc(e.m)}</div>`:''}<a class="gcadd" href="${gcLink(e)}" target="_blank" rel="noopener">📤 구글 달력에 넣기</a></div></div>`).join(''):'<p class="note" style="margin:4px 0">일정이 없습니다.</p>'}<button type="button" class="caladd" data-cnew="${calSel}">＋ ${sd.getMonth()+1}월 ${sd.getDate()}일 일정 적기</button>${typeof gcalBox==='function'?gcalBox():''}<button type="button" class="gcall" data-gcall>📤 구글 달력으로 모두 내보내기 <small>⭐ 플러스</small></button>${typeof moveBox==='function'?moveBox():''}</div>`};
 /* 날짜를 누르면 여는 일정 적기 양식 */
 const calForm=(d,i)=>{const e=i!=null&&i>=0?CAL[i]:null,dt=new Date(d),kd=e?cat(e)[0]:'일정';
  let el=$('#calSheet');if(!el){el=document.createElement('div');el.id='calSheet';document.body.appendChild(el)}
@@ -2046,7 +2048,25 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tdel]');if
  if(!b.dataset.sure){b.dataset.sure=1;b.classList.add('sure');b.textContent='한 번 더 누르면 삭제';clearTimeout(b._t);b._t=setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.classList.remove('sure');b.textContent='🗑 삭제'}},4000);return}
  const i=CAL.indexOf(ev);if(i<0)return;if(ev.dev)HIDE.push(ev.dev);if(ev.gid)HIDE.push(ev.gid);if(ev.dev||ev.gid)hideSave();
  CAL.splice(i,1);calSave();route();toast(`「${ev.s}」 일정을 지웠습니다 · 달력에서도 지웠습니다${ev.dev?' (휴대폰 달력에는 그대로 있습니다)':ev.gid?' (구글 달력에는 그대로 있습니다)':''}`)},true);
-document.addEventListener('click',e=>{const x=e.target.closest('[data-cnew],[data-cedit],[data-cclose],[data-cdel]');if(!x)return;
+/* ---------- 구글 달력으로 내보내기 (2026-12-11 대표) ----------
+   한 건: 구글 캘린더 '일정 추가' 화면을 열어 [저장]만 누르면 됨 (무료)
+   모두: .ics 파일로 받아 구글 캘린더(컴퓨터) → 설정 → 가져오기, 갤럭시 삼성 캘린더는 파일을 누르면 바로 들어감 (플러스) */
+const gcD=d=>d.replace(/-/g,''),gcNext=d=>{const t=new Date(d+'T00:00');t.setDate(t.getDate()+1);return t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0')};
+const gcT=(d,t,h)=>{const [H,M]=(t||'00:00').split(':').map(Number);const x=new Date(d+'T00:00');x.setHours(H+(h||0),M||0);return x.getFullYear()+String(x.getMonth()+1).padStart(2,'0')+String(x.getDate()).padStart(2,'0')+'T'+String(x.getHours()).padStart(2,'0')+String(x.getMinutes()).padStart(2,'0')+'00'};
+const gcDates=e=>{const end=EE(e);return e.t?gcT(e.d,e.t)+'/'+(end!==e.d?gcT(end,e.t,1):gcT(e.d,e.t,1)):gcD(e.d)+'/'+gcNext(end)};
+const gcLink=e=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.s||'일정')+'&dates='+gcDates(e)+'&ctz=Asia/Seoul'+(e.p?'&location='+encodeURIComponent(e.p):'')+(e.m?'&details='+encodeURIComponent(e.m):'');
+const icsEsc=v=>String(v||'').replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+const icsFile=()=>{const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//JYC Media//AI Mokhoejigi//KO','CALSCALE:GREGORIAN','X-WR-CALNAME:AI목회지기','X-WR-TIMEZONE:Asia/Seoul'];
+ CAL.filter(e=>!e.fixed).forEach((e,i)=>{const [a,b]=gcDates(e).split('/');L.push('BEGIN:VEVENT','UID:mok-'+gcD(e.d)+'-'+i+'-'+(e.s||'').length+'@mokhoe.malsseumshorts.kr','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',
+  e.t?'DTSTART;TZID=Asia/Seoul:'+a:'DTSTART;VALUE=DATE:'+a,e.t?'DTEND;TZID=Asia/Seoul:'+b:'DTEND;VALUE=DATE:'+b,'SUMMARY:'+icsEsc(e.s),...(e.p?['LOCATION:'+icsEsc(e.p)]:[]),...(e.m?['DESCRIPTION:'+icsEsc(e.m)]:[]),'END:VEVENT')});
+ L.push('END:VCALENDAR');return L.join('\r\n')};
+document.addEventListener('click',e=>{if(!e.target.closest('[data-gcall]'))return;
+ if(!isPlus()){toast('일정을 한꺼번에 내보내기는 ⭐ 플러스 기능입니다. 한 건씩은 일정마다 [구글 달력에 넣기]로 무료입니다');location.hash='pay';return}
+ const n=CAL.filter(x=>!x.fixed).length;if(!n){toast('내보낼 일정이 없습니다');return}
+ if(window.MokhoeAndroid){showText('구글 달력으로 내보내기','앱에서는 파일 저장이 안 됩니다. 크롬에서 mokhoe.malsseumshorts.kr을 열어 받으시거나, 일정마다 [구글 달력에 넣기]를 눌러 주세요.');return}
+ try{const u=URL.createObjectURL(new Blob([icsFile()],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=`AI목회지기_일정_${RTODAY}.ics`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+  showText('구글 달력으로 내보내기',`일정 ${n}건을 'AI목회지기_일정.ics' 파일로 받았습니다 (다운로드 폴더).\n\n▶ 구글 캘린더: 컴퓨터에서 calendar.google.com → 오른쪽 위 ⚙ 설정 → [가져오기 및 내보내기] → 받은 파일 고르기 → [가져오기]\n▶ 갤럭시 삼성 캘린더: 다운로드 폴더에서 파일을 누르면 바로 들어갑니다.\n▶ 한 건씩은 일정마다 [📤 구글 달력에 넣기]를 누르시면 됩니다.`)}catch(x){toast('파일을 만들지 못했습니다')}});
+document.addEventListener('click',e=>{const x=e.target.closest('[data-cnew],[data-cedit],[data-cclose],[data-cdel]');if(!x||e.target.closest('.gcadd'))return;
  if(x.dataset.cnew){calForm(x.dataset.cnew);return}if(x.dataset.cedit!=null){const i=+x.dataset.cedit;calForm(CAL[i]?CAL[i].d:calSel,i);return}
  if(x.hasAttribute('data-cclose')){calClose();return}
  if(x.hasAttribute('data-cdel')){const i=+$('#csF').dataset.i;if(!x.dataset.sure){x.dataset.sure=1;x.textContent='한 번 더 누르면 지워집니다';return}CAL.splice(i,1);calSave();calClose();route();toast('일정을 지웠습니다');return}});
