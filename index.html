@@ -1262,6 +1262,10 @@ section.flock{background:var(--card,#fff);border:1px solid var(--line);border-ra
 #celeSheet .cskind span{--k:#2f5fa8}#celeSheet .cskind{gap:5px}#celeSheet .cskind span{padding:7px 11px;font-size:14px}
 #celeSheet .cele3{display:grid;grid-template-columns:1fr;gap:8px}#celeSheet .cele3 button{min-height:50px;font-size:16px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}#celeSheet .cele3 button small{font-size:12px;font-weight:500;opacity:.85}
 #celeSheet .cleg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:6px 2px 2px;font-size:12.5px;color:#4a5568}.cleg span{display:inline-flex;align-items:center;gap:4px}.cleg span.off{opacity:.45}.cleg b{width:10px;height:10px;border-radius:50%;display:inline-block}
+#vfab{display:none}html.aiapp #vfab{display:flex;position:fixed;right:12px;top:80px;z-index:60;width:64px;height:64px;border-radius:50%;border:3px solid #fff;background:#d93a3a;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;box-shadow:0 6px 16px -4px rgba(150,20,20,.55);cursor:pointer;font-family:inherit}
+html.aiapp .ffam,html.aiapp .fm,html.aiapp #fkList{scroll-margin-top:140px}
+#vfab .vfi{font-size:26px;line-height:1}#vfab small{font-size:11px;font-weight:800;line-height:1.1;margin-top:1px}
+#vfab.on{background:#1e7a3a;animation:vfp 1s ease-in-out infinite}@keyframes vfp{0%,100%{box-shadow:0 0 0 0 rgba(30,122,58,.55)}50%{box-shadow:0 0 0 12px rgba(30,122,58,0)}}
 [data-celesms]{background:#2f5fa8;border-color:#2f5fa8;color:#fff}#celeSheet .csoon{opacity:.7}#celeSheet textarea{line-height:1.6}
 
 html.aiapp nav#nav{position:sticky!important;top:0!important;bottom:auto!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;padding:8px 10px!important;background:#fff!important;border-bottom:1px solid #e3e6ee!important;border-top:0!important;box-shadow:0 4px 10px -8px rgba(0,0,0,.35)!important;z-index:30!important}
@@ -1446,7 +1450,7 @@ html.aiapp body{padding-bottom:24px!important}
 <p>적어 두신 내용은 모두 <b>목사님 휴대폰 안에만</b> 저장되어 밖으로 나가지 않습니다.</p></div>
 <h4>1. AI 목회비서 (맨 위 상자)</h4><ol>
 <li><b>[🎤 음성 입력]</b>을 누르고 말씀하시면 됩니다. 글자로 적으실 때는 흰 칸에 적고 <b>[보내기]</b>를 누르세요.</li>
-<li>이렇게 말씀하시면 됩니다.<br>· 일정 적기: “12월 3일 오후 2시 정소망 집사 심방”<br>· 여러 날 일정: “15일부터 17일까지 기도원 방문”<br>· 일정 확인: “이번 주 일정 알려줘”<br>· 장소 찾기: “근처 한정식 찾아줘”<br>· 심방 기록: “오늘 김은혜 권사님 심방했어, 무릎 수술 후 회복 중”<br>· 기도제목: “정소망 집사 기도제목, 아들 취업”<br>· 생일·문자: “이번 주 생일 알려줘”, “김은혜 권사님께 생일 축하 문자 보내줘”<br>· 전화 걸기: “김은혜 권사님께 전화 걸어줘”, “집으로 전화 걸어줘”, “김은혜 권사 전화번호 알려줘”<br>· 교적 찾기 (어느 칸에서든 위 🎤): “김은혜 찾아줘”, “권사님들 보여줘”, “3구역 성도 보여줘”, “교적 전체 보여줘”<br>· 문자 만들기: “정소망 집사님께 내일 오후 2시에 심방 간다고 문자 보내줘”, “수요예배 때 뵙자는 내용으로 문자 만들어줘”</li>
+<li>이렇게 말씀하시면 됩니다.<br>· 일정 적기: “12월 3일 오후 2시 정소망 집사 심방”<br>· 여러 날 일정: “15일부터 17일까지 기도원 방문”<br>· 일정 확인: “이번 주 일정 알려줘”<br>· 장소 찾기: “근처 한정식 찾아줘”<br>· 심방 기록: “오늘 김은혜 권사님 심방했어, 무릎 수술 후 회복 중”<br>· 기도제목: “정소망 집사 기도제목, 아들 취업”<br>· 생일·문자: “이번 주 생일 알려줘”, “김은혜 권사님께 생일 축하 문자 보내줘”<br>· 전화 걸기: “김은혜 권사님께 전화 걸어줘”, “집으로 전화 걸어줘”, “김은혜 권사 전화번호 알려줘”<br>· 어느 칸에서든 <b>오른쪽 위 빨간 둥근 🎤 단추</b>를 누르고 말씀하시면 바로 실행됩니다.<br>· 교적 찾기: “김은혜 찾아줘”, “권사님들 보여줘”, “3구역 성도 보여줘”, “교적 전체 보여줘”<br>· 문자 만들기: “정소망 집사님께 내일 오후 2시에 심방 간다고 문자 보내줘”, “수요예배 때 뵙자는 내용으로 문자 만들어줘”</li>
 <li>상자 안의 예시 칸을 누르면 그 말이 바로 들어갑니다.</li>
 <li><b>음성 대답:</b> 비서가 대답을 소리로 읽어 드립니다. 소리가 싫으시면 <b>[🔊 음성 대답 켜짐]</b>을 눌러 끄세요. 다시 누르면 켜집니다.</li>
 <li><b>[📅 장소 예약]</b>은 찾은 곳에 전화·네이버로 직접 예약할 때, <b>[❌ 예약 취소]</b>는 적어 둔 예약을 지울 때, <b>[🗺 길안내]</b>는 네이버 지도·카카오맵·티맵을 열 때 씁니다. 결제는 목사님 휴대폰에서 직접 하십니다.</li></ol>
@@ -3293,6 +3297,16 @@ function moveBox(){return `<details class="mvbox"><summary>📦 일정 옮기기
    if(e.target.closest('[data-mvno]'))done()});
   sh.addEventListener('input',e=>{if(e.target.id==='mvT'&&/AIMOK1:/.test(e.target.value))fin(put(e.target.value))});
  });
+})();
+</script>
+<script>
+/* 🎤 늘 떠 있는 마이크 (2026-12-11 대표): 어느 칸에서든 오른쪽 위 둥근 단추를 누르고 말씀하시면 그대로 실행 — 예) "이동희 찾아줘", "김은혜 권사님께 전화 걸어줘" */
+(()=>{const b=document.createElement('button');b.type='button';b.id='vfab';b.setAttribute('aria-label','음성으로 말하기');b.innerHTML='<span class="vfi">🎤</span><small>말하기</small>';document.body.appendChild(b);
+ const real=()=>document.querySelector('[data-mic-for="aiI"]');
+ const place=()=>{const n=document.querySelector('nav#nav');const r=n?n.getBoundingClientRect():null;b.style.top=Math.max(10,(r&&r.bottom>0?r.bottom:0)+10)+'px'};
+ addEventListener('scroll',place,{passive:true});addEventListener('resize',place);setInterval(place,800);place();
+ b.addEventListener('click',()=>{const r=real();if(!r){try{toast('음성 입력을 준비하지 못했습니다. 화면을 새로 고쳐 주세요')}catch(x){}return}r.click()});
+ setInterval(()=>{const r=real(),on=!!(r&&r.classList.contains('on'));if(on!==b.classList.contains('on')){b.classList.toggle('on',on);b.querySelector('small').textContent=on?'듣는 중':'말하기'}},250);
 })();
 </script>
 </body>
