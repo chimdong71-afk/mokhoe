@@ -1261,7 +1261,12 @@ section.flock{background:var(--card,#fff);border:1px solid var(--line);border-ra
 #celeSheet .csdel{color:#b3232b;border-color:#e3b3b6}
 #celeSheet .cskind span{--k:#2f5fa8}#celeSheet .cskind{gap:5px}#celeSheet .cskind span{padding:7px 11px;font-size:14px}
 #celeSheet .cele3{display:grid;grid-template-columns:1fr;gap:8px}#celeSheet .cele3 button{min-height:50px;font-size:16px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}#celeSheet .cele3 button small{font-size:12px;font-weight:500;opacity:.85}
-.cleg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:6px 2px 2px;font-size:12.5px;color:#4a5568}.cleg span{display:inline-flex;align-items:center;gap:4px}.cleg span.off{opacity:.45}.cleg b{width:10px;height:10px;border-radius:50%;display:inline-block}
+.cleg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:6px 2px 2px;font-size:12.5px;color:#4a5568}.mypl{background:#fffaf0;border:1.5px solid #f0d9a8;border-radius:14px;padding:10px}.mpt{margin:0 0 8px;font-size:17px}.mpt small{font-size:12.5px;color:#8a7a5a;font-weight:500;margin-left:4px}
+.mpadd{width:100%;min-height:46px;border-radius:12px;border:2px dashed #e0b55c;background:#fff;color:#a8650a;font-weight:800;font-size:16px;margin-bottom:8px;cursor:pointer;font-family:inherit}
+.mplist{display:grid;gap:8px}.mpc{background:#fff;border:1px solid #efdcb4;border-left:5px solid #e0a43a;border-radius:12px;padding:10px 12px}.mph{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:17px}.mph .tag{font-size:12px}
+.mpl{font-size:14.5px;color:#4a4436;margin-top:3px}.mpb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.mpmap summary{list-style:none;cursor:pointer;padding:7px 11px;border-radius:10px;background:#eef4ff;color:#2f5fa8;border:1px solid #c8d8f5;font-weight:700;font-size:14px}.mpmap summary::-webkit-details-marker{display:none}.mpmap[open]{flex-basis:100%}
+.msg .mpc{margin:6px 0}.msg [data-mpedit],.msg .mpf{display:none!important}
+.cleg span{display:inline-flex;align-items:center;gap:4px}.cleg span.off{opacity:.45}.cleg b{width:10px;height:10px;border-radius:50%;display:inline-block}
 #vfab{display:none}html.aiapp #vfab{display:flex;position:fixed;right:12px;top:80px;z-index:60;width:64px;height:64px;border-radius:50%;border:3px solid #fff;background:#d93a3a;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;box-shadow:0 6px 16px -4px rgba(150,20,20,.55);cursor:pointer;font-family:inherit}
 html.aiapp .ffam,html.aiapp .fm,html.aiapp #fkList{scroll-margin-top:140px}
 #vfab .vfi{font-size:26px;line-height:1}#vfab small{font-size:11px;font-weight:800;line-height:1.1;margin-top:1px}
@@ -1403,7 +1408,7 @@ html.aiapp body{padding-bottom:24px!important}
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)를 반드시 올려야 휴대폰이 새 판을 알아챕니다. */
-(function(){var V='202612112358';window.MOKHOE_VER=V;
+(function(){var V='202612120005';window.MOKHOE_VER=V;
  function check(){fetch('index.html?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/var V='(\d{12})'/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -1464,7 +1469,7 @@ html.aiapp body{padding-bottom:24px!important}
 <p>적어 두신 내용은 모두 <b>목사님 휴대폰 안에만</b> 저장되어 밖으로 나가지 않습니다.</p></div>
 <h4>1. AI 목회비서 (맨 위 상자)</h4><ol>
 <li><b>[🎤 음성 입력]</b>을 누르고 말씀하시면 됩니다. 글자로 적으실 때는 흰 칸에 적고 <b>[보내기]</b>를 누르세요.</li>
-<li>이렇게 말씀하시면 됩니다.<br>· 일정 적기: “12월 3일 오후 2시 정소망 집사 심방”<br>· 여러 날 일정: “15일부터 17일까지 기도원 방문”<br>· 일정 확인: “이번 주 일정 알려줘”<br>· 장소 찾기: “근처 한정식 찾아줘”<br>· 심방 기록: “오늘 김은혜 권사님 심방했어, 무릎 수술 후 회복 중”<br>· 기도제목: “정소망 집사 기도제목, 아들 취업”<br>· 생일·문자: “이번 주 생일 알려줘”, “김은혜 권사님께 생일 축하 문자 보내줘”<br>· 전화 걸기: “김은혜 권사님께 전화 걸어줘”, “집으로 전화 걸어줘”, “김은혜 권사 전화번호 알려줘”<br>· 어느 칸에서든 <b>오른쪽 위 빨간 둥근 🎤 단추</b>를 누르고 말씀하시면 바로 실행됩니다.<br>· 교적 찾기: “김은혜 찾아줘”, “권사님들 보여줘”, “3구역 성도 보여줘”, “교적 전체 보여줘”<br>· 문자 만들기: “정소망 집사님께 내일 오후 2시에 심방 간다고 문자 보내줘”, “수요예배 때 뵙자는 내용으로 문자 만들어줘”</li>
+<li>이렇게 말씀하시면 됩니다.<br>· 일정 적기: “12월 3일 오후 2시 정소망 집사 심방”<br>· 여러 날 일정: “15일부터 17일까지 기도원 방문”<br>· 일정 확인: “이번 주 일정 알려줘”<br>· 장소 찾기: “근처 한정식 찾아줘”<br>· 심방 기록: “오늘 김은혜 권사님 심방했어, 무릎 수술 후 회복 중”<br>· 기도제목: “정소망 집사 기도제목, 아들 취업”<br>· 생일·문자: “이번 주 생일 알려줘”, “김은혜 권사님께 생일 축하 문자 보내줘”<br>· 전화 걸기: “김은혜 권사님께 전화 걸어줘”, “집으로 전화 걸어줘”, “김은혜 권사 전화번호 알려줘”<br>· 어느 칸에서든 <b>오른쪽 위 빨간 둥근 🎤 단추</b>를 누르고 말씀하시면 바로 실행됩니다.<br>· 교적 찾기: “김은혜 찾아줘”, “권사님들 보여줘”, “3구역 성도 보여줘”, “교적 전체 보여줘”<br>· 자주 가는 곳: <b>[📍 자주 가는 곳]</b> 칸의 <b>[＋ 자주 가는 곳 넣기]</b>로 단골 식당·병원·꽃집을 넣어 두시면 “솔뫼 한정식에 전화 걸어줘”, “근처 한정식 찾아줘” 때 먼저 나옵니다<br>· 문자 만들기: “정소망 집사님께 내일 오후 2시에 심방 간다고 문자 보내줘”, “수요예배 때 뵙자는 내용으로 문자 만들어줘”</li>
 <li>상자 안의 예시 칸을 누르면 그 말이 바로 들어갑니다.</li>
 <li><b>음성 대답:</b> 비서가 대답을 소리로 읽어 드립니다. 소리가 싫으시면 <b>[🔊 음성 대답 켜짐]</b>을 눌러 끄세요. 다시 누르면 켜집니다.</li>
 <li><b>[📅 장소 예약]</b>은 찾은 곳에 전화·네이버로 직접 예약할 때, <b>[❌ 예약 취소]</b>는 적어 둔 예약을 지울 때, <b>[🗺 길안내]</b>는 네이버 지도·카카오맵·티맵을 열 때 씁니다. 결제는 목사님 휴대폰에서 직접 하십니다.</li></ol>
@@ -2230,7 +2235,8 @@ const mapBtns=q=>{const e=encodeURIComponent(q);return `<div class="mapgo"><a hr
 const josa=(w,a,b)=>{const c=w.charCodeAt(w.length-1);return w+((c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?a:b)};
 const placeAns=(q,lab,raw)=>{const fd=(raw.match(FOODS)||[])[0];const word=fd&&q==='식당'?(fd==='중국집'?'중식':fd):q;const who=(raw.match(/(\d+)\s*(명|분)/)||[])[1];const room=/조용|룸|방|개별/.test(raw);const park=/주차/.test(raw);
  const query='근처 '+word+(room&&/식당|카페/.test(q)?' 룸':'');
- return `<b>${esc(josa(lab,'을','를'))}</b> 지금 계신 곳 근처에서 찾아 드릴게요.${who?` (${who}명)`:''}${room?' 조용한 방(룸)이 있는 곳 위주로':''}${park?' 주차되는 곳을 확인하세요':''}<br>아래에서 평소 쓰시는 지도를 누르면 <b>「${esc(query)}」</b> 검색 결과가 바로 열립니다. 거기서 전화·예약·길찾기까지 하실 수 있습니다.${mapBtns(query)}<span style="font-size:12px;color:#888">지도 앱에 위치 사용을 허용하시면 가까운 순서로 나옵니다.</span>`};
+ const mine=mpMatch(q,lab,raw);
+ return `${mine.length?`<b>⭐ 자주 가시는 곳</b>${mine.slice(0,4).map(mpCard).join('')}<br>`:''}<b>${esc(josa(lab,'을','를'))}</b> 지금 계신 곳 근처에서 찾아 드릴게요.${who?` (${who}명)`:''}${room?' 조용한 방(룸)이 있는 곳 위주로':''}${park?' 주차되는 곳을 확인하세요':''}<br>아래에서 평소 쓰시는 지도를 누르면 <b>「${esc(query)}」</b> 검색 결과가 바로 열립니다. 거기서 전화·예약·길찾기까지 하실 수 있습니다.${mapBtns(query)}<span style="font-size:12px;color:#888">지도 앱에 위치 사용을 허용하시면 가까운 순서로 나옵니다.</span>`};
 /* 기간을 알아듣고 그 기간의 일정을 날짜별로 알려 줍니다: 오늘·내일·모레·○요일·○월 ○일·이번 주·다음 주·다다음 주·주말·이번 달·다음 달·○월 */
 const addD=(k,n)=>{const d=new Date(k+'T00:00');d.setDate(d.getDate()+n);return rd(d)};
 const periodAns=(raw,s)=>{let a=null,b=null,lab='';const wk=k=>'일월화수목금토'[new Date(k+'T00:00').getDay()];
@@ -2302,9 +2308,11 @@ const careTry=q=>{const raw=String(q||'').trim();if(!raw)return false;const s=ra
  /* 📞 음성으로 전화 걸기·번호 찾기 (2026-12-11 대표): "김은혜 권사님께 전화 걸어줘", "김은혜 권사 전화번호 알려줘" */
  {const wantNum=/(전화번호|번호|연락처)/.test(s)&&/(알려|뭐|보여|찾아|몇번)/.test(s),wantCall=/전화|통화/.test(s)&&/(걸어|걸자|걸래|걸어라|연결|해줘|해주|해달|드려|부탁|할래|해라|하자)/.test(s);
  if((wantNum||wantCall)&&!/문자|메시지|메세지|카톡/.test(s)){me(raw);
-  if(!FLOCK.length){bot('교적부가 아직 없습니다. 위 <b>[🎂 생일·교적]</b>에서 교적부를 불러오시면 이름만 말씀하셔도 전화를 걸어 드립니다.');drawChat();return true}
-  const w=whoFlock(raw);let m=w&&w.mid?FLOCK.find(x=>x.id===w.mid):null;
-  if(!m){bot(`${w?'<b>'+esc(String(w.raw||w.name).replace(/\s*님$/,''))+'</b>님을':'말씀하신 분을'} 교적부에서 찾지 못했습니다. 이름을 또박또박 다시 말씀해 주세요. 예) “김은혜 권사님께 전화 걸어줘”`);drawChat();return true}
+  if(!FLOCK.length&&!MYPL.some(p=>p.tel&&raw.replace(/\s/g,'').includes(p.n.replace(/\s/g,'')))){bot('교적부가 아직 없습니다. 위 <b>[🎂 생일·교적]</b>에서 교적부를 불러오시면 이름만 말씀하셔도 전화를 걸어 드립니다.');drawChat();return true}
+  const w=FLOCK.length?whoFlock(raw):null;let m=w&&w.mid?FLOCK.find(x=>x.id===w.mid):null;
+  if(!m){const pl=MYPL.filter(p=>p.tel&&raw.replace(/\s/g,'').includes(p.n.replace(/\s/g,''))).sort((a,b)=>b.n.length-a.n.length)[0];
+   if(pl){const tl=pl.tel.replace(/[^\d]/g,'');if(wantNum&&!wantCall)bot(`<b>${esc(pl.n)}</b> 전화번호는 <b>${esc(pl.tel)}</b>입니다.<br><a class="fcall" href="tel:${tl}">📞 전화걸기</a>`);else{bot(`<b>${esc(pl.n)}</b>에 전화를 겁니다 📞 ${esc(pl.tel)}<br><a class="fcall" href="tel:${tl}">📞 전화걸기</a> <small>전화가 바로 안 걸리면 이 단추를 누르세요</small>`);setTimeout(()=>{try{ttsStop()}catch(x){}try{location.href='tel:'+tl}catch(x){}},1800)}drawChat();return true}
+   bot(`${w?'<b>'+esc(String(w.raw||w.name).replace(/\s*님$/,''))+'</b>님을':'말씀하신 분을'} 교적부에서 찾지 못했습니다. 이름을 또박또박 다시 말씀해 주세요. 예) “김은혜 권사님께 전화 걸어줘”`);drawChat();return true}
   const same=FLOCK.filter(x=>x.name===m.name);
   if(same.length>1&&!same.some(x=>x.role&&raw.includes(x.role))){bot(`<b>${esc(m.name)}</b>님이 교적부에 ${same.length}분 계십니다. 누르시면 전화가 걸립니다.`+same.map(x=>{const n=x.phone||x.home;return `<div class="pc"><b class="ttl">${esc(fName(x))}</b>${x.group?' · 구역 '+esc(x.group):''}<br>${n?`<a class="fcall" href="tel:${telD(n)}">📞 ${esc(n)}</a>`:'전화번호 없음'}</div>`}).join(''));drawChat();return true}
   const home=/집(으로|전화|에|번호)/.test(s),num=home?(m.home||m.phone):(m.phone||m.home);
@@ -2379,6 +2387,30 @@ const careTry=q=>{const raw=String(q||'').trim();if(!raw)return false;const s=ra
   bot(`심방 기록을 남겼습니다 📝${visitCard(v)}<span style="font-size:12px;color:#888">달력 ${md(d)}에도 넣었습니다.${who?(isPlus()?` <b>${esc(who.key)}님</b> 심방은 지금까지 <b>${n}번</b> 기록되어 있습니다.`:''):' 이름을 넣어 말씀하시면(예: 김은혜 권사님) 성도별로 모아 드립니다.'}</span>`+(who&&isPlus()&&n>1?`<button type="button" class="ghost sm" data-say="${esc(who.key)} 심방 기록 보여 줘">${esc(who.key)}님 심방 기록 모두 보기</button>`:''));
   drawChat();route();return true}
  return false};
+
+/* ---------- ⭐ 내가 자주 가는 곳 (2026-12-11 대표): 목사님이 직접 넣는 단골 식당·카페·병원·꽃집 등. 이 휴대폰에만 저장 ---------- */
+const MPK='mokhoe-myplaces';let MYPL=[];try{MYPL=JSON.parse(localStorage.getItem(MPK)||'[]')}catch(x){MYPL=[]}
+const mpSave=()=>{try{localStorage.setItem(MPK,JSON.stringify(MYPL))}catch(x){toast('저장 공간이 모자랍니다')}};
+const MPKINDS=()=>[...new Set(['식당','카페',...CATS.map(c=>c[1]),'기타'])];
+const mpCard=p=>{const tl=String(p.tel||'').replace(/[^\d]/g,'');return `<div class="mpc" data-mpid="${p.id}"><div class="mph"><b>${esc(p.n)}</b>${p.k?`<span class="tag">${esc(p.k)}</span>`:''}</div>${p.addr?`<div class="mpl">🏠 ${esc(p.addr)}</div>`:''}${p.tel?`<div class="mpl">📞 ${esc(p.tel)}</div>`:''}${p.memo?`<div class="mpl">📝 ${esc(p.memo)}</div>`:''}
+ <div class="mpb">${tl?`<a class="fcall" href="tel:${tl}">📞 전화걸기</a>`:''}<details class="mpmap"><summary>🗺 길찾기</summary>${mapBtns(p.addr||p.n)}</details><button type="button" class="ghost sm" data-mpedit="${p.id}">✏️ 고치기</button></div><div class="mpf" id="mpf_${p.id}" hidden></div></div>`};
+const mpForm=p=>`<div class="fef"><label class="w2">이름<input data-mp="n" value="${esc(p?p.n:'')}" placeholder="예: 솔뫼 한정식"></label>
+ <label>종류<select data-mp="k">${MPKINDS().map(k=>`<option ${p&&p.k===k?'selected':''}>${esc(k)}</option>`).join('')}</select></label><label>전화번호<input data-mp="tel" value="${esc(p&&p.tel?p.tel:'')}" placeholder="053-000-0000" inputmode="tel"></label>
+ <label class="w2">주소 (길찾기에 씁니다)<input data-mp="addr" value="${esc(p&&p.addr?p.addr:'')}" placeholder="예: 대구 수성구 ○○로 12"></label>
+ <label class="w2">메모<input data-mp="memo" value="${esc(p&&p.memo?p.memo:'')}" placeholder="예: 룸 8인, 주차 10대, 점심 정식 추천"></label>
+ <div class="w2 row" style="margin:0"><button type="button" data-mpsave="${p?p.id:'new'}">저장</button><button type="button" class="ghost" data-mpcancel="${p?p.id:'new'}">취소</button>${p?`<span style="flex:1"></span><button type="button" class="ghost csdel" data-mpdel="${p.id}">이곳 지우기</button>`:''}</div></div>`;
+const myPlacesHTML=()=>`<div class="mypl"><h4 class="mpt">⭐ 내가 자주 가는 곳 <small>${MYPL.length}곳 · 이 휴대폰에만 저장</small></h4>
+ <button type="button" class="mpadd" data-mpedit="new">＋ 자주 가는 곳 넣기</button><div class="mpf" id="mpf_new" hidden></div>
+ <div class="mplist">${MYPL.length?MYPL.slice().sort((a,b)=>(a.k||'').localeCompare(b.k||'','ko')||a.n.localeCompare(b.n,'ko')).map(mpCard).join(''):'<p class="none">아직 넣은 곳이 없습니다. 단골 식당·카페·병원·꽃집을 넣어 두시면 전화·길찾기가 한 번에 됩니다. 🎤 “솔뫼 한정식에 전화 걸어줘”처럼 말로도 됩니다.</p>'}</div></div>`;
+const mpMatch=(q,lab,raw)=>{const r=String(raw||'');return MYPL.filter(p=>r.includes(p.n)||(p.k&&(p.k===lab||p.k.includes(q)||(q&&lab&&(lab.includes(p.k)||p.k.includes(lab.split('·')[0]))))))};
+document.addEventListener('click',e=>{
+ const ed=e.target.closest('[data-mpedit]');if(ed){const id=ed.dataset.mpedit,box=$('#mpf_'+id);if(!box)return;box.innerHTML=mpForm(id==='new'?null:MYPL.find(x=>x.id===id));box.hidden=false;const f=box.querySelector('input');if(f&&id==='new')f.focus();return}
+ const cc=e.target.closest('[data-mpcancel]');if(cc){const b=$('#mpf_'+cc.dataset.mpcancel);if(b){b.hidden=true;b.innerHTML=''}return}
+ const dl=e.target.closest('[data-mpdel]');if(dl){if(!dl.dataset.sure){dl.dataset.sure=1;dl.textContent='한 번 더 누르면 지움';return}MYPL=MYPL.filter(x=>x.id!==dl.dataset.mpdel);mpSave();route();toast('지웠습니다');return}
+ const sv=e.target.closest('[data-mpsave]');if(sv){const id=sv.dataset.mpsave,box=sv.closest('.fef'),g=k=>{const i=box.querySelector(`[data-mp="${k}"]`);return i?i.value.trim():''};
+  const n=g('n');if(!n){toast('이름을 넣어 주세요');return}let p=id==='new'?null:MYPL.find(x=>x.id===id);if(!p){p={id:'p'+Date.now().toString(36)};MYPL.push(p)}
+  Object.assign(p,{n:n.slice(0,40),k:g('k'),tel:phoneOk(g('tel')),addr:g('addr').slice(0,100),memo:g('memo').slice(0,200)});mpSave();route();toast(`⭐ ${n}을(를) 저장했습니다`);return}
+});
 /* ---------- 📒 심방·기도 수첩 화면 ---------- */
 let CTAB='v';
 const plusBar=()=>isPlus()?(PLUS.paid&&PLUS.paid>=RTODAY?`<div class="plusbar on">⭐ <b>플러스 이용 중</b> · ${ymdK(PLUS.paid)}까지</div>`
@@ -2878,7 +2910,7 @@ if(AIAPP){const H0=V.home;
  V.cal=()=>chatW()+`<section class="wk"><h3 class="tabh">📅 달력</h3><p class="tabsub">해당 날짜를 <b class="red">두 번 터치하면</b><br>음성 입력으로 바로 연결됩니다</p><div class="calw" id="calw">${calHTML()}</div></section>`;
  V.care=()=>chatW()+careHTML();
  V.flock=()=>chatW()+celeCard()+flockHTML();
- V.places=()=>chatW()+`<section class="flock"><h3 class="tabh">📍 자주 가는 곳 · 예약 <small>누르면 비서가 근처에서 찾아 드립니다</small></h3><div class="catrow"><div class="cat cat6">${CATS.map(c=>`<div data-cat="${c[0]}"><b>${c[1]}</b><span>${c[2]}</span></div>`).join('')}</div></div><div style="margin-top:12px">${bookHist()}</div></section>`;
+ V.places=()=>chatW()+`<section class="flock"><h3 class="tabh">📍 자주 가는 곳 · 예약</h3>${myPlacesHTML()}<h4 class="mpt" style="margin-top:16px">🔎 근처에서 찾기 <small>누르면 비서가 근처에서 찾아 드립니다</small></h4><div class="catrow"><div class="cat cat6">${CATS.map(c=>`<div data-cat="${c[0]}"><b>${c[1]}</b><span>${c[2]}</span></div>`).join('')}</div></div><div style="margin-top:12px">${bookHist()}</div></section>`;
  V.manual=()=>chatW()+`<div id="manualHere"></div>`;
  V.pay=()=>{setTimeout(()=>auSync(false),50);return payHTML()};}
 /* ---------- 글 만들기 ---------- */
