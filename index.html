@@ -1294,6 +1294,9 @@ html.aiapp body{padding-bottom:24px!important}
 .celmore{text-align:center;font-size:13px;color:#7a7f89;margin-top:6px}
 .cel{grid-template-columns:auto minmax(0,1fr) auto!important}.cel button{padding:0 10px!important;font-size:13px!important;min-height:38px!important;white-space:nowrap}.cel>div b{word-break:keep-all}
 .cel>div b{white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}.cel>div{min-width:0}.cel.today{padding:8px 6px!important;margin:4px -6px!important}.cel{gap:6px!important}
+.cel .crole{font-weight:500;color:#8a909b}
+.cel button{background:#12a38a!important;border-color:#12a38a!important;color:#fff!important;box-shadow:0 3px 8px -4px rgba(18,163,138,.6)}
+.cel.today{background:#eefaf6!important;border:1px solid #bfe8dc!important}.cel.today .dwd{color:#0e8a74!important}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때 알아채고 새 판으로 다시 엽니다. */
@@ -2516,7 +2519,7 @@ document.addEventListener('click',e=>{
   toast(`${name}${m.by&&m.birth?'('+curAge(m)+')':''}님을 저장했습니다`);return}
 });
 const celeCard=()=>{if(!FLOCK.length)return `<div class="celec"><b>🎂 이번 주 생일·기념일</b><p class="note" style="margin:4px 0 0">교적부를 불러오시면 성도 생일·결혼기념일이 여기와 달력에 자동으로 나옵니다. <a href="#flock">👥 교적 불러오기 ›</a></p></div>`;
- const L=soonCele(7);return `<div class="celec"><b>🎂 이번 주 생일·기념일 <small>${L.length}명 · 오늘부터 일주일</small></b>${L.length?`<div class="celist${L.length>4?' many':''}">`+L.map(({e,m})=>`<div class="cel${e.d===RTODAY?' today':''}"><span class="celd">${e.d===RTODAY?'<span class="dwd">🎉 오늘</span>':''}${dBadge(e.d).replace(md(e.d)+'(',(+e.d.slice(8))+'일(')}</span><div><b>${esc(e.kind==='생일'?nameAge(m,e.age):fName(m))}</b><small>${e.kind==='생일'?'생일'+(m.lunar?' (음력 '+lunMD(m.birth)+')':'')+(ageTxt(e.age)?` · <b class="agec">${ageTxt(e.age)}</b>`:''):'결혼기념일'}</small></div><button type="button" class="sm" data-cele="${m.id}" data-kind="${e.kind==='생일'?'생일':'결혼기념일'}">💬 축하 문자</button></div>`).join('')+`</div>${L.length>4?`<div class="celmore">↕ 박스 안을 위아래로 밀면 더 보입니다 (모두 ${L.length}명)</div>`:''}`:'<p class="none">이번 주에는 생일·기념일인 성도가 없습니다.</p>'}</div>`};
+ const L=soonCele(7);return `<div class="celec"><b>🎂 이번 주 생일·기념일 <small>${L.length}명 · 오늘부터 일주일</small></b>${L.length?`<div class="celist${L.length>4?' many':''}">`+L.map(({e,m})=>`<div class="cel${e.d===RTODAY?' today':''}"><span class="celd">${e.d===RTODAY?'<span class="dwd">🎉 오늘</span>':''}${dBadge(e.d).replace(md(e.d)+'(',(+e.d.slice(8))+'일(')}</span><div><b>${esc(m.name)}${e.kind==='생일'&&e.age?'('+e.age+')':''}${m.role?`<span class="crole"> ${esc(m.role)}</span>`:''}</b><small>${e.kind==='생일'?'생일'+(m.lunar?' (음력 '+lunMD(m.birth)+')':'')+(ageTxt(e.age)?` · <b class="agec">${ageTxt(e.age)}</b>`:''):'결혼기념일'}</small></div><button type="button" class="sm" data-cele="${m.id}" data-kind="${e.kind==='생일'?'생일':'결혼기념일'}">💬 축하 문자</button></div>`).join('')+`</div>${L.length>4?`<div class="celmore">↕ 박스 안을 위아래로 밀면 더 보입니다 (모두 ${L.length}명)</div>`:''}`:'<p class="none">이번 주에는 생일·기념일인 성도가 없습니다.</p>'}</div>`};
 const flockHTML=()=>{const G=[...new Set(FLOCK.map(m=>m.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}));const app=!!window.MokhoeAndroid;
  const imp=`<div class="fkimp"><b>📥 교적부 불러오기</b><p class="note" style="margin:4px 0 8px">교회에서 쓰시던 교적부(웹청지기 등)를 <b>엑셀로 내려받은 파일</b>을 고르시거나, 엑셀 표를 통째로 복사해 아래 칸에 붙여 넣으세요. 첫 줄에 <b>이름·직분·생일·휴대폰·구역</b> 같은 칸 제목이 있으면 알아서 맞춥니다. <b>주민등록번호 칸은 읽지 않습니다.</b></p>
  ${app?'<p class="note" style="margin:0 0 6px">앱에서는 파일 고르기가 안 됩니다. 크롬에서 불러온 뒤 <b>[교적 옮기기]</b>로 붙여 넣으시거나, 표를 복사해 붙여 넣으세요.</p>':`<label class="fkfile">📂 엑셀·CSV 파일 고르기<input type="file" id="fkFile" accept=".xlsx,.xls,.csv,.txt,.tsv"></label>`}
