@@ -1364,7 +1364,7 @@ html.aiapp body{padding-bottom:24px!important}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때 알아채고 새 판으로 다시 엽니다. */
-(function(){var V='202612112010';window.MOKHOE_VER=V;
+(function(){var V='202612112030';window.MOKHOE_VER=V;
  function check(){fetch('index.html?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/var V='(\d{12})'/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -1420,7 +1420,7 @@ html.aiapp body{padding-bottom:24px!important}
 <div class="mslogan">손바닥에 놓인 <b>AI 목회비서</b>,<br>마음껏 목회를 위해 사용하세요.</div><div class="mintro"><h4>📱 AI목회지기는 이런 도구입니다</h4><p>목사님의 손에 놓여진 스마트폰은 <b>소중한 목회 도구</b>입니다. 이제부터 <b>🎤 음성 입력</b>을 누르고 말씀만 하시면 됩니다.</p><ul>
 <li><b>📅 일정</b> — “내일 오후 2시 심방”이라고 말씀하시면 달력에 들어가고, 매일 아침 오늘 할 일을 알려 드립니다.</li>
 <li><b>📒 심방·기도</b> — 다녀온 심방과 성도들의 기도제목을 음성으로 남겨 두고, 응답된 기도도 함께 기억합니다.</li>
-<li><b>👥 교적·생일</b> — 성도 생일과 결혼기념일을 챙겨 드리고, 축하·위로 문자를 바로 보낼 수 있습니다.</li>
+<li><b>🎂 생일·교적</b> — 성도 생일과 결혼기념일을 챙겨 드리고, 축하·위로 문자를 바로 보낼 수 있습니다.</li>
 <li><b>📍 자주 가는 곳</b> — 손님 대접할 식당·카페, 병원, 장례식장을 가까운 곳에서 찾아 드립니다.</li></ul>
 <p>적어 두신 내용은 모두 <b>목사님 휴대폰 안에만</b> 저장되어 밖으로 나가지 않습니다.</p></div>
 <h4>1. AI 목회비서 (맨 위 상자)</h4><ol>
@@ -1430,10 +1430,10 @@ html.aiapp body{padding-bottom:24px!important}
 <li><b>음성 대답:</b> 비서가 대답을 소리로 읽어 드립니다. 소리가 싫으시면 <b>[🔊 음성 대답 켜짐]</b>을 눌러 끄세요. 다시 누르면 켜집니다.</li>
 <li><b>[📅 장소 예약]</b>은 찾은 곳에 전화·네이버로 직접 예약할 때, <b>[❌ 예약 취소]</b>는 적어 둔 예약을 지울 때, <b>[🗺 길안내]</b>는 네이버 지도·카카오맵·티맵을 열 때 씁니다. 결제는 목사님 휴대폰에서 직접 하십니다.</li></ol>
 <h4>2. 맨 위 일곱 칸</h4><p class="howp">AI 목회비서 상자 아래의 칸을 누르면 그 화면만 보입니다. 아래로 길게 내리지 않으셔도 됩니다.</p><ul>
-<li><b>🏠 오늘</b> — 이번 주 생일·기념일과 주간 AI 목회브리핑(급함·이번 주·여유 있게)</li>
+<li><b>🏠 오늘</b> — 주간 AI 목회브리핑(급함·이번 주·여유 있게)</li>
 <li><b>📅 달력</b> — 날짜를 <b>두 번 터치</b>하면 음성 입력이 바로 켜집니다</li>
 <li><b>📒 심방·기도</b> — 성도별 심방 기록, 기도제목, 기록 내려받기</li>
-<li><b>👥 교적</b> — 성도 명단, 생일, 전화, 축하 문자</li>
+<li><b>🎂 생일·교적</b> — 이번 주 생일·기념일과 축하 문자, 그 밑에 성도 명단(교적부)</li>
 <li><b>📍 자주 가는 곳</b> — 식당·카페·병원 등 찾기와 예약 내역</li>
 <li><b>📖 사용법</b> — 지금 보고 계신 설명서</li>
 <li><b>💳 결제</b> — 요금 보기, 말씀스튜디오에서 결제하기, 플러스 코드 넣기</li></ul>
@@ -1450,7 +1450,7 @@ html.aiapp body{padding-bottom:24px!important}
 <li><b>기도제목:</b> “정소망 집사 기도제목, 아들 취업”처럼 말씀하시면 적어 둡니다. 기도가 응답되면 <b>[🙌 응답됨]</b>을 누르세요.</li>
 <li>“김은혜 권사 심방 기록 보여줘”, “기도제목 보여줘”라고 물으셔도 됩니다.</li></ol>
 <h4>5. 교적 · 생일 · 축하 문자</h4><ol>
-<li><b>👥 교적</b>에서 교회 교적부 엑셀(웹청지기 등에서 내려받은 파일)을 고르거나, 엑셀 표를 복사해 붙여 넣습니다. 첫 줄에 이름·직분·생년월일·휴대폰·구역 같은 칸 제목이 있으면 됩니다. 주민등록번호 칸은 읽지 않습니다.</li>
+<li><b>🎂 생일·교적</b>에서 교회 교적부 엑셀(웹청지기 등에서 내려받은 파일)을 고르거나, 엑셀 표를 복사해 붙여 넣습니다. 첫 줄에 이름·직분·생년월일·휴대폰·구역 같은 칸 제목이 있으면 됩니다. 주민등록번호 칸은 읽지 않습니다.</li>
 <li>성도 생일과 결혼기념일이 달력에 자동으로 들어가고, <b>🏠 오늘</b>에 이번 주 생일·기념일이 보입니다. 음력 생일은 그해 양력 날짜로 바꿔 넣습니다.</li>
 <li>생년월일에 태어난 해가 있으면 <b>김은혜(67)</b>처럼 나이가 함께 나오고, 환갑·칠순·팔순 같은 해는 따로 표시됩니다.</li>
 <li><b>[💬 축하 문자]</b>를 누르면 생일·결혼·임직·은퇴·개업 등 12가지 문자 중에서 고르실 수 있습니다. 받는 분 이름과 직분이 글에 자동으로 들어가고, 글도 고치실 수 있습니다.</li>
@@ -1849,7 +1849,7 @@ const drawSite=()=>{const su=$('#siteUrl');if(su)su.textContent=siteURL();$('#si
 /* 스마트폰 전용 'AI목회지기' 앱: index.html?app=ai — 주간 AI 목회브리핑(달력 포함)과 AI 목회비서만 보입니다 */
 const AIAPP=true;
 if(AIAPP){document.documentElement.classList.add('aiapp');document.title='AI목회지기';addEventListener('DOMContentLoaded',()=>{const lg=document.querySelector('h1.brand svg.logo');if(lg)lg.outerHTML='<img class="logo ailg" src="img/ai-logo.svg" alt="AI목회지기 로고">';const b=document.getElementById('brandT');if(b)b.innerHTML='AI목회<em>지기</em>'});{const b=document.getElementById('brandT');if(b)b.innerHTML='AI목회<em>지기</em>'}const ml=document.querySelector('link[rel="manifest"]');if(ml)ml.href='manifest-ai.json'}
-const AINAV=[{k:'home',t:'🏠 오늘'},{k:'cal',t:'📅 달력'},{k:'care',t:'📒 심방·기도'},{k:'flock',t:'👥 교적'},{k:'places',t:'📍 자주<br>가는 곳'},{k:'manual',t:'📖 사용법'},{k:'pay',t:'💳 결제'}];
+const AINAV=[{k:'home',t:'🏠 오늘'},{k:'cal',t:'📅 달력'},{k:'care',t:'📒 심방·기도'},{k:'flock',t:'🎂 생일·교적'},{k:'places',t:'📍 자주<br>가는 곳'},{k:'manual',t:'📖 사용법'},{k:'pay',t:'💳 결제'}];
 let ROLE='pastor';try{ROLE=localStorage.getItem('gj-role')||'pastor'}catch(e){}
 const RLABEL={pastor:'목사·교역자',solo:'개척·미자립교회'};if(ROLE==='finance')ROLE='pastor';
 const NAVS={
@@ -2232,7 +2232,7 @@ const visitCard=v=>`<div class="pc">${dBadge(v.d)} <b class="ttl">${esc(v.who?v.
 const personVisits=key=>VLOG.filter(v=>v.who===key).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
 const careTry=q=>{const raw=String(q||'').trim();if(!raw)return false;const s=raw.replace(/\s/g,'');
  /* ⓪ 생일·기념일 묻기 */
- if(/생일|기념일/.test(s)&&/알려|누구|있|보여|언제|명단/.test(s)&&!/축하|문자/.test(s)){me(raw);if(!FLOCK.length){bot('교적부가 아직 없습니다. 위 <b>[👥 교적]</b>에서 교적부를 불러오시면 생일·결혼기념일을 알려 드립니다.');drawChat();return true}
+ if(/생일|기념일/.test(s)&&/알려|누구|있|보여|언제|명단/.test(s)&&!/축하|문자/.test(s)){me(raw);if(!FLOCK.length){bot('교적부가 아직 없습니다. 위 <b>[🎂 생일·교적]</b>에서 교적부를 불러오시면 생일·결혼기념일을 알려 드립니다.');drawChat();return true}
   const L=soonCele(/이번\s*달|한\s*달/.test(raw)?31:7);bot(L.length?`${/한\s*달|이번\s*달/.test(raw)?'한 달':'일주일'} 안에 생일·기념일인 성도 <b>${L.length}명</b>입니다 🎂`+L.map(({e,m})=>`<div class="pc">${dBadge(e.d)} <b class="ttl">${esc(e.kind==='생일'?nameAge(m,e.age):fName(m))}</b> ${e.kind==='생일'?'생일'+(ageTxt(e.age)?' · '+ageTxt(e.age):''):'결혼기념일'}<br><button type="button" class="sm" data-cele="${m.id}" data-kind="${e.kind==='생일'?'생일':'결혼기념일'}">💬 축하 문자</button></div>`).join(''):'일주일 안에 생일·기념일인 성도가 없습니다.');drawChat();return true}
  /* 축하·위로 문자 보내기 */
  {const K=(raw.match(/생일|결혼기념일|결혼|임직|은퇴|개업|출산|합격|졸업|새가족|이사|입주|쾌유|병문안|위로|조문/)||[])[0];if(K&&/문자|메시지|카톡/.test(s)&&/보내|써|만들|축하/.test(s)){const w=whoFlock(raw);const kk={합격:'합격·졸업',졸업:'합격·졸업',이사:'이사·입주',입주:'이사·입주',병문안:'쾌유',조문:'위로'}[K]||K;me(raw);bot(`${w?esc(w.key)+'님께 ':''}${esc(kk)} 문자를 준비했습니다. 열린 창에서 글을 고치신 뒤 보내세요.`);drawChat();if(w&&w.mid)celeSheet(w.mid,kk);else{celeSheet('',kk);if(w){$('#celeN').value=w.name;$('#celeR').value=w.role;celeRefill(true)}}return true}}
@@ -2625,13 +2625,13 @@ const sentSave=()=>{try{const lo=addD(RTODAY,-400);Object.keys(SENT).forEach(k=>
 const ceKey=e=>e.mem+'|'+e.kind+'|'+e.d;
 const markSent=(k,on)=>{if(!k)return;if(on)SENT[k]=Date.now();else delete SENT[k];sentSave();const c=document.querySelector('.celec');if(c)c.outerHTML=celeCard()};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-sentt]');if(!t)return;const k=t.dataset.sentt;markSent(k,!SENT[k]);toast(SENT[k]?'보냈음으로 표시했습니다':'안 보냈음으로 바꿨습니다')});
-const celeCard=()=>{if(!FLOCK.length)return `<div class="celec"><b>이번 주 생일·기념일</b><p class="note" style="margin:4px 0 0">교적부를 불러오시면 성도 생일·결혼기념일이 여기와 달력에 자동으로 나옵니다. <a href="#flock">👥 교적 불러오기 ›</a></p></div>`;
+const celeCard=()=>{if(!FLOCK.length)return `<div class="celec"><b>이번 주 생일·기념일</b><p class="note" style="margin:4px 0 0">교적부를 불러오시면 성도 생일·결혼기념일이 여기와 달력에 자동으로 나옵니다. 아래 <b>교적부</b>에서 불러오세요.</p></div>`;
  const L=soonCele(7);return `<div class="celec"><b>이번 주 생일·기념일 <small>${L.length}명 · 오늘부터 일주일</small></b>${L.length?`<div class="celist${L.length>4?' many':''}">`+L.map(({e,m})=>`<div class="cel${e.d===RTODAY?' today':''}${SENT[ceKey(e)]?' sent':''}"><span class="celd">${e.d===RTODAY?'<span class="dwd">🎉 오늘</span>':''}${dBadge(e.d).replace(md(e.d)+'(',(+e.d.slice(8))+'일(')}</span><div><b>${esc(m.name)}${e.kind==='생일'&&e.age?`<span class="cage">(${e.age})</span>`:''}${m.role?`<span class="crole"> ${esc(m.role)}</span>`:''}</b><small>${e.kind==='생일'?'생일'+(m.lunar?' (음력 '+lunMD(m.birth)+')':'')+(ageTxt(e.age)?` · <b class="agec">${ageTxt(e.age)}</b>`:''):'결혼기념일'}</small></div><span class="celbtn"><button type="button" class="sm" data-cele="${m.id}" data-kind="${e.kind==='생일'?'생일':'결혼기념일'}" data-ckey="${ceKey(e)}">${SENT[ceKey(e)]?'✓ 보냈음':'💬 축하 문자'}</button></span></div>`).join('')+`</div>${L.length>4?`<div class="celmore">↕ 박스 안을 위아래로 밀면 더 보입니다 (모두 ${L.length}명)</div>`:''}`:'<p class="none">이번 주에는 생일·기념일인 성도가 없습니다.</p>'}</div>`};
 const flockHTML=()=>{const G=[...new Set(FLOCK.map(m=>m.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}));const app=!!window.MokhoeAndroid;
  const imp=`<div class="fkimp"><b>📥 교적부 불러오기</b><p class="note" style="margin:4px 0 8px">교회에서 쓰시던 교적부(웹청지기 등)를 <b>엑셀로 내려받은 파일</b>을 고르시거나, 엑셀 표를 통째로 복사해 아래 칸에 붙여 넣으세요. 첫 줄에 <b>이름·직분·생일·휴대폰·구역</b> 같은 칸 제목이 있으면 알아서 맞춥니다. <b>주민등록번호 칸은 읽지 않습니다.</b></p>
  ${app&&!(MokhoeAndroid.canPickFile&&MokhoeAndroid.canPickFile())?'<p class="note" style="margin:0 0 6px">이 앱은 예전 버전이라 파일 고르기가 안 됩니다. 새 앱으로 설치하시거나, 표를 복사해 아래 칸에 붙여 넣으세요.</p>':`<label class="fkfile big">📂 휴대폰에서 엑셀 교적부 불러오기<small>누르고 파일만 고르시면 한 번에 들어갑니다</small><input type="file" id="fkFile"></label>`}
  <textarea id="fkPaste" rows="3" placeholder="여기에 엑셀 표를 붙여 넣기 (첫 줄: 이름 직분 생일 휴대폰 구역 …)"></textarea><button type="button" class="ghost sm" data-fkread>붙여 넣은 표 읽기</button><div id="fkPrev"></div></div>`;
- return `<section class="flock"><h3 class="tabh">👥 교적 <small>${FLOCK.length}명 · 이 휴대폰에만 저장</small></h3>
+ return `<section class="flock"><h3 class="tabh">👥 교적부 <small>${FLOCK.length}명 · 이 휴대폰에만 저장</small></h3>
  ${FLOCK.length?`<div class="fktool"><input id="fkQ" placeholder="이름·초성·전화로 찾기 (예: ㄱㅇㅎ)" value="${esc(FQ)}" autocomplete="off">${G.length?`<select id="fkG"><option value="">구역 전체</option>${G.map(g=>`<option ${g===FG?'selected':''}>${esc(g)}</option>`).join('')}</select>`:''}</div>
  <div class="fkopt"><button type="button" class="${FO.bday?'on':''}" data-fopt="bday">🎂 생일 달력에 ${FO.bday?'보임':'안 보임'}</button><button type="button" class="${FO.wed?'on':''}" data-fopt="wed">💐 결혼기념일 달력에 ${FO.wed?'보임':'안 보임'}</button></div>
  <button type="button" class="ghost sm fkadd" data-fedit="new">＋ 성도 한 분 넣기</button><div id="fenew" class="fedit" hidden></div><div id="fkList" class="fklist">${flockRows()}</div>
@@ -2657,7 +2657,7 @@ const respond=q=>{if(careTry(q))return;if(SAVEW.test(q)&&!FINDW.test(q)){try{con
    bot(`<b>「${esc(name)}」</b>${GO.test(raw)?'까지 길을 찾아 드릴게요.':'을(를) 지도에서 찾아 드릴게요.'}<br>아래에서 평소 쓰시는 지도를 누르시면 그곳이 바로 열립니다. 지도에서 <b>[길찾기] → [안내 시작]</b>을 누르세요.${mapBtns(name)}<span style="font-size:12px;color:#888">이름이 다르게 들어갔으면 칸에 고쳐 적어 다시 보내 주세요.</span>`);drawChat();return}}
  const hit=PINT.find(p=>p[0].test(s));
  if(hit){bot(placeAns(hit[1],hit[2],raw));drawChat();return}
- if(/생일|결석|헌금|재정|주보|성도|교인|출석/.test(s)){bot(`성도 명단과 생일은 위 <b>[👥 교적]</b> 칸에서 보실 수 있습니다. 헌금·재정·주보는 교회 컴퓨터용 프로그램에서 관리합니다.<br>“이번 주 생일 알려줘”, “김은혜 권사 심방 기록 보여줘”처럼 말씀해 보세요.`);drawChat();return}
+ if(/생일|결석|헌금|재정|주보|성도|교인|출석/.test(s)){bot(`성도 명단과 생일은 위 <b>[🎂 생일·교적]</b> 칸에서 보실 수 있습니다. 헌금·재정·주보는 교회 컴퓨터용 프로그램에서 관리합니다.<br>“이번 주 생일 알려줘”, “김은혜 권사 심방 기록 보여줘”처럼 말씀해 보세요.`);drawChat();return}
  bot(`말씀을 정확히 알아듣지 못했습니다. 이렇게 말씀해 보세요.<br>· "내일 오후 2시 정소망 집사 심방" (일정 적기)<br>· "이번 주 일정 알려줘"<br>· "오늘 김은혜 권사님 심방했어" (심방 기록)<br>· "정소망 집사 기도제목, 아들 취업"<br>· "이번 주 생일 알려줘"<br>· "근처 한정식 찾아줘"<br><span style="font-size:12px;color:#888">장소는 위 <b>[📍 자주 가는 곳]</b> 칸에 있는 종류를 찾아 드립니다.</span>`);
  drawChat()};
 const AILOGO='<svg class="ailogo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ailg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fa3ff"/><stop offset="1" stop-color="#1f4fb5"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#ailg)"/><g fill="#fff" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="7.6" text-anchor="middle" opacity=".95"><text x="6.4" y="26.8">A</text><text x="40.3" y="26.8">I</text></g><g stroke="#fff" stroke-linecap="round" stroke-width="2.8"><path d="M12.6 21.5v5"/><path d="M18.3 19v10"/><path d="M29.7 19v10"/><path d="M35.4 21.5v5"/><path d="M24 9.5v29" stroke-width="3.2"/><path d="M19.6 15.2h8.8" stroke-width="3"/></g></svg>';
@@ -2680,10 +2680,10 @@ V.secretary=()=>`<h2>AI 목회비서</h2><p class="sub">카톡처럼 말을 걸�
 if(AIAPP){const H0=V.home;
  const chatW=()=>`<div class="aichatw" id="aichatw" ${chat.some(m=>m.me)?'':'hidden'}><div class="aichh"><b>💬 AI 목회비서 대답</b><button type="button" class="ghost sm" data-chatclr>지우기</button></div><div id="chat" class="chat"></div></div>`;
  /* 맨 위 칸을 누르면 그 화면만 보입니다 (쭉 내려 보지 않아도 됨) */
- V.home=V.secretary=()=>chatW()+celeCard()+H0();
+ V.home=V.secretary=()=>chatW()+H0();
  V.cal=()=>chatW()+`<section class="wk"><h3 class="tabh">📅 달력</h3><p class="tabsub">해당 날짜를 <b class="red">두 번 터치하면</b><br>음성 입력으로 바로 연결됩니다</p><div class="calw" id="calw">${calHTML()}</div></section>`;
  V.care=()=>chatW()+careHTML();
- V.flock=()=>chatW()+flockHTML();
+ V.flock=()=>chatW()+celeCard()+flockHTML();
  V.places=()=>chatW()+`<section class="flock"><h3 class="tabh">📍 자주 가는 곳 · 예약 <small>누르면 비서가 근처에서 찾아 드립니다</small></h3><div class="catrow"><div class="cat cat6">${CATS.map(c=>`<div data-cat="${c[0]}"><b>${c[1]}</b><span>${c[2]}</span></div>`).join('')}</div></div><div style="margin-top:12px">${bookHist()}</div></section>`;
  V.manual=()=>chatW()+`<div id="manualHere"></div>`;
  V.pay=()=>payHTML();}
@@ -2786,7 +2786,7 @@ const ptWrap=gk=>{const v=$('#view'),h=v&&v.firstElementChild;const c=PTC[gk];if
  v.insertBefore(box,h);box.lastChild.appendChild(h);if(sub)box.lastChild.appendChild(sub)};
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0);
  /* AI목회지기 (2026-12-11 대표): 달력·심방기도·교적 등을 누르면 맨 위 제목을 건너뛰고 그 화면이 바로 보이게 */
- if(AIAPP&&(location.hash||'#home')!=='#home'){const n=$('#nav');if(n)window.scrollTo(0,Math.max(0,n.getBoundingClientRect().top+window.scrollY))}});
+ if(AIAPP){const n=$('#nav');if(n)window.scrollTo(0,Math.max(0,n.getBoundingClientRect().top+window.scrollY))}});
 
 /* ---------- 이벤트 ---------- */
 let acSel=-1,acItems=[];
