@@ -1266,9 +1266,10 @@ section.flock{background:var(--card,#fff);border:1px solid var(--line);border-ra
 .mplist{display:grid;gap:8px}.mpc{background:#fff;border:1px solid #efdcb4;border-left:5px solid #e0a43a;border-radius:12px;padding:10px 12px}.mph{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:17px}.mph .tag{font-size:12px}
 .mpl{font-size:14.5px;color:#4a4436;margin-top:3px}.mpb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.mpmap summary{list-style:none;cursor:pointer;padding:7px 11px;border-radius:10px;background:#eef4ff;color:#2f5fa8;border:1px solid #c8d8f5;font-weight:700;font-size:14px}.mpmap summary::-webkit-details-marker{display:none}.mpmap[open]{flex-basis:100%}
 .msg .mpc{margin:6px 0}.msg [data-mpedit],.msg .mpf{display:none!important}
+.aubk{position:fixed;inset:auto 12px 18px 12px;z-index:80;background:#fff;border:2px solid #2f5fa8;border-radius:16px;padding:16px;box-shadow:0 12px 30px -10px rgba(0,0,40,.45);text-align:center}.aubk b{font-size:19px;color:#1d2f55}.aubk p{font-size:15.5px;line-height:1.55;margin:8px 0 12px;text-align:left}.aubk button{min-height:44px;border-radius:12px;padding:0 18px;font-weight:700}
 .cleg span{display:inline-flex;align-items:center;gap:4px}.cleg span.off{opacity:.45}.cleg b{width:10px;height:10px;border-radius:50%;display:inline-block}
 #vfab{display:none}html.aiapp #vfab{display:flex;position:fixed;right:12px;top:80px;z-index:60;width:64px;height:64px;border-radius:50%;border:3px solid #fff;background:#d93a3a;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;box-shadow:0 6px 16px -4px rgba(150,20,20,.55);cursor:pointer;font-family:inherit}
-html.aiapp .ffam,html.aiapp .fm,html.aiapp #fkList{scroll-margin-top:140px}
+html.aiapp .ffam,html.aiapp .fm,html.aiapp #fkList,html.aiapp #view{scroll-margin-top:140px}
 #vfab .vfi{font-size:26px;line-height:1}#vfab small{font-size:11px;font-weight:800;line-height:1.1;margin-top:1px}
 #vfab.on{background:#1e7a3a;animation:vfp 1s ease-in-out infinite}@keyframes vfp{0%,100%{box-shadow:0 0 0 0 rgba(30,122,58,.55)}50%{box-shadow:0 0 0 12px rgba(30,122,58,0)}}
 /* 위 칸 (2026-12-11 대표): 휴대폰에서는 첫 줄 3칸(오늘·달력·생일교적), 둘째 줄 4칸(심방기도·자주 가는 곳·사용법·결제) */
@@ -1408,7 +1409,7 @@ html.aiapp body{padding-bottom:24px!important}
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)를 반드시 올려야 휴대폰이 새 판을 알아챕니다. */
-(function(){var V='202612120005';window.MOKHOE_VER=V;
+(function(){var V='202612120012';window.MOKHOE_VER=V;
  function check(){fetch('index.html?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/var V='(\d{12})'/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -2499,9 +2500,20 @@ document.addEventListener('click',async e=>{
 const auFromHash=async()=>{const m=location.hash.match(/^#mklogin=([A-Za-z0-9_\-%]+)/);
  if(m){history.replaceState(null,'',location.pathname+location.search+'#pay');
   try{const r=await fetch(MKAPI+'/api/mokhoe/redeem',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ticket:decodeURIComponent(m[1])})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||'로그인하지 못했습니다');
-   AUTH={token:j.token};auApply(j.mokhoe);setTimeout(()=>{try{route()}catch(x){}toast(`✅ ${AUTH.name||''}님, 로그인되었습니다${AUTH.plus?' · ⭐ 플러스가 켜졌습니다':''}`)},600)}
+   AUTH={token:j.token};auApply(j.mokhoe);setTimeout(()=>{if(location.hash!=='#pay')location.hash='pay';try{route()}catch(x){}auShowPay();toast(`✅ ${AUTH.name||''}님, 로그인되었습니다${AUTH.plus?' · ⭐ 플러스가 켜졌습니다':''}`);auBackNote()},600)}
   catch(err){setTimeout(()=>toast(err.message),600)}return true}return false};
 addEventListener('hashchange',()=>{if(/^#mklogin=/.test(location.hash))auFromHash()});
+/* 로그인 뒤 (2026-12-11 대표): 첫 화면 말고 결제·로그인 칸이 바로 보이게 */
+const auShowPay=()=>{setTimeout(()=>{const v=$('#view');if(v)v.scrollIntoView({behavior:'smooth',block:'start'})},250)};
+/* 로그인이 따로 열린 창(위에 ✕ 있는 창)에서 끝났으면: 창을 닫아 앱으로 돌아가게 */
+const auBackNote=()=>{const st=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(st||window.MokhoeAndroid)return;
+ try{if(window.opener){window.close();return}}catch(x){}
+ let el=$('#auBack');if(!el){el=document.createElement('div');el.id='auBack';document.body.appendChild(el)}
+ el.innerHTML=`<div class="aubk"><b>✅ 로그인되었습니다</b><p>홈 화면의 <b>AI목회지기 아이콘</b>으로 쓰시는 경우, 이 창 맨 위 왼쪽의 <b>✕</b>를 누르시면 로그인된 AI목회지기로 돌아갑니다.</p><button type="button" data-aubk>이 화면에서 계속 쓰기</button></div>`;
+ el.querySelector('[data-aubk]').onclick=()=>el.remove()};
+/* 앱으로 돌아왔을 때: 다른 창에서 로그인했으면 바로 알아채고 결제 칸을 보여 줌 */
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;let a=null;try{a=JSON.parse(localStorage.getItem(AUK)||'null')}catch(x){}
+ const was=AUTH&&AUTH.token,now=a&&a.token;if(now&&now!==was){AUTH=a;if(location.hash!=='#pay')location.hash='pay';try{route()}catch(x){}auShowPay();toast(`✅ ${AUTH.name||''}님, 로그인되었습니다${AUTH.plus?' · ⭐ 플러스가 켜졌습니다':''}`);setTimeout(()=>{try{auSync(false)}catch(x){}},800)}});
 (async()=>{if(!(await auFromHash()))setTimeout(()=>auSync(false),1500)})();
 /* ---------- 휴대폰에 바로 설치 (2026-12-11 대표): [설치] 한 번이면 홈 화면에 AI목회지기 아이콘이 생김 ---------- */
 (()=>{
