@@ -1395,7 +1395,7 @@ html.aiapp body{padding-bottom:24px!important}
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)를 반드시 올려야 휴대폰이 새 판을 알아챕니다. */
-(function(){var V='202612112350';window.MOKHOE_VER=V;
+(function(){var V='202612112352';window.MOKHOE_VER=V;
  function check(){fetch('index.html?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/var V='(\d{12})'/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -1882,7 +1882,7 @@ const drawSite=()=>{const su=$('#siteUrl');if(su)su.textContent=siteURL();$('#si
 /* 스마트폰 전용 'AI목회지기' 앱: index.html?app=ai — 주간 AI 목회브리핑(달력 포함)과 AI 목회비서만 보입니다 */
 const AIAPP=true;
 if(AIAPP){document.documentElement.classList.add('aiapp');document.title='AI목회지기';addEventListener('DOMContentLoaded',()=>{const lg=document.querySelector('h1.brand svg.logo');if(lg)lg.outerHTML='<img class="logo ailg" src="img/ai-logo.svg" alt="AI목회지기 로고">';const b=document.getElementById('brandT');if(b)b.innerHTML='AI목회<em>지기</em>'});{const b=document.getElementById('brandT');if(b)b.innerHTML='AI목회<em>지기</em>'}const ml=document.querySelector('link[rel="manifest"]');if(ml)ml.href='manifest-ai.json'}
-const AINAV=[{k:'home',t:'🏠 오늘'},{k:'cal',t:'📅 달력'},{k:'care',t:'📒 심방·기도'},{k:'flock',t:'🎂 생일·교적'},{k:'places',t:'📍 자주<br>가는 곳'},{k:'manual',t:'📖 사용법'},{k:'pay',t:'💳 결제'}];
+const AINAV=[{k:'home',t:'🏠 오늘'},{k:'cal',t:'📅 달력'},{k:'flock',t:'🎂 생일·교적'},{k:'care',t:'📒 심방·기도'},{k:'places',t:'📍 자주<br>가는 곳'},{k:'manual',t:'📖 사용법'},{k:'pay',t:'💳 결제'}];
 let ROLE='pastor';try{ROLE=localStorage.getItem('gj-role')||'pastor'}catch(e){}
 const RLABEL={pastor:'목사·교역자',solo:'개척·미자립교회'};if(ROLE==='finance')ROLE='pastor';
 const NAVS={
