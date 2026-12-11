@@ -1268,6 +1268,15 @@ html.aiapp body{padding-bottom:24px!important}
 #celeSheet .csf{max-height:80vh!important;background:rgba(255,253,248,.80)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);box-shadow:0 -10px 30px -12px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.7)}
 #celeSheet .csf input:not([type=radio]),#celeSheet .csf textarea{background:rgba(255,255,255,.95)!important}
 .micb .micn{display:block;font-size:12px;font-weight:600;opacity:.92;line-height:1.2;margin-top:1px}
+#celeSheet .celetop{background:#e8f0ff;border:1.5px solid #c5d6f5;border-radius:14px;padding:10px 10px 12px;display:grid;gap:8px}
+#celeSheet .celetop .cslab{font-size:16px;color:#1d3f80;margin:0}
+#celeSheet .celebox{background:#fff8ee;border:1.5px solid #f0d6b0;border-radius:14px;padding:10px;display:grid;gap:10px}
+#celeSheet .celemsg{background:#f1f9ef;border:1.5px solid #c9e3c1;border-radius:14px;padding:10px;display:grid;gap:8px}
+#celeSheet .clab{display:inline-block;width:max-content;font-size:16px;font-weight:800;color:#fff;background:#b7791f;border-radius:8px;padding:3px 10px;margin-bottom:2px}
+#celeSheet .celemsg .clab{background:#3f7a45;font-size:18px;padding:4px 12px}
+#celeSheet .row .clab{background:#55606e}
+#celeSheet .chint{font-size:13px;font-weight:500;color:#4f6b4a;display:block;margin:2px 0 4px}
+#celeSheet .cs2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:start}#celeSheet .cs2 label{min-width:0}#celeSheet .clab{line-height:1.45!important;height:auto!important;white-space:nowrap}#celeSheet .celemsg label,#celeSheet .celebox label{line-height:1.4}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때 알아채고 새 판으로 다시 엽니다. */
@@ -2413,11 +2422,11 @@ let CS={mid:'',kind:'생일',dirty:false};
 const celeSheet=(mid,kind)=>{const m=mid?FLOCK.find(x=>x.id===mid):null;CS={mid:m?m.id:'',kind:CELE[kind]?kind:'생일',dirty:false};
  let el=$('#celeSheet');if(!el){el=document.createElement('div');el.id='celeSheet';document.body.appendChild(el)}
  el.innerHTML=`<div class="csb" data-celex></div><div class="csf"><div class="csh"><b>💬 축하·위로 문자</b><button type="button" class="ghost sm" data-celex aria-label="닫기">✕</button></div>
- <div class="cslab">어떤 문자인가요?</div><div class="cskind cele">${CELEK.map(k=>`<label><input type="radio" name="celek" value="${k}" ${k===CS.kind?'checked':''}><span>${k}</span></label>`).join('')}</div>
- <div class="cs2"><label>받는 분 이름<input id="celeN" value="${esc(m?m.name:'')}" placeholder="예: 김은혜"></label><label>직분·호칭<input id="celeR" value="${esc(m?m.role:'')}" placeholder="예: 권사 (비워도 됨)"></label></div>
- <label>휴대폰 번호<input id="celeP" type="tel" value="${esc(m?m.phone:'')}" placeholder="예: 010-1234-5678"></label>
- <label>보낼 글 <small>(이름이 자동으로 들어갑니다 · 글은 마음대로 고치세요)</small><textarea id="celeT" rows="9" style="min-height:220px"></textarea></label>
- <div class="row" style="margin:0"><label style="flex:1">보내는 분<input id="celeS" value="${esc(FO.sign||'')}" placeholder="예: 대구예광교회 이동희 목사"></label><button type="button" class="ghost sm" data-celereset style="align-self:end">↺ 샘플로 되돌리기</button></div>
+ <div class="celetop"><div class="cslab">💌 어떤 문자인가요?</div><div class="cskind cele">${CELEK.map(k=>`<label><input type="radio" name="celek" value="${k}" ${k===CS.kind?'checked':''}><span>${k}</span></label>`).join('')}</div></div><div class="celebox">
+ <div class="cs2"><label><span class="clab">👤 받는 분 이름</span><input id="celeN" value="${esc(m?m.name:'')}" placeholder="예: 김은혜"></label><label><span class="clab">🏷 직분·호칭</span><input id="celeR" value="${esc(m?m.role:'')}" placeholder="예: 권사 (비워도 됨)"></label></div>
+ <label><span class="clab">📱 휴대폰 번호</span><input id="celeP" type="tel" value="${esc(m?m.phone:'')}" placeholder="예: 010-1234-5678"></label>
+ </div><div class="celemsg"><label><span class="clab big">✉️ 보낼 글</span><small class="chint">이름이 자동으로 들어갑니다 · 글은 마음대로 고치세요</small><textarea id="celeT" rows="9" style="min-height:220px"></textarea></label>
+ </div><div class="row" style="margin:0"><label style="flex:1"><span class="clab">✍️ 보내는 분</span><input id="celeS" value="${esc(FO.sign||'')}" placeholder="예: 대구예광교회 이동희 목사"></label><button type="button" class="ghost sm" data-celereset style="align-self:end">↺ 샘플로 되돌리기</button></div>
  <div class="csbtn cele3"><button type="button" data-celesms>📱 내 휴대폰 문자로 보내기 <small>무료</small></button><button type="button" class="ghost" data-celecopy>📋 글 복사 <small>카톡에 붙여 넣기</small></button><button type="button" class="ghost csoon" data-celebulk>✉️ 목회지기 문자로 보내기 <small>여러 명·예약 발송 · 준비 중</small></button></div></div>`;
  el.classList.add('on');celeRefill(true)};
 const celeRefill=force=>{const t=$('#celeT');if(!t)return;if(CS.dirty&&!force)return;t.value=celeFill(CS.kind,($('#celeN')||{}).value?.trim(),($('#celeR')||{}).value?.trim());CS.dirty=false};
