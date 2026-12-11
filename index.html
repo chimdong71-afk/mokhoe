@@ -2170,7 +2170,7 @@ const personVisits=key=>VLOG.filter(v=>v.who===key).sort((a,b)=>b.d.localeCompar
 const careTry=q=>{const raw=String(q||'').trim();if(!raw)return false;const s=raw.replace(/\s/g,'');
  /* ⓪ 생일·기념일 묻기 */
  if(/생일|기념일/.test(s)&&/알려|누구|있|보여|언제|명단/.test(s)&&!/축하|문자/.test(s)){me(raw);if(!FLOCK.length){bot('교적부가 아직 없습니다. 위 <b>[👥 교적]</b>에서 교적부를 불러오시면 생일·결혼기념일을 알려 드립니다.');drawChat();return true}
-  const L=soonCele(/이번\s*달|한\s*달/.test(raw)?31:7);bot(L.length?`${/한\s*달|이번\s*달/.test(raw)?'한 달':'일주일'} 안에 생일·기념일인 성도 <b>${L.length}명</b>입니다 🎂`+L.map(({e,m})=>`<div class="pc">${dBadge(e.d)} <b class="ttl">${esc(fName(m))}</b> ${e.kind==='생일'?'생일':'결혼기념일'}<br><button type="button" class="sm" data-cele="${m.id}" data-kind="${e.kind==='생일'?'생일':'결혼기념일'}">💬 축하 문자</button></div>`).join(''):'일주일 안에 생일·기념일인 성도가 없습니다.');drawChat();return true}
+  const L=soonCele(/이번\s*달|한\s*달/.test(raw)?31:7);bot(L.length?`${/한\s*달|이번\s*달/.test(raw)?'한 달':'일주일'} 안에 생일·기념일인 성도 <b>${L.length}명</b>입니다 🎂`+L.map(({e,m})=>`<div class="pc">${dBadge(e.d)} <b class="ttl">${esc(e.kind==='생일'?nameAge(m,e.age):fName(m))}</b> ${e.kind==='생일'?'생일'+(ageTxt(e.age)?' · '+ageTxt(e.age):''):'결혼기념일'}<br><button type="button" class="sm" data-cele="${m.id}" data-kind="${e.kind==='생일'?'생일':'결혼기념일'}">💬 축하 문자</button></div>`).join(''):'일주일 안에 생일·기념일인 성도가 없습니다.');drawChat();return true}
  /* 축하·위로 문자 보내기 */
  {const K=(raw.match(/생일|결혼기념일|결혼|임직|은퇴|개업|출산|합격|졸업|새가족|이사|입주|쾌유|병문안|위로|조문/)||[])[0];if(K&&/문자|메시지|카톡/.test(s)&&/보내|써|만들|축하/.test(s)){const w=whoFlock(raw);const kk={합격:'합격·졸업',졸업:'합격·졸업',이사:'이사·입주',입주:'이사·입주',병문안:'쾌유',조문:'위로'}[K]||K;me(raw);bot(`${w?esc(w.key)+'님께 ':''}${esc(kk)} 문자를 준비했습니다. 열린 창에서 글을 고치신 뒤 보내세요.`);drawChat();if(w&&w.mid)celeSheet(w.mid,kk);else{celeSheet('',kk);if(w){$('#celeN').value=w.name;$('#celeR').value=w.role;celeRefill(true)}}return true}}
  /* ① 기도제목 보기 */
@@ -2281,7 +2281,7 @@ const memEvents=()=>{for(let i=CAL.length-1;i>=0;i--)if(CAL[i].mem)CAL.splice(i,
  const y0=RT.getFullYear(),lo=addD(RTODAY,-7),hi=addD(RTODAY,366);
  const put=(m,md0,lab,kind)=>{if(!md0)return;let [mm,dd]=md0.split('-').map(Number);const lunar=kind==='생일'&&m.lunar;
   (lunar?[y0-1,y0,y0+1]:[y0,y0+1]).forEach(y=>{let k;if(lunar){k=lunarToSolar(y,mm,dd);if(!k)return}else{let d2=dd;if(mm===2&&d2===29&&new Date(y,1,29).getMonth()!==1)d2=28;k=ymd2(y,mm-1,d2)}if(k<lo||k>hi)return;
-  const age=kind==='생일'&&m.by?y-m.by:0;CAL.push({d:k,t:'',s:`${fName(m)}${kind==='생일'?(lunar?` 생일(음력 ${lunMD(md0)})`:' 생일'):' 결혼기념일'}${age>0?' · '+ageTxt(age):''}`,p:'',m:(m.phone?'📞 '+m.phone:''),kind,mem:m.id,fixed:true,age:age>0?age:0})})};
+  const age=kind==='생일'&&m.by?y-m.by:0;CAL.push({d:k,t:'',s:`${kind==='생일'?nameAge(m,age>0?age:0):fName(m)}${kind==='생일'?(lunar?` 생일(음력 ${lunMD(md0)})`:' 생일'):' 결혼기념일'}${age>0&&ageTxt(age)?' · '+ageTxt(age):''}`,p:'',m:(m.phone?'📞 '+m.phone:''),kind,mem:m.id,fixed:true,age:age>0?age:0})})};
  FLOCK.forEach(m=>{if(FO.bday)put(m,m.birth,'생일','생일');if(FO.wed)put(m,m.wed,'결혼기념일','기념일')})};
 memEvents();
 const nextBday=m=>{const e=CAL.filter(x=>x.mem===m.id&&x.kind==='생일'&&x.d>=RTODAY).sort((a,b)=>a.d.localeCompare(b.d))[0];return e?e.d:''};
@@ -2314,7 +2314,8 @@ const parseY=v=>{const s=String(v??'').replace(/\((음|양)\)|음력|양력/g,''
  if(m=s.match(/^(19\d{2}|20\d{2})\s*[.\-\/년]?\s*\d{1,2}/))return +m[1];
  if(m=s.match(/^(\d{2})\s*[.\-\/]\s*\d{1,2}\s*[.\-\/]\s*\d{1,2}\.?$/)||s.match(/^(\d{2})\d{4}$/)){const yy=+m[1];return yy>cy%100?1900+yy:2000+yy}return ''};
 const SPECIAL={60:'환갑',70:'칠순',77:'희수',80:'팔순',88:'미수',90:'구순',100:'백수'};
-const ageTxt=a=>a?`만 ${a}세${SPECIAL[a]?' · '+SPECIAL[a]:''}`:'';
+const ageTxt=a=>a&&SPECIAL[a]?SPECIAL[a]:'';
+const nameAge=(m,a)=>`${m.name}${a?`(${a})`:''}${m.role?' '+m.role:''}`;
 const curAge=m=>{if(!m.by)return '';const e=CAL.filter(x=>x.mem===m.id&&x.kind==='생일'&&x.d>=RTODAY).sort((a,b)=>a.d.localeCompare(b.d))[0];if(e&&e.age)return e.d===RTODAY?e.age:e.age-1;const n=new Date();return n.getFullYear()-m.by-1};
 const parseMD=v=>{let s=String(v??'').trim();if(!s)return '';s=s.replace(/\((음|양)\)|음력|양력|[음양]\s*$/g,'').trim();let m;
  if(m=s.match(/(\d{4})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})/))return mdOk(m[2],m[3]);
@@ -2477,7 +2478,7 @@ const flockRows=()=>{const GL=[...new Set(FLOCK.map(m=>m.group).filter(Boolean))
  if(!L.length)return '<p class="none">찾는 성도가 없습니다.</p>';
  return L.slice(0,300).map(m=>{const nv=VLOG.filter(v=>v.who===fName(m)).sort((a,b)=>b.d.localeCompare(a.d)),np=PRAY.filter(p=>!p.done&&p.who===fName(m));
   const gi=GL.indexOf(m.group);return `<details class="fm" data-g="${gi<0?0:gi%8}"><summary><b>${esc(m.name)}${m.by?`<span class="fage">(${curAge(m)})</span>`:''}</b> <span class="tag">${esc(m.role||'성도')}</span>${m.group?`<small>${esc(m.group)}</small>`:''}${m.birth?`<small class="fbd${m.lunar?' lun':''}">🎂 ${m.lunar?'음력 '+lunMD(m.birth)+(nextBday(m)?' → 양력 '+md(nextBday(m)):''):md('2026-'+m.birth)}</small>`:''}</summary>
-  <div class="fmb">${m.birth?`<div>🎂 생일 ${m.lunar?'<b>음력</b> '+(m.by?m.by+'년 ':'')+(+m.birth.slice(0,2))+'월 '+(+m.birth.slice(3))+'일'+(nextBday(m)?` (다가오는 생일: 양력 ${md(nextBday(m))})`:''):'<b>양력</b> '+(m.by?m.by+'년 ':'')+(+m.birth.slice(0,2))+'월 '+(+m.birth.slice(3))+'일'}${m.by?` · <b>만 ${curAge(m)}세</b>`:''} <button type="button" class="ghost sm" data-flunar="${m.id}">${m.lunar?'☀️ 양력으로 바꾸기':'🌙 음력으로 바꾸기'}</button></div>`:''}${m.phone?`<div>📞 <a href="tel:${esc(m.phone.replace(/[^\d]/g,''))}">${esc(m.phone)}</a></div>`:''}${m.wed?`<div>💐 결혼기념일 ${md('2026-'+m.wed)}</div>`:''}${m.addr?`<div>🏠 ${esc(m.addr)}</div>`:''}${m.memo?`<div>📝 ${esc(m.memo)}</div>`:''}
+  <div class="fmb">${m.birth?`<div>🎂 생일 ${m.lunar?'<b>음력</b> '+(m.by?m.by+'년 ':'')+(+m.birth.slice(0,2))+'월 '+(+m.birth.slice(3))+'일'+(nextBday(m)?` (다가오는 생일: 양력 ${md(nextBday(m))})`:''):'<b>양력</b> '+(m.by?m.by+'년 ':'')+(+m.birth.slice(0,2))+'월 '+(+m.birth.slice(3))+'일'}${m.by?` (${curAge(m)})`:''} <button type="button" class="ghost sm" data-flunar="${m.id}">${m.lunar?'☀️ 양력으로 바꾸기':'🌙 음력으로 바꾸기'}</button></div>`:''}${m.phone?`<div>📞 <a href="tel:${esc(m.phone.replace(/[^\d]/g,''))}">${esc(m.phone)}</a></div>`:''}${m.wed?`<div>💐 결혼기념일 ${md('2026-'+m.wed)}</div>`:''}${m.addr?`<div>🏠 ${esc(m.addr)}</div>`:''}${m.memo?`<div>📝 ${esc(m.memo)}</div>`:''}
   ${isPlus()&&nv.length?`<div>심방 ${nv.length}번 · 마지막 ${md(nv[0].d)}${nv[0].note?' — '+esc(nv[0].note):''}</div>`:''}${np.length?`<div>🙏 ${np.map(p=>esc(p.text)).join(' · ')}</div>`:''}
   <div class="fmbtn"><button type="button" class="sm" data-cele="${m.id}" data-kind="${m.birth&&soonCele(7).some(x=>x.m.id===m.id&&x.e.kind==='생일')?'생일':'생일'}">💬 문자</button><button type="button" class="ghost sm" data-fvisit="${m.id}">📝 심방 기록</button><button type="button" class="ghost sm" data-fpray="${m.id}">🙏 기도제목</button><button type="button" class="ghost sm" data-fedit="${m.id}">✏️ 고치기</button></div><div class="fedit" id="fe_${m.id}" hidden></div></div></details>`}).join('')+(L.length>300?`<p class="note">300명까지 보여 드립니다. 위에서 이름으로 찾아 주세요.</p>`:'')};
 
@@ -2496,10 +2497,10 @@ document.addEventListener('click',e=>{
   let m=id==='new'?null:FLOCK.find(x=>x.id===id);if(!m){m={id:'f'+Date.now().toString(36),memo:'',addr:''};FLOCK.push(m)}
   Object.assign(m,{name,role:g('role'),birth,by:parseY(braw),lunar:!!g('lunar'),phone:phoneOk(g('phone')),group:g('group'),wed:parseMD(g('wed'))});
   fSave();memEvents();calSave();route();setTimeout(()=>{const l=$('#fkList');if(!l)return;const b=l.querySelector(`[data-fedit="${m.id}"]`);if(b){const d=b.closest('details');d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}},60);
-  toast(`${name}님을 저장했습니다${m.by&&m.birth?' · 만 '+curAge(m)+'세':''}`);return}
+  toast(`${name}${m.by&&m.birth?'('+curAge(m)+')':''}님을 저장했습니다`);return}
 });
 const celeCard=()=>{if(!FLOCK.length)return `<div class="celec"><b>🎂 이번 주 생일·기념일</b><p class="note" style="margin:4px 0 0">교적부를 불러오시면 성도 생일·결혼기념일이 여기와 달력에 자동으로 나옵니다. <a href="#flock">👥 교적 불러오기 ›</a></p></div>`;
- const L=soonCele(7);return `<div class="celec"><b>🎂 이번 주 생일·기념일 <small>${L.length}명 · 오늘부터 일주일</small></b>${L.length?L.map(({e,m})=>`<div class="cel${e.d===RTODAY?' today':''}"><span class="celd">${e.d===RTODAY?'<span class="dwd">🎉 오늘</span>':''}${dBadge(e.d)}</span><div><b>${esc(fName(m))}</b><small>${e.kind==='생일'?'생일'+(m.lunar?' (음력 '+lunMD(m.birth)+')':'')+(e.age?` · <b class="agec">${ageTxt(e.age)}</b>`:''):'결혼기념일'}</small></div><button type="button" class="sm" data-cele="${m.id}" data-kind="${e.kind==='생일'?'생일':'결혼기념일'}">💬 축하 문자</button></div>`).join(''):'<p class="none">이번 주에는 생일·기념일인 성도가 없습니다.</p>'}</div>`};
+ const L=soonCele(7);return `<div class="celec"><b>🎂 이번 주 생일·기념일 <small>${L.length}명 · 오늘부터 일주일</small></b>${L.length?L.map(({e,m})=>`<div class="cel${e.d===RTODAY?' today':''}"><span class="celd">${e.d===RTODAY?'<span class="dwd">🎉 오늘</span>':''}${dBadge(e.d)}</span><div><b>${esc(e.kind==='생일'?nameAge(m,e.age):fName(m))}</b><small>${e.kind==='생일'?'생일'+(m.lunar?' (음력 '+lunMD(m.birth)+')':'')+(ageTxt(e.age)?` · <b class="agec">${ageTxt(e.age)}</b>`:''):'결혼기념일'}</small></div><button type="button" class="sm" data-cele="${m.id}" data-kind="${e.kind==='생일'?'생일':'결혼기념일'}">💬 축하 문자</button></div>`).join(''):'<p class="none">이번 주에는 생일·기념일인 성도가 없습니다.</p>'}</div>`};
 const flockHTML=()=>{const G=[...new Set(FLOCK.map(m=>m.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}));const app=!!window.MokhoeAndroid;
  const imp=`<div class="fkimp"><b>📥 교적부 불러오기</b><p class="note" style="margin:4px 0 8px">교회에서 쓰시던 교적부(웹청지기 등)를 <b>엑셀로 내려받은 파일</b>을 고르시거나, 엑셀 표를 통째로 복사해 아래 칸에 붙여 넣으세요. 첫 줄에 <b>이름·직분·생일·휴대폰·구역</b> 같은 칸 제목이 있으면 알아서 맞춥니다. <b>주민등록번호 칸은 읽지 않습니다.</b></p>
  ${app?'<p class="note" style="margin:0 0 6px">앱에서는 파일 고르기가 안 됩니다. 크롬에서 불러온 뒤 <b>[교적 옮기기]</b>로 붙여 넣으시거나, 표를 복사해 붙여 넣으세요.</p>':`<label class="fkfile">📂 엑셀·CSV 파일 고르기<input type="file" id="fkFile" accept=".xlsx,.xls,.csv,.txt,.tsv"></label>`}
