@@ -1073,6 +1073,10 @@ details.bkd .bhh>b{display:none}
 .aiapp header h1.brand #brandT,.aiapp header h1.brand span{color:#fff!important;-webkit-text-fill-color:#fff!important}
 .aiapp header h1.brand em{color:#ffe27a!important;-webkit-text-fill-color:#ffe27a!important}
 .aiapp #view{min-height:100vh}
+/* 창 닫기(✕)가 늘 오른쪽 위에 보이게 (2026-12-11 대표): 창 안을 내려도 따라옴 */
+.csf>.csh{position:sticky;top:-16px;z-index:8;margin:-16px -16px 0;padding:12px 16px 10px;background:var(--card,#fff);border-radius:20px 20px 0 0;box-shadow:0 6px 10px -8px rgba(0,0,0,.25)}
+.csh [aria-label="닫기"]{width:42px!important;height:42px!important;min-height:0!important;padding:0!important;border-radius:50%!important;font-size:21px!important;font-weight:900;border:2px solid #4a5578!important;background:#fff!important;color:#1e2a4a!important;flex:none;display:flex;align-items:center;justify-content:center}
+#dlgForm .dlgx{position:sticky;top:8px;float:right;margin:8px 8px -50px auto;z-index:9;width:42px;height:42px;min-height:0;padding:0;border-radius:50%;font-size:21px;font-weight:900;border:2px solid #4a5578;background:#fff;color:#1e2a4a;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .pldf{color:#d9536a!important;font-weight:800}td.pldf{background:#fff1f3}a.pc1{text-decoration:none;color:inherit;cursor:pointer}a.pc1:active{transform:scale(.98)}.pcgo{font-style:normal;font-size:13px;font-weight:800;color:#d9536a;justify-self:end}
 .gcadd{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:700;color:#1a73e8;text-decoration:none;border:1px solid #c6dafc;border-radius:99px;padding:2px 9px;background:#f4f8ff}
 .gcall{display:block;width:100%;margin:10px 0 0;padding:11px;border-radius:12px;border:1.5px solid #c6dafc;background:#f4f8ff;color:#1a56c4;font-weight:800;font-size:15px}.gcall small{font-weight:600;color:#7a2434}
@@ -1370,7 +1374,7 @@ html.aiapp body{padding-bottom:24px!important}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때 알아채고 새 판으로 다시 엽니다. */
-(function(){var V='202612112250';window.MOKHOE_VER=V;
+(function(){var V='202612112300';window.MOKHOE_VER=V;
  function check(){fetch('index.html?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/var V='(\d{12})'/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -2756,7 +2760,7 @@ if(AIAPP){const H0=V.home;
  V.manual=()=>chatW()+`<div id="manualHere"></div>`;
  V.pay=()=>{setTimeout(()=>auSync(false),50);return payHTML()};}
 /* ---------- 글 만들기 ---------- */
-const dlg=html=>{$('#dlgForm').innerHTML=html+`<div class="row" style="margin:0;justify-content:flex-end"><button type="button" class="ghost" data-copy>복사</button><button value="close">닫기</button></div>`;$('#dlg').showModal()};
+const dlg=html=>{$('#dlgForm').innerHTML='<button value="close" class="dlgx" aria-label="창 닫기">✕</button>'+html+`<div class="row" style="margin:0;justify-content:flex-end"><button type="button" class="ghost" data-copy>복사</button><button value="close">닫기</button></div>`;$('#dlg').showModal()};
 const showText=(title,t)=>dlg(`<h2 style="font-size:20px">${title}</h2><textarea id="dt" style="min-height:300px;font-size:14px" readonly>${esc(t)}</textarea>`);
 const T={
  weekly:()=>{const d=V.od||lastSun(),l=offerings.filter(o=>o.date===d);return `[${site.name} 주간 재정 보고] ${d}\n\n`+TYPES.map(t=>`${t}: ${won(sum(l.filter(o=>o.type===t)))}`).join('\n')+`\n────────\n합계: ${won(sum(l))}\n\n올해 누계 수입: ${won(sum(offerings))}\n올해 누계 지출: ${won(sum(expenses))}`},
