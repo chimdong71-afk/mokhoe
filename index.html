@@ -1073,6 +1073,7 @@ details.bkd .bhh>b{display:none}
 .aiapp header h1.brand #brandT,.aiapp header h1.brand span{color:#fff!important;-webkit-text-fill-color:#fff!important}
 .aiapp header h1.brand em{color:#ffe27a!important;-webkit-text-fill-color:#ffe27a!important}
 .aiapp #view{min-height:100vh}
+.pldf{color:#d9536a!important;font-weight:800}td.pldf{background:#fff1f3}a.pc1{text-decoration:none;color:inherit;cursor:pointer}a.pc1:active{transform:scale(.98)}.pcgo{font-style:normal;font-size:13px;font-weight:800;color:#d9536a;justify-self:end}
 .gcadd{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:700;color:#1a73e8;text-decoration:none;border:1px solid #c6dafc;border-radius:99px;padding:2px 9px;background:#f4f8ff}
 .gcall{display:block;width:100%;margin:10px 0 0;padding:11px;border-radius:12px;border:1.5px solid #c6dafc;background:#f4f8ff;color:#1a56c4;font-weight:800;font-size:15px}.gcall small{font-weight:600;color:#7a2434}
 .fm summary .fbap{color:#2563eb;font-weight:700}
@@ -1288,7 +1289,7 @@ html.aiapp body{padding-bottom:24px!important}
 #celeSheet .csb{background:rgba(20,30,60,.22)!important}
 #celeSheet .csf{max-height:80vh!important;background:rgba(255,253,248,.80)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);box-shadow:0 -10px 30px -12px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.7)}
 #celeSheet .csf input:not([type=radio]),#celeSheet .csf textarea{background:rgba(255,255,255,.95)!important}
-.micb .micn{display:block;font-size:12px;font-weight:600;opacity:.92;line-height:1.2;margin-top:1px}
+.micb .micn .vred{color:#ffd1d9}.micb .micn{display:block;font-size:12px;font-weight:600;opacity:.92;line-height:1.2;margin-top:1px}
 #celeSheet .celetop{background:#e8f0ff;border:1.5px solid #c5d6f5;border-radius:14px;padding:10px 10px 12px;display:grid;gap:8px}
 #celeSheet .celetop .cslab{font-size:16px;color:#1d3f80;margin:0}
 #celeSheet .celebox{background:#fff8ee;border:1.5px solid #f0d6b0;border-radius:14px;padding:10px;display:grid;gap:10px}
@@ -1369,7 +1370,7 @@ html.aiapp body{padding-bottom:24px!important}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때 알아채고 새 판으로 다시 엽니다. */
-(function(){var V='202612112230';window.MOKHOE_VER=V;
+(function(){var V='202612112250';window.MOKHOE_VER=V;
  function check(){fetch('index.html?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/var V='(\d{12})'/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -2310,14 +2311,14 @@ const xTab=()=>{if(!isPlus())return plusLock('기록 내려받기');
  <div class="xgrid">${[['cal','📅 일정',CAL.length],['visit','📝 심방 기록',VLOG.length],['pray','🙏 기도제목',PRAY.length],['flock','👥 교적부',FLOCK.length]].map(([k,t,n])=>`<div class="xc"><b>${t}</b><small>${n}건</small>${app?'':`<button type="button" class="sm" data-xcsv="${k}">엑셀 파일</button>`}<button type="button" class="ghost sm" data-xtxt="${k}">글로 복사</button>${app?'':`<button type="button" class="ghost sm" data-xprint="${k}">인쇄</button>`}</div>`).join('')}</div>`};
 const plusInfo=()=>`<h2 style="font-size:20px">⭐ AI목회지기 플러스</h2><p style="margin:4px 0 10px">기본 기능은 계속 <b>무료</b>입니다. 많이 쓰시는 분을 위한 기능만 플러스로 묶었습니다.</p>
   <table class="pltab"><thead><tr><th>기능</th><th>무료</th><th>플러스</th></tr></thead><tbody>
-  <tr><td>노란 전광판 · 주간 브리핑 · 달력</td><td>✅</td><td>✅</td></tr><tr><td>🎤 음성 입력</td><td>하루 ${FREE_VOICE}번</td><td>무제한</td></tr><tr><td>글자로 일정 넣기 · 음성 대답</td><td>✅</td><td>✅</td></tr><tr><td>구글·휴대폰 달력 연결</td><td>✅</td><td>✅</td></tr><tr><td>자주 가는 곳 찾기 · 예약 내역</td><td>✅</td><td>✅</td></tr>
-  <tr><td>음성으로 심방 기록 (달력에 남기기)</td><td>✅</td><td>✅</td></tr><tr><td>성도별 심방 기록장</td><td>—</td><td>✅</td></tr><tr><td>기도제목 기록</td><td>${FREE_PRAY}건</td><td>무제한</td></tr><tr><td>기록 내려받기 (엑셀·복사·인쇄)</td><td>—</td><td>✅</td></tr><tr><td>교적부 내려받기·옮기기</td><td>—</td><td>✅</td></tr><tr><td>설교 준비 도우미</td><td>—</td><td>준비 중</td></tr></tbody></table>
+  <tr><td>노란 전광판 · 주간 브리핑 · 달력</td><td>✅</td><td>✅</td></tr><tr><td>🎤 음성 입력</td><td>하루 ${FREE_VOICE}번</td><td class="pldf">무제한</td></tr><tr><td>글자로 일정 넣기 · 음성 대답</td><td>✅</td><td>✅</td></tr><tr><td>구글·휴대폰 달력 연결</td><td>✅</td><td>✅</td></tr><tr><td>자주 가는 곳 찾기 · 예약 내역</td><td>✅</td><td>✅</td></tr>
+  <tr><td>음성으로 심방 기록 (달력에 남기기)</td><td>✅</td><td>✅</td></tr><tr><td>성도별 심방 기록장</td><td>—</td><td class="pldf">✅ 됨</td></tr><tr><td>기도제목 기록</td><td>${FREE_PRAY}건</td><td class="pldf">무제한</td></tr><tr><td>기록 내려받기 (엑셀·복사·인쇄)</td><td>—</td><td class="pldf">✅ 됨</td></tr><tr><td>교적부 내려받기·옮기기</td><td>—</td><td class="pldf">✅ 됨</td></tr><tr><td>설교 준비 도우미</td><td>—</td><td class="pldf">준비 중</td></tr></tbody></table>
   <p style="margin:10px 0 4px"><b>요금:</b> 월 5,900원 (문자 30건 포함) · 말씀스튜디오 기본·프리미엄 구독 중이시면 <b>무료</b></p><p class="note" style="margin:0">처음 쓰시는 날부터 <b>한 달(30일)은 누구나 무료</b>로 플러스를 쓰실 수 있습니다. 체험이 끝나도 적어 두신 기록은 지워지지 않습니다.</p><p style="margin:8px 0 0"><a href="https://malsseumshorts.kr/?mokhoe=1" target="_blank" rel="noopener" style="display:block;text-align:center;background:#2f5fa8;color:#fff;font-weight:800;padding:11px;border-radius:12px;text-decoration:none">말씀스튜디오에서 플러스 받기</a></p><p class="note" style="margin:6px 0 0">결제하시면 플러스 코드가 바로 나옵니다. 아래 칸에 넣어 주세요. (1년 결제·문의: 010-5195-0691)</p><div class="row" style="margin:8px 0 0"><input id="plCodeI" placeholder="플러스 코드 (예: 20271231-K3F9QZ)" autocomplete="off" style="flex:1" value="${esc(PLUS.code||'')}"><button type="button" data-plcode>코드 넣기</button></div>${PLUS.paid?`<p class="note" style="margin:6px 0 0">⭐ 플러스 이용 중 · ${ymdK(PLUS.paid)}까지</p>`:''}`;
 /* ---------- 결제 칸 (2026-12-11 대표): 요금 · 말씀스튜디오에서 결제 · 플러스 코드 넣기 ---------- */
 const payHTML=()=>`<section class="flock paysec"><h3 class="tabh">💳 결제 · 플러스 <small>처음 한 달은 누구나 무료</small></h3>${authBox()}${plusBar()}
- <div class="paycards"><div class="pc1"><b>AI목회지기 플러스</b><span>월 <em>5,900원</em></span><small>음성 무제한 · 심방 기록장 · 기도제목 무제한 · 내려받기 · 문자 30건</small></div>
- <div class="pc1"><b>플러스 문자</b><span>월 <em>9,900원</em></span><small>플러스 전부 + 문자 100건 · 생일 자동 발송 <i>(곧 시작)</i></small></div>
- <div class="pc1 best"><b>말씀스튜디오 기본</b><span>월 <em>14,900원</em></span><small>설교 쇼츠 매월 30회 + <b>AI목회지기 플러스 무료</b></small></div></div>
+ <div class="paycards"><a class="pc1" href="https://malsseumshorts.kr/?mokhoe=plus" target="_blank" rel="noopener"><b>AI목회지기 플러스</b><span>월 <em>5,900원</em></span><small><b class="pldf">음성 무제한 · 심방 기록장 · 기도제목 무제한 · 기록·교적부 내려받기 · 문자 30건</b></small><i class="pcgo">눌러서 결제하기 ›</i></a>
+ <a class="pc1" href="https://malsseumshorts.kr/?mokhoe=sms" target="_blank" rel="noopener"><b>플러스 문자</b><span>월 <em>9,900원</em></span><small>플러스 전부 + <b class="pldf">문자 100건 · 생일 자동 발송</b> <i>(곧 시작)</i></small><i class="pcgo">눌러서 결제하기 ›</i></a>
+ <a class="pc1 best" href="https://malsseumshorts.kr/?mokhoe=studio" target="_blank" rel="noopener"><b>말씀스튜디오 기본</b><span>월 <em>14,900원</em></span><small>설교 쇼츠 매월 30회 + <b class="pldf">AI목회지기 플러스 문자 무료</b></small><i class="pcgo">눌러서 보기 ›</i></a></div>
  <a class="paygo" href="https://malsseumshorts.kr/?mokhoe=1" target="_blank" rel="noopener">💳 말씀스튜디오에서 결제하기</a>
  <p class="note" style="margin:6px 0 12px;text-align:center">결제하시면 <b>플러스 코드</b>가 바로 나오고 문자로도 옵니다. 아래 칸에 넣어 주세요.</p>
  <div class="payin">${plusInfo()}</div></section>`;
@@ -3049,7 +3050,7 @@ try{route()}catch(e){}
 /* 음성 입력: 🎤 버튼을 누르고 말하면 글자로 바뀌어 입력칸에 들어갑니다.
    - 안드로이드 앱 안: 휴대폰의 음성 인식(구글) 창을 띄웁니다.
    - 크롬 등 웹: 브라우저 음성 인식을 씁니다(처음 한 번 마이크 허용). */
-(function(){const ML=()=>{const P=window.MOKHOE_PLUS;const n=P?P.voiceLeft():Infinity;return n===Infinity?'🎤 음성 입력<small class="micn">'+(P&&P.isPaid&&P.isPaid()?'⭐ 무제한':'무료 체험 중 · 무제한')+'</small>':'🎤 음성 입력<small class="micn">오늘 '+n+'번 남음</small>'};const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const AND=window.MokhoeAndroid;
+(function(){const ML=()=>{const P=window.MOKHOE_PLUS;const n=P?P.voiceLeft():Infinity;return n===Infinity?'🎤 음성 입력<small class="micn">'+(P&&P.isPaid&&P.isPaid()?'⭐ <b class="vred">무제한</b>':'무료 체험 중 · <b class="vred">무제한</b>')+'</small>':'🎤 음성 입력<small class="micn">오늘 '+n+'번 남음</small>'};const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const AND=window.MokhoeAndroid;
  const say=m=>{const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(say.h);say.h=setTimeout(()=>t.classList.remove('on'),2600)};
  const TARGETS=[['aiI','AI 목회비서에게 말로 묻기'],['chatI','AI 목회비서에게 말로 묻기'],['qdI','이 날짜에 말로 일정 넣기']];
  function addMics(){TARGETS.forEach(([id,label])=>{const inp=document.getElementById(id);if(!inp||inp.dataset.mic)return;inp.dataset.mic=1;
