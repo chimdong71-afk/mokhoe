@@ -1313,6 +1313,16 @@ html.aiapp body{padding-bottom:24px!important}
 .tabsub{text-align:center;font-size:14px;color:#5b6472;margin:-4px 0 10px;background:#f3f6fb;border-radius:10px;padding:8px 10px}
 .tabsub b.red{color:#d32f2f}
 .aiapp .aiform .aihd .ai-i.ailg{background:none!important;padding:0!important;width:44px!important;height:44px!important;border-radius:14px;box-shadow:0 4px 12px -6px rgba(31,79,181,.6)}.ai-i.ailg .ailogo{width:100%;height:100%;display:block}
+#qdSheet .qdrec{display:grid;justify-items:center;gap:4px;text-align:center;background:#f3f6fb;border:1.5px solid #dbe3ef;border-radius:16px;padding:14px 10px}
+#qdSheet .qdpulse{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:#fff;border:2px solid #d6323e}
+#qdSheet .qdrec b{font-size:22px;color:#1d2a44}#qdSheet .qdrec small{font-size:13.5px;color:#5b6472;line-height:1.5}
+#qdSheet .qdrec.on{background:#fff1f2;border-color:#f5b5bb}#qdSheet .qdrec.on b{color:#c62f3a}
+#qdSheet .qdrec.on .qdpulse{background:#d6323e;color:#fff;animation:qdp 1.2s ease-out infinite}
+@keyframes qdp{0%{box-shadow:0 0 0 0 rgba(214,50,62,.55)}100%{box-shadow:0 0 0 18px rgba(214,50,62,0)}}
+#qdSheet .qdrec.ok{background:#eefaf6;border-color:#bfe8dc}#qdSheet .qdrec.ok b{color:#0e8a74}#qdSheet .qdrec.ok .qdpulse{border-color:#12a38a}
+#qdSheet .qdgo{width:100%;min-height:56px!important;font-size:19px!important;background:#2f5fa8!important;border-color:#2f5fa8!important;color:#fff!important}
+#qdSheet .qdgo.ready{background:#12a38a!important;border-color:#12a38a!important;box-shadow:0 6px 16px -8px rgba(18,163,138,.8)}
+#qdSheet .qdrow .micb{flex:1 1 100%!important}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때 알아채고 새 판으로 다시 엽니다. */
@@ -2036,11 +2046,16 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-cday],[dat
 
 /* 달력 날짜를 두 번 누르면: 그 날짜에 말로(또는 글로) 일정 넣기 */
 const qdOpen=d=>{const dt=new Date(d+'T00:00'),W='일월화수목금토'[dt.getDay()];let el=$('#qdSheet');if(!el){el=document.createElement('div');el.id='qdSheet';document.body.appendChild(el)}
- el.innerHTML=`<div class="csb" data-qdx></div><form class="csf" id="qdF" data-d="${d}" autocomplete="off"><div class="csh"><b>📅 ${dt.getMonth()+1}월 ${dt.getDate()}일(${W})에 넣기</b><button type="button" class="ghost sm" data-qdx aria-label="닫기">✕</button></div>
- <p class="note" style="margin:0"><b>🎤 음성 입력이 바로 켜집니다.</b> <b>“오후 2시 정소망 집사 심방”</b>처럼 날짜 없이 말씀하시면 이 날짜에 들어갑니다. 지난 날이면 <b>“김은혜 권사님 심방했어, 회복 중”</b>처럼 심방 기록도 됩니다.</p>
- <div class="qdrow"><input id="qdI" placeholder="예) 오후 2시 정소망 집사 심방" enterkeyhint="send"><button class="cssave">넣기</button></div>
+ el.innerHTML=`<div class="csb" data-qdx></div><form class="csf" id="qdF" data-d="${d}" autocomplete="off"><div class="csh"><b>📅 ${dt.getMonth()+1}월 ${dt.getDate()}일(${W}) 일정 넣기</b><button type="button" class="ghost sm" data-qdx aria-label="닫기">✕</button></div>
+ <div class="qdrec" id="qdRec"><div class="qdpulse" aria-hidden="true">🎙</div><b id="qdMsg">말씀해 주세요</b><small id="qdSub">예) “오후 2시 정소망 집사 심방”처럼 날짜 없이 말씀하세요</small></div>
+ <div class="qdrow"><input id="qdI" placeholder="말씀하신 내용이 여기에 적힙니다" enterkeyhint="done"></div>
+ <button class="cssave qdgo" id="qdGo">📅 일정 넣기</button>
  <div class="csbtn"><button type="button" class="ghost" data-qdform="${d}">✍️ 칸에 자세히 적기</button></div></form>`;
  el.classList.add('on');setTimeout(()=>{const b=el.querySelector('[data-mic-for="qdI"]');if(b)b.click();else{const i=$('#qdI');if(i)i.focus()}},150)};
+window.onQdVoice=(st,t)=>{const r=$('#qdRec'),m=$('#qdMsg'),sub=$('#qdSub'),g=$('#qdGo');if(!r)return;r.classList.remove('on','ok');if(g)g.classList.remove('ready');
+ if(st==='start'){r.classList.add('on');m.textContent='말씀해 주세요';sub.textContent='듣고 있습니다… 다 말씀하시면 잠시 멈추세요'}
+ else if(st==='done'){r.classList.add('ok');m.textContent='다 들었습니다';sub.textContent='맞으면 아래 [📅 일정 넣기]를 누르세요. 틀린 글자는 고치시면 됩니다';if(g)g.classList.add('ready')}
+ else{m.textContent='말씀해 주세요';sub.textContent='빨간 [🎤 음성 입력]을 누르고 말씀하세요'}};
 const qdClose=()=>{const el=$('#qdSheet');if(el)el.classList.remove('on')};
 document.addEventListener('click',e=>{if(e.target.closest('[data-qdx]')){qdClose();return}const f=e.target.closest('[data-qdform]');if(f){qdClose();calForm(f.dataset.qdform)}});
 document.addEventListener('submit',e=>{if(e.target.id!=='qdF')return;e.preventDefault();const d=e.target.dataset.d,v=$('#qdI').value.trim();if(!v){toast('넣을 내용을 말씀하시거나 적어 주세요');return}
@@ -2899,19 +2914,20 @@ try{route()}catch(e){}
  function addMics(){TARGETS.forEach(([id,label])=>{const inp=document.getElementById(id);if(!inp||inp.dataset.mic)return;inp.dataset.mic=1;
   const b=document.createElement('button');b.type='button';b.className='micb';b.innerHTML=ML();b.title=label;b.setAttribute('aria-label',label);b.dataset.micFor=id;inp.insertAdjacentElement('afterend',b)})}
  let busy=null;
- function done(btn,inp,text){btn.classList.remove('on');btn.innerHTML=ML();busy=null;
+ function done(btn,inp,text){btn.classList.remove('on');btn.innerHTML=ML();busy=null;if(inp.id==='qdI'&&!text&&window.onQdVoice)window.onQdVoice('idle');
   if(text&&window.MOKHOE_PLUS)window.MOKHOE_PLUS.useVoice();
   if(text){inp.value=text;inp.dispatchEvent(new Event('input',{bubbles:true}));
-   if(inp.id==='aiI'||inp.id==='qdI'){const f=inp.form;if(f){say('“'+text+'” 찾는 중입니다');(f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true})))}}
+   if(inp.id==='qdI'){if(window.onQdVoice)window.onQdVoice('done',text)}
+   else if(inp.id==='aiI'){const f=inp.form;if(f){say('“'+text+'” 찾는 중입니다');(f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true})))}}
    else{inp.focus();say('맞게 들어갔으면 [보내기]를 누르세요')}}}
  document.addEventListener('click',e=>{const btn=e.target.closest('[data-mic-for]');if(!btn)return;e.preventDefault();
   const inp=document.getElementById(btn.dataset.micFor);if(!inp)return;
   if(busy){try{busy.stop()}catch(x){}return}
   {const P=window.MOKHOE_PLUS;if(P&&P.voiceLeft()<=0){say(P.voiceLockMsg());const pb=document.querySelector('[data-plusinfo]');return}}
-  if(AND&&AND.startVoice){btn.classList.add('on');btn.innerHTML='🎙 듣는 중<small class="micn">다 말하면 누르기 → 넣기</small>';window.onMokhoeVoice=t=>{done(btn,inp,t);if(t===null)say('이 휴대폰에서 음성 인식을 열지 못했습니다. 키보드의 🎤 마이크를 눌러 말씀해 보세요')};AND.startVoice();return}
+  if(AND&&AND.startVoice){btn.classList.add('on');btn.innerHTML=(inp.id==='qdI'?'🎙 듣는 중<small class="micn">다 말하면 한 번 누르기</small>':'🎙 듣는 중<small class="micn">다 말하면 누르기 → 넣기</small>');if(inp.id==='qdI'&&window.onQdVoice)window.onQdVoice('start');window.onMokhoeVoice=t=>{done(btn,inp,t);if(t===null)say('이 휴대폰에서 음성 인식을 열지 못했습니다. 키보드의 🎤 마이크를 눌러 말씀해 보세요')};AND.startVoice();return}
   if(!SR){say('이 브라우저는 음성 입력을 지원하지 않습니다. 키보드의 🎤 마이크를 눌러 말씀해 보세요');return}
   const r=new SR();r.lang='ko-KR';r.interimResults=true;r.maxAlternatives=1;let fin='';busy=r;
-  btn.classList.add('on');btn.innerHTML='🎙 듣는 중<small class="micn">다 말하면 누르기 → 넣기</small>';say('말씀하세요. 끝나면 잠시 멈추시면 됩니다');
+  btn.classList.add('on');btn.innerHTML=(inp.id==='qdI'?'🎙 듣는 중<small class="micn">다 말하면 한 번 누르기</small>':'🎙 듣는 중<small class="micn">다 말하면 누르기 → 넣기</small>');if(inp.id==='qdI'&&window.onQdVoice)window.onQdVoice('start');else say('말씀하세요. 끝나면 잠시 멈추시면 됩니다');
   r.onresult=ev=>{let txt='';for(let i=0;i<ev.results.length;i++){txt+=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin=txt}inp.value=txt};
   r.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed')say('마이크 사용을 허용해 주세요 (주소창 왼쪽 자물쇠 → 권한 → 마이크)');else if(ev.error==='no-speech')say('말소리가 들리지 않았습니다. 다시 눌러 말씀해 주세요')};
   r.onend=()=>done(btn,inp,(fin||inp.value).trim());
