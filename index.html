@@ -1341,6 +1341,11 @@ html.aiapp body{padding-bottom:24px!important}
 @keyframes qdg{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
 #qdSheet [data-qdform]{border-color:#f0d6c4!important;color:#7a5240!important;background:#fff!important}
 .mslogan{text-align:center;font-size:19px;line-height:1.55;font-weight:800;color:#4a2c20;background:linear-gradient(160deg,#fff4ea,#ffe4d4);border:1.5px solid #ffd2bd;border-radius:16px;padding:16px 12px;margin:0 0 12px}.mslogan b{color:#e8553d}
+/* 설명 글은 모두 양쪽 정렬 (제목·버튼·가운데 정렬로 정한 안내는 제외) */
+.aiapp .manual p,.aiapp .manual li,.aiapp .mintro p,.aiapp .mintro li,.aiapp .howp,.aiapp p.note,.aiapp .note,.aiapp .plusbar,.aiapp .pluslock,
+.aiapp .fkimp p,.aiapp #qdSheet .qdrec small,.aiapp #celeSheet .chint,.aiapp #celeSheet p.note,.aiapp #calSheet .cshint,.aiapp .msg,.aiapp .vi>div,.aiapp .pi>div>div,
+.aiapp .dlg p,.aiapp #dlg p,.aiapp .cbody p{text-align:justify;text-justify:auto;word-break:normal;line-break:strict;overflow-wrap:anywhere}
+.aiapp .tabsub,.aiapp .mslogan,.aiapp .aihsub,.aiapp .celmore,.aiapp .qdrec b{text-align:center!important}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때 알아채고 새 판으로 다시 엽니다. */
