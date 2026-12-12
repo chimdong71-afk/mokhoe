@@ -1410,7 +1410,7 @@ html.aiapp body{padding-bottom:24px!important}
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612120015';window.MOKHOE_VER=V;
+(function(){var V='202612120945';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -1477,17 +1477,17 @@ html.aiapp body{padding-bottom:24px!important}
 <li><b>[📅 장소 예약]</b>은 찾은 곳에 전화·네이버로 직접 예약할 때, <b>[❌ 예약 취소]</b>는 적어 둔 예약을 지울 때, <b>[🗺 길안내]</b>는 네이버 지도·카카오맵·티맵을 열 때 씁니다. 결제는 목사님 휴대폰에서 직접 하십니다.</li></ol>
 <h4>2. 맨 위 일곱 칸</h4><p class="howp">AI 목회비서 상자 아래의 칸을 누르면 그 화면만 보입니다. 아래로 길게 내리지 않으셔도 됩니다.</p><ul>
 <li><b>🏠 오늘</b> — 주간 AI 목회브리핑(급함·이번 주·여유 있게)</li>
-<li><b>📅 달력</b> — 날짜를 <b>두 번 터치</b>하면 음성 입력이 바로 켜집니다</li>
+<li><b>📅 달력</b> — 빨간색 마이크를 누르고 말씀하시면 해당 날짜에 입력됩니다. 예) ‘1월 5일 이사랑 오후2시 병원심방 입력해줘’</li>
 <li><b>📒 심방·기도</b> — 성도별 심방 기록, 기도제목, 기록 내려받기</li>
 <li><b>🎂 생일·교적</b> — 이번 주 생일·기념일과 축하 문자, 그 밑에 성도 명단(교적부)</li>
 <li><b>📍 자주 가는 곳</b> — 식당·카페·병원 등 찾기와 예약 내역</li>
 <li><b>📖 사용법</b> — 지금 보고 계신 설명서</li>
 <li><b>💳 결제</b> — 요금 보기, 말씀스튜디오에서 결제하기, 플러스 코드 넣기</li></ul>
 <h4>3. 달력</h4><ol>
-<li>날짜를 <b>두 번 터치</b>하면 음성 입력이 켜지고 <b>“말씀해 주세요”</b>가 나옵니다. “오후 2시 정소망 집사 심방”처럼 날짜 없이 말씀하세요.</li>
-<li>다 들으면 말씀하신 글이 칸에 적힙니다. 맞으면 <b>[📅 일정 넣기]</b>를 누르세요. 틀린 글자는 고치신 뒤 누르시면 됩니다.</li>
+<li>오른쪽 위 <b>빨간색 🎤 마이크</b>를 누르고 <b>“12월 3일 오후 2시 정소망 집사 심방 입력해 줘”</b>처럼 날짜와 약속을 말씀하시면 해당 날짜에 바로 입력됩니다.</li>
+<li>날짜를 한 번 누르면 그날 적힌 일정이 달력 아래에 보입니다.</li>
 <li><b>여러 날 일정:</b> “17일까지 기도원”, “2박 3일 수양회”처럼 말씀하시면 그 기간이 달력에 색 띠로 이어집니다.</li>
-<li>칸마다 직접 적고 싶으시면 <b>[✍️ 칸에 자세히 적기]</b>를 누르세요. 적어 둔 일정을 누르면 고치거나 지울 수 있습니다.</li>
+<li>글자로 직접 적고 싶으시면 날짜를 누른 뒤 달력 아래 <b>[＋ 일정 적기]</b>를 누르세요. 적어 둔 일정을 누르면 고치거나 지울 수 있습니다.</li>
 <li><b>구글 달력:</b> 달력 아래 <b>[구글 달력 불러오기]</b>를 누르고 구글 계정을 고릅니다. “Google에서 확인하지 않은 앱”이 나오면 왼쪽 <b>[계속]</b> → “Google 캘린더 보기” 체크 → <b>[계속]</b>. 처음 쓰시는 분은 먼저 JYC미디어에 구글 메일 주소를 알려 주셔야 연결됩니다.</li>
 <li><b>삼성 캘린더 등 휴대폰 달력:</b> AI목회지기 안드로이드 앱에서는 <b>[휴대폰 달력 연결하기]</b> 한 번으로 모두 보입니다. 크롬에서 쓰실 때는 삼성 캘린더의 <b>설정 → 새 일정 저장 위치</b>를 구글 계정으로 바꾸시면 함께 들어옵니다.</li></ol>
 <h4>4. 심방·기도</h4><ol>
@@ -2125,7 +2125,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='csF')return;e.preventDe
  if(ce&&ce>d)ev.e=ce;if(f.dataset.i!=='')CAL[+f.dataset.i]=ev;else CAL.push(ev);calSave();calSel=d;const dt=new Date(d);calM=[dt.getFullYear(),dt.getMonth()];calClose();route();
  toast(ev.e?`${rng(ev)} [${ev.kind}] 여러 날 일정으로 저장했습니다`:`${dt.getMonth()+1}/${dt.getDate()}(${'일월화수목금토'[dt.getDay()]}) ${ev.t||'종일'} [${ev.kind}] 저장했습니다`)});
 document.addEventListener('click',e=>{const c=e.target.closest('[data-cday],[data-cmove]');if(!c)return;
- if(c.dataset.cday){const same=calSel===c.dataset.cday;calSel=c.dataset.cday;$('#calw').innerHTML=calHTML();if(same)qdOpen(calSel);else if(AIAPP)toast('한 번 더 터치하시면 음성 입력으로 바로 연결됩니다');else if(!dayEvents(calSel).length)calForm(calSel)}
+ if(c.dataset.cday){const same=calSel===c.dataset.cday;calSel=c.dataset.cday;$('#calw').innerHTML=calHTML();if(!AIAPP&&!same&&!dayEvents(calSel).length)calForm(calSel)}
  if(c.dataset.cmove){let [y,m]=calM;m+=+c.dataset.cmove;if(m<0){m=11;y--}if(m>11){m=0;y++}calM=[y,m];$('#calw').innerHTML=calHTML()}});
 
 /* 달력 날짜를 두 번 누르면: 그 날짜에 말로(또는 글로) 일정 넣기 */
@@ -2920,7 +2920,7 @@ if(AIAPP){const H0=V.home;
  const chatW=()=>`<div class="aichatw" id="aichatw" ${chat.some(m=>m.me)?'':'hidden'}><div class="aichh"><b>💬 AI 목회비서 대답</b><button type="button" class="ghost sm" data-chatclr>지우기</button></div><div id="chat" class="chat"></div></div>`;
  /* 맨 위 칸을 누르면 그 화면만 보입니다 (쭉 내려 보지 않아도 됨) */
  V.home=V.secretary=()=>chatW()+H0();
- V.cal=()=>chatW()+`<section class="wk"><h3 class="tabh">📅 달력</h3><p class="tabsub">해당 날짜를 <b class="red">두 번 터치하면</b><br>음성 입력으로 바로 연결됩니다</p><div class="calw" id="calw">${calHTML()}</div></section>`;
+ V.cal=()=>chatW()+`<section class="wk"><h3 class="tabh">📅 달력</h3><p class="tabsub"><b class="red">빨간색 마이크</b>를 누르고 말씀하시면<br>해당 날짜에 입력이 됩니다<br>예) ‘1월 5일 이사랑 오후2시 병원심방 입력해줘’</p><div class="calw" id="calw">${calHTML()}</div></section>`;
  V.care=()=>chatW()+careHTML();
  V.flock=()=>chatW()+celeCard()+flockHTML();
  V.places=()=>chatW()+`<section class="flock"><h3 class="tabh">📍 자주 가는 곳 · 예약</h3>${myPlacesHTML()}<h4 class="mpt" style="margin-top:16px">🔎 근처에서 찾기 <small>누르면 비서가 근처에서 찾아 드립니다</small></h4><div class="catrow"><div class="cat cat6">${CATS.map(c=>`<div data-cat="${c[0]}"><b>${c[1]}</b><span>${c[2]}</span></div>`).join('')}</div></div><div style="margin-top:12px">${bookHist()}</div></section>`;
