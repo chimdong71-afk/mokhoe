@@ -1437,7 +1437,7 @@ html.aiapp body{padding-bottom:24px!important}
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612121040';window.MOKHOE_VER=V;
+(function(){var V='202612121150';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -3254,6 +3254,12 @@ try{route()}catch(e){}
  function addMics(){TARGETS.forEach(([id,label])=>{const inp=document.getElementById(id);if(!inp||inp.dataset.mic)return;inp.dataset.mic=1;
   const b=document.createElement('button');b.type='button';b.className='micb';b.innerHTML=ML();b.title=label;b.setAttribute('aria-label',label);b.dataset.micFor=id;inp.insertAdjacentElement('afterend',b)})}
  let busy=null;
+ /* 마이크 누르면 '말씀해주세요' 안내 음성 → 끝나면 듣기 시작 (안내 소리가 받아쓰기에 섞이지 않도록) */
+ function prompt(go){const T='말씀해 주세요';let ok=false;const fire=()=>{if(ok)return;ok=true;go()};
+  try{if(window.MokhoeAndroid&&MokhoeAndroid.stopSpeak)MokhoeAndroid.stopSpeak()}catch(x){}try{speechSynthesis.cancel()}catch(x){}
+  if(AND&&AND.speak){try{if(!AND.canSpeak||AND.canSpeak()){AND.speak(T);setTimeout(fire,1300);return}}catch(x){}fire();return}
+  if('speechSynthesis' in window){try{const u=new SpeechSynthesisUtterance(T);u.lang='ko-KR';u.rate=1;const v=speechSynthesis.getVoices().find(v=>/ko/i.test(v.lang));if(v)u.voice=v;u.onend=()=>setTimeout(fire,150);u.onerror=fire;speechSynthesis.speak(u);setTimeout(fire,2500);return}catch(x){}}
+  fire()}
  function done(btn,inp,text){btn.classList.remove('on');btn.innerHTML=ML();busy=null;if(inp.id==='qdI'&&!text&&window.onQdVoice)window.onQdVoice('idle');
   if(text&&window.MOKHOE_PLUS)window.MOKHOE_PLUS.useVoice();
   if(text){inp.value=text;inp.dispatchEvent(new Event('input',{bubbles:true}));
@@ -3264,14 +3270,14 @@ try{route()}catch(e){}
   const inp=document.getElementById(btn.dataset.micFor);if(!inp)return;
   if(busy){try{busy.stop()}catch(x){}return}
   {const P=window.MOKHOE_PLUS;if(P&&P.voiceLeft()<=0){say(P.voiceLockMsg());const pb=document.querySelector('[data-plusinfo]');return}}
-  if(AND&&AND.startVoice){btn.classList.add('on');btn.innerHTML=(inp.id==='qdI'?'🎙 듣는 중<small class="micn">다 말하면 한 번 누르기</small>':'🎙 듣는 중<small class="micn">다 말하면 누르기 → 넣기</small>');if(inp.id==='qdI'&&window.onQdVoice)window.onQdVoice('start');window.onMokhoeVoice=t=>{done(btn,inp,t);if(t===null)say('이 휴대폰에서 음성 인식을 열지 못했습니다. 키보드의 🎤 마이크를 눌러 말씀해 보세요')};AND.startVoice();return}
+  if(AND&&AND.startVoice){btn.classList.add('on');btn.innerHTML=(inp.id==='qdI'?'🎙 듣는 중<small class="micn">다 말하면 한 번 누르기</small>':'🎙 듣는 중<small class="micn">다 말하면 누르기 → 넣기</small>');if(inp.id==='qdI'&&window.onQdVoice)window.onQdVoice('start');window.onMokhoeVoice=t=>{done(btn,inp,t);if(t===null)say('이 휴대폰에서 음성 인식을 열지 못했습니다. 키보드의 🎤 마이크를 눌러 말씀해 보세요')};prompt(()=>AND.startVoice());return}
   if(!SR){say('이 브라우저는 음성 입력을 지원하지 않습니다. 키보드의 🎤 마이크를 눌러 말씀해 보세요');return}
   const r=new SR();r.lang='ko-KR';r.interimResults=true;r.maxAlternatives=1;let fin='';busy=r;
-  btn.classList.add('on');btn.innerHTML=(inp.id==='qdI'?'🎙 듣는 중<small class="micn">다 말하면 한 번 누르기</small>':'🎙 듣는 중<small class="micn">다 말하면 누르기 → 넣기</small>');if(inp.id==='qdI'&&window.onQdVoice)window.onQdVoice('start');else say('말씀하세요. 끝나면 잠시 멈추시면 됩니다');
+  btn.classList.add('on');btn.innerHTML=(inp.id==='qdI'?'🎙 듣는 중<small class="micn">다 말하면 한 번 누르기</small>':'🎙 듣는 중<small class="micn">다 말하면 누르기 → 넣기</small>');if(inp.id==='qdI'&&window.onQdVoice)window.onQdVoice('start');else say('말씀해 주세요. 끝나면 잠시 멈추시면 됩니다');
   r.onresult=ev=>{let txt='';for(let i=0;i<ev.results.length;i++){txt+=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin=txt}inp.value=txt};
   r.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed')say('마이크 사용을 허용해 주세요 (주소창 왼쪽 자물쇠 → 권한 → 마이크)');else if(ev.error==='no-speech')say('말소리가 들리지 않았습니다. 다시 눌러 말씀해 주세요')};
   r.onend=()=>done(btn,inp,(fin||inp.value).trim());
-  try{r.start()}catch(x){done(btn,inp,'')}});
+  prompt(()=>{try{r.start()}catch(x){done(btn,inp,'')}})});
  new MutationObserver(addMics).observe(document.documentElement,{childList:true,subtree:true});addMics()})();
 </script>
 <script>
