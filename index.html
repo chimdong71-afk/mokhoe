@@ -1443,7 +1443,8 @@ html.aiapp nav#nav a.n-benefit{white-space:normal!important;line-height:1.15!imp
 @media(min-width:761px){html.aiapp nav#nav#nav{grid-template-columns:repeat(8,minmax(0,1fr))!important}}
 .bnf .bntabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:4px 0 14px}
 .bnf .bntabs button{min-height:48px;border-radius:12px;border:2px solid #a9dcd6;background:#eefaf8;color:#0b5c56;font-weight:800;font-size:16px}
-.bnf .bntabs button.on{background:#0f7b73;border-color:#0f7b73;color:#fff}
+.bnf .bntabs button[data-bntab="people"]{grid-column:1/-1}
+.bntabs button.on{background:#0f7b73;border-color:#0f7b73;color:#fff}
 .txalert{background:#fff1f1;border:2px solid #c62f3a;color:#9e1f29;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.55;margin:0 0 12px}
 .txbox{border:2px dashed #a9dcd6;border-radius:14px;padding:12px;background:#f5fbfa}.txbox.on{border-style:solid;border-color:#0f7b73}
 .txh{display:flex;justify-content:space-between;align-items:center;gap:8px}.txh b{font-size:18px}
@@ -1599,7 +1600,7 @@ html.aiapp nav#nav a.n-benefit{white-space:normal!important;line-height:1.15!imp
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612150710';window.MOKHOE_VER=V;
+(function(){var V='202612150720';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -3406,7 +3407,7 @@ const churchHTML=()=>bnCard('🏛 취득세 면제','교회가 예배·선교 �
 let BDATA=null;try{BDATA=JSON.parse(localStorage.getItem('mokhoe-bdata')||'null')}catch(x){}
 fetch('benefit.json?n='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.pastor)return;const ch=!BDATA||BDATA.updated!==j.updated;BDATA=j;try{localStorage.setItem('mokhoe-bdata',JSON.stringify(j))}catch(x){}if(ch&&location.hash==='#benefit')route()}).catch(()=>{});
 const bdLinks=L=>(L||[]).map(([n,u])=>u==='#htx'?`<a href="#" data-htx="app">📱 ${esc(n)}</a>`:`<a href="${esc(u)}"${/^https?:/.test(u)?' target="_blank" rel="noopener"':''}>${esc(n)}</a>`).join('');
-const bdHTML=k=>{const L=BDATA&&BDATA[k];if(!L||!L.length)return k==='pastor'?pastorHTML():churchHTML();
+const bdHTML=k=>{const L=BDATA&&BDATA[k];if(!L||!L.length)return k==='pastor'?pastorHTML():k==='people'?`<p class="bnupd">🔄 정부 혜택·이벤트를 불러오는 중입니다. 인터넷이 연결되면 바로 나옵니다.</p>`:churchHTML();
  return `<p class="bnupd">🔄 최신 확인 <b>${esc(BDATA.updated||'')}</b>${BDATA.notice?' · '+esc(BDATA.notice):''}</p>`+L.map((x,i)=>`<details class="bni"><summary><b>${esc(x.t)}${x.hot?` <i class="bnhot">${esc(x.hot)}</i>`:''}</b></summary><div class="bnb">${x.b}</div>${x.links&&x.links.length?`<div class="bnlinks">${bdLinks(x.links)}</div>`:''}<button type="button" class="bnaskb" data-bnask="${k}:${i}">💬 AI에게 물어보기</button></details>`).join('')};
 /* 💬 AI에게 물어보기: 질문 + 이 칸의 확인된 설명을 묶어 목사님 휴대폰의 Claude·ChatGPT를 질문이 채워진 채로 엽니다(서버·비용 없음, 각자 계정 사용) */
 const bnAskCtx=k=>{const [g,i]=String(k).split(':');return (BDATA&&BDATA[g]||[])[+i]};
@@ -3423,12 +3424,12 @@ const bnAskOpen=k=>{const x=bnAskCtx(k);if(!x)return;
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='bnAskQ')bnAskSync()});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-bnask]');if(a){e.preventDefault();bnAskOpen(a.dataset.bnask);return}
  const go=e.target.closest('#bnAskC,#bnAskG');if(go){bnAskSync();if(!(($('#bnAskQ')||{}).value||'').trim())toast('질문을 적지 않아 이 칸 내용을 쉽게 풀어 달라고 물어봅니다')}});
-const BNTABS=[['tax','⏰ 종교인과세'],['find','🤝 성도 혜택 찾기'],['pastor','🙋 목회자 혜택'],['church','⛪ 교회 혜택']];
+const BNTABS=[['tax','⏰ 종교인과세'],['find','🤝 성도 혜택 찾기'],['pastor','🙋 목회자 혜택'],['church','⛪ 교회 혜택'],['people','🎉 청년·여행·국민 혜택']];
 V.benefit=()=>{const soon=txSoon();if(BNF.tab==='find'&&!BNF.res&&!BNF.loading&&!BNF.err&&govKey()&&(BNF.topic||BNF.q))setTimeout(bnfSearch,60);return `<div class="aichatw" id="aichatw" ${chat.some(m=>m.me)?'':'hidden'}><div class="aichh"><b>💬 AI 목회비서 대답</b><button type="button" class="ghost sm" data-chatclr>지우기</button></div><div id="chat" class="chat"></div></div>
  <section class="flock bnf"><h3 class="tabh">🎁 목회누림혜택 <small>나라가 주는 혜택을 놓치지 않게</small></h3>
  ${soon.length?`<div class="txalert">🔔 ${soon.map(x=>`<b>${md(x.d)}</b> ${esc(x.s)}`).join(' · ')}</div>`:''}
  <div class="bntabs">${BNTABS.map(t=>`<button type="button" data-bntab="${t[0]}" class="${BNF.tab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>
- <div class="bnbody">${BNF.tab==='tax'?txHTML():BNF.tab==='find'?findHTML():BNF.tab==='pastor'?bdHTML('pastor'):bdHTML('church')}</div>
+ <div class="bnbody">${BNF.tab==='tax'?txHTML():BNF.tab==='find'?findHTML():BNF.tab==='pastor'?bdHTML('pastor'):BNF.tab==='people'?bdHTML('people'):bdHTML('church')}</div>
  <p class="note bndis">안내는 ${esc((BDATA&&BDATA.updated)||BNF_CHECKED)} 기준입니다. 받을 수 있는지와 정확한 날짜는 꼭 해당 기관(국세청·구청·주민센터)에서 확인하세요. 실시간 혜택은 행정안전부 공공데이터(정부24 보조금24 자료)를 씁니다.</p></section>`};
 document.addEventListener('click',e=>{const t=e.target;
  const hx=t.closest('[data-htx]');if(hx){e.preventDefault();htxOpen(hx.dataset.htx);return}
