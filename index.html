@@ -1444,6 +1444,8 @@ html.aiapp nav#nav a.n-benefit{white-space:normal!important;line-height:1.15!imp
 .bnf .bntabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:4px 0 14px}
 .bnf .bntabs button{min-height:48px;border-radius:12px;border:2px solid #a9dcd6;background:#eefaf8;color:#0b5c56;font-weight:800;font-size:16px}
 .bnf .bntabs button[data-bntab="people"]{grid-column:1/-1}
+.bnapply{display:flex;align-items:center;justify-content:center;min-height:54px;margin:10px 0 4px;border-radius:14px;background:#d93a3a;color:#fff!important;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 4px 12px rgba(217,58,58,.25)}.bnapply:active{transform:scale(.98)}
+.bnsoon{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:#f3f4f7;color:#556;font-size:15px}
 .bntabs button.on{background:#0f7b73;border-color:#0f7b73;color:#fff}
 .txalert{background:#fff1f1;border:2px solid #c62f3a;color:#9e1f29;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.55;margin:0 0 12px}
 .txbox{border:2px dashed #a9dcd6;border-radius:14px;padding:12px;background:#f5fbfa}.txbox.on{border-style:solid;border-color:#0f7b73}
@@ -1600,7 +1602,7 @@ html.aiapp nav#nav a.n-benefit{white-space:normal!important;line-height:1.15!imp
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612150720';window.MOKHOE_VER=V;
+(function(){var V='202612150730';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -3408,7 +3410,7 @@ let BDATA=null;try{BDATA=JSON.parse(localStorage.getItem('mokhoe-bdata')||'null'
 fetch('benefit.json?n='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.pastor)return;const ch=!BDATA||BDATA.updated!==j.updated;BDATA=j;try{localStorage.setItem('mokhoe-bdata',JSON.stringify(j))}catch(x){}if(ch&&location.hash==='#benefit')route()}).catch(()=>{});
 const bdLinks=L=>(L||[]).map(([n,u])=>u==='#htx'?`<a href="#" data-htx="app">📱 ${esc(n)}</a>`:`<a href="${esc(u)}"${/^https?:/.test(u)?' target="_blank" rel="noopener"':''}>${esc(n)}</a>`).join('');
 const bdHTML=k=>{const L=BDATA&&BDATA[k];if(!L||!L.length)return k==='pastor'?pastorHTML():k==='people'?`<p class="bnupd">🔄 정부 혜택·이벤트를 불러오는 중입니다. 인터넷이 연결되면 바로 나옵니다.</p>`:churchHTML();
- return `<p class="bnupd">🔄 최신 확인 <b>${esc(BDATA.updated||'')}</b>${BDATA.notice?' · '+esc(BDATA.notice):''}</p>`+L.map((x,i)=>`<details class="bni"><summary><b>${esc(x.t)}${x.hot?` <i class="bnhot">${esc(x.hot)}</i>`:''}</b></summary><div class="bnb">${x.b}</div>${x.links&&x.links.length?`<div class="bnlinks">${bdLinks(x.links)}</div>`:''}<button type="button" class="bnaskb" data-bnask="${k}:${i}">💬 AI에게 물어보기</button></details>`).join('')};
+ return `<p class="bnupd">🔄 최신 확인 <b>${esc(BDATA.updated||'')}</b>${BDATA.notice?' · '+esc(BDATA.notice):''}</p>`+L.map((x,i)=>`<details class="bni"><summary><b>${esc(x.t)}${x.hot?` <i class="bnhot">${esc(x.hot)}</i>`:''}</b></summary><div class="bnb">${x.b}</div>${x.apply?`<a class="bnapply" href="${esc(x.apply[1])}" target="_blank" rel="noopener">📝 ${esc(x.apply[0])}</a>`:x.soon?`<p class="bnsoon">⏳ ${esc(x.soon)}</p>`:''}${x.links&&x.links.length?`<div class="bnlinks">${bdLinks(x.links)}</div>`:''}<button type="button" class="bnaskb" data-bnask="${k}:${i}">💬 AI에게 물어보기</button></details>`).join('')};
 /* 💬 AI에게 물어보기: 질문 + 이 칸의 확인된 설명을 묶어 목사님 휴대폰의 Claude·ChatGPT를 질문이 채워진 채로 엽니다(서버·비용 없음, 각자 계정 사용) */
 const bnAskCtx=k=>{const [g,i]=String(k).split(':');return (BDATA&&BDATA[g]||[])[+i]};
 const bnAskText=(x,q)=>{const plain=String(x.b||'').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').trim();
