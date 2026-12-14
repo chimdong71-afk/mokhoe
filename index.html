@@ -1602,7 +1602,7 @@ html.aiapp nav#nav a.n-benefit{white-space:normal!important;line-height:1.15!imp
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612150740';window.MOKHOE_VER=V;
+(function(){var V='202612150750';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -3331,10 +3331,11 @@ const govFetch=async cond=>{const key=govKey();if(!key)throw new Error('nokey');
   out=out.concat(D.map(x=>({id:x['서비스ID'],n:x['서비스명'],org:x['소관기관명']||'',ot:x['소관기관유형']||'',sum:trimS(x['서비스목적요약'],160),tgt:trimS(x['지원대상'],300),sel:trimS(x['선정기준'],200),cnt:trimS(x['지원내용'],300),how:trimS(x['신청방법'],160),dl:trimS(x['신청기한'],60),tel:trimS(x['전화문의'],60),url:x['상세조회URL']||'',fld:x['서비스분야']||'',who:x['사용자구분']||''})));
   if(out.length>=(j.matchCount||j.totalCount||0)||D.length<500)break}
  BCACHE[ck]={t:Date.now(),v:out};return out};
-const inRegion=x=>{if(!x.org.includes(sidoShort(BNF.sido)))return false;if(!BNF.sgg)return true;const sg=BNF.sgg.replace(/\s/g,'');
+const orgIn=(x,sd)=>String(x.org||'').replace(/\s/g,'').startsWith(sidoShort(sd)); /* '해운대구'처럼 이름 안에 '대구'가 든 곳이 섞이지 않게, 기관 이름이 그 시·도로 시작할 때만 (2026-12-15) */
+const inRegion=x=>{if(!orgIn(x,BNF.sido))return false;if(!BNF.sgg)return true;const sg=BNF.sgg.replace(/\s/g,'');
  if(x.org.replace(/\s/g,'').includes(sg))return true;/* 시·도 본청·교육청 사업은 함께, 다른 구·군 사업은 빼기 */
  const rest=x.org.replace(BNF.sido,'').replace(sidoShort(BNF.sido),'').trim();return !/[가-힣]+(구|군|시)(\s|$)/.test(rest)};
-const isNation=x=>/중앙|공공기관/.test(x.ot)||!SIDO.some(s=>x.org.includes(sidoShort(s)));
+const isNation=x=>/중앙|공공기관/.test(x.ot)||!SIDO.some(s=>orgIn(x,s));
 const bnfSearch=async()=>{BNF.loading=true;BNF.err='';BNF.res=null;bnfDraw();
  try{const T=TOPICS.find(t=>t[0]===BNF.topic),q=(BNF.q||'').trim();let items=[];
   const local=(await govFetch({'소관기관명::LIKE':sidoShort(BNF.sido)})).filter(inRegion);
