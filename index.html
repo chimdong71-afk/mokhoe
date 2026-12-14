@@ -1250,6 +1250,7 @@ section.flock{background:var(--card,#fff);border:1px solid var(--line);border-ra
 .pluslock{background:#fff6d6;border:1.5px dashed #e0b84a;border-radius:12px;padding:12px;font-size:15px;line-height:1.6;color:#4a3800;margin:6px 0}
 .ctabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px}.ctabs button{min-height:46px;font-size:15px;font-weight:800;border-radius:12px;background:#f1f6ef;color:#3f7a45;border:2px solid #cfe2c8}.ctabs button.on{background:#3f7a45;color:#fff;border-color:#3f7a45}
 .cbody .none,.fklist .none,.celec .none{color:var(--mut);font-size:14px;margin:6px 0}
+.vtl{border:1px solid #d9e6d4;border-radius:12px;background:#fff;overflow:hidden;margin-bottom:12px}.vtlh{padding:10px 12px;font-weight:800;font-size:16px;background:#f3f8f1;border-bottom:1px solid #d9e6d4}.vtlh small{font-weight:600;color:#667;font-size:13px;margin-left:4px}.vrow{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:10px 12px;border-top:1px dashed #dfe8db;font-size:16px;line-height:1.45}.vtlh+.vrow{border-top:0}.vtx{min-width:0;word-break:keep-all;overflow-wrap:anywhere}.vok{color:#2e7d32;font-weight:700;margin-left:4px}.vdelb{min-height:36px!important;min-width:0!important;width:auto!important;padding:4px 12px!important;margin:0!important;border-radius:10px;border:1px solid #e0a3a3!important;background:#fff5f5!important;color:#c62828!important;font-size:14px!important;font-weight:800}.vdelb.sure{background:#c62828!important;color:#fff!important}.vgh{margin:4px 0 8px;font-size:15px}
 .vlist{display:grid;gap:8px}.vp{border:1px solid #d9e6d4;border-radius:12px;background:#fbfdfa;overflow:hidden}.vp summary{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:12px;cursor:pointer;font-size:16px}.vp summary span{font-size:13px;color:var(--mut)}
 .vold{font-style:normal;color:#b3232b;font-weight:700}.vi{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:start;padding:8px 12px;border-top:1px dashed #dfe8db;font-size:15px}
 .vi .tdel,.pi .tdel,.fm .tdel{position:static!important;font-size:12px!important;padding:2px 8px!important;min-height:30px!important;border-radius:8px;border:1px solid #e3b3b6;background:#fff;color:#b3232b}.tdel.sure{background:#b3261e!important;color:#fff!important}
@@ -1652,7 +1653,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612150830';window.MOKHOE_VER=V;
+(function(){var V='202612150900';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -2781,11 +2782,15 @@ let CTAB='v';
 const plusBar=()=>PLUS.paid&&PLUS.paid>=RTODAY?`<div class="plusbar on">💝 <b>후원회원이십니다</b> · ${ymdK(PLUS.paid)}까지 · 함께해 주셔서 감사합니다</div>`
  :`<div class="plusbar on">🎁 <b>모든 기능을 무료로 쓰고 계십니다</b><br><small>🎤 음성 입력 무제한 · 심방 기록장 · 기도제목 무제한 · 기록·교적부 내려받기까지 모두 무료입니다.</small> <button type="button" class="lnk" data-plusinfo>후원 안내</button></div>`;
 const visitTab=()=>{const hint=`<p class="note" style="margin:0 0 8px">🎤 <b>“오늘 김은혜 권사님 심방했어, 무릎 수술 후 회복 중”</b>처럼 말씀하시면 성도별로 모입니다. 앞으로 할 심방(“내일 오후 2시 심방”)은 달력 일정으로 들어갑니다.</p>`;
- if(!isPlus())return hint+plusLock('성도별 심방 기록장');
  if(!VLOG.length)return hint+'<p class="none">아직 남긴 심방 기록이 없습니다.</p>';
+ /* 2026-12-15 대표: '심방 기록' 아래에 날짜·누구·무슨 심방을 한 줄씩 쭉 쌓고, 줄마다 [삭제] — 누구나 볼 수 있음 */
+ const vline=v=>{const who=v.who?esc(v.who)+'님':'';const n=String(v.note||'').trim();const what=n?(/심방/.test(n)?esc(n):esc(n)+' 심방'):'심방';return `<div class="vrow">${dBadge(v.d)}<div class="vtx">${who?'<b>'+who+'</b> ':''}${what}<span class="vok">했음</span></div><button type="button" class="vdelb" data-vdel="${v.id}" aria-label="이 심방 기록 삭제">삭제</button></div>`};
+ const ALL=VLOG.slice().sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
+ const list=`<div class="vtl"><div class="vtlh">📝 심방한 날 <small>모두 ${ALL.length}번 · 최근 순</small></div>${ALL.map(vline).join('')}</div>`;
+ if(!isPlus())return hint+list+plusLock('성도별로 모아 보기');
  const G={};VLOG.forEach(v=>{const k=v.who||'(이름 없음)';(G[k]=G[k]||[]).push(v)});
  const keys=Object.keys(G).sort((a,b)=>{const la=G[a].reduce((m,v)=>v.d>m?v.d:m,''),lb=G[b].reduce((m,v)=>v.d>m?v.d:m,'');return lb.localeCompare(la)});
- return hint+`<div class="vlist">${keys.map(k=>{const L=G[k].slice().sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);const gap=nDays(L[0].d,RTODAY)-1;
+ return hint+list+`<h4 class="vgh">👥 성도별로 모아 보기</h4><div class="vlist">${keys.map(k=>{const L=G[k].slice().sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);const gap=nDays(L[0].d,RTODAY)-1;
   return `<details class="vp"><summary><b>${esc(k)}${k[0]==='('?'':'님'}</b><span>${L.length}번 · 마지막 ${md(L[0].d)}${gap>=60?` <em class="vold">${gap}일 지남</em>`:''}</span></summary>${L.map(v=>`<div class="vi">${dBadge(v.d)}<div>${v.note?esc(v.note):'<span class="none">메모 없음</span>'}</div><button type="button" class="tdel" data-vdel="${v.id}" aria-label="이 심방 기록 지우기">🗑</button></div>`).join('')}</details>`}).join('')}</div>`};
 const prayTab=()=>{const act=PRAY.filter(p=>!p.done).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id),dn=PRAY.filter(p=>p.done).sort((a,b)=>b.done.localeCompare(a.done));
  const row=p=>`<div class="pi${p.done?' pdone':''}"><div><b>${esc(p.who?p.who+'님':'교회·공동')}</b> <small>${md(p.d)}${p.done?' · 🙌 '+md(p.done)+' 응답':''}</small><div>${esc(p.text)}</div></div><div class="pib">${p.done?`<button type="button" class="ghost sm" data-pundo="${p.id}">되돌리기</button>`:`<button type="button" class="sm" data-pdone="${p.id}">🙌 응답됨</button>`}<button type="button" class="tdel" data-pdel="${p.id}" aria-label="이 기도제목 지우기">🗑</button></div></div>`;
@@ -2820,7 +2825,7 @@ const xText=k=>{const x=X[k],R=x.r();return `[AI목회지기 ${x.t}] ${R.length}
 document.addEventListener('click',e=>{
  const pi=e.target.closest('[data-plusinfo]');if(pi){e.preventDefault();dlg(plusInfo());return}
  const ct=e.target.closest('[data-ctab]');if(ct){CTAB=ct.dataset.ctab;const c=$('#cared');if(c){c.outerHTML=careHTML();const n=$('#cared');if(n)n.open=true}return}
- const sure=(b,f)=>{if(!b.dataset.sure){b.dataset.sure=1;b.classList.add('sure');b.textContent='한 번 더 누르면 지움';clearTimeout(b._t);b._t=setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.classList.remove('sure');b.textContent='🗑'}},4000);return}f()};
+ const sure=(b,f)=>{if(!b.dataset.sure){if(b._o==null)b._o=b.textContent;b.dataset.sure=1;b.classList.add('sure');b.textContent='한 번 더 누르면 지움';clearTimeout(b._t);b._t=setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.classList.remove('sure');b.textContent=b._o||'🗑'}},4000);return}f()};
  const redraw=()=>{const c=$('#cared');if(c){c.outerHTML=careHTML();const n=$('#cared');if(n)n.open=true}};
  const vd=e.target.closest('[data-vdel]');if(vd){e.preventDefault();sure(vd,()=>{VLOG=VLOG.filter(v=>v.id!==+vd.dataset.vdel);vSave();redraw();toast('심방 기록을 지웠습니다 (달력 일정은 달력에서 따로 지우세요)')});return}
  const pd=e.target.closest('[data-pdel]');if(pd){e.preventDefault();sure(pd,()=>{PRAY=PRAY.filter(p=>p.id!==+pd.dataset.pdel);pSave();redraw();toast('기도제목을 지웠습니다')});return}
