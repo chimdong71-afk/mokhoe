@@ -303,6 +303,11 @@ nav a.n-home{--c:#b8694a}
 .cbar s.bs,.cbar s.rs{border-top-left-radius:6px;border-bottom-left-radius:6px;margin-left:3px}
 .cbar s.be,.cbar s.re{border-top-right-radius:6px;border-bottom-right-radius:6px;margin-right:3px}
 .cbar s em{position:absolute;left:4px;top:0;font-style:normal;font-size:10px;line-height:13px;color:#fff;font-weight:700;white-space:nowrap;z-index:2;pointer-events:none;text-shadow:0 0 2px rgba(0,0,0,.35)}
+/* 달력 막대 글씨가 토요일(오른쪽 끝)을 넘어 화면이 옆으로 밀리지 않게 (2026-12-15) */
+.cbar s em{max-width:calc(var(--sp,1)*100% + (var(--sp,1) - 1)*3px - 8px);overflow:hidden;text-overflow:ellipsis}
+.calg{overflow-x:clip}
+.calg>*{min-width:0}
+html.aiapp{overflow-x:hidden}
 
 .dday{display:inline-block;font-weight:800;font-size:.92em;padding:1px 6px;border-radius:6px;margin-right:2px;letter-spacing:-.2px;line-height:1.35;vertical-align:baseline}.dwd{font-weight:800;margin-right:4px}.dtil{font-weight:800;margin:0 2px}
 .dtm{display:inline-block;font-weight:800;font-size:.9em;padding:1px 6px;border-radius:6px;line-height:1.35;white-space:nowrap}.dtm.tam{background:#e3f5ea;color:#0b7a45;border:1px solid #57b07f}.dtm.tpm{background:#fde7f0;color:#b0124f;border:1px solid #e07aa3}.dtm.tall{background:#eceff3;color:#4a5160;border:1px solid #b7bdc8}
@@ -1647,7 +1652,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612150750';window.MOKHOE_VER=V;
+(function(){var V='202612150830';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -2274,7 +2279,7 @@ const calHTML=()=>{const [y,m]=calM,first=new Date(y,m,1).getDay(),n=new Date(y,
  const NL=Math.min(lanes.length,3);
  for(let d=1;d<=n;d++){const k=ymd2(y,m,d),ev=dayEvents(k),wd=(first+d-1)%7,one=ev.filter(e=>!isLong(e)),more=LN.filter(([e,l])=>l>=3&&onDay(e,k)).length;
   const bars=NL?`<u class="cbar">${[...Array(NL)].map((_,l)=>{const h=LN.find(([e,ll])=>ll===l&&onDay(e,k));if(!h)return '<s></s>';const e=h[0],c=cat(e)[2],st=e.d===k,en=EE(e)===k,lab=st||wd===0||d===1;
-   return `<s class="on${st?' bs':''}${en?' be':''}${wd===0?' rs':''}${wd===6?' re':''}" style="--k:${c}" title="${esc(e.s)} ${rng(e)}">${lab?`<em>${esc(e.s)}</em>`:''}</s>`}).join('')}</u>`:'';
+   return `<s class="on${st?' bs':''}${en?' be':''}${wd===0?' rs':''}${wd===6?' re':''}" style="--k:${c}" title="${esc(e.s)} ${rng(e)}">${lab?`<em style="--sp:${Math.min(7-wd,nDays(k,EE(e)))}">${esc(e.s)}</em>`:''}</s>`}).join('')}</u>`:'';
   cells.push(`<button type="button" class="cd${k===RTODAY?' today':''}${k===calSel?' sel':''}${wd===0?' sun':''}" data-cday="${k}"><span>${d}</span>${bars}<i>${(()=>{let n=0;return one.slice().sort((x,y)=>(y.k[0]==='생일')-(x.k[0]==='생일')).slice(0,5).map(e=>`<b style="background:${dotC(e.k[0])}"${e.k[0]==='생일'?' class="bd"':''}></b>`).join('')})()}${one.length>5||more?`<small>+${Math.max(0,one.length-5)+more}</small>`:''}</i></button>`)}
  const sel=dayEvents(calSel),sd=new Date(calSel);const usedK=new Set(CAL.filter(e=>!isLong(e)&&e.d>=m0&&e.d<=m1).map(e=>cat(e)[0]));
  return `<div class="calh"><button type="button" class="ghost sm" data-cmove="-1" aria-label="이전 달">‹</button><span class="cym"><label class="cy"><select id="calY" aria-label="연도">${(()=>{const ys=new Set([y-2,y-1,y,y+1,y+2]);CAL.forEach(e=>ys.add(+e.d.slice(0,4)));return [...ys].sort((a,b)=>a-b).map(v=>`<option value="${v}" ${v===y?"selected":""}>${v}년</option>`).join("")})()}</select></label><label class="cmo"><select id="calMo" aria-label="월">${[...Array(12)].map((_,i)=>`<option value="${i}" ${i===m?"selected":""}>${i+1}월</option>`).join("")}</select></label></span><button type="button" class="ghost sm" data-cmove="1" aria-label="다음 달">›</button></div>
