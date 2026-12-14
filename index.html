@@ -1485,6 +1485,11 @@ html.aiapp nav#nav a.n-benefit{white-space:normal!important;line-height:1.15!imp
 .bnmem .bnbig{margin:4px 0 4px}.bnhint{font-size:12.5px;color:#667;margin:4px 2px 0;line-height:1.45}
 .bntp{font-style:normal;background:#0f7b73;color:#fff;border-radius:6px;padding:0 6px;font-size:11.5px;margin-right:2px}
 .bnmore{margin:10px 0}.bnmore summary{cursor:pointer;font-size:14.5px;color:#25324d;font-weight:700}
+/* 성도 이름 마이크 크게 (2026-12-15 대표): 마이크를 위에 크게, 글자 칸은 아래 */
+.bnname{flex-direction:column!important}.bnname input{width:100%}
+.bnname .micb{order:-1;width:100%;min-height:58px!important;border-radius:14px!important;background:#d93a3a!important;border:0!important;color:#fff!important;font-size:18px!important;font-weight:800!important;box-shadow:0 4px 12px rgba(217,58,58,.35)}
+.bnname .micb small,.bnname .micb .vred{color:#fff!important;opacity:.95}.bnname .micb.on{background:#1e7a3a!important}
+.bnmem>small{font-size:13px;color:#a03030;font-weight:700}
 /* 종교인과세 칸 작게 (2026-12-15 대표: 폰에서 많이 보이게) */
 .bnf .bntabs{gap:6px;margin:2px 0 10px}.bnf .bntabs button{min-height:40px;font-size:15px;padding:4px 6px}
 .txbox{padding:8px 10px}.txh b{font-size:16px}.txsw{min-height:36px;padding:4px 12px;font-size:14px}
@@ -3176,8 +3181,8 @@ const resHTML=()=>{if(BNF.loading)return `<div class="bnwait">🔎 정부24 자�
 const findHTML=()=>{const sg=SGG[BNF.sido]||[];return `
  <div class="bnreg"><b>📍 우리 지역</b><div class="f2"><label>시·도<select id="bnSido">${SIDO.map(s=>`<option ${s===BNF.sido?'selected':''}>${s}</option>`).join('')}</select></label>
  <label>구·군·시<input id="bnSgg" list="bnSggL" value="${esc(BNF.sgg)}" placeholder="예: 달서구 (비우면 시·도 전체)"><datalist id="bnSggL">${sg.map(s=>`<option value="${s}">`).join('')}</datalist></label></div></div>
- <div class="bnmem"><b>🙏 교회 성도 혜택 찾아 주기</b>
-  <div class="bnname"><input id="bnName" value="${esc(BNF.name)}" placeholder="성도 이름을 말하거나 적으세요" autocomplete="off"></div>
+ <div class="bnmem"><b>👤 교적에서 성도 고르기</b> <small>빨간 🎤를 누르고 성도 이름을 말씀하세요</small>
+  <div class="bnname"><input id="bnName" value="${esc(BNF.name)}" placeholder="또는 이름을 글자로 적으세요 (예: 김영희, ㄱㅇㅎ)" autocomplete="off"></div>
   <div id="bnCand">${bnCandHTML()}</div>
   <div class="bnlive"><b>주거 상태</b><label><input type="radio" name="bnlive" value="alone" ${BNF.live==='alone'?'checked':''}> 혼자 사심</label><label><input type="radio" name="bnlive" value="family" ${BNF.live==='family'?'checked':''}> 가족과 함께</label></div>
   <button type="button" class="bnbig" data-bnauto>🔎 이 성도 혜택 모두 찾기</button>
