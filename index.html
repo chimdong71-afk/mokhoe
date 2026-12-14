@@ -1518,7 +1518,7 @@ html.aiapp nav#nav a.n-benefit{white-space:normal!important;line-height:1.15!imp
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612150400';window.MOKHOE_VER=V;
+(function(){var V='202612150600';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -1581,6 +1581,7 @@ html.aiapp nav#nav a.n-benefit{white-space:normal!important;line-height:1.15!imp
 <li>AI 목회비서 오른쪽 위 <b>빨간 🎤 마이크</b>를 누르고 말씀하시면 됩니다. 자판으로 적으실 때는 <b>[⌨️ 자판으로 입력]</b>을 누르고 흰 칸에 적은 뒤 <b>[보내기]</b>를 누르세요.</li>
 <li>이렇게 말씀하시면 됩니다.<br>· 일정 적기: “12월 3일 오후 2시 정소망 집사 심방”<br>· 여러 날 일정: “15일부터 17일까지 기도원 방문”<br>· 일정 확인: “이번 주 일정 알려줘”<br>· 장소 찾기: “근처 한정식 찾아줘”<br>· 심방 기록: “오늘 김은혜 권사님 심방했어, 무릎 수술 후 회복 중”<br>· 기도제목: “정소망 집사 기도제목, 아들 취업”<br>· 생일·문자: “이번 주 생일 알려줘”, “김은혜 권사님께 생일 축하 문자 보내줘”<br>· 전화 걸기: “김은혜 권사님께 전화 걸어줘”, “집으로 전화 걸어줘”, “김은혜 권사 전화번호 알려줘”<br>· 어느 칸에서든 <b>오른쪽 위 빨간 둥근 🎤 단추</b>를 누르고 말씀하시면 바로 실행됩니다.<br>· 교적 찾기: “김은혜 찾아줘”, “권사님들 보여줘”, “3구역 성도 보여줘”, “교적 전체 보여줘”<br>· 자주 가는 곳: <b>[📍 자주 가는 곳]</b> 칸의 <b>[＋ 자주 가는 곳 넣기]</b>로 단골 식당·병원·꽃집을 넣어 두시면 “솔뫼 한정식에 전화 걸어줘”, “근처 한정식 찾아줘” 때 먼저 나옵니다<br>· 문자 만들기: “정소망 집사님께 내일 오후 2시에 심방 간다고 문자 보내줘”, “수요예배 때 뵙자는 내용으로 문자 만들어줘”</li>
 <li>상자 안의 예시 칸을 누르면 그 말이 바로 들어갑니다.</li>
+<li><b>🎤 말로 앱 전체 움직이기:</b> 빨간 🎤를 누르고 이렇게 말씀하세요.<br>· 화면 옮기기: “달력 열어”, “교적으로 가”, “목회자 혜택 보여줘”, “사용법”, “첫 화면”<br>· 단추 누르기: “저장 눌러”, “취득세 면제 열어”, “AI에게 물어보기 눌러”<br>· 움직이기: “뒤로”, “맨 위로”, “아래로”, “닫아”<br>· 화면 옮기기·단추 누르기 명령은 하루 음성 횟수에서 빼지 않습니다.<br>· 글 적는 칸을 누르면 바로 아래에 <b>[🎤 말로 넣기]</b>가 떠서 어느 칸이든 말로 채울 수 있습니다.</li>
 <li><b>음성 대답:</b> 비서가 대답을 소리로 읽어 드립니다. 소리가 싫으시면 <b>[🔊 음성 대답 켜짐]</b>을 눌러 끄세요. 다시 누르면 켜집니다.</li>
 <li><b>[📅 장소 예약]</b>은 찾은 곳에 전화·네이버로 직접 예약할 때, <b>[❌ 예약 취소]</b>는 적어 둔 예약을 지울 때, <b>[🗺 길안내]</b>는 네이버 지도·카카오맵·티맵을 열 때 씁니다. 결제는 목사님 휴대폰에서 직접 하십니다.</li></ol>
 <h4>2. 맨 위 일곱 칸</h4><p class="howp">AI 목회비서 상자 아래의 칸을 누르면 그 화면만 보입니다. 아래로 길게 내리지 않으셔도 됩니다.</p><ul>
@@ -2985,7 +2986,7 @@ const flockHTML=()=>{const G=[...new Set(FLOCK.map(m=>m.group).filter(Boolean))]
  <details class="fold"><summary>📥 교적부 다시 불러오기 · 옮기기 · 지우기</summary>${imp}<div class="row" style="margin:8px 0 0"><button type="button" class="ghost sm" data-fkx>📤 교적부 내려받기 (엑셀·인쇄) ⭐</button><button type="button" class="ghost sm" data-fkcopy>📦 교적 옮기기 ⭐</button><button type="button" class="ghost sm csdel" data-fkclear>교적 모두 지우기</button></div></details>`:imp}</section>`};
 
 memEvents();
-const respond=q=>{if(careTry(q))return;if(typeof benefitTry==='function'&&benefitTry(q))return;if(SAVEW.test(q)&&!FINDW.test(q)){try{const ev=saveParse(q);if(ev){const td=ev._today;delete ev._today;CAL.push(ev);calSave();me(q);ev._today=td;bot(saveSay(ev));delete ev._today;drawChat();return}}catch(x){}}
+const respond=q=>{if(voiceCmd(q))return;if(careTry(q))return;if(typeof benefitTry==='function'&&benefitTry(q))return;if(SAVEW.test(q)&&!FINDW.test(q)){try{const ev=saveParse(q);if(ev){const td=ev._today;delete ev._today;CAL.push(ev);calSave();me(q);ev._today=td;bot(saveSay(ev));delete ev._today;drawChat();return}}catch(x){}}
  me(q);const raw=q.trim(),s=q.replace(/\s/g,'');
  if(/(\d{1,2}\s*월\s*\d{1,2}\s*일|오늘|내일|모레|[일월화수목금토]요일).*(심방|회의|예배|장례|발인|결혼|주례|모임|약속|일정|만남|면회|교육|노회|설교)/.test(raw)&&!/알려|뭐|무엇|있어|있나|보여/.test(raw)){
   const ev=parseEv(raw);if(ev&&!/^(일정|스케줄|약속|계획)\s*(은|이|좀|요)?$/.test(ev.s.trim())){CAL.push(ev);calSave();const dt=new Date(ev.d);bot(`달력에 넣었습니다 📅<br><b>${dt.getMonth()+1}월 ${dt.getDate()}일(${'일월화수목금토'[dt.getDay()]}) ${ev.t||'종일'}</b> · ${esc(ev.s)}<br><span style="font-size:12px;color:#888">고치실 때는 위 [📅 달력] 칸에서 그 날짜를 누르세요.</span>`);drawChat();return}}
@@ -3264,6 +3265,34 @@ const benefitTry=q=>{const raw=String(q||'').trim();if(!raw)return false;
  return false};
 /* ================= 목회누림혜택 끝 ================= */
 
+/* 🎤 말로 앱 전체 움직이기 (2026-12-15 대표: "AI목회지기는 음성으로 다 컨트롤")
+   · 화면 옮기기: "달력 열어", "교적으로 가", "목회자 혜택 보여줘", "사용법", "첫 화면"
+   · 단추 누르기: "저장 눌러", "취득세 면제 열어", "AI에게 물어보기 눌러"
+   · 움직이기: "뒤로", "맨 위로", "아래로" */
+const VC_PAGES=[['home',/^(오늘|첫화면|처음화면|홈|처음|맨처음|메인)$/,'🏠 오늘'],['cal',/^(달력|일정달력)$/,'📅 달력'],['flock',/^(생일|교적|생일교적|생일·교적|성도명단|교인명단)$/,'🎂 생일·교적'],['care',/^(심방|기도|심방기도|기도제목|심방기록)$/,'📒 심방·기도'],['places',/^(자주가는곳|장소|자주가는장소)$/,'📍 자주 가는 곳'],['benefit',/^(목회누림혜택|누림혜택|혜택)$/,'🎁 목회누림혜택'],['manual',/^(사용법|사용설명서|설명서|도움말)$/,'📖 사용법'],['pay',/^(결제|플러스|결제하기)$/,'💳 결제']];
+const VC_BTABS=[['pastor',/^(목회자혜택|목사님혜택|목사혜택)$/,'🙋 목회자 혜택'],['church',/^(교회혜택)$/,'⛪ 교회 혜택'],['tax',/^(종교인과세|종교인과세일정|세금일정)$/,'⏰ 종교인과세'],['find',/^(성도혜택|성도혜택찾기)$/,'🤝 성도 혜택 찾기']];
+const vcNorm=t=>String(t||'').replace(/[\u{1F000}-\u{1FAFF}☀-➿️‍]/gu,'').replace(/[\s·.,!?~"“”'‘’\[\]()]/g,'').toLowerCase();
+const vcVisible=el=>{const r=el.getBoundingClientRect();if(!r.width||!r.height)return false;const cs=getComputedStyle(el);return cs.visibility!=='hidden'&&cs.display!=='none'};
+const vcFindClick=lab=>{const want=vcNorm(lab);if(!want)return null;const dl=document.querySelector('dialog[open]');const root=dl||document;
+ let best=null,bl=1e9;root.querySelectorAll('button,a,summary,[role=button],label,[data-say],[data-ex]').forEach(el=>{if(el.id==='vfab'||el.closest('#aiF .micb'))return;const t=vcNorm(el.innerText||el.getAttribute('aria-label')||'');if(!t||!t.includes(want))return;if(!vcVisible(el))return;const sc=t.length-want.length+(t.startsWith(want)?0:3);if(sc<bl){bl=sc;best=el}});return best};
+const voiceCmd=(q,dry)=>{const raw=String(q||'').trim();if(!raw||raw.length>40)return false;const s=raw.replace(/\s/g,'').replace(/[.!?~]+$/,'');
+ const ok=m=>{try{toast(m)}catch(x){}return true};const D=()=>dry;
+ if(/^(뒤로|뒤로가|뒤로가기|뒤로가줘|이전화면|전화면|돌아가|돌아가줘)$/.test(s)){if(D())return true;history.back();return ok('뒤로 갑니다')}
+ if(/^(맨위로|맨위|위로|위로가|처음으로올려|올려|올려줘|위로올려)$/.test(s)){if(D())return true;scrollTo({top:0,behavior:'smooth'});return ok('맨 위로 올렸습니다')}
+ if(/^(아래로|내려|내려줘|밑으로|아래로내려|더보기|아래로가)$/.test(s)){if(D())return true;scrollBy({top:innerHeight*.7,behavior:'smooth'});return ok('아래로 내렸습니다')}
+ if(/^(닫아|닫아줘|닫기|창닫아|창닫기)$/.test(s)){const dl=document.querySelector('dialog[open]');if(dl){if(D())return true;dl.close();return ok('닫았습니다')}}
+ /* 화면 옮기기: "달력 열어", "교적으로 가", "목회자 혜택 보여줘" — 화면 이름 말고 다른 말이 섞이면(예: "이번 달 생일 보여줘") 비서가 대답하도록 넘김 */
+ const VERB=/(으로|로|에)?(가줘|가자|가기|가|열어줘|열어주세요|열어|열기|이동해줘|이동|들어가줘|들어가|보여줘|보여주세요|보기|켜줘|켜)$/;
+ const hasVerb=VERB.test(s);const core=s.replace(VERB,'').replace(/(칸|화면|탭|메뉴|페이지|좀|을|를)$/,'').replace(/(칸|화면|탭|메뉴)$/,'');
+ if(hasVerb||VC_PAGES.some(p=>p[1].test(s))||VC_BTABS.some(p=>p[1].test(s))){
+  const bt=VC_BTABS.find(p=>p[1].test(core));if(bt){if(D())return true;BNF.tab=bt[0];bnfSave();if(location.hash!=='#benefit')location.hash='benefit';else route();scrollTo({top:0});return ok(bt[2]+' 화면을 엽니다')}
+  const pg=VC_PAGES.find(p=>p[1].test(core));if(pg&&(hasVerb||core===s)){if(D())return true;if(location.hash!=='#'+pg[0])location.hash=pg[0];else route();scrollTo({top:0});return ok(pg[2]+' 화면을 엽니다')}}
+ /* 단추·칸 누르기: "저장 눌러", "취득세 면제 열어", "AI에게 물어보기" */
+ const m=s.match(/^(.+?)(을|를)?(눌러줘|눌러주세요|눌러|누르기|클릭|선택|펼쳐줘|펼쳐|열어줘|열어)$/);
+ if(m){const el=vcFindClick(m[1]);if(el){if(D())return true;if(el.tagName==='SUMMARY'){const d=el.parentElement;if(d&&!d.open)el.click();el.scrollIntoView({behavior:'smooth',block:'start'})}else el.click();return ok('“'+m[1]+'” 눌렀습니다')}
+  if(/눌러|클릭|선택/.test(m[3]))return D()?false:ok('화면에서 “'+m[1]+'” 단추를 찾지 못했습니다')}
+ return false};window.voiceCmd=voiceCmd;
+
 /* ---------- 글 만들기 ---------- */
 const dlg=html=>{$('#dlgForm').innerHTML='<button value="close" class="dlgx" aria-label="창 닫기">✕</button>'+html+`<div class="row" style="margin:0;justify-content:flex-end"><button type="button" class="ghost" data-copy>복사</button><button value="close">닫기</button></div>`;$('#dlg').showModal()};
 const showText=(title,t)=>dlg(`<h2 style="font-size:20px">${title}</h2><textarea id="dt" style="min-height:300px;font-size:14px" readonly>${esc(t)}</textarea>`);
@@ -3430,6 +3459,7 @@ document.addEventListener('click',e=>{const ex=e.target.closest('[data-ex]');if(
   if(!VOICE)ttsStop();vb.classList.toggle('on',VOICE);vb.setAttribute('aria-pressed',VOICE);vb.textContent=VOICE?'🔊 음성 대답 켜짐 · 누르면 끄기':'🔇 음성 대답 꺼짐 · 누르면 켜기';
   if(VOICE)speak('음성 대답을 켰습니다');toast(VOICE?'비서가 대답을 소리로 읽어 드립니다':'음성 대답을 껐습니다. 글로만 대답합니다')}});
 document.addEventListener('submit',e=>{if(e.target.id==='aiF'){e.preventDefault();const v=$('#aiI').value.trim();if(v){$('#aiI').value='';
+ if(voiceCmd(v))return;
  if(careTry(v)){setTimeout(()=>$('#aichatw')?.scrollIntoView({behavior:'smooth',block:'start'}),60);return}
  if(SAVEW.test(v)&&!FINDW.test(v)){try{if(doSave(v))return}catch(x){}}
  let ev=null;try{ev=parseEv(v)}catch(x){}
@@ -3572,10 +3602,12 @@ try{route()}catch(e){}
   if('speechSynthesis' in window){try{const u=new SpeechSynthesisUtterance(T);u.lang='ko-KR';u.rate=1;const v=speechSynthesis.getVoices().find(v=>/ko/i.test(v.lang));if(v)u.voice=v;u.onend=()=>setTimeout(fire,150);u.onerror=fire;speechSynthesis.speak(u);setTimeout(fire,2500);return}catch(x){}}
   fire()}
  function done(btn,inp,text){btn.classList.remove('on');btn.innerHTML=ML();busy=null;if(inp.id==='qdI'&&!text&&window.onQdVoice)window.onQdVoice('idle');
-  if(text&&window.MOKHOE_PLUS)window.MOKHOE_PLUS.useVoice();
+  if(text&&window.MOKHOE_PLUS&&!(inp.id==='aiI'&&window.voiceCmd&&window.voiceCmd(text,true)))window.MOKHOE_PLUS.useVoice();
+  if(text&&inp.dataset.fmic){text=vcFix(inp,text)}
   if(text){inp.value=text;inp.dispatchEvent(new Event('input',{bubbles:true}));
    if(inp.id==='qdI'){if(window.onQdVoice)window.onQdVoice('done',text)}
    else if(inp.id==='aiI'){const f=inp.form;if(f){say('“'+text+'” 찾는 중입니다');(f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true})))}}
+   else if(inp.dataset.fmic){inp.focus();say('들어갔습니다. 맞는지 확인해 주세요')}
    else if(inp.id==='bnAskQ'){const st=document.getElementById('bnAskS');if(st)st.textContent='✅ 맞게 들어갔으면 아래 [Claude에게 묻기]나 [ChatGPT에게 묻기]를 누르세요. 틀렸으면 🎤를 다시 누르거나 고쳐 쓰세요.'}
    else{inp.focus();say('맞게 들어갔으면 [보내기]를 누르세요')}}}
  document.addEventListener('click',e=>{const btn=e.target.closest('[data-mic-for]');if(!btn)return;e.preventDefault();
@@ -3586,9 +3618,10 @@ try{route()}catch(e){}
   if(!SR){say('이 브라우저는 음성 입력을 지원하지 않습니다. 키보드의 🎤 마이크를 눌러 말씀해 보세요');return}
   const r=new SR();r.lang='ko-KR';r.interimResults=true;r.maxAlternatives=1;let fin='';busy=r;
   btn.classList.add('on');btn.innerHTML=(inp.id==='qdI'?'🎙 듣는 중<small class="micn">다 말하면 한 번 누르기</small>':'🎙 듣는 중<small class="micn">다 말하면 누르기 → 넣기</small>');if(inp.id==='qdI'&&window.onQdVoice)window.onQdVoice('start');else say('말씀해 주세요. 끝나면 잠시 멈추시면 됩니다');
-  r.onresult=ev=>{let txt='';for(let i=0;i<ev.results.length;i++){txt+=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin=txt}inp.value=txt};
+  const base=inp.dataset.fmic&&inp.tagName==='TEXTAREA'?inp.value.trim():'';let last='';
+  r.onresult=ev=>{let txt='';for(let i=0;i<ev.results.length;i++){txt+=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin=txt}last=txt;inp.value=(base?base+' ':'')+txt};
   r.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed')say('마이크 사용을 허용해 주세요 (주소창 왼쪽 자물쇠 → 권한 → 마이크)');else if(ev.error==='no-speech')say('말소리가 들리지 않았습니다. 다시 눌러 말씀해 주세요')};
-  r.onend=()=>done(btn,inp,(fin||inp.value).trim());
+  r.onend=()=>{if(base)inp.value=base;done(btn,inp,(fin||last||(base?'':inp.value)).trim())};
   prompt(()=>{try{r.start()}catch(x){done(btn,inp,'')}})});
  new MutationObserver(addMics).observe(document.documentElement,{childList:true,subtree:true});addMics()})();
 </script>
@@ -3725,6 +3758,40 @@ function moveBox(){return `<details class="mvbox"><summary>📦 일정 옮기기
   document.querySelectorAll('.aiform .vdone').forEach(v=>{const done=n!==Infinity&&n<=0;if(done){const t=`오늘 음성 입력 사용량 ${FV()}회를 다 사용하셨습니다<small>내일 다시 ${FV()}번 쓰실 수 있습니다 · 지금은 [⌨️ 자판으로 입력]을 눌러 적어 주세요</small>`;if(v.innerHTML!==t)v.innerHTML=t}v.hidden=!done});
   const vf=document.getElementById('vfab');if(vf){let show=true;document.querySelectorAll('[data-hmic]').forEach(h=>{const b=h.getBoundingClientRect();if(b.bottom>0&&b.top<innerHeight&&b.width)show=false});vf.style.visibility=show?'':'hidden';const s2=vf.querySelector('small');if(!on&&n<=0&&s2&&s2.textContent!=='다 사용')s2.textContent='다 사용'}
  },250);
+})();
+</script>
+<script>
+/* 🎤 어느 칸이든 말로 넣기 (2026-12-15 대표): 글 적는 칸을 누르면 바로 아래에 [🎤 말로 넣기]가 뜹니다.
+   오른쪽 위 둥근 🎤도 그 칸이 눌려 있으면 그 칸에 받아 적습니다. 숫자 칸은 "3만 5천" → 35000, 전화 칸은 숫자만 남깁니다. */
+function vcKorNum(t){t=String(t).replace(/[,\s원]/g,'');const D={'영':0,'공':0,'일':1,'한':1,'이':2,'두':2,'삼':3,'세':3,'사':4,'네':4,'오':5,'육':6,'륙':6,'칠':7,'팔':8,'구':9};
+ let tot=0,sec=0,cur=null,seen=false;for(const c of t.match(/\d+(?:\.\d+)?|[영공일한이두삼세사네오육륙칠팔구십백천만억]/g)||[]){
+  if(/\d/.test(c)){cur=parseFloat(c);seen=true}else if(c in D){cur=D[c];seen=true}
+  else{const u={'십':10,'백':100,'천':1000}[c];if(u){sec+=(cur==null?1:cur)*u;cur=null;seen=true}else{const big=c==='만'?1e4:1e8;tot+=(sec+(cur||0)||1)*big;sec=0;cur=null;seen=true}}}
+ return seen?String(Math.round(tot+sec+(cur||0))):''}
+function vcFix(inp,text){const t=inp.type;
+ if(t==='number')return vcKorNum(text)||text.replace(/[^\d]/g,'');
+ if(t==='tel'){const D={'공':'0','영':'0','일':'1','이':'2','삼':'3','사':'4','오':'5','육':'6','칠':'7','팔':'8','구':'9'};const d=text.replace(/[공영일이삼사오육칠팔구]/g,c=>D[c]).replace(/[^\d]/g,'');return d.length===11?d.replace(/(\d{3})(\d{4})(\d{4})/,'$1-$2-$3'):d}
+ const old=inp.value.trim();if(inp.tagName==='TEXTAREA'&&old&&!text.startsWith(old))return old+' '+text;
+ return text}
+(()=>{const ok=el=>!!(el&&el.matches&&el.matches('input:not([type]),input[type=text],input[type=search],input[type=tel],input[type=number],input[type=url],input[type=email],textarea')&&!el.readOnly&&!el.disabled&&!el.hidden&&el.id!=='aiI'&&!el.dataset.mic);
+ const st=document.createElement('style');st.textContent='#fmic{position:fixed;z-index:2147483000;white-space:nowrap;min-height:44px;padding:4px 14px;border-radius:22px;border:2px solid #fff;background:#d93a3a;color:#fff;font-weight:800;font-size:16px;box-shadow:0 4px 12px -2px rgba(150,20,20,.5);font-family:inherit}#fmic.on{background:#1e7a3a}#fmic small{display:none}';document.head.appendChild(st);
+ const pill=document.createElement('button');pill.type='button';pill.id='fmic';pill.hidden=true;pill.innerHTML='🎤 말로 넣기';let cur=null,n=0;
+ const place=()=>{if(!cur||!cur.isConnected){hide();return}const r=cur.getBoundingClientRect();if(!r.width){hide();return}
+  const home=cur.closest('dialog[open]')||document.body;if(pill.parentNode!==home)home.appendChild(pill);pill.hidden=false;
+  const h=pill.offsetHeight||44,w=pill.offsetWidth||130;let top=r.bottom+6;const vh=(window.visualViewport?visualViewport.height:innerHeight);if(top+h>vh-4)top=Math.max(4,r.top-h-6);
+  pill.style.top=top+'px';pill.style.left=Math.max(6,Math.min(r.right-w,innerWidth-w-6))+'px'};
+ const hide=()=>{if(pill.classList.contains('on'))return;pill.hidden=true};
+ const show=el=>{cur=el;if(!el.id)el.id='fmf'+(++n);el.dataset.fmic=1;pill.dataset.micFor=el.id;pill.classList.remove('on');pill.innerHTML='🎤 말로 넣기';place()};
+ document.addEventListener('focusin',e=>{if(ok(e.target))show(e.target);else if(e.target!==pill&&e.target.id!=='vfab')hide()});
+ document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(a!==cur&&a!==pill&&!pill.classList.contains('on'))hide()},300));
+ pill.addEventListener('pointerdown',e=>e.preventDefault());
+ /* 듣기가 끝나면 단추 글자를 다시 '말로 넣기'로 */
+ new MutationObserver(()=>{if(!pill.classList.contains('on')&&!/말로 넣기/.test(pill.textContent))pill.innerHTML='🎤 말로 넣기'}).observe(pill,{childList:true});
+ addEventListener('scroll',()=>{if(!pill.hidden)place()},{passive:true,capture:true});addEventListener('resize',()=>{if(!pill.hidden)place()});if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(!pill.hidden)place()});
+ /* 둥근 🎤: 글 칸이 눌려 있으면 그 칸에 받아 적기 */
+ const vf=document.getElementById('vfab');if(vf){vf.addEventListener('pointerdown',e=>{if(ok(document.activeElement))e.preventDefault()});
+  vf.addEventListener('click',e=>{const a=document.activeElement;if(ok(a)){e.stopImmediatePropagation();if(cur!==a)show(a);pill.click()}},true)}
+ document.addEventListener('close',e=>{if(e.target.tagName==='DIALOG'){pill.classList.remove('on');hide()}},true);
 })();
 </script>
 </body>
