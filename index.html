@@ -1599,6 +1599,21 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 .nbkey{margin-top:10px;font-size:13px;color:#777}.nbkey summary{cursor:pointer}
 .nbgo{display:block;width:100%;margin-top:8px;min-height:46px;border-radius:12px;background:#d93a3a!important;color:#fff!important;border:0!important;font-weight:800;font-size:15.5px}
 .bhbt{display:flex;gap:6px;flex:none}
+.nvrk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.nvrk button{min-height:44px;border-radius:12px;font-size:15px;font-weight:700;background:#fff!important;color:#333!important;border:1.5px solid #ddd!important}.nvrk button.on{background:#fff4d6!important;border-color:#f0a800!important;color:#7a4b00!important}
+.nvrbox{margin:12px 0 6px;padding:10px;border-radius:14px;background:#fffaf0;border:1px dashed #f0c060}.nvrrow{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;margin-top:6px;padding:0 12px;border-radius:12px;background:#fff!important;color:#333!important;border:1.5px solid #eed9a8!important;font-size:16px;font-weight:700;text-align:left}.nvrrow em{font-style:normal;color:#c77d00;font-size:14px;white-space:nowrap}
+.nvrin{display:block;width:100%;min-height:46px;margin:4px 0 6px;font-size:16px;font-weight:800}
+.plstat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px}.plstat div{background:#f5f0ff;border-radius:12px;padding:8px 4px;text-align:center}.plstat b{display:block;font-size:20px;color:#5b2a9e}.plstat small{font-size:12px;color:#666}
+.plstart{display:block;width:100%;min-height:60px;border-radius:16px;font-size:19px;font-weight:800;background:#7b3fc4!important;color:#fff!important;border:0!important;margin:0 0 8px}.plstart small{display:block;font-size:13px;font-weight:600;opacity:.9}
+.plg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.plg button{min-height:44px;border-radius:12px;font-size:15px;font-weight:700;background:#fff!important;color:#333!important;border:1.5px solid #ddd!important}.plg button.on{background:#f3e9ff!important;border-color:#7b3fc4!important;color:#5b2a9e!important}
+.plgh{margin:14px 0 6px;font-size:17px;color:#5b2a9e}.plgh small{color:#888;font-weight:600}
+.plc{border:1.5px solid #e4d8f5;border-radius:14px;padding:10px;margin:0 0 8px;background:#fff}.plc.ok{background:#f6fff4;border-color:#9ad59a}
+.plh{display:flex;gap:8px;align-items:flex-start}.plh>div{flex:1;min-width:0}.plh b{font-size:18px}.pli{font-size:24px}.plsub{font-size:13px;color:#777;margin-top:2px}
+.plok{min-height:44px;border-radius:12px;font-weight:800;font-size:15px;white-space:nowrap;background:#7b3fc4!important;color:#fff!important;border:0!important;padding:0 10px}.plok.on{background:#2e8b3d!important}
+.pltp{margin:8px 0 6px;padding:0;list-style:none}.pltp li{display:flex;justify-content:space-between;gap:6px;align-items:center;padding:6px 0;border-top:1px dashed #eee;font-size:16px}.pltp li span{flex:1}
+.plb{display:flex;gap:6px}.plb input{flex:1;min-width:0}.plans{font-size:14px;color:#666;padding:4px 0}
+.plrun .plbig{font-size:26px;text-align:center;margin:6px 0}.plbtp{margin:6px 0;padding:12px 14px 12px 30px;background:#faf6ff;border-radius:14px;font-size:18px;line-height:1.6}
+.kdh{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 14px;border-radius:14px;background:#fff!important;color:#333!important;border:1.5px solid #f0c060!important;font-size:17px;text-align:left}.kdh span{color:#888;font-size:14px;font-weight:600}.kdh b{flex:1;font-size:18px}.kdh i{font-style:normal;font-size:18px;color:#c77d00;transition:transform .3s}
+.kdrop.open .kdh i{transform:rotate(180deg)}.kdrop .kdl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-height:0;overflow:hidden;opacity:0;margin-top:0;transition:max-height .35s ease,opacity .25s ease,margin .35s}.kdrop.open .kdl{max-height:420px;opacity:1;margin-top:6px}
 .btsheet{position:fixed;inset:0;z-index:300}.btsheet .bsb{position:absolute;inset:0;background:rgba(20,12,30,.45)}
 .btsheet .bsf{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(520px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:grid;gap:8px;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
 .btsheet .bsf>b{font-size:19px;color:#1d2944}.btsheet .bsf>small{color:#666;font-size:14px;margin-top:-4px}
@@ -1653,7 +1668,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612150900';window.MOKHOE_VER=V;
+(function(){var V='202612150940';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -2651,7 +2666,7 @@ const mpRank=k=>{const i=MPKIND.findIndex(x=>x[0]===k);return i<0?50:i};
 const mpCard=p=>{const tl=String(p.tel||'').replace(/[^\d]/g,'');return `<div class="mpc nvc" data-mpid="${p.id}"><div class="mph"><span class="nvi">${mpIcon(p.k)}</span><div class="nvn"><b>${esc(p.n)}</b>${p.k?`<span class="tag">${esc(p.k)}</span>`:''}${p.addr?`<div class="mpl">${esc(p.addr)}</div>`:''}</div></div>${p.memo?`<div class="mpl">📝 ${esc(p.memo)}</div>`:''}
  <div class="mpb nvb"><button type="button" class="nvgo" data-mpnav="${p.id}">🧭 길안내</button>${tl?`<a class="fcall" href="tel:${tl}">📞 전화</a>`:''}<button type="button" class="ghost sm" data-mprsv="${p.id}">📅 예약</button><button type="button" class="ghost sm" data-mpedit="${p.id}">✏️</button></div><div class="mpf" id="mpf_${p.id}" hidden></div></div>`};
 const mpForm=p=>`<div class="fef nvf" data-mpform="${p?p.id:'new'}">
- <div class="w2 nvk">${MPKIND.map(([k,i])=>`<button type="button" data-mpk="${k}" class="${(p?p.k:'식당')===k?'on':''}">${i} ${k}</button>`).join('')}</div>
+ <div class="w2 kdrop">${kdHead(p?p.k:'식당')}<div class="kdl nvk">${MPKIND.map(([k,i])=>`<button type="button" data-mpk="${k}" class="${(p?p.k:'식당')===k?'on':''}">${i} ${k}</button>`).join('')}</div></div>
  <button type="button" class="ghost w2 nvhere" data-mphere>📍 지금 있는 곳으로 저장</button>
  <label class="w2">이름 (내비에 보일 이름)<input data-mp="n" value="${esc(p?p.n:'')}" placeholder="예: 우리 집, 노회 사무실, 솔뫼 한정식"></label>
  <label class="w2">주소 (길안내에 씁니다)<input data-mp="addr" value="${esc(p&&p.addr?p.addr:'')}" placeholder="예: 대구 수성구 ○○로 12"></label>
@@ -2662,6 +2677,7 @@ const mpForm=p=>`<div class="fef nvf" data-mpform="${p?p.id:'new'}">
 const myPlacesHTML=()=>`<div class="mypl"><h4 class="mpt">⭐ 자주 가는 곳 <small>${MYPL.length}곳 · 내비 즐겨찾기처럼 누르면 바로 길안내</small></h4>
  <button type="button" class="mpadd" data-mpedit="new">＋ 자주 가는 곳 넣기</button><div class="mpf" id="mpf_new" hidden></div>
  <div class="mplist">${MYPL.length?MYPL.slice().sort((a,b)=>mpRank(a.k)-mpRank(b.k)||a.n.localeCompare(b.n,'ko')).map(mpCard).join(''):'<p class="none">아직 넣은 곳이 없습니다. 내비게이션 즐겨찾기처럼 🏠 집, ⛪ 교회, 🏛 노회 사무실, 단골 식당을 넣어 두시면 [🧭 길안내] 한 번에 내비가 시작됩니다.</p>'}</div>
+ ${typeof navRecentHTML==='function'?navRecentHTML():''}
  <p class="nvpref">🧭 길안내 앱: <b>${navName()||'처음 길안내할 때 고릅니다'}</b> <button type="button" class="ghost sm" data-navpick>바꾸기</button></p></div>`;
 const mpMatch=(q,lab,raw)=>{const r=String(raw||'');return MYPL.filter(p=>r.includes(p.n)||(p.k&&(p.k===lab||p.k.includes(q)||(q&&lab&&(lab.includes(p.k)||p.k.includes(lab.split('·')[0]))))))};
 
@@ -2777,6 +2793,121 @@ document.addEventListener('click',e=>{
   mpSave();route();toast(`⭐ ${n}을(를) 저장했습니다 · [🧭 길안내]를 누르면 바로 내비가 시작됩니다`);return}
 });
 
+/* ---------- ⭐ 길찾기로 다녀온 곳 → 자주 가는 곳에 넣기 (2026-12-15 대표) ----------
+   · 비서·달력·예약에서 지도/내비(네이버·카카오·T맵)를 열면 그곳을 '최근 길찾기한 곳'으로 기억합니다
+   · 다녀와서 AI목회지기를 다시 열면 "다녀오셨어요? 자주 가는 곳에 넣을까요?"를 한 번 묻습니다
+   · [📍 지금 그곳에 있어요]를 누르면 휴대폰 위치까지 넣어 다음부터 정확히 길안내합니다
+   · 이 휴대폰에만 저장 (무료) */
+/* 종류 칸: 누르면 블라인드처럼 펼쳐지고, 고르면 접힙니다 (2026-12-15 대표) */
+const kdHead=k=>`<button type="button" class="kdh" data-kdh aria-expanded="false"><span>종류</span><b>${mpIcon(k)} ${esc(k)}</b><i>▾</i></button>`;
+document.addEventListener('click',e=>{const h=e.target.closest('[data-kdh]');if(h){const w=h.closest('.kdrop'),on=!w.classList.contains('open');w.classList.toggle('open',on);h.setAttribute('aria-expanded',on);return}
+ const o=e.target.closest('.kdl [data-mpk],.kdl [data-nvrk]');if(o){const w=o.closest('.kdrop'),k=o.dataset.mpk||o.dataset.nvrk;const b=w.querySelector('.kdh b');if(b)b.textContent=mpIcon(k)+' '+k;w.classList.remove('open');w.querySelector('.kdh').setAttribute('aria-expanded','false')}});
+const NVRK='mokhoe-navrecent',NVPK='mokhoe-navpending';
+const nvrLd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(x){return null}};
+const nvrSv=(k,v)=>{try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(x){}};
+const nvrHas=n=>MYPL.some(p=>p.n===n||(p.addr&&p.addr===n));
+const nvrKind=n=>/교회|성당/.test(n)?'교회':/노회|총회/.test(n)?'노회·총회':/장례/.test(n)?'장례식장':/병원|의원|요양|치과|한의원|약국/.test(n)?'병원':/기도원|수양관/.test(n)?'기도원':/카페|커피|다방|베이커리|빵/.test(n)?'카페':/식당|한정식|갈비|국밥|횟집|회관|정식|냉면|칼국수|고기|쌈밥|뷔페|밥|탕|찜|면|반점|분식/.test(n)?'식당':/^(우리\s*)?집$/.test(n)?'집':'기타';
+const nvrRemember=(n,ex)=>{n=String(n||'').replace(/[“”"]/g,'').trim();if(!n||n.length>60)return;
+ let R=nvrLd(NVRK)||[];R=R.filter(r=>r.n!==n);R.unshift(Object.assign({n,ts:Date.now()},ex||{}));nvrSv(NVRK,R.slice(0,8));
+ if(!nvrHas(n))nvrSv(NVPK,Object.assign({n,ts:Date.now()},ex||{}))};
+const nvrAdd=(o,pos)=>{if(nvrHas(o.n)){toast('이미 자주 가는 곳에 있습니다');return}
+ const p={id:'p'+Date.now().toString(36),n:String(o.n).slice(0,40),k:o.k||nvrKind(o.n),tel:o.tel||'',addr:String(o.addr||o.n).slice(0,100),memo:'',lat:pos?pos.lat:(o.lat||null),lng:pos?pos.lng:(o.lng||null)};
+ MYPL.push(p);mpSave();nvrSv(NVPK,null);if(location.hash==='#places')route();
+ toast(`⭐ ${p.n}을(를) 자주 가는 곳에 넣었습니다 · 다음부터 [🧭 길안내] 한 번에 갑니다`)};
+const nvrSheet=o=>{document.getElementById('nvrSheet')?.remove();if(!o||!o.n)return;const d=document.createElement('div');d.id='nvrSheet';d.className='btsheet';let k=nvrKind(o.n);
+ d.innerHTML=`<div class="bsb"></div><div class="bsf"><b>⭐ 「${esc(o.n)}」</b><small>${o.ask?'다녀오셨어요? ':''}자주 가는 곳에 넣어 두시면 다음부터 [🧭 길안내] 한 번에 갑니다</small>
+ <div class="kdrop">${kdHead(k)}<div class="kdl nvrk">${MPKIND.map(([x,i])=>`<button type="button" data-nvrk="${x}" class="${x===k?'on':''}">${i} ${x}</button>`).join('')}</div></div>
+ <button type="button" class="bsopt on" data-nvrgo="1">⭐ 자주 가는 곳에 넣기</button>
+ <button type="button" class="bsopt" data-nvrhere="1">📍 지금 그곳에 있어요 · 위치까지 넣기</button>
+ <button type="button" class="bsx" data-nvrno="1">${o.ask?'아니요, 안 넣을래요':'닫기'}</button></div>`;
+ document.body.appendChild(d);
+ d.addEventListener('click',e=>{const kb=e.target.closest('[data-nvrk]');if(kb){k=kb.dataset.nvrk;d.querySelectorAll('[data-nvrk]').forEach(b=>b.classList.toggle('on',b===kb));return}
+  if(e.target.closest('[data-nvrgo]')){d.remove();nvrAdd(Object.assign({},o,{k}));return}
+  const hb=e.target.closest('[data-nvrhere]');if(hb){hb.textContent='📍 지금 위치를 찾는 중…';MYPOS=null;getPos().then(c=>{d.remove();nvrAdd(Object.assign({},o,{k}),c)}).catch(()=>{hb.textContent='📍 지금 그곳에 있어요 · 위치까지 넣기';toast('휴대폰 위치를 받지 못했습니다. 위치 사용을 허용해 주세요')});return}
+  if(e.target.closest('[data-nvrno]')||e.target.closest('.bsb')){if(o.ask)nvrSv(NVPK,null);d.remove()}})};
+const navRecentHTML=()=>{const R=(nvrLd(NVRK)||[]).filter(r=>!nvrHas(r.n)).slice(0,5);if(!R.length)return '';
+ return `<div class="nvrbox"><h4 class="mpt">🕘 최근 길찾기한 곳 <small>누르면 자주 가는 곳에 넣습니다</small></h4>${R.map(r=>`<button type="button" class="nvrrow" data-nvrn="${esc(r.n)}"><span>${mpIcon(nvrKind(r.n))} ${esc(r.n)}</span><em>＋ 넣기</em></button>`).join('')}</div>`};
+/* 지도·내비를 여는 순간 기억 */
+document.addEventListener('click',e=>{
+ const ma=e.target.closest('.mapgo a');if(ma){const h=ma.getAttribute('href')||'';const m=h.match(/(?:search\/|name=|query=|q=)([^&]+)/);if(m){try{nvrRemember(decodeURIComponent(m[1]))}catch(x){}}return}
+ const ns=e.target.closest('#navSheet [data-nav]');if(ns){const sm=document.querySelector('#navSheet small');if(sm)nvrRemember(sm.textContent);return}
+ const bn=e.target.closest('[data-bnav]');if(bn&&typeof BOOK!=='undefined'){const r=BOOK.find(x=>x.id===bn.dataset.bnav);if(r)nvrRemember(r.n,{addr:r.addr||'',lat:r.lat||null,lng:r.lng||null,tel:r.tel||''});return}
+ const rn=e.target.closest('[data-nvrn]');if(rn){e.preventDefault();nvrSheet({n:rn.dataset.nvrn});return}
+},true);
+/* 다녀와서 다시 열면 한 번 묻기 (1분 넘게 다른 앱에 있다가 돌아왔을 때, 하루 안) */
+const nvrAsk=()=>{const p=nvrLd(NVPK);if(!p)return;const g=Date.now()-p.ts;if(g>86400000||nvrHas(p.n)){nvrSv(NVPK,null);return}if(g<60000)return;
+ if(document.getElementById('nvrSheet')||document.querySelector('.btsheet:not(#nvrSheet)'))return;nvrSheet(Object.assign({},p,{ask:1}))};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(nvrAsk,900)});
+setTimeout(nvrAsk,2500);
+
+/* ---------- 💒 매일 기도 명단 (2026-12-15 대표) ----------
+   · 목사님이 날마다 기도해 주시는 분들(성도·선교사·목회자·가족·지인)의 이름·직분·기도제목을 적어 두고
+   · [🙏 오늘 기도 시작]으로 한 분씩 넘기며 기도, 기도한 날을 남겨 명단이 늘어 가는 것을 봅니다
+   · 이 휴대폰에만 저장 (무료) */
+const DPK='mokhoe-praylist';let PLIST=[];try{PLIST=JSON.parse(localStorage.getItem(DPK)||'[]')}catch(x){PLIST=[]}
+const dpSave=()=>{try{localStorage.setItem(DPK,JSON.stringify(PLIST))}catch(x){toast('저장 공간이 모자랍니다')}};
+const plToday=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const PLG=[['성도','👥'],['선교사','🌏'],['목회자','⛪'],['가족·지인','🏠'],['나라·교회','🇰🇷']];
+const PLR=['목사','선교사','전도사','장로','권사','집사','성도','청년','학생','어린이'];
+const plIco=g=>(PLG.find(x=>x[0]===g)||[0,'🙏'])[1];
+const plDone=x=>(x.pd||[]).includes(plToday());
+const plStreak=()=>{const S=new Set();PLIST.forEach(x=>(x.pd||[]).forEach(d=>S.add(d)));let n=0;const d=new Date();if(!S.has(plToday()))d.setDate(d.getDate()-1);
+ for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(!S.has(k))break;n++;d.setDate(d.getDate()-1)}return n};
+const plForm=x=>`<div class="fef plf" data-plform="${x?x.id:'new'}">
+ <div class="w2 plg">${PLG.map(([g,i])=>`<button type="button" data-plg="${g}" class="${(x?x.g:'성도')===g?'on':''}">${i} ${g}</button>`).join('')}</div>
+ <input type="hidden" data-pl="g" value="${esc(x?x.g:'성도')}">
+ <label>이름<input data-pl="n" value="${esc(x?x.n:'')}" placeholder="예: 김은혜"></label>
+ <label>직분<input data-pl="r" list="plRoles" value="${esc(x&&x.r?x.r:'')}" placeholder="예: 권사, 선교사"></label>
+ <label class="w2">선교지·소속 <small>(선교사·목회자는 적어 두시면 좋습니다)</small><input data-pl="f" value="${esc(x&&x.f?x.f:'')}" placeholder="예: 태국 치앙마이 · ○○선교회 / ○○교회"></label>
+ ${x?'':`<label class="w2">기도제목 <small>(한 줄에 하나씩)</small><textarea data-pl="tp" rows="3" placeholder="예: 건강 회복&#10;자녀 진로"></textarea></label>`}
+ <div class="w2 row" style="margin:0"><button type="button" data-plsave="${x?x.id:'new'}">🙏 명단에 넣기</button><button type="button" class="ghost" data-plcancel="${x?x.id:'new'}">닫기</button>${x?`<span style="flex:1"></span><button type="button" class="ghost csdel" data-pldel="${x.id}">명단에서 빼기</button>`:''}</div></div>`;
+const plCard=x=>{const tp=(x.tp||[]).filter(t=>!t.done),dn=(x.tp||[]).filter(t=>t.done),ok=plDone(x);
+ return `<div class="plc${ok?' ok':''}" data-plid="${x.id}"><div class="plh"><span class="pli">${plIco(x.g)}</span><div><b>${esc(x.n)}</b>${x.r?` <span class="tag">${esc(x.r)}</span>`:''}${x.f?`<div class="plsub">📍 ${esc(x.f)}</div>`:''}<div class="plsub">기도한 날 ${(x.pd||[]).length}일 · ${md(x.since)}부터</div></div>
+ <button type="button" class="plok${ok?' on':''}" data-plok="${x.id}">${ok?'✅ 오늘 기도함':'🙏 오늘 기도'}</button></div>
+ <ul class="pltp">${tp.length?tp.map(t=>`<li><span>${esc(t.t)}</span><button type="button" class="ghost sm" data-pltdone="${x.id}|${t.id}">🙌 응답</button></li>`).join(''):'<li class="none">기도제목을 넣어 주세요</li>'}</ul>
+ ${dn.length?`<details class="pdn"><summary>🙌 응답된 기도 ${dn.length}</summary>${dn.map(t=>`<div class="plans">${esc(t.t)} <small>${md(t.done)}</small> <button type="button" class="ghost sm" data-pltundo="${x.id}|${t.id}">되돌리기</button></div>`).join('')}</details>`:''}
+ <div class="plb"><input data-pltin="${x.id}" placeholder="＋ 기도제목 더 적기" enterkeyhint="done"><button type="button" class="sm" data-pltadd="${x.id}">넣기</button><button type="button" class="ghost sm" data-pledit="${x.id}">✏️</button></div><div class="mpf" id="plf_${x.id}" hidden></div></div>`};
+const plTab=()=>{const all=PLIST.length,done=PLIST.filter(plDone).length,st=plStreak(),m=plToday().slice(0,7),nw=PLIST.filter(x=>(x.since||'').slice(0,7)===m).length;
+ const G=PLG.map(g=>g[0]).concat(['기타']);
+ return `<p class="note" style="margin:0 0 8px">날마다 기도해 드리는 분들의 <b>이름·직분·기도제목</b>을 적어 두고 한 분씩 기도하세요. 기도할 분을 조금씩 늘려 가 보세요 🙏</p>
+ <div class="plstat"><div><b>${all}</b><small>기도하는 분</small></div><div><b>${done}/${all}</b><small>오늘 기도</small></div><div><b>${st}일</b><small>이어서 기도</small></div><div><b>+${nw}</b><small>이번 달 늘어난 분</small></div></div>
+ ${all?`<button type="button" class="plstart" data-plgo>🙏 오늘 기도 시작 <small>${done<all?`남은 분 ${all-done}명 · 한 분씩 넘기며 기도`:'오늘 모두 기도하셨습니다 · 다시 보기'}</small></button>`:''}
+ <button type="button" class="ghost mpadd" data-pledit="new">＋ 기도할 분 넣기</button><div class="mpf" id="plf_new" hidden></div>
+ <datalist id="plRoles">${PLR.map(r=>`<option value="${r}">`).join('')}</datalist>
+ ${all?G.map(g=>{const L=PLIST.filter(x=>(G.slice(0,-1).includes(x.g)?x.g:'기타')===g);return L.length?`<h4 class="plgh">${plIco(g)} ${g} <small>${L.length}명</small></h4>${L.map(plCard).join('')}`:''}).join(''):'<p class="none">아직 명단이 없습니다. [＋ 기도할 분 넣기]로 한 분부터 시작해 보세요.<br>선교사님은 [🌏 선교사]를 골라 선교지도 적어 두시면 좋습니다.</p>'}`};
+const plRedraw=()=>{const c=$('#cared');if(c){c.outerHTML=careHTML();const n=$('#cared');if(n)n.open=true}};
+/* 오늘 기도: 한 분씩 넘기기 */
+const plRun=()=>{document.getElementById('plSheet')?.remove();const L=PLIST.filter(x=>!plDone(x)).concat(PLIST.filter(plDone));if(!L.length)return;let i=0;
+ const d=document.createElement('div');d.id='plSheet';d.className='btsheet';document.body.appendChild(d);
+ const draw=()=>{const x=L[i],tp=(x.tp||[]).filter(t=>!t.done),left=PLIST.filter(y=>!plDone(y)).length;
+  d.innerHTML=`<div class="bsb"></div><div class="bsf plrun"><small>${i+1} / ${L.length} · 오늘 남은 분 ${left}명</small>
+  <div class="plbig">${plIco(x.g)} <b>${esc(x.n)}</b> ${x.r?esc(x.r):''}</div>${x.f?`<div class="plsub" style="text-align:center">📍 ${esc(x.f)}</div>`:''}
+  <ul class="plbtp">${tp.length?tp.map(t=>`<li>${esc(t.t)}</li>`).join(''):'<li>이 분을 위해 마음을 다해 기도해 주세요</li>'}</ul>
+  <button type="button" class="bsopt on" data-plrok>${plDone(x)?'✅ 오늘 기도했습니다 · 다음 분':'🙏 기도했습니다 · 다음 분'}</button>
+  <div class="row" style="margin:0;gap:6px"><button type="button" class="ghost" data-plrprev ${i?'':'disabled'}>‹ 앞 분</button><button type="button" class="ghost" data-plrskip>건너뛰기 ›</button><button type="button" class="bsx" data-plrx>그만하기</button></div></div>`};
+ const next=()=>{if(i<L.length-1){i++;draw()}else{d.remove();plRedraw();const a=PLIST.length,dn=PLIST.filter(plDone).length;toast(dn>=a?`🙏 오늘 ${a}분 모두 기도하셨습니다. 수고하셨습니다!`:`오늘 ${dn}/${a}분 기도하셨습니다`)}};
+ d.addEventListener('click',e=>{if(e.target.closest('[data-plrok]')){const x=L[i];x.pd=x.pd||[];if(!x.pd.includes(plToday()))x.pd.push(plToday());dpSave();next();return}
+  if(e.target.closest('[data-plrskip]')){next();return}if(e.target.closest('[data-plrprev]')&&i){i--;draw();return}
+  if(e.target.closest('[data-plrx]')||e.target.closest('.bsb')){d.remove();plRedraw()}});
+ draw()};
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-plgo]')){plRun();return}
+ const gb=e.target.closest('[data-plg]');if(gb){const b=gb.closest('.fef');b.querySelectorAll('[data-plg]').forEach(x=>x.classList.toggle('on',x===gb));b.querySelector('[data-pl="g"]').value=gb.dataset.plg;const r=b.querySelector('[data-pl="r"]');if(!r.value&&gb.dataset.plg==='선교사')r.value='선교사';if(!r.value&&gb.dataset.plg==='목회자')r.value='목사';return}
+ const ed=e.target.closest('[data-pledit]');if(ed){const id=ed.dataset.pledit,box=$('#plf_'+id);if(!box)return;if(!box.hidden){box.hidden=true;box.innerHTML='';return}box.innerHTML=plForm(id==='new'?null:PLIST.find(x=>x.id===id));box.hidden=false;if(id==='new')box.querySelector('[data-pl="n"]').focus();return}
+ const cc=e.target.closest('[data-plcancel]');if(cc){const b=$('#plf_'+cc.dataset.plcancel);if(b){b.hidden=true;b.innerHTML=''}return}
+ const sv=e.target.closest('[data-plsave]');if(sv){const id=sv.dataset.plsave,b=sv.closest('.fef'),g=k=>{const i=b.querySelector(`[data-pl="${k}"]`);return i?i.value.trim():''};
+  const n=g('n');if(!n){toast('이름을 넣어 주세요');return}
+  let x=id==='new'?null:PLIST.find(y=>y.id===id);const isNew=!x;if(!x){x={id:'q'+Date.now().toString(36),since:plToday(),pd:[],tp:[]};PLIST.push(x)}
+  Object.assign(x,{n:n.slice(0,30),r:g('r').slice(0,20),g:g('g')||'성도',f:g('f').slice(0,60)});
+  if(isNew)g('tp').split(/\n+/).map(t=>t.trim()).filter(Boolean).forEach((t,j)=>x.tp.push({id:Date.now()+j,t:t.slice(0,200),d:plToday(),done:''}));
+  dpSave();plRedraw();toast(isNew?`🙏 ${n}${x.r?' '+x.r:''}님을 매일 기도 명단에 넣었습니다 (모두 ${PLIST.length}분)`:'고쳤습니다');return}
+ const dl=e.target.closest('[data-pldel]');if(dl){if(!dl.dataset.sure){dl.dataset.sure=1;dl.textContent='한 번 더 누르면 뺌';return}PLIST=PLIST.filter(x=>x.id!==dl.dataset.pldel);dpSave();plRedraw();toast('명단에서 뺐습니다');return}
+ const ok=e.target.closest('[data-plok]');if(ok){const x=PLIST.find(y=>y.id===ok.dataset.plok);if(x){x.pd=x.pd||[];const t=plToday();if(x.pd.includes(t))x.pd=x.pd.filter(d=>d!==t);else x.pd.push(t);dpSave();plRedraw()}return}
+ const ad=e.target.closest('[data-pltadd]');if(ad){const x=PLIST.find(y=>y.id===ad.dataset.pltadd),inp=document.querySelector(`[data-pltin="${ad.dataset.pltadd}"]`);const v=inp?inp.value.trim():'';if(!x||!v){toast('기도제목을 적어 주세요');inp&&inp.focus();return}x.tp=x.tp||[];x.tp.push({id:Date.now(),t:v.slice(0,200),d:plToday(),done:''});dpSave();plRedraw();toast('기도제목을 넣었습니다 🙏');return}
+ const td=e.target.closest('[data-pltdone],[data-pltundo]');if(td){const [a,b]=(td.dataset.pltdone||td.dataset.pltundo).split('|');const x=PLIST.find(y=>y.id===a);const t=x&&(x.tp||[]).find(z=>String(z.id)===b);if(t){t.done=td.dataset.pltdone?plToday():'';dpSave();plRedraw();if(t.done)toast('🙌 응답된 기도로 옮겼습니다. 감사합니다!')}return}
+});
+document.addEventListener('keydown',e=>{const i=e.target.closest&&e.target.closest('[data-pltin]');if(i&&e.key==='Enter'){e.preventDefault();const b=document.querySelector(`[data-pltadd="${i.dataset.pltin}"]`);b&&b.click()}});
+
 /* ---------- 📒 심방·기도 수첩 화면 ---------- */
 let CTAB='v';
 const plusBar=()=>PLUS.paid&&PLUS.paid>=RTODAY?`<div class="plusbar on">💝 <b>후원회원이십니다</b> · ${ymdK(PLUS.paid)}까지 · 함께해 주셔서 감사합니다</div>`
@@ -2800,7 +2931,7 @@ const prayTab=()=>{const act=PRAY.filter(p=>!p.done).sort((a,b)=>b.d.localeCompa
 const xTab=()=>{if(!isPlus())return plusLock('기록 내려받기');
  const app=!!window.MokhoeAndroid;
  return `<p class="note" style="margin:0 0 8px">적어 두신 기록을 엑셀 파일로 받거나, 글로 복사해 카톡·메모에 붙여 넣으실 수 있습니다.${app?' <b>앱에서는 파일 저장이 안 되므로 [글로 복사]를 쓰시거나, 크롬에서 mokhoe.malsseumshorts.kr을 열어 받으세요.</b>':''}</p>
- <div class="xgrid">${[['cal','📅 일정',CAL.length],['visit','📝 심방 기록',VLOG.length],['pray','🙏 기도제목',PRAY.length],['flock','👥 교적부',FLOCK.length]].map(([k,t,n])=>`<div class="xc"><b>${t}</b><small>${n}건</small>${app?'':`<button type="button" class="sm" data-xcsv="${k}">엑셀 파일</button>`}<button type="button" class="ghost sm" data-xtxt="${k}">글로 복사</button>${app?'':`<button type="button" class="ghost sm" data-xprint="${k}">인쇄</button>`}</div>`).join('')}</div>`};
+ <div class="xgrid">${[['cal','📅 일정',CAL.length],['visit','📝 심방 기록',VLOG.length],['pray','🙏 기도제목',PRAY.length],['plist','💒 매일 기도 명단',PLIST.length],['flock','👥 교적부',FLOCK.length]].map(([k,t,n])=>`<div class="xc"><b>${t}</b><small>${n}건</small>${app?'':`<button type="button" class="sm" data-xcsv="${k}">엑셀 파일</button>`}<button type="button" class="ghost sm" data-xtxt="${k}">글로 복사</button>${app?'':`<button type="button" class="ghost sm" data-xprint="${k}">인쇄</button>`}</div>`).join('')}</div>`};
 const plusInfo=()=>`<h2 style="font-size:20px">💝 AI목회지기 후원회원</h2><p style="margin:4px 0 10px">AI목회지기는 <b>모든 기능이 무료</b>입니다. 🎤 음성 입력도 횟수 제한 없이 쓰십니다.<br>이 도구가 목회에 도움이 되셨다면 <b>후원회원</b>으로 함께해 주세요. 후원은 더 좋은 기능을 만들고 오래 이어 가는 데 쓰입니다.</p>
   <table class="pltab"><thead><tr><th>후원회원께 드리는 것</th><th></th></tr></thead><tbody>
   <tr><td>💝 후원회원 표시와 감사 인사</td><td class="pldf">✅</td></tr><tr><td>새 기능을 먼저 써 보기 (준비되는 대로)</td><td class="pldf">✅</td></tr><tr><td>모든 기능 (누구나 무료)</td><td class="pldf">✅</td></tr></tbody></table>
@@ -2813,12 +2944,13 @@ const payHTML=()=>`<section class="flock paysec"><h3 class="tabh">💝 후원 <s
  <a class="paygo" href="https://malsseumshorts.kr/?mokhoe=1" target="_blank" rel="noopener">💝 말씀스튜디오에서 후원·결제하기</a>
  <p class="note" style="margin:6px 0 12px;text-align:center">후원·결제하시면 <b>코드</b>가 바로 나오고 문자로도 옵니다. 아래 칸에 넣어 주세요.</p>
  <div class="payin">${plusInfo()}</div></section>`;
-const careHTML=()=>`<section class="cared flock" id="cared"><h3 class="tabh">📒 심방·기도 수첩 <small>심방 ${VLOG.length} · 기도 ${PRAY.filter(p=>!p.done).length}</small></h3>
- ${plusBar()}<div class="ctabs" role="tablist">${[['v','📝 심방 기록'],['p','🙏 기도제목'],['x','📤 내려받기']].map(([k,t])=>`<button type="button" role="tab" data-ctab="${k}" class="${CTAB===k?'on':''}" aria-selected="${CTAB===k}">${t}</button>`).join('')}</div>
- <div class="cbody">${CTAB==='p'?prayTab():CTAB==='x'?xTab():visitTab()}</div></section>`;
+const careHTML=()=>`<section class="cared flock" id="cared"><h3 class="tabh">📒 심방·기도 수첩 <small>심방 ${VLOG.length} · 기도 ${PRAY.filter(p=>!p.done).length} · 매일 기도 ${PLIST.length}명</small></h3>
+ ${plusBar()}<div class="ctabs" role="tablist">${[['v','📝 심방 기록'],['m','💒 매일 기도'],['p','🙏 기도제목'],['x','📤 내려받기']].map(([k,t])=>`<button type="button" role="tab" data-ctab="${k}" class="${CTAB===k?'on':''}" aria-selected="${CTAB===k}">${t}</button>`).join('')}</div>
+ <div class="cbody">${CTAB==='m'?plTab():CTAB==='p'?prayTab():CTAB==='x'?xTab():visitTab()}</div></section>`;
 /* ---------- 내려받기 ---------- */
 const X={flock:{t:'교적부',h:['호주','관계','이름','직분','세례','생일','음력','휴대폰','집전화','구역','주소','결혼기념일','메모'],r:()=>famOrder().map(({m,f})=>[f.head.name,m===f.head?'본인':(m.rel||''),m.name,m.role||'',m.bap||'',m.birth?(m.by?m.by+'-':'')+m.birth:'',m.lunar?'음력':'',m.phone||'',m.home||'',m.group||'',m.addr||'',m.wed||'',m.memo||''])},cal:{t:'일정',h:['날짜','끝나는 날','시간','종류','일정명','장소','내용'],r:()=>CAL.slice().sort((a,b)=>(a.d+(a.t||'')).localeCompare(b.d+(b.t||''))).map(e=>[e.d,isLong(e)?EE(e):'',e.t||'종일',cat(e)[0],e.s,e.p||'',e.m||''])},
  visit:{t:'심방 기록',h:['날짜','성도','메모'],r:()=>VLOG.slice().sort((a,b)=>a.d.localeCompare(b.d)).map(v=>[v.d,v.who||'',v.note||''])},
+ plist:{t:'매일 기도 명단',h:['구분','이름','직분','선교지·소속','기도제목','명단에 넣은 날','기도한 날 수'],r:()=>PLIST.map(x=>[x.g,x.n,x.r||'',x.f||'',(x.tp||[]).filter(t=>!t.done).map(t=>t.t).join(' / '),x.since,(x.pd||[]).length])},
  pray:{t:'기도제목',h:['적은 날','성도','기도제목','응답된 날'],r:()=>PRAY.slice().sort((a,b)=>a.d.localeCompare(b.d)).map(p=>[p.d,p.who||'교회·공동',p.text,p.done||''])}};
 const csvQ=v=>{v=String(v??'');return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
 const xText=k=>{const x=X[k],R=x.r();return `[AI목회지기 ${x.t}] ${R.length}건 · ${ymdK(RTODAY)}\n\n`+(R.length?R.map(r=>x.h.map((h,i)=>r[i]?h+': '+r[i]:'').filter(Boolean).join(' / ')).join('\n'):'기록이 없습니다.')};
@@ -3259,7 +3391,7 @@ const respond=q=>{if(voiceCmd(q))return;if(careTry(q))return;if(typeof benefitTr
   const named=toks.some(t=>SUF.test(t)&&t.replace(SUF,'').length>=2&&!GEN.test(t.replace(SUF,'')));
   if(name&&(named||(GO.test(raw)&&toks.length&&!toks.every(t=>GEN.test(t))))){
    window.__lastQ=name;
-   bot(`<b>「${esc(name)}」</b>${GO.test(raw)?'까지 길을 찾아 드릴게요.':'을(를) 지도에서 찾아 드릴게요.'}<br>아래에서 평소 쓰시는 지도를 누르시면 그곳이 바로 열립니다. 지도에서 <b>[길찾기] → [안내 시작]</b>을 누르세요.${mapBtns(name)}<span style="font-size:12px;color:#888">이름이 다르게 들어갔으면 칸에 고쳐 적어 다시 보내 주세요.</span>`);drawChat();return}}
+   bot(`<b>「${esc(name)}」</b>${GO.test(raw)?'까지 길을 찾아 드릴게요.':'을(를) 지도에서 찾아 드릴게요.'}<br>아래에서 평소 쓰시는 지도를 누르시면 그곳이 바로 열립니다. 지도에서 <b>[길찾기] → [안내 시작]</b>을 누르세요.${mapBtns(name)}<button type="button" class="ghost sm nvrin" data-nvrn="${esc(name)}">⭐ 자주 가는 곳에 넣기</button><span style="font-size:12px;color:#888">이름이 다르게 들어갔으면 칸에 고쳐 적어 다시 보내 주세요.</span>`);drawChat();return}}
  const hit=PINT.find(p=>p[0].test(s));
  if(hit){bot(placeAns(hit[1],hit[2],raw));drawChat();return}
  if(/생일|결석|헌금|재정|주보|성도|교인|출석/.test(s)){bot(`성도 명단과 생일은 위 <b>[🎂 생일·교적]</b> 칸에서 보실 수 있습니다. 헌금·재정·주보는 교회 컴퓨터용 프로그램에서 관리합니다.<br>“이번 주 생일 알려줘”, “김은혜 권사 심방 기록 보여줘”처럼 말씀해 보세요.`);drawChat();return}
