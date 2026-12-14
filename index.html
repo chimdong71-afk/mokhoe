@@ -2994,7 +2994,7 @@ if(AIAPP){const H0=V.home;
  V.pay=()=>{setTimeout(()=>auSync(false),50);return payHTML()};}
 /* ================= 🎁 목회누림혜택 (2026-12-15 대표) =================
    ① 종교인과세 알림  ② 성도 혜택 찾기(지역 선택 · 정부24 실시간 데이터 · 홀로 사시는 성도)
-   ③ 목사님 혜택  ④ 교회 혜택
+   ③ 목회자 혜택  ④ 교회 혜택
    실시간 자료: 행정안전부 '대한민국 공공서비스(혜택) 정보' 오픈API (공공데이터포털, 보조금24와 같은 자료)
    ★ 공공데이터포털에서 받은 '일반 인증키(Decoding)'를 아래 GOV24KEY 따옴표 안에 넣으시면 모든 분 휴대폰에서 바로 검색됩니다. */
 const GOV24KEY='';
@@ -3128,11 +3128,11 @@ const findHTML=()=>{const sg=SGG[BNF.sido]||[];return `
  ${GOV24KEY?'':`<details class="bnkey"><summary>🔑 실시간 자료 연결 (관리자)</summary><p class="note">공공데이터포털 '행정안전부_대한민국 공공서비스(혜택) 정보'의 일반 인증키(Decoding)를 넣으면 이 휴대폰에서 실시간 검색이 됩니다.</p><div class="bnq"><input id="bnKey" placeholder="인증키 붙여 넣기" value="${esc(govKey())}"><button type="button" data-bnkey>저장</button></div></details>`}`};
 const bnfDraw=()=>{const r=$('#bnRes');if(r)r.innerHTML=resHTML()};
 
-/* ---------- ③ 목사님 혜택 · ④ 교회 혜택 (안내) ---------- */
+/* ---------- ③ 목회자 혜택 · ④ 교회 혜택 (안내) ---------- */
 const bnCard=(t,b,links)=>`<details class="bni"><summary><b>${t}</b></summary><div class="bnb">${b}</div>${links?`<div class="bnlinks">${links}</div>`:''}</details>`;
 const pastorHTML=()=>bnCard('💰 근로·자녀장려금','소득이 적은 가구에 나라가 현금을 주는 제도입니다. 종교인소득도 총소득에 들어가므로 목사님도 받으실 수 있습니다. <b>종교인소득이 있으면 5월 정기신청만</b> 됩니다(반기신청 안 됨). 교회가 <b>지급명세서를 내야</b> 소득이 확인되니, 사례비가 적어도 꼭 내도록 챙기세요.','<a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스</a><a href="tel:15449944">ARS 1544-9944</a>')
  +bnCard('🧾 비과세 항목 챙기기','종교인소득으로 신고하면 학자금, 식사대, 실비 성격의 비용(종교활동비 등), 6세 이하 보육 관련 비용, 사택 제공은 세금 매기는 소득에서 빠집니다. 종교활동비는 교회 규약이나 당회 결의로 <b>지급 기준</b>을 정해 두어야 인정됩니다.')
- +bnCard('🔍 목사님 가정이 받을 수 있는 혜택','자녀·부모님·주거 등 목사님 가정에 맞는 혜택은 정부24 <b>보조금24</b>에서 본인 인증 후 한 번에 확인할 수 있습니다. 위 [성도 혜택 찾기]에서 분야를 눌러 보셔도 됩니다.','<a href="https://www.gov.kr" target="_blank" rel="noopener">정부24 보조금24</a>')
+ +bnCard('🔍 목회자 가정이 받을 수 있는 혜택','자녀·부모님·주거 등 목회자 가정에 맞는 혜택은 정부24 <b>보조금24</b>에서 본인 인증 후 한 번에 확인할 수 있습니다. 위 [성도 혜택 찾기]에서 분야를 눌러 보셔도 됩니다.','<a href="https://www.gov.kr" target="_blank" rel="noopener">정부24 보조금24</a>')
  +`<p class="note">국민연금·건강보험은 사례비를 어떻게 신고하느냐(종교인소득/근로소득)에 따라 달라집니다. 국민연금 ☎1355, 건강보험 ☎1577-1000에 물어보세요.</p>`;
 const churchHTML=()=>bnCard('🏛 취득세 면제','교회가 예배·선교 등 <b>종교 목적에 직접 쓰려고</b> 산 부동산은 취득세가 면제됩니다(지방세특례제한법 제50조). 다만 <b>수익사업</b>에 쓰거나, 정당한 이유 없이 일정 기간 안에 종교 용도로 쓰지 않으면 면제받은 세금을 다시 냅니다.','<a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스</a>')
  +bnCard('🏠 재산세 면제','교회가 종교 목적에 <b>직접 쓰는</b> 부동산은 재산세가 면제됩니다. 다른 분 명의라도 교회가 <b>무상으로</b> 쓰면 면제될 수 있습니다. 종교용으로 쓰고 있다는 것을 증명해야 하니, 예배 사진·주보·간판 등을 남겨 두세요. 매년 <b>6월 1일</b> 기준으로 따집니다.')
@@ -3144,7 +3144,7 @@ fetch('benefit.json?n='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():nul
 const bdLinks=L=>(L||[]).map(([n,u])=>u==='#htx'?`<a href="#" data-htx="app">📱 ${esc(n)}</a>`:`<a href="${esc(u)}"${/^https?:/.test(u)?' target="_blank" rel="noopener"':''}>${esc(n)}</a>`).join('');
 const bdHTML=k=>{const L=BDATA&&BDATA[k];if(!L||!L.length)return k==='pastor'?pastorHTML():churchHTML();
  return `<p class="bnupd">🔄 최신 확인 <b>${esc(BDATA.updated||'')}</b>${BDATA.notice?' · '+esc(BDATA.notice):''}</p>`+L.map(x=>`<details class="bni"><summary><b>${esc(x.t)}${x.hot?` <i class="bnhot">${esc(x.hot)}</i>`:''}</b></summary><div class="bnb">${x.b}</div>${x.links&&x.links.length?`<div class="bnlinks">${bdLinks(x.links)}</div>`:''}</details>`).join('')};
-const BNTABS=[['tax','⏰ 종교인과세'],['find','🤝 성도 혜택 찾기'],['pastor','🙋 목사님 혜택'],['church','⛪ 교회 혜택']];
+const BNTABS=[['tax','⏰ 종교인과세'],['find','🤝 성도 혜택 찾기'],['pastor','🙋 목회자 혜택'],['church','⛪ 교회 혜택']];
 V.benefit=()=>{const soon=txSoon();if(BNF.tab==='find'&&!BNF.res&&!BNF.loading&&!BNF.err&&govKey()&&(BNF.topic||BNF.q))setTimeout(bnfSearch,60);return `<div class="aichatw" id="aichatw" ${chat.some(m=>m.me)?'':'hidden'}><div class="aichh"><b>💬 AI 목회비서 대답</b><button type="button" class="ghost sm" data-chatclr>지우기</button></div><div id="chat" class="chat"></div></div>
  <section class="flock bnf"><h3 class="tabh">🎁 목회누림혜택 <small>나라가 주는 혜택을 놓치지 않게</small></h3>
  ${soon.length?`<div class="txalert">🔔 ${soon.map(x=>`<b>${md(x.d)}</b> ${esc(x.s)}`).join(' · ')}</div>`:''}
