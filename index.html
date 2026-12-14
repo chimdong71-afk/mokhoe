@@ -1503,12 +1503,15 @@ html.aiapp nav#nav a.n-benefit{white-space:normal!important;line-height:1.15!imp
 .htxbox .bul{font-size:13px;margin:6px 0 0;line-height:1.5}
 .bnlinks{gap:6px;margin-top:8px}.bnlinks a{min-height:36px;padding:4px 10px;font-size:13.5px}
 .txalert{padding:7px 10px;font-size:13.5px;margin-bottom:8px}
+.bnaskb{display:block;width:100%;margin-top:10px;min-height:44px;border-radius:12px;background:#eef7f6;border:1.5px solid #0f7b73;color:#0b5c56;font-weight:800;font-size:15.5px}
+.bnaskt{font-size:15px;margin:4px 0 8px}.bnaskq{width:100%;min-height:96px;font-size:16px;line-height:1.5;padding:10px;border-radius:12px;border:1.5px solid #9db6ea;box-sizing:border-box}
+.bnaskgo{display:flex;gap:8px;margin:10px 0 4px}.bnaskgo a{flex:1;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;background:#0f7b73;color:#fff;font-weight:800;font-size:15px;text-decoration:none;padding:0 6px;text-align:center}.bnaskgo a+a{background:#1f4fa0}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612121150';window.MOKHOE_VER=V;
+(function(){var V='202612150300';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -3198,7 +3201,22 @@ let BDATA=null;try{BDATA=JSON.parse(localStorage.getItem('mokhoe-bdata')||'null'
 fetch('benefit.json?n='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.pastor)return;const ch=!BDATA||BDATA.updated!==j.updated;BDATA=j;try{localStorage.setItem('mokhoe-bdata',JSON.stringify(j))}catch(x){}if(ch&&location.hash==='#benefit')route()}).catch(()=>{});
 const bdLinks=L=>(L||[]).map(([n,u])=>u==='#htx'?`<a href="#" data-htx="app">📱 ${esc(n)}</a>`:`<a href="${esc(u)}"${/^https?:/.test(u)?' target="_blank" rel="noopener"':''}>${esc(n)}</a>`).join('');
 const bdHTML=k=>{const L=BDATA&&BDATA[k];if(!L||!L.length)return k==='pastor'?pastorHTML():churchHTML();
- return `<p class="bnupd">🔄 최신 확인 <b>${esc(BDATA.updated||'')}</b>${BDATA.notice?' · '+esc(BDATA.notice):''}</p>`+L.map(x=>`<details class="bni"><summary><b>${esc(x.t)}${x.hot?` <i class="bnhot">${esc(x.hot)}</i>`:''}</b></summary><div class="bnb">${x.b}</div>${x.links&&x.links.length?`<div class="bnlinks">${bdLinks(x.links)}</div>`:''}</details>`).join('')};
+ return `<p class="bnupd">🔄 최신 확인 <b>${esc(BDATA.updated||'')}</b>${BDATA.notice?' · '+esc(BDATA.notice):''}</p>`+L.map((x,i)=>`<details class="bni"><summary><b>${esc(x.t)}${x.hot?` <i class="bnhot">${esc(x.hot)}</i>`:''}</b></summary><div class="bnb">${x.b}</div>${x.links&&x.links.length?`<div class="bnlinks">${bdLinks(x.links)}</div>`:''}<button type="button" class="bnaskb" data-bnask="${k}:${i}">💬 AI에게 물어보기</button></details>`).join('')};
+/* 💬 AI에게 물어보기: 질문 + 이 칸의 확인된 설명을 묶어 목사님 휴대폰의 Claude·ChatGPT를 질문이 채워진 채로 엽니다(서버·비용 없음, 각자 계정 사용) */
+const bnAskCtx=k=>{const [g,i]=String(k).split(':');return (BDATA&&BDATA[g]||[])[+i]};
+const bnAskText=(x,q)=>{const plain=String(x.b||'').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').trim();
+ return `저는 한국 교회의 목회자입니다. 아래는 '${x.t.replace(/^[^가-힣A-Za-z0-9]+/,'').trim()}'에 대한 안내입니다(${(BDATA&&BDATA.updated)||''} 확인).\n\n${plain}\n\n제 질문: ${q.trim()}\n\n지금 한국 법과 정부 기준으로, 어르신도 알기 쉬운 존댓말로 짧게 답해 주세요. 확실하지 않은 것은 그렇다고 말하고, 어느 기관(구청 세무과·세무서·국민연금공단 등)에 확인하면 되는지 알려 주세요.`};
+const bnAskSync=()=>{const x=bnAskCtx(($('#bnAskK')||{}).value);const q=(($('#bnAskQ')||{}).value||'').trim();if(!x)return;const txt=bnAskText(x,q||'이 내용을 쉽게 풀어서 설명해 주세요.');
+ const dt=$('#dt');if(dt)dt.value=txt;const e=encodeURIComponent(txt);const c=$('#bnAskC'),g=$('#bnAskG');if(c)c.href='https://claude.ai/new?q='+e;if(g)g.href='https://chatgpt.com/?q='+e};
+const bnAskOpen=k=>{const x=bnAskCtx(k);if(!x)return;
+ dlg(`<h2 style="font-size:20px">💬 AI에게 물어보기</h2><p class="bnaskt"><b>${esc(x.t)}</b>에 대해 궁금한 것을 적어 주세요.</p>
+ <input type="hidden" id="bnAskK" value="${esc(k)}"><textarea id="bnAskQ" class="bnaskq" placeholder="예: 교회 주차장으로 쓸 땅을 사도 취득세가 면제되나요?"></textarea>
+ <div class="bnaskgo"><a id="bnAskC" href="#" target="_blank" rel="noopener">Claude에게 묻기</a><a id="bnAskG" href="#" target="_blank" rel="noopener">ChatGPT에게 묻기</a></div>
+ <p class="bnhint">누르면 목사님 휴대폰의 AI 앱(또는 누리집)이 질문이 채워진 채로 열립니다. 처음 한 번은 가입·로그인이 필요할 수 있습니다(무료). 다른 AI를 쓰시면 아래 [복사]를 눌러 붙여 넣으세요.<br>AI 답은 틀릴 수 있으니 중요한 것은 꼭 해당 기관에 확인하세요.</p>
+ <textarea id="dt" hidden readonly></textarea>`);bnAskSync();setTimeout(()=>{const q=$('#bnAskQ');if(q)q.focus()},80)};
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='bnAskQ')bnAskSync()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-bnask]');if(a){e.preventDefault();bnAskOpen(a.dataset.bnask);return}
+ const go=e.target.closest('#bnAskC,#bnAskG');if(go){bnAskSync();if(!(($('#bnAskQ')||{}).value||'').trim())toast('질문을 적지 않아 이 칸 내용을 쉽게 풀어 달라고 물어봅니다')}});
 const BNTABS=[['tax','⏰ 종교인과세'],['find','🤝 성도 혜택 찾기'],['pastor','🙋 목회자 혜택'],['church','⛪ 교회 혜택']];
 V.benefit=()=>{const soon=txSoon();if(BNF.tab==='find'&&!BNF.res&&!BNF.loading&&!BNF.err&&govKey()&&(BNF.topic||BNF.q))setTimeout(bnfSearch,60);return `<div class="aichatw" id="aichatw" ${chat.some(m=>m.me)?'':'hidden'}><div class="aichh"><b>💬 AI 목회비서 대답</b><button type="button" class="ghost sm" data-chatclr>지우기</button></div><div id="chat" class="chat"></div></div>
  <section class="flock bnf"><h3 class="tabh">🎁 목회누림혜택 <small>나라가 주는 혜택을 놓치지 않게</small></h3>
