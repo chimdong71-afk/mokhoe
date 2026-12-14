@@ -1472,6 +1472,19 @@ html.aiapp nav#nav a.n-benefit{white-space:normal!important;line-height:1.15!imp
 .bnupd{font-size:13.5px;color:#0b5c56;background:#eefaf8;border-radius:10px;padding:8px 10px;margin:0 0 10px;line-height:1.5}.bnhot{font-style:normal;font-size:12.5px;background:#c62f3a;color:#fff;border-radius:8px;padding:1px 7px;vertical-align:2px}
 .bnb{font-size:15px;line-height:1.65;color:#333;margin-top:8px}.bndis{margin-top:14px}.bnkey{margin-top:14px;font-size:14px}
 
+.bnname{display:flex;gap:6px;align-items:stretch;margin:8px 0 6px;flex-wrap:wrap}.bnname input{flex:1;min-width:0;min-height:50px;font-size:17px}
+.bnname .micb{flex:none;min-height:50px}
+.bncand{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.bncand button{display:grid;text-align:left;min-height:52px;padding:6px 10px;border-radius:12px;background:#fff!important;color:#1d2944!important;border:1.5px solid #a9dcd6!important}
+.bncand button b{font-size:16px}.bncand small{font-size:12.5px;color:#667;font-weight:500}
+.bnpick{background:#eefaf8;border:1.5px solid #0f7b73;border-radius:12px;padding:8px 10px;font-size:15.5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.bnpick button{margin-left:auto;min-height:36px}
+.bnnone{font-size:14px;color:#7a4a4a;margin:4px 0}.bnage{display:flex!important;align-items:center;gap:6px;font-size:15px}.bnage input{width:90px;min-height:42px}
+.bnlive{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:10px 0;font-size:15.5px}.bnlive b{font-size:15px}
+.bnlive label{display:flex!important;align-items:center;gap:6px;margin:0!important;min-height:40px;padding:0 12px;border:1.5px solid #d8dfec;border-radius:20px;background:#fff}
+.bnlive{display:grid!important;grid-template-columns:auto 1fr 1fr;gap:6px!important}.bnlive label{padding:0 8px!important;white-space:nowrap;font-size:14.5px;justify-content:center}
+.bnlive label:has(input:checked){border-color:#0f7b73;background:#eefaf8;color:#0b5c56;font-weight:700}.bnlive input{width:18px;height:18px;margin:0}
+.bnmem .bnbig{margin:4px 0 4px}.bnhint{font-size:12.5px;color:#667;margin:4px 2px 0;line-height:1.45}
+.bntp{font-style:normal;background:#0f7b73;color:#fff;border-radius:6px;padding:0 6px;font-size:11.5px;margin-right:2px}
+.bnmore{margin:10px 0}.bnmore summary{cursor:pointer;font-size:14.5px;color:#25324d;font-weight:700}
 /* 종교인과세 칸 작게 (2026-12-15 대표: 폰에서 많이 보이게) */
 .bnf .bntabs{gap:6px;margin:2px 0 10px}.bnf .bntabs button{min-height:40px;font-size:15px;padding:4px 6px}
 .txbox{padding:8px 10px}.txh b{font-size:16px}.txsw{min-height:36px;padding:4px 12px;font-size:14px}
@@ -3020,9 +3033,9 @@ const GOV24KEY='';
 const BNF_CHECKED='2026-12-15'; /* 안내 글을 마지막으로 확인한 날 — 법·제도가 바뀌면 고치고 날짜도 바꾸세요 */
 KINDS.push(['세금','#0f7b73']);
 const BNK='mokhoe-benefit',TXK='mokhoe-taxalert',GKK='mokhoe-gov24key';
-let BNF={tab:'tax',sido:'대구광역시',sgg:'',topic:'',res:null,loading:false,err:'',at:'',mem:'',alone:false,q:''};
+let BNF={tab:'tax',sido:'대구광역시',sgg:'',topic:'',res:null,loading:false,err:'',at:'',mem:'',alone:false,q:'',name:'',live:'',age:''};
 try{Object.assign(BNF,JSON.parse(localStorage.getItem(BNK)||'{}'),{res:null,loading:false,err:''})}catch(x){}
-const bnfSave=()=>{try{localStorage.setItem(BNK,JSON.stringify({tab:BNF.tab,sido:BNF.sido,sgg:BNF.sgg,topic:BNF.topic,mem:BNF.mem,alone:BNF.alone,q:BNF.q}))}catch(x){}};
+const bnfSave=()=>{try{localStorage.setItem(BNK,JSON.stringify({tab:BNF.tab,sido:BNF.sido,sgg:BNF.sgg,topic:BNF.topic,mem:BNF.mem,alone:BNF.alone,q:BNF.q,name:BNF.name,live:BNF.live,age:BNF.age}))}catch(x){}};
 let TX={on:false,wh:'직접',half:false,ye:true};try{Object.assign(TX,JSON.parse(localStorage.getItem(TXK)||'{}'))}catch(x){}
 const txSave=()=>{try{localStorage.setItem(TXK,JSON.stringify(TX))}catch(x){}};
 const govKey=()=>GOV24KEY||(()=>{try{return localStorage.getItem(GKK)||''}catch(x){return ''}})();
@@ -3125,23 +3138,46 @@ const bnfSearch=async()=>{BNF.loading=true;BNF.err='';BNF.res=null;bnfDraw();
 const bnfShareText=x=>`[혜택 안내] ${x.n}\n\n· 하는 곳: ${x.org}\n· 무엇: ${x.cnt||x.sum}\n· 누가: ${x.tgt}\n${x.dl?'· 신청 기간: '+x.dl+'\n':''}${x.how?'· 신청: '+x.how+'\n':''}${x.tel?'· 문의: '+x.tel+'\n':''}${x.url?'· 자세히: '+x.url+'\n':''}\n받으실 수 있는지는 위 문의처나 주민센터에서 꼭 확인해 보세요.\n— ${typeof site!=='undefined'&&site.name?site.name:'교회'} 드림`;
 const memAge=m=>m&&m.by?RT.getFullYear()-m.by:0;
 const memTopics=()=>{const m=FLOCK.find(x=>String(x.id)===String(BNF.mem));const a=memAge(m),t=[];if(BNF.alone)t.push('alone');if(a>=65)t.push('old');if(a&&a<35&&a>=19)t.push('young');return t};
+/* 성도 이름(말·글) → 대상자 → 주거 상태 → 나이·주거에 맞는 분야를 저절로 골라 한 번에 찾기 (2026-12-15 대표) */
+const bnROLEW=/(목사|전도사|장로|권사|집사|안수집사|성도|청년|학생|님|씨)+$/;
+const bnNmQ=v=>String(v||'').replace(/\s/g,'').replace(bnROLEW,'');
+const bnCandList=()=>{const q=bnNmQ(BNF.name);if(!q)return [];return FLOCK.filter(m=>{const n=pNm(m.name);return n&&(n.includes(q)||q.includes(n)||cho(m.name).includes(q))}).slice(0,8)};
+const bnFamSize=m=>{try{const f=famList().find(f=>f.ms.some(x=>x===m||x.id===m.id));return f?f.ms.length:1}catch(x){return 1}};
+const bnCurMem=()=>FLOCK.find(x=>String(x.id)===String(BNF.mem));
+const bnCurAge=()=>{const m=bnCurMem();return m&&m.by?memAge(m):(+BNF.age||0)};
+const bnAutoTopics=()=>{const a=bnCurAge(),T=[];if(BNF.live==='alone')T.push('alone');if(a>=65)T.push('old');if(a&&a<19)T.push('baby');if(a>=19&&a<=34)T.push('young','job');if(BNF.live==='alone')T.push('house');T.push('crisis','med');return [...new Set(T)]};
+const bnCandHTML=()=>{const m=bnCurMem();if(m)return `<div class="bnpick">✓ <b>${esc(fName(m))}</b>${memAge(m)?` · ${memAge(m)}세`:''}${m.group?` · ${esc(m.group)}`:''} <button type="button" class="ghost sm" data-bnunpick>다른 분</button></div>`;
+ if(!BNF.name.trim())return '';const L=bnCandList();
+ if(!L.length)return `<p class="bnnone">교적에서 ‘${esc(BNF.name)}’ 님을 찾지 못했습니다. 교적에 없는 분이면 나이만 적어 주세요.</p><label class="bnage">나이 <input id="bnAge" type="number" inputmode="numeric" min="0" max="120" value="${esc(BNF.age)}" placeholder="예: 78"> 세</label>`;
+ return `<div class="bncand">${L.map(x=>`<button type="button" data-bnpick="${esc(x.id)}"><b>${esc(fName(x))}</b><small>${memAge(x)?memAge(x)+'세':''}${x.group?' · '+esc(x.group):''}${bnFamSize(x)>1?' · 가족 '+bnFamSize(x)+'명':' · 혼자'}</small></button>`).join('')}</div>`};
+const bnfAuto=async()=>{const T=bnAutoTopics();BNF.loading=true;BNF.err='';BNF.res=null;BNF.topic='';BNF.q='';bnfDraw();
+ try{const local=(await govFetch({'소관기관명::LIKE':sidoShort(BNF.sido)})).filter(inRegion);let items=[];
+  for(const k of T){const t=TOPICS.find(x=>x[0]===k);if(!t)continue;const hit=local.filter(x=>t[3].test(x.n+' '+x.sum+' '+x.tgt+' '+x.fld));
+   for(const w of t[2]){const nat=(await govFetch({'서비스명::LIKE':w})).filter(x=>isNation(x)||inRegion(x));hit.push(...nat)}
+   hit.forEach(x=>items.push(Object.assign({},x,{tp:t[1]})))}
+  const seen=new Set();items=items.filter(x=>x.id&&!seen.has(x.id)&&seen.add(x.id));
+  BNF.res=items;BNF.at=new Date().toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})}
+ catch(e){BNF.err=e.message==='nokey'?'nokey':'fail'}
+ BNF.loading=false;bnfDraw()};
 const resHTML=()=>{if(BNF.loading)return `<div class="bnwait">🔎 정부24 자료에서 찾고 있습니다…</div>`;
  if(BNF.err==='nokey')return `<div class="bnnote">실시간 검색을 준비 중입니다. 지금은 아래 <b>복지로·정부24</b>에서 바로 찾아보시거나 <b>☎ 129</b>(보건복지상담센터)로 물어보세요.</div>`;
  if(BNF.err)return `<div class="bnnote">정부 자료를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.</div>`;
  if(!BNF.res)return `<div class="bnnote">위에서 <b>지역</b>을 고르고 <b>찾을 분야</b>를 누르시면 정부24에 올라온 최신 혜택을 찾아 드립니다.</div>`;
  if(!BNF.res.length)return `<div class="bnnote">조건에 맞는 혜택을 찾지 못했습니다. 다른 분야를 눌러 보시거나 구·군을 비워 보세요.</div>`;
- return `<p class="bnmeta">${esc(BNF.sido)} ${esc(BNF.sgg)} · <b>${BNF.res.length}건</b> · ${esc(BNF.at)} 정부24 자료 <small>(우리 지역 먼저, 그다음 전국 공통)</small></p>`+
- BNF.res.slice(0,40).map((x,i)=>`<details class="bni"><summary><b>${esc(x.n)}</b><span class="bnorg ${isNation(x)?'nat':''}">${isNation(x)?'전국':'우리 지역'} · ${esc(x.org)}</span><small>${esc(x.sum)}</small></summary>
+ const who=bnCurMem()?fName(bnCurMem())+' 님께 맞는 ':'';return `<p class="bnmeta">${who?`<b>${esc(who)}</b>`:''}${esc(BNF.sido)} ${esc(BNF.sgg)} · <b>${BNF.res.length}건</b> · ${esc(BNF.at)} 정부24 자료 <small>(우리 지역 먼저, 그다음 전국 공통)</small></p>`+
+ BNF.res.slice(0,40).map((x,i)=>`<details class="bni"><summary><b>${esc(x.n)}</b><span class="bnorg ${isNation(x)?'nat':''}">${x.tp?`<i class="bntp">${esc(x.tp.replace(/^\S+\s/,''))}</i> `:''}${isNation(x)?'전국':'우리 지역'} · ${esc(x.org)}</span><small>${esc(x.sum)}</small></summary>
   <dl>${x.tgt?`<dt>누가</dt><dd>${esc(x.tgt)}</dd>`:''}${x.cnt?`<dt>무엇을</dt><dd>${esc(x.cnt)}</dd>`:''}${x.dl?`<dt>신청 기간</dt><dd>${esc(x.dl)}</dd>`:''}${x.how?`<dt>신청 방법</dt><dd>${esc(x.how)}</dd>`:''}${x.tel?`<dt>문의</dt><dd>${esc(x.tel)}</dd>`:''}</dl>
   <div class="row" style="margin:8px 0 0">${x.url?`<a class="bngo" href="${esc(x.url)}" target="_blank" rel="noopener">자세히·신청</a>`:''}<button type="button" class="ghost sm" data-bnshare="${i}">📤 성도에게 보내기</button></div></details>`).join('')+(BNF.res.length>40?`<p class="note">앞의 40건만 보여 드립니다. 분야를 좁혀 보세요.</p>`:'')};
 const findHTML=()=>{const sg=SGG[BNF.sido]||[];return `
  <div class="bnreg"><b>📍 우리 지역</b><div class="f2"><label>시·도<select id="bnSido">${SIDO.map(s=>`<option ${s===BNF.sido?'selected':''}>${s}</option>`).join('')}</select></label>
  <label>구·군·시<input id="bnSgg" list="bnSggL" value="${esc(BNF.sgg)}" placeholder="예: 달서구 (비우면 시·도 전체)"><datalist id="bnSggL">${sg.map(s=>`<option value="${s}">`).join('')}</datalist></label></div></div>
- <button type="button" class="bnbig" data-bntopic="alone">🏠 홀로 사시는 성도 혜택 찾아 주기</button>
- <div class="bnmem"><b>👤 교적에서 성도 고르기</b> <small>나이에 맞는 혜택을 골라 찾습니다</small><div class="f2"><label>성도<select id="bnMem"><option value="">고르지 않음</option>${FLOCK.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name))).map(m=>`<option value="${esc(m.id)}" ${String(m.id)===String(BNF.mem)?'selected':''}>${esc(fName(m))}${memAge(m)?' ('+memAge(m)+'세)':''}</option>`).join('')}</select></label>
- <label class="bnchk"><input type="checkbox" id="bnAlone" ${BNF.alone?'checked':''}> 혼자 사십니다</label></div>${BNF.mem||BNF.alone?`<button type="button" class="sm" data-bnmemgo>이 성도에게 맞는 혜택 찾기</button>`:''}</div>
- <h4 class="mpt">🔎 분야를 누르세요</h4><div class="bntops">${TOPICS.map(t=>`<button type="button" data-bntopic="${t[0]}" class="${BNF.topic===t[0]?'on':''}">${t[1]}</button>`).join('')}<button type="button" data-bntopic="" class="${BNF.topic===''&&!BNF.q&&BNF.res?'on':''}">📋 우리 지역 전체</button></div>
- <div class="bnq"><input id="bnQ" value="${esc(BNF.q)}" placeholder="낱말로 찾기 (예: 틀니, 보청기, 난방비)"><button type="button" data-bnq>찾기</button></div>
+ <div class="bnmem"><b>🙏 교회 성도 혜택 찾아 주기</b>
+  <div class="bnname"><input id="bnName" value="${esc(BNF.name)}" placeholder="성도 이름을 말하거나 적으세요" autocomplete="off"></div>
+  <div id="bnCand">${bnCandHTML()}</div>
+  <div class="bnlive"><b>주거 상태</b><label><input type="radio" name="bnlive" value="alone" ${BNF.live==='alone'?'checked':''}> 혼자 사심</label><label><input type="radio" name="bnlive" value="family" ${BNF.live==='family'?'checked':''}> 가족과 함께</label></div>
+  <button type="button" class="bnbig" data-bnauto>🔎 이 성도 혜택 모두 찾기</button>
+  <p class="bnhint">나이와 주거 상태에 맞는 분야(어르신·홀로 사시는 분·청년·아이·긴급생계·병원비 등)를 저절로 골라 한 번에 찾습니다.</p></div>
+ <details class="bnmore"><summary>🔤 낱말로 따로 찾기</summary><div class="bnq"><input id="bnQ" value="${esc(BNF.q)}" placeholder="예: 틀니, 보청기, 난방비"><button type="button" data-bnq>찾기</button></div></details>
  <div id="bnRes">${resHTML()}</div>
  <div class="bnlinks"><a href="https://www.bokjiro.go.kr" target="_blank" rel="noopener">복지로</a><a href="https://www.gov.kr" target="_blank" rel="noopener">정부24 보조금24</a><a href="tel:129">📞 보건복지상담 129</a></div>
  ${GOV24KEY?'':`<details class="bnkey"><summary>🔑 실시간 자료 연결 (관리자)</summary><p class="note">공공데이터포털 '행정안전부_대한민국 공공서비스(혜택) 정보'의 일반 인증키(Decoding)를 넣으면 이 휴대폰에서 실시간 검색이 됩니다.</p><div class="bnq"><input id="bnKey" placeholder="인증키 붙여 넣기" value="${esc(govKey())}"><button type="button" data-bnkey>저장</button></div></details>`}`};
@@ -3175,6 +3211,10 @@ document.addEventListener('click',e=>{const t=e.target;
  const tb=t.closest('[data-bntab]');if(tb){BNF.tab=tb.dataset.bntab;bnfSave();route();return}
  if(t.closest('[data-txon]')){TX.on=!TX.on;txSave();txSync();route();toast(TX.on?'종교인과세 알림을 켰습니다. 달력에도 넣었습니다':'알림을 껐습니다. 달력에서도 뺐습니다');return}
  const tp=t.closest('[data-bntopic]');if(tp){BNF.topic=tp.dataset.bntopic;BNF.q='';bnfSave();document.querySelectorAll('.bntops button').forEach(b=>b.classList.toggle('on',b===tp));bnfSearch();const r=$('#bnRes');if(r)r.scrollIntoView({behavior:'smooth',block:'start'});return}
+ const pk=t.closest('[data-bnpick]');if(pk){const m=FLOCK.find(x=>String(x.id)===pk.dataset.bnpick);if(m){BNF.mem=m.id;BNF.name=m.name;BNF.live=bnFamSize(m)>1?'family':'alone';bnfSave();route()}return}
+ if(t.closest('[data-bnunpick]')){BNF.mem='';BNF.name='';BNF.res=null;bnfSave();route();setTimeout(()=>{const i=$('#bnName');if(i)i.focus()},50);return}
+ if(t.closest('[data-bnauto]')){if(!BNF.mem&&!BNF.name.trim()){toast('성도 이름을 말하거나 적어 주세요');const i=$('#bnName');if(i)i.focus();return}if(!BNF.live){toast('주거 상태(혼자 / 가족과 함께)를 골라 주세요');return}if(!bnCurMem()&&!(+BNF.age)){toast('나이를 적어 주시면 더 잘 찾습니다');}
+  bnfSave();bnfAuto();const r=$('#bnRes');if(r)r.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(t.closest('[data-bnmemgo]')){const T=memTopics();if(!T.length){toast('교적에 생년이 없어 나이를 모릅니다. 분야를 직접 눌러 주세요');return}BNF.topic=T[0];BNF.q='';bnfSave();bnfSearch();return}
  if(t.closest('[data-bnq]')){const q=($('#bnQ')||{}).value||'';if(!q.trim()){toast('찾을 낱말을 적어 주세요');return}BNF.q=q.trim();BNF.topic='';bnfSave();bnfSearch();return}
  if(t.closest('[data-bnkey]')){try{localStorage.setItem(GKK,($('#bnKey')||{}).value.trim())}catch(x){}toast('인증키를 저장했습니다');bnfSearch();return}
@@ -3186,7 +3226,10 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='bnSgg'){BNF.sgg=t.value.trim();bnfSave();if(BNF.res)bnfSearch();return}
  if(t.id==='bnMem'){BNF.mem=t.value;bnfSave();route();return}
  if(t.id==='bnAlone'){BNF.alone=t.checked;bnfSave();route();return}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='bnQ'){e.preventDefault();const b=document.querySelector('[data-bnq]');if(b)b.click()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='bnName'){BNF.name=t.value;BNF.mem='';const m=bnCandList();const ex=m.filter(x=>pNm(x.name)===bnNmQ(t.value));if(ex.length===1){BNF.mem=ex[0].id;BNF.live=BNF.live||(bnFamSize(ex[0])>1?'family':'alone');bnfSave();route();return}bnfSave();const c=$('#bnCand');if(c)c.innerHTML=bnCandHTML()}
+ if(t.id==='bnAge'){BNF.age=t.value;bnfSave()}});
+document.addEventListener('change',e=>{if(e.target.name==='bnlive'){BNF.live=e.target.value;bnfSave()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='bnName'){e.preventDefault();const b=document.querySelector('[data-bnauto]');if(b)b.click();return}if(e.key==='Enter'&&e.target.id==='bnQ'){e.preventDefault();const b=document.querySelector('[data-bnq]');if(b)b.click()}});
 /* AI 목회비서에게 말로 물어볼 때 */
 const benefitTry=q=>{const raw=String(q||'').trim();if(!raw)return false;
  if(/종교인\s*과세|종교인\s*소득|원천세|지급명세서|장려금|종합소득세|세금\s*(신고|일정|언제)/.test(raw)){me(raw);const P=txPlan().slice(0,4);
@@ -3493,7 +3536,7 @@ try{route()}catch(e){}
    - 크롬 등 웹: 브라우저 음성 인식을 씁니다(처음 한 번 마이크 허용). */
 (function(){const ML=()=>{const P=window.MOKHOE_PLUS;const n=P?P.voiceLeft():Infinity;return n===Infinity?'🎤 음성 입력<small class="micn">'+(P&&P.isPaid&&P.isPaid()?'⭐ <b class="vred">무제한</b>':'무료 체험 중 · <b class="vred">무제한</b>')+'</small>':'🎤 음성 입력<small class="micn">오늘 '+n+'번 남음</small>'};const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const AND=window.MokhoeAndroid;
  const say=m=>{const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(say.h);say.h=setTimeout(()=>t.classList.remove('on'),2600)};
- const TARGETS=[['aiI','AI 목회비서에게 말로 묻기'],['chatI','AI 목회비서에게 말로 묻기'],['qdI','이 날짜에 말로 일정 넣기']];
+ const TARGETS=[['aiI','AI 목회비서에게 말로 묻기'],['chatI','AI 목회비서에게 말로 묻기'],['qdI','이 날짜에 말로 일정 넣기'],['bnName','성도 이름을 말로 넣기']];
  function addMics(){TARGETS.forEach(([id,label])=>{const inp=document.getElementById(id);if(!inp||inp.dataset.mic)return;inp.dataset.mic=1;
   const b=document.createElement('button');b.type='button';b.className='micb';b.innerHTML=ML();b.title=label;b.setAttribute('aria-label',label);b.dataset.micFor=id;inp.insertAdjacentElement('afterend',b)})}
  let busy=null;
