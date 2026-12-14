@@ -1602,7 +1602,7 @@ html.aiapp nav#nav a.n-benefit{white-space:normal!important;line-height:1.15!imp
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612150730';window.MOKHOE_VER=V;
+(function(){var V='202612150740';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -3241,7 +3241,7 @@ if(AIAPP){const H0=V.home;
    ③ 목회자 혜택  ④ 교회 혜택
    실시간 자료: 행정안전부 '대한민국 공공서비스(혜택) 정보' 오픈API (공공데이터포털, 보조금24와 같은 자료)
    ★ 공공데이터포털에서 받은 '일반 인증키(Decoding)'를 아래 GOV24KEY 따옴표 안에 넣으시면 모든 분 휴대폰에서 바로 검색됩니다. */
-const GOV24KEY='';
+const GOV24KEY='c937130eb00268b6f2089b94643d9b0b96f8ba1852089afd818f4dc371451801'; /* 2026-12-15 대표 발급 (공공데이터포털 무료 키, 하루 사용 횟수만 있음) */
 const BNF_CHECKED='2026-12-15'; /* 안내 글을 마지막으로 확인한 날 — 법·제도가 바뀌면 고치고 날짜도 바꾸세요 */
 KINDS.push(['세금','#0f7b73']);
 const BNK='mokhoe-benefit',TXK='mokhoe-taxalert',GKK='mokhoe-gov24key';
@@ -3345,7 +3345,7 @@ const bnfSearch=async()=>{BNF.loading=true;BNF.err='';BNF.res=null;bnfDraw();
   const seen=new Set();items=items.filter(x=>x.id&&!seen.has(x.id)&&seen.add(x.id));
   items.sort((a,b)=>(isNation(a)?1:0)-(isNation(b)?1:0));
   BNF.res=items;BNF.at=new Date().toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})}
- catch(e){BNF.err=e.message==='nokey'?'nokey':'fail'}
+ catch(e){BNF.err=e.message==='nokey'?'nokey':/http(429|403)/.test(e.message)?'limit':'fail'}
  BNF.loading=false;bnfDraw()};
 const bnfShareText=x=>`[혜택 안내] ${x.n}\n\n· 하는 곳: ${x.org}\n· 무엇: ${x.cnt||x.sum}\n· 누가: ${x.tgt}\n${x.dl?'· 신청 기간: '+x.dl+'\n':''}${x.how?'· 신청: '+x.how+'\n':''}${x.tel?'· 문의: '+x.tel+'\n':''}${x.url?'· 자세히: '+x.url+'\n':''}\n받으실 수 있는지는 위 문의처나 주민센터에서 꼭 확인해 보세요.\n— ${typeof site!=='undefined'&&site.name?site.name:'교회'} 드림`;
 const memAge=m=>m&&m.by?RT.getFullYear()-m.by:0;
@@ -3369,10 +3369,10 @@ const bnfAuto=async()=>{const T=bnAutoTopics();BNF.loading=true;BNF.err='';BNF.r
    hit.forEach(x=>items.push(Object.assign({},x,{tp:t[1]})))}
   const seen=new Set();items=items.filter(x=>x.id&&!seen.has(x.id)&&seen.add(x.id));
   BNF.res=items;BNF.at=new Date().toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})}
- catch(e){BNF.err=e.message==='nokey'?'nokey':'fail'}
+ catch(e){BNF.err=e.message==='nokey'?'nokey':/http(429|403)/.test(e.message)?'limit':'fail'}
  BNF.loading=false;bnfDraw()};
 const resHTML=()=>{if(BNF.loading)return `<div class="bnwait">🔎 정부24 자료에서 찾고 있습니다…</div>`;
- if(BNF.err==='nokey')return `<div class="bnnote">실시간 검색을 준비 중입니다. 지금은 아래 <b>복지로·정부24</b>에서 바로 찾아보시거나 <b>☎ 129</b>(보건복지상담센터)로 물어보세요.</div>`;
+ if(BNF.err==='limit')return `<div class="bnnote">오늘은 혜택 검색 횟수가 다 찼습니다. 내일 다시 찾아 주세요. 지금 바로 보시려면 <a href="https://www.gov.kr/portal/rcvfvrSvc/main" target="_blank" rel="noopener"><b>보조금24</b></a>에서 찾으시거나 <b>☎ 129</b>로 물어보세요.</div>`; if(BNF.err==='nokey')return `<div class="bnnote">실시간 검색을 준비 중입니다. 지금은 아래 <b>복지로·정부24</b>에서 바로 찾아보시거나 <b>☎ 129</b>(보건복지상담센터)로 물어보세요.</div>`;
  if(BNF.err)return `<div class="bnnote">정부 자료를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.</div>`;
  if(!BNF.res)return `<div class="bnnote">위에서 <b>지역</b>을 고르고 <b>찾을 분야</b>를 누르시면 정부24에 올라온 최신 혜택을 찾아 드립니다.</div>`;
  if(!BNF.res.length)return `<div class="bnnote">조건에 맞는 혜택을 찾지 못했습니다. 다른 분야를 눌러 보시거나 구·군을 비워 보세요.</div>`;
