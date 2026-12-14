@@ -1505,13 +1505,15 @@ html.aiapp nav#nav a.n-benefit{white-space:normal!important;line-height:1.15!imp
 .txalert{padding:7px 10px;font-size:13.5px;margin-bottom:8px}
 .bnaskb{display:block;width:100%;margin-top:10px;min-height:44px;border-radius:12px;background:#eef7f6;border:1.5px solid #0f7b73;color:#0b5c56;font-weight:800;font-size:15.5px}
 .bnaskt{font-size:15px;margin:4px 0 8px}.bnaskq{width:100%;min-height:96px;font-size:16px;line-height:1.5;padding:10px;border-radius:12px;border:1.5px solid #9db6ea;box-sizing:border-box}
+.bnasks{font-size:14px;color:#0b5c56;font-weight:700;margin:6px 2px 0;line-height:1.45}.bnasks:empty{display:none}
+#dlg .micb[data-mic-for=bnAskQ]{width:100%;margin-top:8px}
 .bnaskgo{display:flex;gap:8px;margin:10px 0 4px}.bnaskgo a{flex:1;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;background:#0f7b73;color:#fff;font-weight:800;font-size:15px;text-decoration:none;padding:0 6px;text-align:center}.bnaskgo a+a{background:#1f4fa0}
 </style>
 <script>
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612150300';window.MOKHOE_VER=V;
+(function(){var V='202612150400';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -3209,8 +3211,8 @@ const bnAskText=(x,q)=>{const plain=String(x.b||'').replace(/<[^>]+>/g,'').repla
 const bnAskSync=()=>{const x=bnAskCtx(($('#bnAskK')||{}).value);const q=(($('#bnAskQ')||{}).value||'').trim();if(!x)return;const txt=bnAskText(x,q||'이 내용을 쉽게 풀어서 설명해 주세요.');
  const dt=$('#dt');if(dt)dt.value=txt;const e=encodeURIComponent(txt);const c=$('#bnAskC'),g=$('#bnAskG');if(c)c.href='https://claude.ai/new?q='+e;if(g)g.href='https://chatgpt.com/?q='+e};
 const bnAskOpen=k=>{const x=bnAskCtx(k);if(!x)return;
- dlg(`<h2 style="font-size:20px">💬 AI에게 물어보기</h2><p class="bnaskt"><b>${esc(x.t)}</b>에 대해 궁금한 것을 적어 주세요.</p>
- <input type="hidden" id="bnAskK" value="${esc(k)}"><textarea id="bnAskQ" class="bnaskq" placeholder="예: 교회 주차장으로 쓸 땅을 사도 취득세가 면제되나요?"></textarea>
+ dlg(`<h2 style="font-size:20px">💬 AI에게 물어보기</h2><p class="bnaskt"><b>${esc(x.t)}</b>에 대해 궁금한 것을 <b>🎤 말로 하시거나</b> 글로 적어 주세요.</p>
+ <input type="hidden" id="bnAskK" value="${esc(k)}"><textarea id="bnAskQ" class="bnaskq" placeholder="예: 교회 주차장으로 쓸 땅을 사도 취득세가 면제되나요?"></textarea><p id="bnAskS" class="bnasks" aria-live="polite"></p>
  <div class="bnaskgo"><a id="bnAskC" href="#" target="_blank" rel="noopener">Claude에게 묻기</a><a id="bnAskG" href="#" target="_blank" rel="noopener">ChatGPT에게 묻기</a></div>
  <p class="bnhint">누르면 목사님 휴대폰의 AI 앱(또는 누리집)이 질문이 채워진 채로 열립니다. 처음 한 번은 가입·로그인이 필요할 수 있습니다(무료). 다른 AI를 쓰시면 아래 [복사]를 눌러 붙여 넣으세요.<br>AI 답은 틀릴 수 있으니 중요한 것은 꼭 해당 기관에 확인하세요.</p>
  <textarea id="dt" hidden readonly></textarea>`);bnAskSync();setTimeout(()=>{const q=$('#bnAskQ');if(q)q.focus()},80)};
@@ -3554,7 +3556,7 @@ try{route()}catch(e){}
    - 크롬 등 웹: 브라우저 음성 인식을 씁니다(처음 한 번 마이크 허용). */
 (function(){const ML=()=>{const P=window.MOKHOE_PLUS;const n=P?P.voiceLeft():Infinity;return n===Infinity?'🎤 음성 입력<small class="micn">'+(P&&P.isPaid&&P.isPaid()?'⭐ <b class="vred">무제한</b>':'무료 체험 중 · <b class="vred">무제한</b>')+'</small>':'🎤 음성 입력<small class="micn">오늘 '+n+'번 남음</small>'};const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const AND=window.MokhoeAndroid;
  const say=m=>{const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(say.h);say.h=setTimeout(()=>t.classList.remove('on'),2600)};
- const TARGETS=[['aiI','AI 목회비서에게 말로 묻기'],['chatI','AI 목회비서에게 말로 묻기'],['qdI','이 날짜에 말로 일정 넣기'],['bnName','성도 이름을 말로 넣기']];
+ const TARGETS=[['aiI','AI 목회비서에게 말로 묻기'],['chatI','AI 목회비서에게 말로 묻기'],['qdI','이 날짜에 말로 일정 넣기'],['bnName','성도 이름을 말로 넣기'],['bnAskQ','AI에게 말로 묻기']];
  function addMics(){TARGETS.forEach(([id,label])=>{const inp=document.getElementById(id);if(!inp||inp.dataset.mic)return;inp.dataset.mic=1;
   const b=document.createElement('button');b.type='button';b.className='micb';b.innerHTML=ML();b.title=label;b.setAttribute('aria-label',label);b.dataset.micFor=id;inp.insertAdjacentElement('afterend',b)})}
  let busy=null;
@@ -3569,6 +3571,7 @@ try{route()}catch(e){}
   if(text){inp.value=text;inp.dispatchEvent(new Event('input',{bubbles:true}));
    if(inp.id==='qdI'){if(window.onQdVoice)window.onQdVoice('done',text)}
    else if(inp.id==='aiI'){const f=inp.form;if(f){say('“'+text+'” 찾는 중입니다');(f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true})))}}
+   else if(inp.id==='bnAskQ'){const st=document.getElementById('bnAskS');if(st)st.textContent='✅ 맞게 들어갔으면 아래 [Claude에게 묻기]나 [ChatGPT에게 묻기]를 누르세요. 틀렸으면 🎤를 다시 누르거나 고쳐 쓰세요.'}
    else{inp.focus();say('맞게 들어갔으면 [보내기]를 누르세요')}}}
  document.addEventListener('click',e=>{const btn=e.target.closest('[data-mic-for]');if(!btn)return;e.preventDefault();
   const inp=document.getElementById(btn.dataset.micFor);if(!inp)return;
