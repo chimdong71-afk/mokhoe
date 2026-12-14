@@ -1250,6 +1250,13 @@ section.flock{background:var(--card,#fff);border:1px solid var(--line);border-ra
 .pluslock{background:#fff6d6;border:1.5px dashed #e0b84a;border-radius:12px;padding:12px;font-size:15px;line-height:1.6;color:#4a3800;margin:6px 0}
 .ctabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px}.ctabs button{min-height:46px;font-size:15px;font-weight:800;border-radius:12px;background:#f1f6ef;color:#3f7a45;border:2px solid #cfe2c8}.ctabs button.on{background:#3f7a45;color:#fff;border-color:#3f7a45}
 .cbody .none,.fklist .none,.celec .none{color:var(--mut);font-size:14px;margin:6px 0}
+.bprep{color:#c2416b!important;font-weight:800}.bprepn{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:#fff6f8;border:1px solid #f2c4d2;font-size:15px;line-height:1.55;color:#3a2a30}.bprepn small{color:#776;font-size:13px}.bprepa{display:inline-block;margin-top:6px;font-weight:800;color:#c2416b;text-decoration:none}
+.czone{border:1px solid #e3e8df;border-radius:14px;padding:12px;margin:0 0 14px;background:#fff}.czone.pz{border-color:#e4dcf1;background:#fdfcff}.czh{margin:0 0 4px;font-size:18px}.czb{display:inline-block;border:2px solid #3f7a35;border-radius:10px;padding:4px 14px;margin:0 0 8px;background:#f3f8f1}.pz .czb{border-color:#6a4fb3;background:#f4f0fb}.czn{margin:0 0 10px;font-size:14px;color:#556;line-height:1.5}
+.paddf{display:grid;grid-template-columns:1fr 7.5em;gap:6px;margin:0 0 10px}.paddf .w2{grid-column:1/-1}.paddf input,.paddf select{min-height:44px;font-size:16px;border:1px solid #d6cfe6;border-radius:10px;padding:6px 10px;background:#fff;min-width:0}.paddf button{min-height:46px;font-size:16px;font-weight:800;border-radius:12px;background:#6a4fb3;color:#fff;border:0}
+.ptbl{border:1px solid #e4dcf1;border-radius:12px;overflow:hidden;background:#fff}.prh,.prw{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:8px 10px}.prh{background:#f4f0fb;font-size:13px;font-weight:800;color:#5b4a8a}.prh span:nth-child(2),.prh span:nth-child(3){text-align:center;min-width:3.6em}.pnr{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.prw{border-top:1px dashed #e7e0f3}.prw .pnm{font-weight:800;font-size:16px;white-space:nowrap}.prw .prl{min-height:36px;font-size:14px;border:1px solid #ddd3ee;border-radius:8px;padding:2px 4px;background:#fff;width:7.2em;max-width:100%}.prw .ptx{grid-column:1/-1;font-size:15px;line-height:1.5;padding:2px 2px 0;overflow-wrap:anywhere}.prw .ptx small{color:#99a;font-size:12px}
+.pok{white-space:nowrap;min-height:36px!important;min-width:0!important;width:auto!important;padding:3px 8px!important;margin:0!important;border-radius:10px;border:1px solid #cdbff0!important;background:#f6f2ff!important;color:#5b3fb0!important;font-size:13px!important;font-weight:800;line-height:1.2}.pok small{display:block;font-size:11px;font-weight:600}.pok.on{background:#e8f5e9!important;border-color:#9ccc9f!important;color:#2e7d32!important}.prw.pdone .ptx{color:#7a8a7a;text-decoration:line-through;text-decoration-color:#b5c9b5}
+.czx{margin:4px 0 0;border:1px solid #e3e8df;border-radius:12px;padding:8px 12px;background:#fafcf9}.czx summary{cursor:pointer;font-weight:800;font-size:15px;padding:4px 0}
 .vtl{border:1px solid #d9e6d4;border-radius:12px;background:#fff;overflow:hidden;margin-bottom:12px}.vtlh{padding:10px 12px;font-weight:800;font-size:16px;background:#f3f8f1;border-bottom:1px solid #d9e6d4}.vtlh small{font-weight:600;color:#667;font-size:13px;margin-left:4px}.vrow{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:10px 12px;border-top:1px dashed #dfe8db;font-size:16px;line-height:1.45}.vtlh+.vrow{border-top:0}.vtx{min-width:0;word-break:keep-all;overflow-wrap:anywhere}.vok{color:#2e7d32;font-weight:700;margin-left:4px}.vdelb{min-height:36px!important;min-width:0!important;width:auto!important;padding:4px 12px!important;margin:0!important;border-radius:10px;border:1px solid #e0a3a3!important;background:#fff5f5!important;color:#c62828!important;font-size:14px!important;font-weight:800}.vdelb.sure{background:#c62828!important;color:#fff!important}.vgh{margin:4px 0 8px;font-size:15px}
 .vlist{display:grid;gap:8px}.vp{border:1px solid #d9e6d4;border-radius:12px;background:#fbfdfa;overflow:hidden}.vp summary{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:12px;cursor:pointer;font-size:16px}.vp summary span{font-size:13px;color:var(--mut)}
 .vold{font-style:normal;color:#b3232b;font-weight:700}.vi{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:start;padding:8px 12px;border-top:1px dashed #dfe8db;font-size:15px}
@@ -1668,7 +1675,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612150940';window.MOKHOE_VER=V;
+(function(){var V='202612150950';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -2537,7 +2544,7 @@ const isPlus=()=>true;
 const plusLeft=()=>Math.max(0,nDays(RTODAY,plusEnd()));
 const ymdK=k=>`${k.slice(0,4)}년 ${+k.slice(5,7)}월 ${+k.slice(8)}일`;
 /* 사람 알아듣기: "김은혜 권사님", "정소망 집사", "박 장로님" */
-const RROLES='안수집사|서리집사|명예권사|은퇴권사|원로장로|은퇴장로|협동장로|집사|권사|장로|성도|목사|전도사|강도사|권찰|청년|학생|자매|형제|어르신|할머니|할아버지|선생|사모|교사|구역장|순장';
+const RROLES='은퇴장립집사|장립집사|은퇴안수집사|원로목사|은퇴목사|부목사|여전도사|안수집사|서리집사|명예권사|은퇴권사|원로장로|은퇴장로|협동장로|집사|권사|장로|성도|목사|전도사|강도사|권찰|청년|학생|자매|형제|어르신|할머니|할아버지|선생|사모|교사|구역장|순장';
 const NAMEX=new RegExp('([가-힣]{1,4})\\s*('+RROLES+')\\s*(님)?');
 const NOTNAME=/^(우리|그|저|이|새|옆|앞|뒷|오늘|내일|어제|그제|모레|교회|담임|부|원로|은퇴|여|남|젊은)$/;
 const whoOf=t=>{const m=String(t).match(NAMEX);if(!m)return null;const n=m[1].replace(/^(오늘|어제|그제|내일|모레)/,'');if(!n||NOTNAME.test(n))return null;return {name:n,role:m[2],key:n+' '+m[2],raw:m[0]}};
@@ -2555,11 +2562,11 @@ const cleanNote=(t,who,extra)=>{let s=' '+t+' ';if(who)s=s.replace(who.raw,' ');
 const VISIT_ASK=/(심방\s*(기록|일지|내역|수첩)|심방\s*한\s*(것|거|내역)).{0,10}(보여|알려|찾아|확인|뭐|어때|모아)|(언제|마지막(으로)?).{0,8}심방|심방\s*(기록|일지|내역)\s*$/;
 const VISIT_REC=/심방.{0,6}(기록|메모|일지)\s*(해|남겨|적어|저장|넣어)|심방\s*(을|를)?\s*(했|하고|다녀|마쳤|마치고|드렸|갔다|갔었|함)|(다녀\s*왔|방문\s*했|만나\s*고\s*왔|뵙고\s*왔|찾아\s*뵈었|찾아\s*뵙고|문병\s*(했|다녀|갔))/;
 const PRAY_ASK=/기도\s*제목.{0,10}(보여|알려|확인|뭐|목록|모아|있어|정리)|기도\s*제목\s*(들)?\s*$/;
-const PRAY_W=/기도\s*제목|기도\s*부탁|기도해\s*(달라|주세요|줘|드려)|위해\s*(서\s*)?기도/;
+const PRAY_W=/기도\s*제목|기도\s*부탁|기도해\s*(달라|주세요|줘|드려)|위해\s*(서\s*)?기도|하소서|하옵소서|주옵소서|주시옵소서|주소서|되게\s*해\s*(주세요|줘)/;
 const RECW=[/심방\s*(을|를)?\s*(기록|메모|일지)?\s*(했어요|했어|했다|했음|했습니다|했고|하고\s*왔어요?|하고\s*왔다|다녀\s*왔어요?|다녀\s*왔다|다녀왔습니다|마쳤어요?|마쳤다|마치고|드렸어요?|드렸다|함|기록)?/g,
  /(다녀\s*왔어요|다녀\s*왔어|다녀\s*왔다|다녀왔습니다|방문\s*했어요?|방문\s*했다|만나\s*고\s*왔어요?|뵙고\s*왔어요?|찾아\s*뵈었어요?|찾아\s*뵙고\s*왔어요?|문병\s*(했어요?|다녀\s*왔어요?|갔다\s*왔어요?))/g,
  /(기록|메모|저장|적어|남겨|넣어)\s*(해|해서)?\s*(줘|주세요|둬|두세요|놔)?/g,/(목회비서|비서)\s*(야|님)?/g,/(님\s*)?댁(에|에서)?/g];
-const PRAYW2=[/기도\s*제목\s*(은|이|으로|으로는|:|：)?/g,/기도\s*부탁\s*(하셨어요?|하셨다|하심|받았어요?|하셨습니다)?/g,/위해\s*(서\s*)?기도(해\s*(달라고\s*하셨어요?|주세요|줘|드려야지)|할\s*것|하기)?/g,/기도해\s*(달라고\s*하셨어요?|달라고\s*함|달라셨어요?|주세요|줘)/g,/(기록|메모|저장|적어|남겨|넣어|추가)\s*(해|해서)?\s*(줘|주세요|둬|두세요|놔)?/g,/(목회비서|비서)\s*(야|님)?/g];
+const PRAYW2=[/\s*(라고|이라고)?\s*(기도\s*제목\s*(에|으로)?\s*)?(넣어|적어|기록해|저장해)\s*(줘|주세요|둬)\s*$/g,/기도\s*제목\s*((은|이|으로|으로는)(?=[\s,]|$)|[:：])?/g,/기도\s*부탁\s*(하셨어요?|하셨다|하심|받았어요?|하셨습니다)?/g,/위해\s*(서\s*)?기도(해\s*(달라고\s*하셨어요?|주세요|줘|드려야지)|할\s*것|하기)?/g,/기도해\s*(달라고\s*하셨어요?|달라고\s*함|달라셨어요?|주세요|줘)/g,/(기록|메모|저장|적어|남겨|넣어|추가)\s*(해|해서)?\s*(줘|주세요|둬|두세요|놔)?/g,/(목회비서|비서)\s*(야|님)?/g];
 const plusLock=what=>`<div class="pluslock">⭐ <b>${what}</b> — <b>플러스</b> 기능입니다.<br>무료 체험 기간(한 달)이 끝났습니다. 적어 두신 기록은 지우지 않고 그대로 보관하고 있습니다.<br><button type="button" class="ghost sm" data-plusinfo>플러스 안내 보기</button></div>`;
 const visitCard=v=>`<div class="pc">${dBadge(v.d)} <b class="ttl">${esc(v.who?v.who+'님':'(이름 없음)')}</b> 심방${v.note?`<br>📝 ${esc(v.note)}`:''}</div>`;
 const personVisits=key=>VLOG.filter(v=>v.who===key).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
@@ -2638,8 +2645,8 @@ const careTry=q=>{const raw=String(q||'').trim();if(!raw)return false;const s=ra
   if(!text){bot('기도제목 내용을 함께 말씀해 주세요.<br><span style="font-size:12px;color:#888">예) "정소망 집사 기도제목, 아들 취업"</span>');drawChat();return true}
   const act=PRAY.filter(p=>!p.done).length;
   if(!isPlus()&&act>=FREE_PRAY){bot(`무료로는 기도제목을 <b>${FREE_PRAY}건</b>까지 적어 둘 수 있습니다. 지금 ${act}건이 있습니다.<br>응답된 기도제목에 <b>[🙌 응답됨]</b>을 누르시면 자리가 생깁니다.`+plusLock('기도제목 무제한'));drawChat();return true}
-  const p={id:Date.now(),d:RTODAY,who:who?who.key:'',text,done:''};PRAY.push(p);pSave();CTAB='p';
-  bot(`기도제목을 적어 두었습니다 🙏<div class="pc"><b class="ttl">${esc(p.who?p.who+'님':'교회·공동')}</b><br>${esc(text)}</div><span style="font-size:12px;color:#888">위 <b>[📒 심방·기도]</b> 칸 → 🙏 기도제목에 모아 두었습니다.${isPlus()?'':` (무료 ${act+1}/${FREE_PRAY}건)`}</span>`);
+  const p={id:Date.now(),d:RTODAY,who:who?who.key:'',name:who?who.name:'',role:who?normRole(who.role):'',text,done:''};PRAY.push(p);pSave();CTAB='p';
+  bot(`기도제목을 적어 두었습니다 🙏<div class="pc"><b class="ttl">${esc(p.name||'교회·공동')}</b>${p.role?' · '+esc(p.role):''}<br>${esc(text)}</div><span style="font-size:12px;color:#888">[📒 심방·기도 수첩] → 🙏 기도제목 구역에 이름·직분·기도제목으로 넣었습니다.${isPlus()?'':` (무료 ${act+1}/${FREE_PRAY}건)`}</span>`);
   drawChat();route();return true}
  /* ④ 심방 기록 남기기 (지난 일·오늘 일). 앞으로 할 심방은 원래대로 달력 일정으로 들어갑니다. */
  if(VISIT_REC.test(raw)&&(/심방|다녀|방문|뵙|뵈었|문병|만나/.test(s))){const who=whoFlock(raw);const d=vDate(raw);const note=cleanNote(raw,who,RECW);me(raw);
@@ -2912,22 +2919,31 @@ document.addEventListener('keydown',e=>{const i=e.target.closest&&e.target.close
 let CTAB='v';
 const plusBar=()=>PLUS.paid&&PLUS.paid>=RTODAY?`<div class="plusbar on">💝 <b>후원회원이십니다</b> · ${ymdK(PLUS.paid)}까지 · 함께해 주셔서 감사합니다</div>`
  :`<div class="plusbar on">🎁 <b>모든 기능을 무료로 쓰고 계십니다</b><br><small>🎤 음성 입력 무제한 · 심방 기록장 · 기도제목 무제한 · 기록·교적부 내려받기까지 모두 무료입니다.</small> <button type="button" class="lnk" data-plusinfo>후원 안내</button></div>`;
-const visitTab=()=>{const hint=`<p class="note" style="margin:0 0 8px">🎤 <b>“오늘 김은혜 권사님 심방했어, 무릎 수술 후 회복 중”</b>처럼 말씀하시면 성도별로 모입니다. 앞으로 할 심방(“내일 오후 2시 심방”)은 달력 일정으로 들어갑니다.</p>`;
- if(!VLOG.length)return hint+'<p class="none">아직 남긴 심방 기록이 없습니다.</p>';
- /* 2026-12-15 대표: '심방 기록' 아래에 날짜·누구·무슨 심방을 한 줄씩 쭉 쌓고, 줄마다 [삭제] — 누구나 볼 수 있음 */
+/* ===== 📒 심방·기도 수첩 (2026-12-15 대표): 위 '심방 기록 구역' + 아래 '기도제목 구역' ===== */
+const PROLES=['목사','부목사','원로목사','은퇴목사','전도사','여전도사','강도사','장로','원로장로','은퇴장로','협동장로','권사','명예권사','은퇴권사','장립집사','은퇴장립집사','서리집사','집사','권찰','성도','청년','학생'];
+const normRole=r=>{r=String(r||'').trim();if(/^안수집사$/.test(r))return '장립집사';if(/^은퇴안수집사$/.test(r))return '은퇴장립집사';return r};
+const pSplit=p=>{if(p.name!=null&&p.name!=='')return {n:p.name,r:p.role||''};const w=String(p.who||'').trim();if(!w)return {n:'',r:''};const m=w.match(new RegExp('^(.*?)\\s*('+RROLES+')$'));return m&&m[1]?{n:m[1].trim(),r:normRole(m[2])}:{n:w,r:p.role||''}};
+/* 달력의 심방 일정은 그날이 지나면 '심방한 날'에 저절로 남깁니다 (지우기 전까지 그대로) */
+const vSync=()=>{let ch=false;CAL.forEach(e=>{if(e.vl)return;if(!(e.kind==='심방'||/심방/.test(e.s||'')))return;if(!e.d||e.d>RTODAY)return;
+  const w=whoOf(e.s||'');const key=w?w.key:'';const dup=VLOG.some(v=>v.d===e.d&&(!key||v.who===key||String(e.s).includes(v.who||'@@')));
+  if(!dup){let note=String(e.s||'');if(w)note=note.replace(w.raw,' ');note=note.replace(/심방/g,' ').replace(/\s+/g,' ').trim();VLOG.push({id:Date.now()+Math.floor(Math.random()*1e5),d:e.d,who:key,note:(note?note+' ':'')+'심방'+(e.m?' · '+e.m:''),cal:1})}
+  e.vl=1;ch=true});if(ch){vSave();calSave()}};
+const visitTab=()=>{vSync();
+ const up=CAL.filter(e=>e.d&&e.d>RTODAY&&(e.kind==='심방'||/심방/.test(e.s||''))).sort((a,b)=>(a.d+(a.t||'')).localeCompare(b.d+(b.t||''))).slice(0,10);
  const vline=v=>{const who=v.who?esc(v.who)+'님':'';const n=String(v.note||'').trim();const what=n?(/심방/.test(n)?esc(n):esc(n)+' 심방'):'심방';return `<div class="vrow">${dBadge(v.d)}<div class="vtx">${who?'<b>'+who+'</b> ':''}${what}<span class="vok">했음</span></div><button type="button" class="vdelb" data-vdel="${v.id}" aria-label="이 심방 기록 삭제">삭제</button></div>`};
  const ALL=VLOG.slice().sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
- const list=`<div class="vtl"><div class="vtlh">📝 심방한 날 <small>모두 ${ALL.length}번 · 최근 순</small></div>${ALL.map(vline).join('')}</div>`;
- if(!isPlus())return hint+list+plusLock('성도별로 모아 보기');
- const G={};VLOG.forEach(v=>{const k=v.who||'(이름 없음)';(G[k]=G[k]||[]).push(v)});
- const keys=Object.keys(G).sort((a,b)=>{const la=G[a].reduce((m,v)=>v.d>m?v.d:m,''),lb=G[b].reduce((m,v)=>v.d>m?v.d:m,'');return lb.localeCompare(la)});
- return hint+list+`<h4 class="vgh">👥 성도별로 모아 보기</h4><div class="vlist">${keys.map(k=>{const L=G[k].slice().sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);const gap=nDays(L[0].d,RTODAY)-1;
-  return `<details class="vp"><summary><b>${esc(k)}${k[0]==='('?'':'님'}</b><span>${L.length}번 · 마지막 ${md(L[0].d)}${gap>=60?` <em class="vold">${gap}일 지남</em>`:''}</span></summary>${L.map(v=>`<div class="vi">${dBadge(v.d)}<div>${v.note?esc(v.note):'<span class="none">메모 없음</span>'}</div><button type="button" class="tdel" data-vdel="${v.id}" aria-label="이 심방 기록 지우기">🗑</button></div>`).join('')}</details>`}).join('')}</div>`};
+ return `<div class="czone vz"><h4 class="czh czb">📝 심방 기록</h4><p class="czn">심방 일정 및 심방한 것이 기록되어집니다. <b>삭제하지 않으면 그대로 남아 있습니다.</b><br>🎤 “오늘 김은혜 권사님 병원 심방했어”처럼 말씀하셔도 됩니다.</p>
+ ${up.length?`<div class="vtl"><div class="vtlh">📅 앞으로 할 심방 <small>${up.length}건 · 달력 일정</small></div>${up.map(e=>`<div class="vrow">${dBadge(e.d)}<div class="vtx">${e.t?'<small>'+esc(tTxt(e.t))+'</small> ':''}${esc(e.s||'심방')}${e.p?' <small>· '+esc(e.p)+'</small>':''}</div><span></span></div>`).join('')}</div>`:''}
+ <div class="vtl"><div class="vtlh">✅ 심방한 날 <small>모두 ${ALL.length}번 · 최근 순</small></div>${ALL.length?ALL.map(vline).join(''):'<p class="none" style="padding:10px 12px;margin:0">아직 심방 기록이 없습니다.</p>'}</div></div>`};
 const prayTab=()=>{const act=PRAY.filter(p=>!p.done).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id),dn=PRAY.filter(p=>p.done).sort((a,b)=>b.done.localeCompare(a.done));
- const row=p=>`<div class="pi${p.done?' pdone':''}"><div><b>${esc(p.who?p.who+'님':'교회·공동')}</b> <small>${md(p.d)}${p.done?' · 🙌 '+md(p.done)+' 응답':''}</small><div>${esc(p.text)}</div></div><div class="pib">${p.done?`<button type="button" class="ghost sm" data-pundo="${p.id}">되돌리기</button>`:`<button type="button" class="sm" data-pdone="${p.id}">🙌 응답됨</button>`}<button type="button" class="tdel" data-pdel="${p.id}" aria-label="이 기도제목 지우기">🗑</button></div></div>`;
- return `<p class="note" style="margin:0 0 8px">🎤 <b>“정소망 집사 기도제목, 아들 취업”</b>처럼 말씀하시면 적어 둡니다. ${isPlus()?'':`<b>무료 ${act.length}/${FREE_PRAY}건</b>`}</p>`
-  +(act.length?act.map(row).join(''):'<p class="none">기도할 제목이 아직 없습니다.</p>')
-  +(dn.length?`<details class="pdn"><summary>🙌 응답된 기도 ${dn.length}건</summary>${dn.map(row).join('')}</details>`:'')};
+ const opt=r=>`<option value="">직분</option>`+PROLES.concat(r&&!PROLES.includes(r)?[r]:[]).map(x=>`<option${x===r?' selected':''}>${esc(x)}</option>`).join('');
+ const row=p=>{const {n,r}=pSplit(p);return `<div class="prw${p.done?' pdone':''}"><div class="pnr"><span class="pnm">${n?esc(n):'<span class="none">교회·공동</span>'}</span><select class="prl" data-prole="${p.id}" aria-label="직분">${opt(r)}</select></div>
+  <button type="button" class="pok${p.done?' on':''}" data-${p.done?'pundo':'pdone'}="${p.id}">${p.done?'🙌 응답<small>'+md(p.done)+'</small>':'🙏 기도 중'}</button><button type="button" class="vdelb" data-pdel="${p.id}" aria-label="이 기도제목 삭제">삭제</button>
+  <div class="ptx">${esc(p.text)}<small> · ${md(p.d)}</small></div></div>`};
+ return `<div class="czone pz"><h4 class="czh czb">🙏 나의 기도 대상자</h4><p class="czn">한 분 한 분 이름을 넣어 가며 기도하는 곳입니다. 🎤 <b>“김철수 장로 사업되게 하소서”</b>라고 말씀하시면 이름·직분·기도제목이 저절로 들어갑니다.</p>
+ <form class="paddf" id="prF" autocomplete="off"><input id="prN" placeholder="성명" maxlength="10"><select id="prR" aria-label="직분">${opt('')}</select><input id="prT" class="w2" placeholder="기도제목 (예: 사업이 잘되도록)" maxlength="200"><button type="submit" class="w2">＋ 기도 대상자 넣기</button></form>
+ <div class="ptbl"><div class="prh"><span>성명 · 직분</span><span>응답</span><span>삭제</span></div>${act.length||dn.length?act.concat(dn).map(row).join(''):'<p class="none" style="padding:10px 12px;margin:0">기도제목이 아직 없습니다. 위 칸에 성명·직분·기도제목을 넣어 보세요.</p>'}</div>
+ ${isPlus()?'':`<p class="note">무료 ${act.length}/${FREE_PRAY}건</p>`}</div>`};
 const xTab=()=>{if(!isPlus())return plusLock('기록 내려받기');
  const app=!!window.MokhoeAndroid;
  return `<p class="note" style="margin:0 0 8px">적어 두신 기록을 엑셀 파일로 받거나, 글로 복사해 카톡·메모에 붙여 넣으실 수 있습니다.${app?' <b>앱에서는 파일 저장이 안 되므로 [글로 복사]를 쓰시거나, 크롬에서 mokhoe.malsseumshorts.kr을 열어 받으세요.</b>':''}</p>
@@ -2944,9 +2960,14 @@ const payHTML=()=>`<section class="flock paysec"><h3 class="tabh">💝 후원 <s
  <a class="paygo" href="https://malsseumshorts.kr/?mokhoe=1" target="_blank" rel="noopener">💝 말씀스튜디오에서 후원·결제하기</a>
  <p class="note" style="margin:6px 0 12px;text-align:center">후원·결제하시면 <b>코드</b>가 바로 나오고 문자로도 옵니다. 아래 칸에 넣어 주세요.</p>
  <div class="payin">${plusInfo()}</div></section>`;
-const careHTML=()=>`<section class="cared flock" id="cared"><h3 class="tabh">📒 심방·기도 수첩 <small>심방 ${VLOG.length} · 기도 ${PRAY.filter(p=>!p.done).length} · 매일 기도 ${PLIST.length}명</small></h3>
- ${plusBar()}<div class="ctabs" role="tablist">${[['v','📝 심방 기록'],['m','💒 매일 기도'],['p','🙏 기도제목'],['x','📤 내려받기']].map(([k,t])=>`<button type="button" role="tab" data-ctab="${k}" class="${CTAB===k?'on':''}" aria-selected="${CTAB===k}">${t}</button>`).join('')}</div>
- <div class="cbody">${CTAB==='m'?plTab():CTAB==='p'?prayTab():CTAB==='x'?xTab():visitTab()}</div></section>`;
+const careHTML=()=>`<section class="cared flock" id="cared"><h3 class="tabh">📒 심방·기도 수첩 <small>심방 ${VLOG.length} · 기도 대상자 ${PRAY.filter(p=>!p.done).length}</small></h3> ${visitTab()}${prayTab()}</section>`;
+
+document.addEventListener('change',e=>{const r=e.target.closest&&e.target.closest('[data-prole]');if(!r)return;const p=PRAY.find(x=>x.id===+r.dataset.prole);if(!p)return;const sp=pSplit(p);p.name=sp.n;p.role=r.value;p.who=(sp.n+(r.value?' '+r.value:'')).trim();pSave();toast('직분을 바꿨습니다')});
+document.addEventListener('submit',e=>{if(e.target.id!=='prF')return;e.preventDefault();const n=($('#prN').value||'').trim(),r=$('#prR').value,t=($('#prT').value||'').trim();
+ if(!t){toast('기도제목을 적어 주세요');$('#prT').focus();return}
+ if(!isPlus()&&PRAY.filter(p=>!p.done).length>=FREE_PRAY){toast(`무료로는 ${FREE_PRAY}건까지입니다. 응답된 기도제목에 [🙏 기도 중]을 눌러 응답으로 바꾸시면 자리가 생깁니다`);return}
+ PRAY.push({id:Date.now(),d:RTODAY,who:(n+(r?' '+r:'')).trim(),name:n,role:r,text:t.slice(0,200),done:''});pSave();
+ const c=$('#cared');if(c){c.outerHTML=careHTML();const x=$('#cared');if(x){x.open=true;const f=$('#prN');if(f)f.focus()}}toast('🙏 기도제목을 넣었습니다')});
 /* ---------- 내려받기 ---------- */
 const X={flock:{t:'교적부',h:['호주','관계','이름','직분','세례','생일','음력','휴대폰','집전화','구역','주소','결혼기념일','메모'],r:()=>famOrder().map(({m,f})=>[f.head.name,m===f.head?'본인':(m.rel||''),m.name,m.role||'',m.bap||'',m.birth?(m.by?m.by+'-':'')+m.birth:'',m.lunar?'음력':'',m.phone||'',m.home||'',m.group||'',m.addr||'',m.wed||'',m.memo||''])},cal:{t:'일정',h:['날짜','끝나는 날','시간','종류','일정명','장소','내용'],r:()=>CAL.slice().sort((a,b)=>(a.d+(a.t||'')).localeCompare(b.d+(b.t||''))).map(e=>[e.d,isLong(e)?EE(e):'',e.t||'종일',cat(e)[0],e.s,e.p||'',e.m||''])},
  visit:{t:'심방 기록',h:['날짜','성도','메모'],r:()=>VLOG.slice().sort((a,b)=>a.d.localeCompare(b.d)).map(v=>[v.d,v.who||'',v.note||''])},
@@ -3943,7 +3964,7 @@ const hymnHTML=()=>{const r=hyRecent();return `<div class="hyw"><div class="nbmi
  ${r.length?`<h4 class="bpkt">최근 찾은 찬송</h4><div class="hyrc">${r.map(n=>`<button type="button" data-hy="${n}">${n}장</button>`).join('')}</div>`:''}
  <p class="bsrc">새찬송가의 가사·악보·반주는 한국찬송가공회 등에 저작권이 있어 AI목회지기에 넣지 않았습니다. 장 번호를 말씀하시면 <b>유튜브에서 그 찬송을 찾아</b> 열어 드립니다.</p></div>`};
 const bibleHTML=()=>{if(BIB.tab==='b'&&BIB.b&&!BTXT[BIB.b])bibLoad(BIB.b).then(()=>{if(location.hash==='#bible')bibDraw()}).catch(()=>{const w=document.getElementById('bibw');if(w)w.innerHTML='<p class="bwait">말씀을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.</p>'});
- return `<section class="flock bible"><h3 class="tabh">📖 성경·찬송</h3><div class="btabs2"><button type="button" data-btab2="b" class="${BIB.tab==='b'?'on':''}">📖 성경 <small>개역한글</small></button><button type="button" data-btab2="h" class="${BIB.tab==='h'?'on':''}">🎵 찬송가</button></div>
+ return `<section class="flock bible"><h3 class="tabh">📖 성경·찬송 <small class="bprep">(준비중)</small></h3><div class="bprepn">📢 <b>성경·찬송 (준비중)</b><br>여러분들의 후원으로 저작권 사용료를 지불하여, 현재 교회에서 사용하는 성경·찬송을 사용할 수 있도록 하겠습니다.<br><small>그때까지는 저작권 보호 기간이 끝난 <b>개역한글</b> 성경으로 보실 수 있습니다.</small> <a href="#pay" class="bprepa">💝 후원 안내</a></div><div class="btabs2"><button type="button" data-btab2="b" class="${BIB.tab==='b'?'on':''}">📖 성경 <small>개역한글</small></button><button type="button" data-btab2="h" class="${BIB.tab==='h'?'on':''}">🎵 찬송가</button></div>
  ${BIB.tab==='h'?hymnHTML():`<div class="nbmic"><button type="button" class="nbm" data-bmic aria-label="말로 성경 찾기"><span>🎤</span><small>말하기</small></button><div class="nbt"><b>빨간 마이크</b>를 누르고<br><span class="plum">“요한복음 3장 16절”</span><br>이라고 말씀하세요</div></div>
  <form class="nbf" id="bibF" autocomplete="off"><input id="bibI" placeholder="또는 적어서 찾기 예) 시편 23편" enterkeyhint="go"><button type="submit">찾기</button></form>
  <div id="bibw">${BIB.pick||!BIB.b?bibPickHTML():bibTextHTML()}</div>`}</section>`};
