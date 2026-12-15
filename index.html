@@ -737,6 +737,18 @@ ul.chk>li:nth-child(odd){background:color-mix(in srgb,#a8323e 8%,var(--card))!im
 @media(max-width:600px){.fin3{grid-template-columns:1fr 1fr;gap:8px}.fin3 .fk.bal{grid-column:1/-1}.fk b,.fund b{font-size:19px!important}.fund small,.fk small{font-size:11.5px}.fk b,.fund b{font-size:22px}}
 
 /* 2026-12-16 말씀스튜디오 다리 · 계좌 후원 */
+html.aiapp [data-ex] small{font-size:13.5px!important;line-height:1.35}
+
+.bbks button.bklong{font-size:13px!important;letter-spacing:-.04em;white-space:nowrap;padding-left:2px!important;padding-right:2px!important}
+
+
+/* 2026-12-16 점검: 둥근 🎤를 오른쪽 아래로 (제목을 가리지 않고 엄지로 누르기 쉽게) */
+html.aiapp #vfab{top:auto!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;right:14px!important;width:70px!important;height:70px!important}
+html.aiapp body{padding-bottom:100px!important}
+/* 작은 글씨 키우기 (어르신 눈) */
+.gvn,.hk5,.sgnote,.gvt small,.acctn small{font-size:13.5px!important}.gvtags small{font-size:12.5px!important}
+.payauth{margin-top:14px;opacity:.95}
+
 html[data-tab="pay"] #vfab,html[data-tab="pay"] #fmic{display:none!important}.sgmic{width:100%;min-height:48px;margin:0 0 8px;border-radius:12px;border:2px solid #d93a3a;background:#fff;color:#d93a3a;font-weight:900;font-size:16px}.sgnote{text-align:center;font-size:12.5px;color:#667;margin:6px 0 0}
 
 #view.swl{animation:swl .28s ease-out}#view.swr{animation:swr .28s ease-out}@keyframes swl{from{opacity:.3;transform:translateX(40px)}to{opacity:1;transform:none}}@keyframes swr{from{opacity:.3;transform:translateX(-40px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){#view.swl,#view.swr{animation:none}}
@@ -1734,7 +1746,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612160045';window.MOKHOE_VER=V;
+(function(){var V='202612160050';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -2664,7 +2676,7 @@ const personVisits=key=>VLOG.filter(v=>v.who===key).sort((a,b)=>b.d.localeCompar
 const STUDIO_URL='https://malsseumshorts.kr/?from=mokhoe';
 const ACCT={bank:'토스뱅크',no:'1002-8711-2622',holder:'제이와이씨미디어(JYC미디어)'}; /* ★ 사업자 통장 계좌번호·예금주를 넣으면 후원 칸에 [계좌 복사]가 나옵니다 */
 const sermonCard=()=>{const w=new Date(RTODAY+'T00:00').getDay();const hot=w===0||w===1||w===2;
- return `<a class="semc${hot?' hot':''}" href="${STUDIO_URL}" target="_blank" rel="noopener"><span class="semi">🎬</span><span class="semt"><b>${w===0?'오늘 주일 설교':w===1?'어제 주일 설교':'이번 주 설교'}, 쇼츠로 만들어 보세요</b><small>설교 영상 주소만 넣으면 AI가 쇼츠를 만들어 드립니다 · <b>처음 1편 무료</b></small></span><i class="semgo">›</i></a>`};
+ return `<a class="semc${hot?' hot':''}" href="${STUDIO_URL}" target="_blank" rel="noopener"><span class="semi">🎬</span><span class="semt"><b>${w===0?'오늘 주일 설교':w===1?'어제 주일 설교':'이번 주 설교'}, 쇼츠로 만들어 보세요</b><small>설교 영상 주소만 넣으면 AI가 쇼츠를 만들어 드립니다<br><b>처음 1편 무료</b></small></span><i class="semgo">›</i></a>`};
 const acctBox=()=>`<div class="givebx"><div class="gvr"><span class="gvl">🏦 계좌</span><span class="gvt"><em class="gvfree">금액 자유</em> ${esc(ACCT.bank)} <b>${esc(ACCT.no)}</b> <small>${esc(ACCT.holder)}</small></span><button type="button" class="gvb" data-acctcp>복사</button></div><div class="gvr gvc"><span class="gvl">💳 카드</span><span class="gvt">매달 정기 후원 <small>금액을 고르세요 · 언제든 해지</small></span><span class="gvam">${[2000,5000,10000].map(a=>`<a class="gvb card" href="https://malsseumshorts.kr/?mokhoe=g${a}" target="_blank" rel="noopener">${a.toLocaleString()}원</a>`).join('')}</span></div><p class="gvn">입금자 이름에 성함이나 교회 이름을 적어 주세요 · 기부금 영수증은 발급되지 않습니다</p></div>`;
 document.addEventListener('click',e=>{if(!e.target.closest('[data-acctcp]'))return;const t=ACCT.bank+' '+ACCT.no+' '+ACCT.holder;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('계좌번호를 복사했습니다. 은행 앱에 붙여 넣으세요')).catch(()=>{try{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('계좌번호를 복사했습니다')}catch(x){toast(t)}})});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-sgsend]');if(!b)return;const t=($('#sgT').value||'').trim();if(t.length<2){toast('건의하실 내용을 적어 주세요');$('#sgT').focus();return}
@@ -2680,7 +2692,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-sgmic]'))retur
   const keys=AINAV.map(n=>n.k),cur=(location.hash||'#home').slice(1),i=Math.max(0,keys.indexOf(cur)),n=dx<0?i+1:i-1;
   if(n<0||n>=keys.length){toast(dx<0?'마지막 칸입니다':'첫 칸입니다');return}
   const v=document.getElementById('view');if(v){v.classList.remove('swl','swr');void v.offsetWidth;v.classList.add(dx<0?'swl':'swr')}
-  location.hash=keys[n];try{window.scrollTo({top:0,behavior:'smooth'})}catch(x){window.scrollTo(0,0)}
+  location.hash=keys[n];
   try{const c=+localStorage.getItem('mokhoe-swipe-tip')||0;if(c<2){localStorage.setItem('mokhoe-swipe-tip',c+1)}}catch(x){}},{passive:true});
  /* 처음 몇 번은 알려 드림 */
  setTimeout(()=>{try{if(!AIAPP||!('ontouchstart' in window))return;const c=+localStorage.getItem('mokhoe-swipe-hint')||0;if(c<3){localStorage.setItem('mokhoe-swipe-hint',c+1);toast('👈 화면을 옆으로 밀면 다음 칸으로 넘어갑니다')}}catch(x){}},2500);
@@ -3086,7 +3098,6 @@ const plusInfo=()=>`<h2 class="pih">💝 AI목회지기 후원회원</h2>
  <p class="pism">이미 플러스를 결제하신 분은 결제하신 기간 동안 후원회원으로 모십니다.<br>1년 후원·문의 <a href="tel:01051950691">☎ 010-5195-0691</a></p>`;
 /* ---------- 결제 칸 (2026-12-11 대표): 요금 · 말씀스튜디오에서 결제 · 플러스 코드 넣기 ---------- */
 const payHTML=()=>`<section class="flock paysec"><h3 class="tabh">💝 후원 및 건의 <small>모든 기능은 무료입니다</small></h3>
- ${authBox()}${plusBar()}
  <a class="hookb" href="${STUDIO_URL}" target="_blank" rel="noopener"><span class="hk1">🎬 아참, 목사님!</span><b class="hk2">한 주 내내 준비하신 설교,<br>주일 한 번으로 끝내기 아깝지 않으세요?</b><span class="hk3">설교 영상 주소만 넣으시면 AI가 <b>1분 쇼츠</b>로 만들어 드립니다.<br><b>처음 1편은 무료</b>로 만들어 보세요.</span><i class="hk4">무료로 쇼츠 만들어 보기 ›</i><small class="hk5">말씀스튜디오 기본·프리미엄을 구독하시면 따로 후원하지 않으셔도 후원회원으로 모십니다</small></a>
  <div class="giveuse2"><b>💝 후원금은 이렇게 사용됩니다</b><p class="gvtags"><span class="gt1">🖥 서버비</span><span class="gt3">🛠 시스템 업그레이드</span><span class="gt2">📖 성경·찬송 저작권료<small>(준비 및 협의 중)</small></span></p><p class="gvlove">1,000원이든 10,000원이든,<br>여러분의 사랑으로 AI목회지기가<br><b>목회에 더 큰 도움이 되는 도구</b>가 되겠습니다.</p></div>
  ${acctBox()}
@@ -3094,7 +3105,7 @@ const payHTML=()=>`<section class="flock paysec"><h3 class="tabh">💝 후원 �
  <textarea id="sgT" maxlength="2000" placeholder="예) 달력 글씨가 더 컸으면 좋겠습니다"></textarea>
  <button type="button" class="sgmic" data-sgmic>🎤 말로 넣기</button>
  <button type="button" class="gvb sgsend" data-sgsend>📨 무기명으로 건의 보내기</button><p class="sgnote">이름·연락처 없이 보내집니다</p></div>
-</section>`;
+ <div class="payauth">${authBox()}</div></section>`;
 const careHTML=()=>`<section class="cared flock" id="cared"><h3 class="tabh">📒 심방·기도 수첩 <small>심방 ${VLOG.length} · 기도 대상자 ${PRAY.filter(p=>!p.done).length}</small></h3> ${visitTab()}${prayTab()}</section>`;
 
 document.addEventListener('change',e=>{const r=e.target.closest&&e.target.closest('[data-prole]');if(!r)return;const p=PRAY.find(x=>x.id===+r.dataset.prole);if(!p)return;const sp=pSplit(p);p.name=sp.n;p.role=r.value;p.who=(sp.n+(r.value?' '+r.value:'')).trim();pSave();toast('직분을 바꿨습니다')});
@@ -3149,7 +3160,7 @@ const auApply=st=>{if(!st)return;AUTH=Object.assign(AUTH||{},{name:st.name||'',c
 const auSync=async force=>{if(!AUTH||!AUTH.token)return;if(!force&&AUTH.t&&Date.now()-AUTH.t<3600e3)return;
  try{auApply(await mkApi('/api/mokhoe/me'));if(location.hash==='#pay')route()}catch(e){if(e.status===401){AUTH=null;auSave();toast('로그인이 풀렸습니다. 결제 칸에서 다시 로그인해 주세요')}}};
 const authBox=()=>AUTH&&AUTH.token?`<div class="aubox on"><b>✅ ${esc(AUTH.name||'목사')}님 로그인됨</b>${AUTH.church?`<small>${esc(AUTH.church)}</small>`:''}<span>${AUTH.plus?(AUTH.via==='studio'?'💝 말씀스튜디오 구독으로 후원회원':'💝 후원회원')+(AUTH.until?` · ${esc(AUTH.until)}까지`:''):'모든 기능을 무료로 쓰고 계십니다'}</span><div class="row" style="margin:6px 0 0;justify-content:center"><button type="button" class="ghost sm" data-ausync>🔄 다시 확인</button><button type="button" class="ghost sm" data-auout>로그아웃</button></div></div>`
- :`<div class="aubox"><b>🔑 로그인하시면 후원회원·문자 요금제가 저절로 켜집니다</b><small>코드를 넣으실 필요가 없습니다 · 말씀스튜디오 계정과 같습니다</small><a class="aubtn" href="${LOGIN_URL}">구글 · 카카오 · 네이버로 로그인</a><small>처음이시면 간편 가입이 됩니다. 적어 두신 일정·교적은 이 휴대폰에만 있습니다.</small></div>`;
+ :`<div class="aubox"><b>🔑 카드로 후원하셨다면 로그인해 주세요</b><small>후원회원 표시가 저절로 켜집니다 · 말씀스튜디오 계정과 같습니다</small><a class="aubtn" href="${LOGIN_URL}">구글 · 카카오 · 네이버로 로그인</a><small>처음이시면 간편 가입이 됩니다. 적어 두신 일정·교적은 이 휴대폰에만 있습니다.</small></div>`;
 document.addEventListener('click',async e=>{
  if(e.target.closest('[data-ausync]')){await auSync(true);toast(AUTH&&AUTH.plus?'💝 후원회원으로 확인되었습니다':'확인했습니다');route();return}
  if(e.target.closest('[data-auout]')){try{await mkApi('/api/mokhoe/logout',{})}catch(x){}AUTH=null;auSave();route();toast('로그아웃했습니다');return}});
@@ -3949,7 +3960,7 @@ const route=()=>{const NV=AIAPP?AINAV:(NAVS[ROLE]||NAV);const allow=NV.flatMap(x
  const g=NV.find(x=>x.k===k||(x.subs&&x.subs.some(s=>s[0]===k)))||NV[0];
  $('#nav').innerHTML=NV.map(x=>`<a href="#${x.subs?x.subs[0][0]:x.k}" class="n-${x.k} ${x===g?'on':''}">${x.t}</a>`).join('');
  $('#subnav').innerHTML=g.subs&&g.subs.length>1?g.subs.map(s=>`<a href="#${s[0]}" class="${s[0]===k?'on':''}">${s[1]}</a>`).join(''):'';
- $('#heroX').innerHTML=AIAPP?`<p class="aiintro">AI목회지기는<br><b>목회사역을 더 풍성하게 하는 도구</b>입니다</p><div class="aitk">${tickerHTML(weekTasks())}</div>${aiFormHTML()}`:'';
+ $('#heroX').innerHTML=AIAPP?`<p class="aiintro">AI목회지기는<br><b>목회자들에게 특성화된 AI 목회비서 시스템</b>입니다</p><div class="aitk">${tickerHTML(weekTasks())}</div>${aiFormHTML()}`:'';
  {const mn=$('#manual'),vw=$('#view');if(mn&&vw.contains(mn))vw.after(mn)}
  $('#view').innerHTML=V[k]();
  if(AIAPP){const mn=$('#manual'),mh=$('#manualHere');document.documentElement.dataset.tab=k;if(mn&&mh){mh.appendChild(mn);mn.open=true}}
@@ -4114,7 +4125,7 @@ const bibTextHTML=()=>{const n=BIB.b,d=BTXT[n];if(!d)return `<p class="bwait">�
  <div class="bnav"><button type="button" class="ghost" data-bmove="-1" ${n===1&&BIB.c===1?'disabled':''}>◀ 앞 장</button><button type="button" class="bread" data-bread>🔊 읽어 주기</button><button type="button" class="ghost" data-bmove="1" ${n===66&&BIB.c===B[2]?'disabled':''}>다음 장 ▶</button></div>
  <p class="bsrc">${esc(BSRC)} · 절을 누르면 골라서 복사·보내기를 할 수 있습니다</p>`};
 const bibPickHTML=()=>{if(BIB.pick==='ch'&&BIB.b){const B=BBOOKS[BIB.b-1];return `<div class="bpk"><div class="bpkh"><b>${esc(B[0])}</b> · ${B[2]}${BIB.b===19?'편':'장'} <button type="button" class="ghost sm" data-bpick="book">다른 책</button></div><div class="bchs">${Array.from({length:B[2]},(_,i)=>`<button type="button" data-bch="${i+1}" class="${BIB.c===i+1?'on':''}">${i+1}</button>`).join('')}</div></div>`}
- const g=(a,z,t)=>`<h4 class="bpkt">${t}</h4><div class="bbks">${BBOOKS.slice(a,z).map((b,i)=>`<button type="button" data-bbk="${a+i+1}" class="${BIB.b===a+i+1?'on':''}">${esc(b[0])}</button>`).join('')}</div>`;
+ const g=(a,z,t)=>`<h4 class="bpkt">${t}</h4><div class="bbks">${BBOOKS.slice(a,z).map((b,i)=>`<button type="button" data-bbk="${a+i+1}" class="${BIB.b===a+i+1?'on':''}${b[0].length>=6?' bklong':''}">${esc(b[0])}</button>`).join('')}</div>`;
  return `<div class="bpk">${g(0,39,'구약 39권')}${g(39,66,'신약 27권')}</div>`};
 const HYK='mokhoe-hymn-recent';const hyRecent=()=>{try{return JSON.parse(localStorage.getItem(HYK)||'[]')}catch(x){return []}};
 const hyOpen=n=>{n=+n;if(!(n>=1&&n<=645)){toast('찬송가는 1장부터 645장까지 있습니다');return}const r=[n,...hyRecent().filter(x=>x!==n)].slice(0,8);try{localStorage.setItem(HYK,JSON.stringify(r))}catch(x){}
