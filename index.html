@@ -737,6 +737,8 @@ ul.chk>li:nth-child(odd){background:color-mix(in srgb,#a8323e 8%,var(--card))!im
 @media(max-width:600px){.fin3{grid-template-columns:1fr 1fr;gap:8px}.fin3 .fk.bal{grid-column:1/-1}.fk b,.fund b{font-size:19px!important}.fund small,.fk small{font-size:11.5px}.fk b,.fund b{font-size:22px}}
 
 /* 2026-12-16 말씀스튜디오 다리 · 계좌 후원 */
+html[data-tab="pay"] #vfab,html[data-tab="pay"] #fmic{display:none!important}.sgmic{width:100%;min-height:48px;margin:0 0 8px;border-radius:12px;border:2px solid #d93a3a;background:#fff;color:#d93a3a;font-weight:900;font-size:16px}.sgnote{text-align:center;font-size:12.5px;color:#667;margin:6px 0 0}
+
 #view.swl{animation:swl .28s ease-out}#view.swr{animation:swr .28s ease-out}@keyframes swl{from{opacity:.3;transform:translateX(40px)}to{opacity:1;transform:none}}@keyframes swr{from{opacity:.3;transform:translateX(-40px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){#view.swl,#view.swr{animation:none}}
 
 #sgT{width:100%;box-sizing:border-box;min-height:90px;font:inherit;font-size:16px;padding:10px;border:1.5px solid #bfe0c1;border-radius:10px;margin:0 0 6px}.sgrow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px}.sgrow input{min-height:44px;font-size:15px;padding:0 10px;border:1.5px solid #bfe0c1;border-radius:10px;min-width:0}.sugg .gvb.sgsend{width:100%;justify-content:center;background:#3f7a45!important;min-height:48px!important;font-size:16px!important}
@@ -2666,7 +2668,9 @@ const sermonCard=()=>{const w=new Date(RTODAY+'T00:00').getDay();const hot=w===0
 const acctBox=()=>`<div class="givebx"><div class="gvr"><span class="gvl">🏦 계좌</span><span class="gvt"><em class="gvfree">금액 자유</em> ${esc(ACCT.bank)} <b>${esc(ACCT.no)}</b> <small>${esc(ACCT.holder)}</small></span><button type="button" class="gvb" data-acctcp>복사</button></div><div class="gvr gvc"><span class="gvl">💳 카드</span><span class="gvt">매달 정기 후원 <small>금액을 고르세요 · 언제든 해지</small></span><span class="gvam">${[2000,5000,10000].map(a=>`<a class="gvb card" href="https://malsseumshorts.kr/?mokhoe=g${a}" target="_blank" rel="noopener">${a.toLocaleString()}원</a>`).join('')}</span></div><p class="gvn">입금자 이름에 성함이나 교회 이름을 적어 주세요 · 기부금 영수증은 발급되지 않습니다</p></div>`;
 document.addEventListener('click',e=>{if(!e.target.closest('[data-acctcp]'))return;const t=ACCT.bank+' '+ACCT.no+' '+ACCT.holder;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('계좌번호를 복사했습니다. 은행 앱에 붙여 넣으세요')).catch(()=>{try{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('계좌번호를 복사했습니다')}catch(x){toast(t)}})});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-sgsend]');if(!b)return;const t=($('#sgT').value||'').trim();if(t.length<2){toast('건의하실 내용을 적어 주세요');$('#sgT').focus();return}
- b.disabled=true;b.textContent='보내는 중…';try{const r=await fetch(MKAPI+'/api/mokhoe/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,who:($('#sgW').value||'').trim(),contact:($('#sgC').value||'').trim(),ver:typeof V!=='undefined'?V:''})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||'보내지 못했습니다');$('#sgT').value='';toast('건의를 보냈습니다. 귀한 말씀 감사합니다 🙏')}catch(x){toast((x&&x.message)||'보내지 못했습니다. 잠시 뒤 다시 해 주세요')}finally{b.disabled=false;b.textContent='📨 건의 보내기'}});
+ b.disabled=true;b.textContent='보내는 중…';try{const r=await fetch(MKAPI+'/api/mokhoe/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,ver:typeof V!=='undefined'?V:''})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||'보내지 못했습니다');$('#sgT').value='';toast('건의를 보냈습니다. 귀한 말씀 감사합니다 🙏')}catch(x){toast((x&&x.message)||'보내지 못했습니다. 잠시 뒤 다시 해 주세요')}finally{b.disabled=false;b.textContent='📨 무기명으로 건의 보내기'}});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('[data-sgmic]'))e.preventDefault()});
+document.addEventListener('click',e=>{if(!e.target.closest('[data-sgmic]'))return;const t=$('#sgT');if(!t)return;t.focus();const f=document.getElementById('vfab');if(f)f.click();else toast('이 휴대폰에서는 말로 넣기를 쓸 수 없습니다')});
 /* ===== 2026-12-16 대표: 옆으로 밀어 다음 칸으로 (왼쪽으로 밀면 다음, 오른쪽으로 밀면 이전) ===== */
 (function(){let sx=0,sy=0,st=0,ok=false;
  const skip=t=>!!(t&&t.closest&&t.closest('input,textarea,select,.scroll,.qs,nav,#nav,.ticker,.tkctl,dialog,.gvam,[data-noswipe]'));
@@ -3088,8 +3092,8 @@ const payHTML=()=>`<section class="flock paysec"><h3 class="tabh">💝 후원 �
  ${acctBox()}
  <div class="sugg" id="sugg"><b>💬 AI목회지기 업그레이드 건의</b><small>쓰시는 목사님들 손에 맞게 늘 고쳐 가겠습니다. "이런 기능이 있으면 좋겠다", "여기가 불편하다" 무엇이든 적어 주세요.</small>
  <textarea id="sgT" maxlength="2000" placeholder="예) 달력 글씨가 더 컸으면 좋겠습니다"></textarea>
- <div class="sgrow"><input id="sgW" maxlength="60" placeholder="성함·교회 (선택)"><input id="sgC" maxlength="60" inputmode="tel" placeholder="연락처 (선택)"></div>
- <button type="button" class="gvb sgsend" data-sgsend>📨 건의 보내기</button></div>
+ <button type="button" class="sgmic" data-sgmic>🎤 말로 넣기</button>
+ <button type="button" class="gvb sgsend" data-sgsend>📨 무기명으로 건의 보내기</button><p class="sgnote">이름·연락처 없이 보내집니다</p></div>
  <details class="pcodex"><summary>💳 카드 후원 후 받은 <b>후원회원 코드</b> 넣기</summary><div class="row picode"><input id="plCodeI" placeholder="후원 코드 넣기" autocomplete="off" value="${esc(PLUS.code||'')}"><button type="button" data-plcode>코드 넣기</button></div>${PLUS.paid?`<p class="note" style="margin:6px 0 0">💝 후원회원 · ${ymdK(PLUS.paid)}까지</p>`:''}<p class="note" style="margin:6px 0 0">문의 <a href="tel:01051950691">☎ 010-5195-0691</a></p></details></section>`;
 const careHTML=()=>`<section class="cared flock" id="cared"><h3 class="tabh">📒 심방·기도 수첩 <small>심방 ${VLOG.length} · 기도 대상자 ${PRAY.filter(p=>!p.done).length}</small></h3> ${visitTab()}${prayTab()}</section>`;
 
