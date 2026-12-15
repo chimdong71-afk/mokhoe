@@ -737,6 +737,11 @@ ul.chk>li:nth-child(odd){background:color-mix(in srgb,#a8323e 8%,var(--card))!im
 @media(max-width:600px){.fin3{grid-template-columns:1fr 1fr;gap:8px}.fin3 .fk.bal{grid-column:1/-1}.fk b,.fund b{font-size:19px!important}.fund small,.fk small{font-size:11.5px}.fk b,.fund b{font-size:22px}}
 
 /* 2026-12-16 말씀스튜디오 다리 · 계좌 후원 */
+html.aiapp.mainpg nav#nav{display:none!important}
+.maingo{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;text-decoration:none;background:linear-gradient(135deg,#c62f3a,#e0565f);color:#fff;border-radius:18px;padding:16px 18px;margin:14px 0 6px;box-shadow:0 8px 20px -10px rgba(198,47,58,.8)}
+.maingo b{font-size:20px}.maingo small{grid-column:1;font-size:13.5px;opacity:.92;line-height:1.45}.maingo i{grid-row:1/3;grid-column:2;font-style:normal;font-size:34px;font-weight:900}
+.mainhint{text-align:center;color:#556;font-size:14px;margin:6px 0 10px}
+
 /* 첫 화면 외에는 AI 목회비서 상자(첫 화면)를 숨겨, 위로 올려도 첫 화면이 이어서 나오지 않게 */html.aiapp.navtop #heroX{display:none!important}html.aiapp.navtop header#top{padding-bottom:6px!important;min-height:0!important}
 
 html.aiapp,html.aiapp body{overflow-x:hidden!important;overscroll-behavior-x:none}html.aiapp #view{touch-action:pan-y pinch-zoom}
@@ -753,7 +758,7 @@ html.aiapp.navtop nav#nav{position:static!important;margin:0 auto!important;bord
 
 html.aiapp #aiF nav#nav{position:static!important;margin:4px -4px 6px!important;padding:8px 0!important;border:0!important;box-shadow:none!important;background:transparent!important}
 
-html.aiapp [data-ex] small{font-size:13px!important;line-height:1.3}
+html.aiapp .aiex{gap:5px!important}html.aiapp .aiex button[data-ex]{padding:6px 3px!important;min-height:0!important;font-size:15px!important;line-height:1.2!important;border-radius:10px!important}html.aiapp [data-ex] small{font-size:12px!important;line-height:1.25!important;margin-top:2px!important;letter-spacing:-.02em}
 
 .bbks button.bklong{font-size:13px!important;letter-spacing:-.04em;white-space:nowrap;padding-left:2px!important;padding-right:2px!important}
 
@@ -1762,7 +1767,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612160130';window.MOKHOE_VER=V;
+(function(){var V='202612160140';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -2716,16 +2721,18 @@ const partApply=k=>{const v=document.getElementById('view');if(!v)return;const P
 const partGo=(k,i)=>{PART[k]=i;partApply(k);const v=document.getElementById('view');if(v){v.classList.remove('swl','swr');void v.offsetWidth;v.classList.add('swl');const n=document.getElementById('nav'),t=(n&&n.nextElementSibling===v?n:v);const y=t.getBoundingClientRect().top+scrollY;scrollTo({top:Math.max(0,y),behavior:'smooth'})}};
 document.addEventListener('click',e=>{const b=e.target.closest('.partbar [data-part],.partnext');if(!b)return;const k=(location.hash||'#home').slice(1);if(PARTS[k])partGo(k,+b.dataset.part)});
 /* 2026-12-16 대표: 칸을 바꾸면 메뉴 9칸이 늘 화면 맨 위에 오게 (휴대폰에서 글꼴·주소창 때문에 중간에 멈추던 것 고침) */
-const navTop=()=>{if(!AIAPP||(location.hash||'#home')==='#home')return;const n=document.getElementById('nav');if(!n)return;const y=Math.max(0,Math.round(n.getBoundingClientRect().top+window.scrollY));if(Math.abs(window.scrollY-y)>2)window.scrollTo({top:y,left:0,behavior:'instant'})};
+const navTop=()=>{if(!AIAPP||['','#main'].includes(location.hash))return;const n=document.getElementById('nav');if(!n)return;const y=Math.max(0,Math.round(n.getBoundingClientRect().top+window.scrollY));if(Math.abs(window.scrollY-y)>2)window.scrollTo({top:y,left:0,behavior:'instant'})};
 addEventListener('hashchange',()=>{if(/^#mklogin=/.test(location.hash))return;requestAnimationFrame(navTop);[80,250,600].forEach(t=>setTimeout(navTop,t))});
-addEventListener('load',()=>{if((location.hash||'#home')!=='#home')[50,300,800].forEach(t=>setTimeout(navTop,t))});
+addEventListener('load',()=>{if(!['','#main'].includes(location.hash))[50,300,800].forEach(t=>setTimeout(navTop,t))});
+addEventListener('hashchange',()=>{if(AIAPP&&['','#main'].includes(location.hash))setTimeout(()=>scrollTo({top:0,behavior:'instant'}),30)});
+document.addEventListener('click',e=>{if(AIAPP&&e.target.closest('h1.brand')){location.hash='main'}});
 /* ===== 2026-12-16 대표: 옆으로 밀어 다음 칸으로 (왼쪽으로 밀면 다음, 오른쪽으로 밀면 이전) ===== */
 (function(){let sx=0,sy=0,st=0,ok=false;
  const skip=t=>!!(t&&t.closest&&t.closest('input,textarea,select,.scroll,.qs,nav,#nav,.ticker,.tkctl,dialog,.gvam,[data-noswipe]'));
  document.addEventListener('touchstart',e=>{if(!AIAPP||e.touches.length!==1||skip(e.target)){ok=false;return}const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();ok=true},{passive:true});
  document.addEventListener('touchend',e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Date.now()-st>800||Math.abs(dx)<90||Math.abs(dy)>60||Math.abs(dy)>Math.abs(dx)*0.35)return;
   if(window.getSelection&&String(window.getSelection()).length)return;
-  const keys=AINAV.map(n=>n.k),cur=(location.hash||'#home').slice(1),i=Math.max(0,keys.indexOf(cur)),n=dx<0?i+1:i-1;
+  const keys=['main',...AINAV.map(n=>n.k)],cur=(location.hash||'#main').slice(1),i=Math.max(0,keys.indexOf(cur)),n=dx<0?i+1:i-1;
   {const P=PARTS[cur],pi=PART[cur]||0;if(P){if(dx<0&&pi<P.length-1){partGo(cur,pi+1);return}if(dx>0&&pi>0){partGo(cur,pi-1);return}}}
   if(PARTS[keys[n]])PART[keys[n]]=dx<0?0:PARTS[keys[n]].length-1;
   if(n<0||n>=keys.length){toast(dx<0?'마지막 칸입니다':'첫 칸입니다');return}
@@ -3623,7 +3630,7 @@ V.secretary=()=>`<h2>AI 목회비서</h2><p class="sub">카톡처럼 말을 걸�
 if(AIAPP){const H0=V.home;
  const chatW=()=>`<div class="aichatw" id="aichatw" ${chat.some(m=>m.me)?'':'hidden'}><div class="aichh"><b>💬 AI 목회비서 대답</b><button type="button" class="ghost sm" data-chatclr>지우기</button></div><div id="chat" class="chat"></div></div>`;
  /* 맨 위 칸을 누르면 그 화면만 보입니다 (쭉 내려 보지 않아도 됨) */
- V.home=V.secretary=()=>chatW()+H0(); /* 2026-12-16 대표: 첫 화면의 '이번 주 설교, 쇼츠로 만들어 보세요' 카드 삭제 */
+ V.home=V.secretary=()=>chatW()+H0(); /* 2026-12-16 대표: 첫 화면(main)은 AI 목회비서만 — 메뉴 9칸은 [오늘 일정]부터 맨 위에 */ V.main=()=>chatW()+`<a class="maingo" href="#home"><b>🏠 오늘 일정 · 메뉴 열기</b><small>달력 · 생일·교적 · 심방·기도 · 길찾기 · 성경·찬송 · 혜택 · 후원 · 사용법</small><i>›</i></a><p class="mainhint">👈 화면을 왼쪽으로 밀어도 넘어갑니다</p>`; /* 2026-12-16 대표: 첫 화면의 '이번 주 설교, 쇼츠로 만들어 보세요' 카드 삭제 */
  V.cal=()=>chatW()+`<section class="wk"><h3 class="tabh">📅 달력·놓치면 안 될 날</h3><p class="tabsub"><b class="red">빨간색 마이크</b>를 누르고 말씀하시면<br>해당 날짜에 입력이 됩니다<br><span class="plum">예) ‘1월 5일 이사랑 오후2시 병원심방 입력해줘’</span></p><div class="calw" id="calw">${calHTML()}</div></section>`;
  V.care=()=>chatW()+careHTML();
  V.flock=()=>chatW()+celeCard()+flockHTML();
@@ -3988,7 +3995,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act],[data
 
 /* ---------- 라우팅 ---------- */
 let timer=null;
-const route=()=>{{const nv=document.getElementById('nav'),hx=document.getElementById('heroX');if(nv&&hx&&hx.contains(nv))hx.after(nv)}const NV=AIAPP?AINAV:(NAVS[ROLE]||NAV);const allow=NV.flatMap(x=>x.subs?x.subs.map(s=>s[0]):[x.k]);const home0=!AIAPP&&ROLE==='finance'?'fhome':'home';
+const route=()=>{{const nv=document.getElementById('nav'),hx=document.getElementById('heroX');if(nv&&hx&&hx.contains(nv))hx.after(nv)}const NV=AIAPP?AINAV:(NAVS[ROLE]||NAV);const allow=NV.flatMap(x=>x.subs?x.subs.map(s=>s[0]):[x.k]);const home0=AIAPP?'main':(ROLE==='finance'?'fhome':'home');if(AIAPP)allow.push('main');
  let h=(location.hash||'#'+home0).slice(1);if(!V[h]||!allow.includes(h))h=home0;const k=h;
  $('#roles').innerHTML=AIAPP?'':Object.keys(RLABEL).map(r=>`<button type="button" data-role="${r}" class="${r===ROLE?'on':''}">${RLABEL[r]}</button>`).join('')+`<a class="rolelink" href="finance.html" title="교회 컴퓨터용 (교적·재정)">교회 컴퓨터 💻</a><a class="rolelink" href="index.html?app=ai#home" title="주간 AI 목회브리핑·AI 목회비서만 있는 스마트폰용">AI목회지기 📱</a>`;
  if(k!=='jigi'&&timer){clearInterval(timer);timer=null;playing=null}
@@ -4000,7 +4007,7 @@ const route=()=>{{const nv=document.getElementById('nav'),hx=document.getElement
  {const mn=$('#manual'),vw=$('#view');if(mn&&vw.contains(mn))vw.after(mn)}
  $('#view').innerHTML=V[k]();
  if(AIAPP){const mn=$('#manual'),mh=$('#manualHere');document.documentElement.dataset.tab=k;if(mn&&mh){mh.appendChild(mn);mn.open=true}}
- if(k==='members')drawMembers();if(k==='offering')drawOff();if(k==='intro')drawSite();if(k==='order')drawOrd();if(k==='bulletin')drawBul();if(k==='secretary'||AIAPP)drawChat(); /* 2026-12-16 대표: AI목회지기 메뉴 칸을 비서 상자 안, 입력 줄 바로 위로 */ if(AIAPP){const nv=$('#nav'),ar=document.querySelector('#aiF .airow'),vw=$('#view');document.documentElement.classList.toggle('navtop',k!=='home'); /* 2026-12-16 대표: 첫 화면(오늘 일정)은 비서 상자 안, 다른 칸은 메뉴 9칸을 맨 위에 두고 바로 밑에 그 칸 내용 */ if(k==='home'){if(nv&&ar&&nv.nextElementSibling!==ar)ar.before(nv)}else if(nv&&vw&&vw.previousElementSibling!==nv)vw.before(nv)} if(typeof partApply==='function')partApply(k);if(k==='jigi')drawHP();ptWrap(g.k);
+ if(k==='members')drawMembers();if(k==='offering')drawOff();if(k==='intro')drawSite();if(k==='order')drawOrd();if(k==='bulletin')drawBul();if(k==='secretary'||AIAPP)drawChat(); /* 2026-12-16 대표: AI목회지기 메뉴 칸을 비서 상자 안, 입력 줄 바로 위로 */ if(AIAPP){const nv=$('#nav'),ar=document.querySelector('#aiF .airow'),vw=$('#view');document.documentElement.classList.toggle('navtop',k!=='main');document.documentElement.classList.toggle('mainpg',k==='main'); /* 2026-12-16 대표: 첫 화면(오늘 일정)은 비서 상자 안, 다른 칸은 메뉴 9칸을 맨 위에 두고 바로 밑에 그 칸 내용 */ if(nv&&vw&&vw.previousElementSibling!==nv)vw.before(nv)} if(typeof partApply==='function')partApply(k);if(k==='jigi')drawHP();ptWrap(g.k);
 };
 addEventListener('storage',e=>{if(window.FinCore&&e.key===FinCore.KEY){finSync();route()}if(window.MemCore&&e.key===MemCore.KEY){members=memLoadP();finSync();route()}});
 addEventListener('pageshow',()=>{if(window.MemCore)members=memLoadP();if(window.FinCore){finSync();if(typeof route==='function')route()}});
