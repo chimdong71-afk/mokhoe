@@ -737,7 +737,9 @@ ul.chk>li:nth-child(odd){background:color-mix(in srgb,#a8323e 8%,var(--card))!im
 @media(max-width:600px){.fin3{grid-template-columns:1fr 1fr;gap:8px}.fin3 .fk.bal{grid-column:1/-1}.fk b,.fund b{font-size:19px!important}.fund small,.fk small{font-size:11.5px}.fk b,.fund b{font-size:22px}}
 
 /* 2026-12-16 말씀스튜디오 다리 · 계좌 후원 */
-html.aiapp [data-ex] small{font-size:13.5px!important;line-height:1.35}
+html.aiapp #aiF nav#nav{position:static!important;margin:4px -4px 6px!important;padding:8px 0!important;border:0!important;box-shadow:none!important;background:transparent!important}
+
+html.aiapp [data-ex] small{font-size:13px!important;line-height:1.3}
 
 .bbks button.bklong{font-size:13px!important;letter-spacing:-.04em;white-space:nowrap;padding-left:2px!important;padding-right:2px!important}
 
@@ -3098,8 +3100,8 @@ const plusInfo=()=>`<h2 class="pih">💝 AI목회지기 후원회원</h2>
  <p class="pism">이미 플러스를 결제하신 분은 결제하신 기간 동안 후원회원으로 모십니다.<br>1년 후원·문의 <a href="tel:01051950691">☎ 010-5195-0691</a></p>`;
 /* ---------- 결제 칸 (2026-12-11 대표): 요금 · 말씀스튜디오에서 결제 · 플러스 코드 넣기 ---------- */
 const payHTML=()=>`<section class="flock paysec"><h3 class="tabh">💝 후원 및 건의 <small>모든 기능은 무료입니다</small></h3>
- <a class="hookb" href="${STUDIO_URL}" target="_blank" rel="noopener"><span class="hk1">🎬 아참, 목사님!</span><b class="hk2">한 주 내내 준비하신 설교,<br>주일 한 번으로 끝내기 아깝지 않으세요?</b><span class="hk3">설교 영상 주소만 넣으시면 AI가 <b>1분 쇼츠</b>로 만들어 드립니다.<br><b>처음 1편은 무료</b>로 만들어 보세요.</span><i class="hk4">무료로 쇼츠 만들어 보기 ›</i><small class="hk5">말씀스튜디오 기본·프리미엄을 구독하시면 따로 후원하지 않으셔도 후원회원으로 모십니다</small></a>
  <div class="giveuse2"><b>💝 후원금은 이렇게 사용됩니다</b><p class="gvtags"><span class="gt1">🖥 서버비</span><span class="gt3">🛠 시스템 업그레이드</span><span class="gt2">📖 성경·찬송 저작권료<small>(준비 및 협의 중)</small></span></p><p class="gvlove">1,000원이든 10,000원이든,<br>여러분의 사랑으로 AI목회지기가<br><b>목회에 더 큰 도움이 되는 도구</b>가 되겠습니다.</p></div>
+ <a class="hookb" href="${STUDIO_URL}" target="_blank" rel="noopener"><span class="hk1">🎬 아참, 목사님!</span><b class="hk2">한 주 내내 준비하신 설교,<br>주일 한 번으로 끝내기 아깝지 않으세요?</b><span class="hk3">설교 영상 주소만 넣으시면 AI가 <b>1분 쇼츠</b>로 만들어 드립니다.<br><b>처음 1편은 무료</b>로 만들어 보세요.</span><i class="hk4">무료로 쇼츠 만들어 보기 ›</i><small class="hk5">말씀스튜디오 기본·프리미엄을 구독하시면 따로 후원하지 않으셔도 후원회원으로 모십니다</small></a>
  ${acctBox()}
  <div class="sugg" id="sugg"><b>💬 AI목회지기 업그레이드 건의</b><small>쓰시는 목사님들 손에 맞게 늘 고쳐 가겠습니다. "이런 기능이 있으면 좋겠다", "여기가 불편하다" 무엇이든 적어 주세요.</small>
  <textarea id="sgT" maxlength="2000" placeholder="예) 달력 글씨가 더 컸으면 좋겠습니다"></textarea>
@@ -3675,9 +3677,7 @@ const txHTML=()=>{const P=txPlan(),nx=P.slice(0,6);return `
   <label><input type="radio" name="txwh" value="직접" ${TX.wh==='직접'?'checked':''}> 떼지 않습니다 <small>(목사님이 5월에 직접 신고)</small></label>
   <label><input type="radio" name="txwh" value="원천" ${TX.wh==='원천'?'checked':''}> 매달 떼어 냅니다 <small>(교회가 원천징수)</small></label>
   ${TX.wh==='원천'?`<label class="sub2"><input type="checkbox" data-txopt="half" ${TX.half?'checked':''}> 반기별 납부 승인을 받았습니다 <small>(1월·7월에만 신고)</small></label>
-  <label class="sub2"><input type="checkbox" data-txopt="ye" ${TX.ye?'checked':''}> 교회가 연말정산도 합니다</label>`:''}</div></div>
- ${kkHTML()}
- <h4 class="mpt">📌 다가오는 일정</h4>
+  <label class="sub2"><input type="checkbox" data-txopt="ye" ${TX.ye?'checked':''}> 교회가 연말정산도 합니다</label>`:''}</div></div> <h4 class="mpt">📌 다가오는 일정</h4>
  <div class="txl">${nx.map(x=>`<details class="txi ${txCls(x)}"><summary>${dTag(x)}<span class="txdt">${md(x.d)}${x.e?'~'+md(x.e):''}</span><b>${esc(x.s)}</b><i class="txw ${x.w==='교회'?'c':'p'}">${x.w}</i></summary><p>${esc(x.h)}</p>${htxBtns(x.s)}</details>`).join('')}</div>${htxBox()}
  <details class="txi" style="margin-top:10px"><summary><b>📖 종교인과세 한눈에 보기</b></summary><ul class="bul">
   <li>목사님 사례비는 <b>종교인소득(기타소득)</b>이나 <b>근로소득</b> 가운데 골라 신고할 수 있습니다.</li>
@@ -3815,7 +3815,7 @@ V.benefit=()=>{const soon=txSoon();if(BNF.tab==='find'&&!BNF.res&&!BNF.loading&&
  ${soon.length?`<div class="txalert">🔔 ${soon.map(x=>`<b>${md(x.d)}</b> ${esc(x.s)}`).join(' · ')}</div>`:''}
  <div class="bntabs">${BNTABS.map(t=>`<button type="button" data-bntab="${t[0]}" class="${BNF.tab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>
  <div class="bnbody">${BNF.tab==='tax'?txHTML():BNF.tab==='find'?findHTML():BNF.tab==='pastor'?bdHTML('pastor'):BNF.tab==='people'?bdHTML('people'):bdHTML('church')}</div>
- <p class="note bndis">안내는 ${esc((BDATA&&BDATA.updated)||BNF_CHECKED)} 기준입니다. 받을 수 있는지와 정확한 날짜는 꼭 해당 기관(국세청·구청·주민센터)에서 확인하세요. 실시간 혜택은 행정안전부 공공데이터(정부24 보조금24 자료)를 씁니다.</p></section>`};
+ <p class="note bndis">안내는 ${esc((BDATA&&BDATA.updated)||BNF_CHECKED)} 기준입니다. 받을 수 있는지와 정확한 날짜는 꼭 해당 기관(국세청·구청·주민센터)에서 확인하세요. 실시간 혜택은 행정안전부 공공데이터(정부24 보조금24 자료)를 씁니다.</p>${BNF.tab==='tax'?kkHTML():''}</section>`};
 document.addEventListener('click',e=>{const t=e.target;
  const hx=t.closest('[data-htx]');if(hx){e.preventDefault();htxOpen(hx.dataset.htx);return}
  const tb=t.closest('[data-bntab]');if(tb){BNF.tab=tb.dataset.bntab;bnfSave();route();return}
@@ -3952,7 +3952,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act],[data
 
 /* ---------- 라우팅 ---------- */
 let timer=null;
-const route=()=>{const NV=AIAPP?AINAV:(NAVS[ROLE]||NAV);const allow=NV.flatMap(x=>x.subs?x.subs.map(s=>s[0]):[x.k]);const home0=!AIAPP&&ROLE==='finance'?'fhome':'home';
+const route=()=>{{const nv=document.getElementById('nav'),hx=document.getElementById('heroX');if(nv&&hx&&hx.contains(nv))hx.after(nv)}const NV=AIAPP?AINAV:(NAVS[ROLE]||NAV);const allow=NV.flatMap(x=>x.subs?x.subs.map(s=>s[0]):[x.k]);const home0=!AIAPP&&ROLE==='finance'?'fhome':'home';
  let h=(location.hash||'#'+home0).slice(1);if(!V[h]||!allow.includes(h))h=home0;const k=h;
  $('#roles').innerHTML=AIAPP?'':Object.keys(RLABEL).map(r=>`<button type="button" data-role="${r}" class="${r===ROLE?'on':''}">${RLABEL[r]}</button>`).join('')+`<a class="rolelink" href="finance.html" title="교회 컴퓨터용 (교적·재정)">교회 컴퓨터 💻</a><a class="rolelink" href="index.html?app=ai#home" title="주간 AI 목회브리핑·AI 목회비서만 있는 스마트폰용">AI목회지기 📱</a>`;
  if(k!=='jigi'&&timer){clearInterval(timer);timer=null;playing=null}
@@ -3964,7 +3964,7 @@ const route=()=>{const NV=AIAPP?AINAV:(NAVS[ROLE]||NAV);const allow=NV.flatMap(x
  {const mn=$('#manual'),vw=$('#view');if(mn&&vw.contains(mn))vw.after(mn)}
  $('#view').innerHTML=V[k]();
  if(AIAPP){const mn=$('#manual'),mh=$('#manualHere');document.documentElement.dataset.tab=k;if(mn&&mh){mh.appendChild(mn);mn.open=true}}
- if(k==='members')drawMembers();if(k==='offering')drawOff();if(k==='intro')drawSite();if(k==='order')drawOrd();if(k==='bulletin')drawBul();if(k==='secretary'||AIAPP)drawChat();if(k==='jigi')drawHP();ptWrap(g.k);
+ if(k==='members')drawMembers();if(k==='offering')drawOff();if(k==='intro')drawSite();if(k==='order')drawOrd();if(k==='bulletin')drawBul();if(k==='secretary'||AIAPP)drawChat(); /* 2026-12-16 대표: AI목회지기 메뉴 칸을 비서 상자 안, 입력 줄 바로 위로 */ if(AIAPP){const nv=$('#nav'),ar=document.querySelector('#aiF .airow');if(nv&&ar&&nv.nextElementSibling!==ar)ar.before(nv)}if(k==='jigi')drawHP();ptWrap(g.k);
 };
 addEventListener('storage',e=>{if(window.FinCore&&e.key===FinCore.KEY){finSync();route()}if(window.MemCore&&e.key===MemCore.KEY){members=memLoadP();finSync();route()}});
 addEventListener('pageshow',()=>{if(window.MemCore)members=memLoadP();if(window.FinCore){finSync();if(typeof route==='function')route()}});
