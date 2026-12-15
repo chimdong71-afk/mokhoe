@@ -1256,6 +1256,14 @@ section.flock{background:var(--card,#fff);border:1px solid var(--line);border-ra
 .txi[class*="tc"] summary .txd{background:var(--tc)!important;color:#fff!important;border-color:var(--tc)!important}
 .kkbox{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#fffbe6;border:1.5px solid #f2d36b}.kkbox.on{background:#f1faf1;border-color:#9ccc9f}.kkbox>b{font-size:16px}.kkbox p{margin:6px 0 8px;font-size:14.5px;line-height:1.55}.kkgo{display:block;width:100%;text-align:center;min-height:48px;line-height:48px;border-radius:12px;background:#fee500!important;color:#191919!important;font-weight:800;font-size:16px;text-decoration:none;border:0!important}.kkrow{display:flex;gap:8px;justify-content:flex-end}
 .giveuse{margin:0 0 12px;padding:14px 16px;border-radius:14px;background:#fff6f8;border:1.5px solid #f2c4d2;font-size:15px;line-height:1.6;color:#3a2a30}.giveuse>b{font-size:17px;color:#c2416b}.giveuse p{margin:6px 0}.giveuse ul{margin:4px 0;padding-left:4px;list-style:none}.giveuse li{margin:3px 0}
+.pih{font-size:21px;margin:0 0 10px}.pifree{padding:12px 14px;border-radius:12px;background:#eef8ee;border:1.5px solid #9ccc9f;font-size:17px;font-weight:700;color:#24512a}.pifree b{color:#1b5e20}.pifree small{display:block;margin-top:4px;font-size:13.5px;font-weight:500;color:#456}
+.piprice{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:14px 0 6px}.piprice span{font-size:16px;color:#667;font-weight:700}.piprice b{font-size:28px;color:#c2416b}
+.piget{list-style:none;margin:6px 0 8px;padding:0}.piget li{padding:8px 4px;font-size:16px;border-bottom:1px dashed #eee}.piget li small{color:#889}
+.pinote{margin:6px 0 12px;font-size:14.5px;line-height:1.55;color:#445;background:#f5f7fb;border-radius:10px;padding:10px 12px}
+.pigo{display:block;text-align:center;background:#c2416b;color:#fff!important;font-weight:800;font-size:19px;padding:15px;border-radius:14px;text-decoration:none;margin:0 0 12px}
+.pisteps{font-size:15px;line-height:1.6;margin:0 0 10px}.pisteps ol{margin:4px 0 0;padding-left:22px}.pisteps li{margin:3px 0}.pisteps small{color:#889}
+.picode{margin:0!important;gap:8px}.picode input{flex:1;min-width:0;min-height:50px;font-size:17px}.picode button{min-height:50px;font-size:16px;white-space:nowrap}
+.pism{margin:10px 0 0;font-size:13px;color:#778;line-height:1.6}
 .czone{border:1px solid #e3e8df;border-radius:14px;padding:12px;margin:0 0 14px;background:#fff}.czone.pz{border-color:#e4dcf1;background:#fdfcff}.czh{margin:0 0 4px;font-size:18px}.czb{display:inline-block;border:2px solid #3f7a35;border-radius:10px;padding:4px 14px;margin:0 0 8px;background:#f3f8f1}.pz .czb{border-color:#6a4fb3;background:#f4f0fb}.czn{margin:0 0 10px;font-size:14px;color:#556;line-height:1.5}
 .paddf{display:grid;grid-template-columns:1fr 7.5em;gap:6px;margin:0 0 10px}.paddf .w2{grid-column:1/-1}.paddf input,.paddf select{min-height:44px;font-size:16px;border:1px solid #d6cfe6;border-radius:10px;padding:6px 10px;background:#fff;min-width:0}.paddf button{min-height:46px;font-size:16px;font-weight:800;border-radius:12px;background:#6a4fb3;color:#fff;border:0}
 .ptbl{border:1px solid #e4dcf1;border-radius:12px;overflow:hidden;background:#fff}.prh,.prw{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:8px 10px}.prh{background:#f4f0fb;font-size:13px;font-weight:800;color:#5b4a8a}.prh span:nth-child(2),.prh span:nth-child(3){text-align:center;min-width:3.6em}.pnr{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
@@ -1680,7 +1688,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612151300';window.MOKHOE_VER=V;
+(function(){var V='202612151310';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -2964,13 +2972,18 @@ const xTab=()=>{if(!isPlus())return plusLock('기록 내려받기');
  const app=!!window.MokhoeAndroid;
  return `<p class="note" style="margin:0 0 8px">적어 두신 기록을 엑셀 파일로 받거나, 글로 복사해 카톡·메모에 붙여 넣으실 수 있습니다.${app?' <b>앱에서는 파일 저장이 안 되므로 [글로 복사]를 쓰시거나, 크롬에서 mokhoe.malsseumshorts.kr을 열어 받으세요.</b>':''}</p>
  <div class="xgrid">${[['cal','📅 일정',CAL.length],['visit','📝 심방 기록',VLOG.length],['pray','🙏 기도제목',PRAY.length],['plist','💒 매일 기도 명단',PLIST.length],['flock','👥 교적부',FLOCK.length]].map(([k,t,n])=>`<div class="xc"><b>${t}</b><small>${n}건</small>${app?'':`<button type="button" class="sm" data-xcsv="${k}">엑셀 파일</button>`}<button type="button" class="ghost sm" data-xtxt="${k}">글로 복사</button>${app?'':`<button type="button" class="ghost sm" data-xprint="${k}">인쇄</button>`}</div>`).join('')}</div>`};
-const plusInfo=()=>`<h2 style="font-size:20px">💝 AI목회지기 후원회원</h2><p style="margin:4px 0 10px">AI목회지기는 <b>모든 기능이 무료</b>입니다. 🎤 음성 입력도 횟수 제한 없이 쓰십니다.<br>이 도구가 목회에 도움이 되셨다면 <b>후원회원</b>으로 함께해 주세요. 후원은 더 좋은 기능을 만들고 오래 이어 가는 데 쓰입니다.</p>
-  <table class="pltab"><thead><tr><th>후원회원께 드리는 것</th><th></th></tr></thead><tbody>
-  <tr><td>💝 후원회원 표시와 감사 인사</td><td class="pldf">✅</td></tr><tr><td>새 기능을 먼저 써 보기 (준비되는 대로)</td><td class="pldf">✅</td></tr><tr><td>모든 기능 (누구나 무료)</td><td class="pldf">✅</td></tr></tbody></table>
-  <p style="margin:10px 0 4px"><b>후원:</b> 월 4,900원 · 말씀스튜디오 기본·프리미엄 구독 중이시면 후원회원으로 모십니다.</p><p class="note" style="margin:0">후원하지 않으셔도 쓰시는 기능은 똑같습니다. 이미 플러스를 결제하신 분은 결제하신 기간 동안 후원회원으로 모십니다.</p><p style="margin:8px 0 0"><a href="https://malsseumshorts.kr/?mokhoe=1" target="_blank" rel="noopener" style="display:block;text-align:center;background:#c2416b;color:#fff;font-weight:800;padding:11px;border-radius:12px;text-decoration:none">말씀스튜디오에서 후원하기</a></p><p class="note" style="margin:6px 0 0">후원하시면 후원 코드가 나옵니다. 아래 칸에 넣어 주세요. (1년 후원·문의: 010-5195-0691)</p><div class="row" style="margin:8px 0 0"><input id="plCodeI" placeholder="후원 코드 (예: 20271231-K3F9QZ)" autocomplete="off" style="flex:1" value="${esc(PLUS.code||'')}"><button type="button" data-plcode>코드 넣기</button></div>${PLUS.paid?`<p class="note" style="margin:6px 0 0">💝 후원회원 · ${ymdK(PLUS.paid)}까지</p>`:''}`;
+const plusInfo=()=>`<h2 class="pih">💝 AI목회지기 후원회원</h2>
+ <div class="pifree">✅ 모든 기능은 <b>누구나 무료</b>입니다<small>후원하지 않으셔도 쓰시는 기능은 똑같습니다 · 🎤 음성 입력도 횟수 제한 없음</small></div>
+ <div class="piprice"><span>후원</span><b>월 4,900원</b></div>
+ <ul class="piget"><li>💝 후원회원 표시와 감사 인사</li><li>🆕 새 기능을 먼저 써 보기 <small>(준비되는 대로)</small></li></ul>
+ <p class="pinote">말씀스튜디오 <b>기본·프리미엄</b>을 구독 중이시면 따로 후원하지 않으셔도 후원회원으로 모십니다.</p>
+ <a class="pigo" href="https://malsseumshorts.kr/?mokhoe=plus" target="_blank" rel="noopener">💝 후원하기</a>
+ <div class="pisteps"><b>후원하는 순서</b><ol><li>위 <b>[💝 후원하기]</b>를 누릅니다 <small>(말씀스튜디오로 이동)</small></li><li>후원이 끝나면 <b>후원 코드</b>가 화면과 문자로 옵니다</li><li>그 코드를 아래 칸에 넣고 <b>[코드 넣기]</b>를 누릅니다</li></ol></div>
+ <div class="row picode"><input id="plCodeI" placeholder="후원 코드 넣기" autocomplete="off" value="${esc(PLUS.code||'')}"><button type="button" data-plcode>코드 넣기</button></div>${PLUS.paid?`<p class="note" style="margin:6px 0 0">💝 후원회원 · ${ymdK(PLUS.paid)}까지</p>`:''}
+ <p class="pism">이미 플러스를 결제하신 분은 결제하신 기간 동안 후원회원으로 모십니다.<br>1년 후원·문의 <a href="tel:01051950691">☎ 010-5195-0691</a></p>`;
 /* ---------- 결제 칸 (2026-12-11 대표): 요금 · 말씀스튜디오에서 결제 · 플러스 코드 넣기 ---------- */
 const payHTML=()=>`<section class="flock paysec"><h3 class="tabh">💝 후원 <small>모든 기능은 무료입니다</small></h3>
- <div class="giveuse"><b>🙏 후원금은 이렇게 쓰입니다</b><p>더 좋은 프로그램이 되기 위하여 여러분들의 후원을 받습니다. 보내 주신 후원은</p><ul><li>🖥 <b>서버비</b> — 로그인·알림·혜택 찾기가 끊기지 않게</li><li>📖 <b>성경·찬송 저작권료</b> — 교회에서 쓰는 성경·찬송을 쓸 수 있게</li><li>🛠 <b>새 기능과 고침</b> — 목사님들이 말씀해 주신 기능을 계속 더하게</li></ul><p>등 앞으로도 계속해서 <b>목회자분들이 AI목회지기를 쓰시는 데 도움을 드리는 일</b>에 사용됩니다. 감사합니다.</p></div>
+ <div class="giveuse"><b>🙏 후원금은 이렇게 쓰입니다</b><p>더 좋은 프로그램이 되기 위하여 여러분들의 후원을 받습니다. 보내 주신 후원은</p><ul><li>🖥 <b>서버비</b> — 로그인·알림·혜택 찾기가 끊기지 않게</li><li>📖 <b>성경·찬송 저작권료</b> — 교회에서 쓰는 성경·찬송을 쓸 수 있게</li><li>🛠 <b>시스템 업그레이드</b></li></ul><p>등 <b>목회자분들의 요구와 AI목회지기를 더 편안하게 사용하기 위한 지속적인 업그레이드</b>를 위해 사용되어집니다. 감사합니다.</p></div>
  ${authBox()}${plusBar()}
  <div class="paycards"><a class="pc1" href="https://malsseumshorts.kr/?mokhoe=plus" target="_blank" rel="noopener"><b>💝 후원회원</b><span>월 <em>4,900원</em></span><small><b>모든 기능은 누구나 무료</b> · 후원회원 표시 · 새 기능 먼저 써 보기</small><i class="pcgo">눌러서 후원하기 ›</i></a>
  <a class="pc1" href="https://malsseumshorts.kr/?mokhoe=sms" target="_blank" rel="noopener"><b>후원회원 + 문자</b><span>월 <em>9,900원</em></span><small>후원회원 + <b>문자 100건 · 생일 자동 발송</b> <i>(곧 시작)</i></small><i class="pcgo">눌러서 결제하기 ›</i></a>
