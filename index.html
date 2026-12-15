@@ -737,6 +737,11 @@ ul.chk>li:nth-child(odd){background:color-mix(in srgb,#a8323e 8%,var(--card))!im
 @media(max-width:600px){.fin3{grid-template-columns:1fr 1fr;gap:8px}.fin3 .fk.bal{grid-column:1/-1}.fk b,.fund b{font-size:19px!important}.fund small,.fk small{font-size:11.5px}.fk b,.fund b{font-size:22px}}
 
 /* 2026-12-16 말씀스튜디오 다리 · 계좌 후원 */
+.partbar{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 10px;position:sticky;top:0;z-index:15;background:rgba(255,255,255,.96);padding:6px;border-radius:14px;box-shadow:0 4px 10px -8px rgba(0,0,0,.4)}
+.partbar button{min-height:48px;border-radius:12px;border:2px solid #c9d3e6;background:#f4f7fc;color:#2f4a7a;font-weight:800;font-size:14.5px;line-height:1.25;padding:4px 6px}
+.partbar button i{font-style:normal;font-size:16px}.partbar button.on{background:#2f5fa8;border-color:#2f5fa8;color:#fff}
+.partnext{display:block;width:100%;min-height:54px;margin:12px 0 4px;border-radius:14px;border:2px solid #2f5fa8;background:#fff;color:#2f5fa8;font-weight:900;font-size:16px}
+
 html.aiapp #aiF nav#nav{position:static!important;margin:4px -4px 6px!important;padding:8px 0!important;border:0!important;box-shadow:none!important;background:transparent!important}
 
 html.aiapp [data-ex] small{font-size:13px!important;line-height:1.3}
@@ -1748,7 +1753,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612160050';window.MOKHOE_VER=V;
+(function(){var V='202612160105';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -2685,6 +2690,22 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-sgse
  b.disabled=true;b.textContent='보내는 중…';try{const r=await fetch(MKAPI+'/api/mokhoe/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,ver:typeof V!=='undefined'?V:''})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||'보내지 못했습니다');$('#sgT').value='';toast('건의를 보냈습니다. 귀한 말씀 감사합니다 🙏')}catch(x){toast((x&&x.message)||'보내지 못했습니다. 잠시 뒤 다시 해 주세요')}finally{b.disabled=false;b.textContent='📨 무기명으로 건의 보내기'}});
 document.addEventListener('pointerdown',e=>{if(e.target.closest('[data-sgmic]'))e.preventDefault()});
 document.addEventListener('click',e=>{if(!e.target.closest('[data-sgmic]'))return;const t=$('#sgT');if(!t)return;t.focus();const f=document.getElementById('vfab');if(f)f.click();else toast('이 휴대폰에서는 말로 넣기를 쓸 수 없습니다')});
+/* ===== 2026-12-16 대표: 휴대폰 한 화면에 다 들어가지 않는 칸은 두 구역으로 (① ② 단추 · [다음 ▶] · 옆으로 밀기) ===== */
+const PARTS={
+ cal:[['📅 달력','.calh,.calg,.cleg,.cald>.cdt,.cald>p.note,.cald>.caladd,#view>section.wk:not(.lifew)>.tabsub'],['📌 놓치면 안 될 날·구글 달력','.cald>.gbox,.cald>.gcall,.cald>.mvbox,#view>.lifew,#view>section.lifew']],
+ flock:[['🎂 이번 주 생일','#view>.celec'],['👥 교적부','#view>section.flock']],
+ care:[['📝 심방 기록','.czone.vz'],['🙏 기도 대상자','.czone.pz']],
+ places:[['⭐ 자주 가는 곳','#view .mypl'],['🔎 근처 찾기·예약','#view #nbx,#view #nbx~div']],
+ pay:[['💝 후원','#view .giveuse2,#view .givebx'],['🎬 쇼츠 · 💬 건의','#view .hookb,#view .sugg,#view .payauth']]};
+document.addEventListener('click',e=>{const a=e.target.closest('#nav a[href^="#"]');if(a)PART[a.getAttribute('href').slice(1)]=0},true);
+const PART={};
+(function(){let css='';for(const k in PARTS)PARTS[k].forEach((pt,i)=>{css+=`#view[data-pk="${k}"]:not([data-part="${i}"]) :is(${pt[1]}){display:none!important}\n`});const st=document.createElement('style');st.textContent=css;document.head.appendChild(st)})();
+const partApply=k=>{const v=document.getElementById('view');if(!v)return;const P=AIAPP&&PARTS[k];v.querySelectorAll('.partbar,.partnext').forEach(e=>e.remove());if(!P){delete v.dataset.pk;delete v.dataset.part;return}
+ const i=Math.min(PART[k]||0,P.length-1);v.dataset.pk=k;v.dataset.part=i;
+ const bar=document.createElement('div');bar.className='partbar';bar.innerHTML=P.map((p,j)=>`<button type="button" data-part="${j}" class="${j===i?'on':''}"><i>${'①②③'[j]}</i> ${p[0]}</button>`).join('');v.prepend(bar);
+ const nx=document.createElement('button');nx.type='button';nx.className='partnext';nx.dataset.part=i<P.length-1?i+1:i-1;nx.innerHTML=i<P.length-1?`다음 구역: ${P[i+1][0]} ▶`:`◀ 앞 구역: ${P[i-1][0]}`;v.append(nx)};
+const partGo=(k,i)=>{PART[k]=i;partApply(k);const v=document.getElementById('view');if(v){v.classList.remove('swl','swr');void v.offsetWidth;v.classList.add('swl');const y=v.getBoundingClientRect().top+scrollY-70;scrollTo({top:Math.max(0,y),behavior:'smooth'})}};
+document.addEventListener('click',e=>{const b=e.target.closest('.partbar [data-part],.partnext');if(!b)return;const k=(location.hash||'#home').slice(1);if(PARTS[k])partGo(k,+b.dataset.part)});
 /* ===== 2026-12-16 대표: 옆으로 밀어 다음 칸으로 (왼쪽으로 밀면 다음, 오른쪽으로 밀면 이전) ===== */
 (function(){let sx=0,sy=0,st=0,ok=false;
  const skip=t=>!!(t&&t.closest&&t.closest('input,textarea,select,.scroll,.qs,nav,#nav,.ticker,.tkctl,dialog,.gvam,[data-noswipe]'));
@@ -2692,6 +2713,8 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-sgmic]'))retur
  document.addEventListener('touchend',e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Date.now()-st>800||Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*0.6)return;
   if(window.getSelection&&String(window.getSelection()).length)return;
   const keys=AINAV.map(n=>n.k),cur=(location.hash||'#home').slice(1),i=Math.max(0,keys.indexOf(cur)),n=dx<0?i+1:i-1;
+  {const P=PARTS[cur],pi=PART[cur]||0;if(P){if(dx<0&&pi<P.length-1){partGo(cur,pi+1);return}if(dx>0&&pi>0){partGo(cur,pi-1);return}}}
+  if(PARTS[keys[n]])PART[keys[n]]=dx<0?0:PARTS[keys[n]].length-1;
   if(n<0||n>=keys.length){toast(dx<0?'마지막 칸입니다':'첫 칸입니다');return}
   const v=document.getElementById('view');if(v){v.classList.remove('swl','swr');void v.offsetWidth;v.classList.add(dx<0?'swl':'swr')}
   location.hash=keys[n];
@@ -3964,7 +3987,7 @@ const route=()=>{{const nv=document.getElementById('nav'),hx=document.getElement
  {const mn=$('#manual'),vw=$('#view');if(mn&&vw.contains(mn))vw.after(mn)}
  $('#view').innerHTML=V[k]();
  if(AIAPP){const mn=$('#manual'),mh=$('#manualHere');document.documentElement.dataset.tab=k;if(mn&&mh){mh.appendChild(mn);mn.open=true}}
- if(k==='members')drawMembers();if(k==='offering')drawOff();if(k==='intro')drawSite();if(k==='order')drawOrd();if(k==='bulletin')drawBul();if(k==='secretary'||AIAPP)drawChat(); /* 2026-12-16 대표: AI목회지기 메뉴 칸을 비서 상자 안, 입력 줄 바로 위로 */ if(AIAPP){const nv=$('#nav'),ar=document.querySelector('#aiF .airow');if(nv&&ar&&nv.nextElementSibling!==ar)ar.before(nv)}if(k==='jigi')drawHP();ptWrap(g.k);
+ if(k==='members')drawMembers();if(k==='offering')drawOff();if(k==='intro')drawSite();if(k==='order')drawOrd();if(k==='bulletin')drawBul();if(k==='secretary'||AIAPP)drawChat(); /* 2026-12-16 대표: AI목회지기 메뉴 칸을 비서 상자 안, 입력 줄 바로 위로 */ if(AIAPP){const nv=$('#nav'),ar=document.querySelector('#aiF .airow');if(nv&&ar&&nv.nextElementSibling!==ar)ar.before(nv)} if(typeof partApply==='function')partApply(k);if(k==='jigi')drawHP();ptWrap(g.k);
 };
 addEventListener('storage',e=>{if(window.FinCore&&e.key===FinCore.KEY){finSync();route()}if(window.MemCore&&e.key===MemCore.KEY){members=memLoadP();finSync();route()}});
 addEventListener('pageshow',()=>{if(window.MemCore)members=memLoadP();if(window.FinCore){finSync();if(typeof route==='function')route()}});
