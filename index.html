@@ -737,6 +737,10 @@ ul.chk>li:nth-child(odd){background:color-mix(in srgb,#a8323e 8%,var(--card))!im
 @media(max-width:600px){.fin3{grid-template-columns:1fr 1fr;gap:8px}.fin3 .fk.bal{grid-column:1/-1}.fk b,.fund b{font-size:19px!important}.fund small,.fk small{font-size:11.5px}.fk b,.fund b{font-size:22px}}
 
 /* 2026-12-16 말씀스튜디오 다리 · 계좌 후원 */
+#view.swl{animation:swl .28s ease-out}#view.swr{animation:swr .28s ease-out}@keyframes swl{from{opacity:.3;transform:translateX(40px)}to{opacity:1;transform:none}}@keyframes swr{from{opacity:.3;transform:translateX(-40px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){#view.swl,#view.swr{animation:none}}
+
+#sgT{width:100%;box-sizing:border-box;min-height:90px;font:inherit;font-size:16px;padding:10px;border:1.5px solid #bfe0c1;border-radius:10px;margin:0 0 6px}.sgrow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px}.sgrow input{min-height:44px;font-size:15px;padding:0 10px;border:1.5px solid #bfe0c1;border-radius:10px;min-width:0}.sugg .gvb.sgsend{width:100%;justify-content:center;background:#3f7a45!important;min-height:48px!important;font-size:16px!important}
+
 .sugg{background:#f1f8f2;border:1.5px solid #bfe0c1;border-radius:14px;padding:12px 14px;margin:0 0 10px}.sugg>b{font-size:17px;color:#2f6b35}.sugg>small{display:block;color:#445;font-size:13.5px;line-height:1.5;margin:4px 0 8px}.sugb{display:grid;grid-template-columns:1fr 1fr;gap:6px}.sugb .gvb{justify-content:center;background:#3f7a45!important}
 
 .gvc{grid-template-columns:auto 1fr}.gvam{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.gvam .gvb{justify-content:center;font-size:15px!important}
@@ -1728,7 +1732,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612160030';window.MOKHOE_VER=V;
+(function(){var V='202612160045';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -2661,6 +2665,22 @@ const sermonCard=()=>{const w=new Date(RTODAY+'T00:00').getDay();const hot=w===0
  return `<a class="semc${hot?' hot':''}" href="${STUDIO_URL}" target="_blank" rel="noopener"><span class="semi">🎬</span><span class="semt"><b>${w===0?'오늘 주일 설교':w===1?'어제 주일 설교':'이번 주 설교'}, 쇼츠로 만들어 보세요</b><small>설교 영상 주소만 넣으면 AI가 쇼츠를 만들어 드립니다 · <b>처음 1편 무료</b></small></span><i class="semgo">›</i></a>`};
 const acctBox=()=>`<div class="givebx"><div class="gvr"><span class="gvl">🏦 계좌</span><span class="gvt"><em class="gvfree">금액 자유</em> ${esc(ACCT.bank)} <b>${esc(ACCT.no)}</b> <small>${esc(ACCT.holder)}</small></span><button type="button" class="gvb" data-acctcp>복사</button></div><div class="gvr gvc"><span class="gvl">💳 카드</span><span class="gvt">매달 정기 후원 <small>금액을 고르세요 · 언제든 해지</small></span><span class="gvam">${[2000,5000,10000].map(a=>`<a class="gvb card" href="https://malsseumshorts.kr/?mokhoe=g${a}" target="_blank" rel="noopener">${a.toLocaleString()}원</a>`).join('')}</span></div><p class="gvn">입금자 이름에 성함이나 교회 이름을 적어 주세요 · 기부금 영수증은 발급되지 않습니다</p></div>`;
 document.addEventListener('click',e=>{if(!e.target.closest('[data-acctcp]'))return;const t=ACCT.bank+' '+ACCT.no+' '+ACCT.holder;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('계좌번호를 복사했습니다. 은행 앱에 붙여 넣으세요')).catch(()=>{try{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('계좌번호를 복사했습니다')}catch(x){toast(t)}})});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-sgsend]');if(!b)return;const t=($('#sgT').value||'').trim();if(t.length<2){toast('건의하실 내용을 적어 주세요');$('#sgT').focus();return}
+ b.disabled=true;b.textContent='보내는 중…';try{const r=await fetch(MKAPI+'/api/mokhoe/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,who:($('#sgW').value||'').trim(),contact:($('#sgC').value||'').trim(),ver:typeof V!=='undefined'?V:''})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||'보내지 못했습니다');$('#sgT').value='';toast('건의를 보냈습니다. 귀한 말씀 감사합니다 🙏')}catch(x){toast((x&&x.message)||'보내지 못했습니다. 잠시 뒤 다시 해 주세요')}finally{b.disabled=false;b.textContent='📨 건의 보내기'}});
+/* ===== 2026-12-16 대표: 옆으로 밀어 다음 칸으로 (왼쪽으로 밀면 다음, 오른쪽으로 밀면 이전) ===== */
+(function(){let sx=0,sy=0,st=0,ok=false;
+ const skip=t=>!!(t&&t.closest&&t.closest('input,textarea,select,.scroll,.qs,nav,#nav,.ticker,.tkctl,dialog,.gvam,[data-noswipe]'));
+ document.addEventListener('touchstart',e=>{if(!AIAPP||e.touches.length!==1||skip(e.target)){ok=false;return}const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();ok=true},{passive:true});
+ document.addEventListener('touchend',e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Date.now()-st>800||Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*0.6)return;
+  if(window.getSelection&&String(window.getSelection()).length)return;
+  const keys=AINAV.map(n=>n.k),cur=(location.hash||'#home').slice(1),i=Math.max(0,keys.indexOf(cur)),n=dx<0?i+1:i-1;
+  if(n<0||n>=keys.length){toast(dx<0?'마지막 칸입니다':'첫 칸입니다');return}
+  const v=document.getElementById('view');if(v){v.classList.remove('swl','swr');void v.offsetWidth;v.classList.add(dx<0?'swl':'swr')}
+  location.hash=keys[n];try{window.scrollTo({top:0,behavior:'smooth'})}catch(x){window.scrollTo(0,0)}
+  try{const c=+localStorage.getItem('mokhoe-swipe-tip')||0;if(c<2){localStorage.setItem('mokhoe-swipe-tip',c+1)}}catch(x){}},{passive:true});
+ /* 처음 몇 번은 알려 드림 */
+ setTimeout(()=>{try{if(!AIAPP||!('ontouchstart' in window))return;const c=+localStorage.getItem('mokhoe-swipe-hint')||0;if(c<3){localStorage.setItem('mokhoe-swipe-hint',c+1);toast('👈 화면을 옆으로 밀면 다음 칸으로 넘어갑니다')}}catch(x){}},2500);
+})();
 const studioTry=raw=>{const s=raw.replace(/\s/g,'');if(!(/쇼츠|숏츠|말씀스튜디오|설교영상/.test(s)&&/만들|제작|해줘|해주|보여|가자|열어|어떻게/.test(s)))return false;me(raw);bot(`설교 쇼츠는 <b>말씀스튜디오</b>에서 만들어 드립니다 🎬<br>설교 영상 유튜브 주소나 파일만 넣으시면 AI가 쇼츠를 만들어 드리고, <b>처음 1편은 무료</b>입니다.<br><a class="semgo2" href="${STUDIO_URL}" target="_blank" rel="noopener">🎬 말씀스튜디오 열기</a>`);drawChat();return true};
 const careTry=q=>{const raw=String(q||'').trim();if(!raw)return false;const s=raw.replace(/\s/g,'');if(studioTry(raw))return true;
  /* ⓪ 생일·기념일 묻기 */
@@ -3066,7 +3086,10 @@ const payHTML=()=>`<section class="flock paysec"><h3 class="tabh">💝 후원 �
  <a class="hookb" href="${STUDIO_URL}" target="_blank" rel="noopener"><span class="hk1">🎬 아참, 목사님!</span><b class="hk2">한 주 내내 준비하신 설교,<br>주일 한 번으로 끝내기 아깝지 않으세요?</b><span class="hk3">설교 영상 주소만 넣으시면 AI가 <b>1분 쇼츠</b>로 만들어 드립니다.<br><b>처음 1편은 무료</b>로 만들어 보세요.</span><i class="hk4">무료로 쇼츠 만들어 보기 ›</i><small class="hk5">말씀스튜디오 기본·프리미엄을 구독하시면 따로 후원하지 않으셔도 후원회원으로 모십니다</small></a>
  <div class="giveuse2"><b>💝 후원금은 이렇게 사용됩니다</b><p class="gvtags"><span class="gt1">🖥 서버비</span><span class="gt3">🛠 시스템 업그레이드</span><span class="gt2">📖 성경·찬송 저작권료<small>(준비 및 협의 중)</small></span></p><p class="gvlove">1,000원이든 10,000원이든,<br>여러분의 사랑으로 AI목회지기가<br><b>목회에 더 큰 도움이 되는 도구</b>가 되겠습니다.</p></div>
  ${acctBox()}
- <div class="sugg"><b>💬 건의하기</b><small>"이런 기능이 있으면 좋겠다", "여기가 불편하다" 무엇이든 편하게 말씀해 주세요. 하나하나 읽고 반영하겠습니다.</small><div class="sugb"><a class="gvb" href="sms:01051950691?body=${encodeURIComponent('[AI목회지기 건의] ')}">📱 문자로 보내기</a><a class="gvb" href="mailto:ldhd9179@gmail.com?subject=${encodeURIComponent('[AI목회지기 건의]')}">✉️ 메일로 보내기</a></div></div>
+ <div class="sugg" id="sugg"><b>💬 AI목회지기 업그레이드 건의</b><small>쓰시는 목사님들 손에 맞게 늘 고쳐 가겠습니다. "이런 기능이 있으면 좋겠다", "여기가 불편하다" 무엇이든 적어 주세요.</small>
+ <textarea id="sgT" maxlength="2000" placeholder="예) 달력 글씨가 더 컸으면 좋겠습니다"></textarea>
+ <div class="sgrow"><input id="sgW" maxlength="60" placeholder="성함·교회 (선택)"><input id="sgC" maxlength="60" inputmode="tel" placeholder="연락처 (선택)"></div>
+ <button type="button" class="gvb sgsend" data-sgsend>📨 건의 보내기</button></div>
  <details class="pcodex"><summary>💳 카드 후원 후 받은 <b>후원회원 코드</b> 넣기</summary><div class="row picode"><input id="plCodeI" placeholder="후원 코드 넣기" autocomplete="off" value="${esc(PLUS.code||'')}"><button type="button" data-plcode>코드 넣기</button></div>${PLUS.paid?`<p class="note" style="margin:6px 0 0">💝 후원회원 · ${ymdK(PLUS.paid)}까지</p>`:''}<p class="note" style="margin:6px 0 0">문의 <a href="tel:01051950691">☎ 010-5195-0691</a></p></details></section>`;
 const careHTML=()=>`<section class="cared flock" id="cared"><h3 class="tabh">📒 심방·기도 수첩 <small>심방 ${VLOG.length} · 기도 대상자 ${PRAY.filter(p=>!p.done).length}</small></h3> ${visitTab()}${prayTab()}</section>`;
 
