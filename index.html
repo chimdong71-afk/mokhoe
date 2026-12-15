@@ -1531,7 +1531,7 @@ html.aiapp nav#nav a.n-benefit{white-space:normal!important;line-height:1.15!imp
 #dlg .micb[data-mic-for=bnAskQ]{width:100%;margin-top:8px}
 .bnaskgo{display:flex;gap:8px;margin:10px 0 4px}.bnaskgo a{flex:1;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;background:#0f7b73;color:#fff;font-weight:800;font-size:15px;text-decoration:none;padding:0 6px;text-align:center}.bnaskgo a+a{background:#1f4fa0}
 
-/* 📱 통신·생활 만기일 (2026-12-15) */
+/* 📌 놓치면 안 될 날 (2026-12-15) */
 .lifew{margin-top:12px}.lifebox{background:#f0fbf9;border:1.5px solid #a7dcd3;border-radius:14px;padding:10px 12px}
 .lifebox summary{font-size:17px;font-weight:800;color:#0f766e;cursor:pointer;min-height:36px;display:flex;align-items:center;gap:6px}.lifebox summary small{font-size:13px;font-weight:600;color:#4a8a82}
 .lfk{display:flex;flex-wrap:wrap;gap:6px}.lfk button,.lft button{min-height:42px;padding:0 10px;border-radius:20px;background:#fff!important;color:#0f5a54!important;border:1.5px solid #a7dcd3!important;font-size:14.5px;font-weight:700}
@@ -1676,7 +1676,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612151130';window.MOKHOE_VER=V;
+(function(){var V='202612151140';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -4028,29 +4028,29 @@ document.addEventListener('click',e=>{if(!e.target.closest('.bible'))return;
 });
 addEventListener('hashchange',()=>{if(location.hash!=='#bible')bibStopRead()});
 
-/* ================= 📱 통신·생활 만기일 (2026-12-15 대표: KT 휴대폰 약정 만료 등) =================
+/* ================= 📌 놓치면 안 될 날 (구 '통신·생활 만기일', 2026-12-15 대표: KT 휴대폰 약정 만료 등) =================
    통신사(KT 등) 정보를 자동으로 가져오는 무료 통로는 없어서, 목사님이 날짜를 한 번 적어 두면 달력과 아침 브리핑에 나옵니다.
    만료 한 달 전에도 미리 알려 드립니다. "KT 휴대폰 약정 만료 2027년 3월 5일"처럼 말로 넣어도 됩니다. */
 const LIFEK=[['phone','📱','휴대폰 약정 만료','기기변경·재약정·요금제 다시 보기',1],['net','🌐','인터넷·TV 약정 만료','재약정 혜택·요금 비교해 보기',1],['bill','💳','통신 요금 납부일','매달 같은 날 (1년치 넣기)',1],['car','🚗','자동차 보험 만기','보험 갱신·비교 견적',0],['lic','🪪','운전면허 갱신','적성검사·갱신 기간 확인',0],['pass','🛂','여권 만료','해외 일정 전 미리 갱신',0],['etc','✏️','직접 적기','',0]];
 const TELCOS=['KT','SKT','LG U+','알뜰폰'];
 const LF={k:'phone',tel:'KT'};try{const t=localStorage.getItem('mokhoe-telco');if(TELCOS.includes(t))LF.tel=t}catch(x){}
-const lifeTitle=(k,tel,txt)=>{const L=LIFEK.find(x=>x[0]===k)||LIFEK[6];if(k==='etc')return '📌 '+(txt||'만기일');return L[1]+' '+(L[4]&&tel?tel+' ':'')+L[2]};
+const lifeTitle=(k,tel,txt)=>{const L=LIFEK.find(x=>x[0]===k)||LIFEK[6];if(k==='etc')return '📌 '+(txt||'챙길 날');return L[1]+' '+(L[4]&&tel?tel+' ':'')+L[2]};
 const lifeAdd=(k,tel,d,txt,early)=>{const L=LIFEK.find(x=>x[0]===k)||LIFEK[6];const s=lifeTitle(k,tel,txt);const memo=L[3]+(L[4]&&tel==='KT'?' · KT 고객센터 국번 없이 114 (KT 휴대폰)':'');let n=0;
  if(k==='bill'){const b=new Date(d+'T00:00');for(let i=0;i<12;i++){const x=new Date(b.getFullYear(),b.getMonth()+i,Math.min(b.getDate(),new Date(b.getFullYear(),b.getMonth()+i+1,0).getDate()));CAL.push({d:rd(x),t:'',s,kind:'개인',m:memo,life:1});n++}}
  else{CAL.push({d,t:'',s,kind:'개인',m:memo,life:1});n++;
   if(early){const x=new Date(d+'T00:00');x.setMonth(x.getMonth()-1);if(rd(x)>=RTODAY){CAL.push({d:rd(x),t:'',s:s+' 한 달 전',kind:'개인',m:'한 달 뒤 만료 · '+memo,life:1});n++}}}
  calSave();return {s,n}};
 const lifeHTML=()=>{const L=LIFEK.find(x=>x[0]===LF.k);const up=CAL.filter(e=>e.life&&e.d>=RTODAY).sort((a,b)=>a.d.localeCompare(b.d)).slice(0,6);
- return `<details class="lifebox" ${LF.open?'open':''}><summary>📱 통신·생활 만기일 넣기 <small>휴대폰 약정 만료 등</small></summary>
+ return `<details class="lifebox" ${LF.open?'open':''}><summary>📌 놓치면 안 될 날 <small>휴대폰 약정·보험·여권 등</small></summary>
  <p class="note" style="margin:6px 0 8px">한 번 적어 두시면 달력과 아침 브리핑에 나오고, <b>만료 한 달 전</b>에도 알려 드립니다. 🎤 “KT 휴대폰 약정 만료 2027년 3월 5일”처럼 말씀하셔도 됩니다.</p>
- <label class="lfl dsel">무엇의 만기일인가요<select data-lfksel>${LIFEK.map(x=>`<option value="${x[0]}"${LF.k===x[0]?' selected':''}>${x[1]} ${x[2]}</option>`).join('')}</select></label>
+ <label class="lfl dsel">무엇을 챙길까요<select data-lfksel>${LIFEK.map(x=>`<option value="${x[0]}"${LF.k===x[0]?' selected':''}>${x[1]} ${x[2]}</option>`).join('')}</select></label>
  ${L[4]?`<label class="lfl dsel">통신사<select data-lftsel>${TELCOS.map(t=>`<option${LF.tel===t?' selected':''}>${t}</option>`).join('')}</select></label>`:''}
  ${LF.k==='etc'?`<label class="lfl">직접 적기<input id="lfTxt" placeholder="예: 정수기 렌탈 약정 만료"></label>`:''}
  <label class="lfl">${LF.k==='bill'?'첫 납부일':'만료 날짜'}<input type="date" id="lfD" min="${RTODAY}"></label>
  ${LF.k!=='bill'?`<label class="lfc"><input type="checkbox" id="lfE" checked> 한 달 전에도 알려 주기</label>`:''}
  <button type="button" class="lfgo" data-lfsave>📅 달력에 넣기</button>
  ${LF.tel==='KT'&&L[4]?`<p class="note" style="margin:8px 0 0">약정 만료일을 모르시면 <b>KT 고객센터(KT 휴대폰에서 국번 없이 114)</b>에 물어보시거나 마이케이티 앱에서 확인하실 수 있습니다. <a class="fcall" href="tel:114">📞 114 전화</a></p>`:''}
- ${up.length?`<h4 class="lfh">다가오는 만기일</h4><ul class="lful">${up.map(e=>`<li><b>${+e.d.slice(5,7)}월 ${+e.d.slice(8)}일${e.d.slice(0,4)!==RTODAY.slice(0,4)?' ('+e.d.slice(0,4)+')':''}</b> ${esc(e.s)}</li>`).join('')}</ul>`:''}</details>`};
+ ${up.length?`<h4 class="lfh">다가오는 날</h4><ul class="lful">${up.map(e=>`<li><b>${+e.d.slice(5,7)}월 ${+e.d.slice(8)}일${e.d.slice(0,4)!==RTODAY.slice(0,4)?' ('+e.d.slice(0,4)+')':''}</b> ${esc(e.s)}</li>`).join('')}</ul>`:''}</details>`};
 const lifeDate=s=>{let m=s.match(/(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/)||s.match(/(\d{4})[.\-/]\s*(\d{1,2})[.\-/]\s*(\d{1,2})/);
  if(m)return `${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`;
  m=s.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/);if(!m)return '';let y=+RTODAY.slice(0,4);let d=`${y}-${String(m[1]).padStart(2,'0')}-${String(m[2]).padStart(2,'0')}`;if(d<RTODAY)d=`${y+1}-${d.slice(5)}`;return d};
@@ -4066,7 +4066,7 @@ document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList
 document.addEventListener('click',e=>{const box=e.target.closest('.lifebox');if(!box)return;
  const k=e.target.closest('[data-lfk]');if(k){LF.k=k.dataset.lfk;LF.open=true;route();return}
  const t=e.target.closest('[data-lft]');if(t){LF.tel=t.dataset.lft;try{localStorage.setItem('mokhoe-telco',LF.tel)}catch(x){}LF.open=true;route();return}
- if(e.target.closest('[data-lfsave]')){const d=($('#lfD')||{}).value;if(!d){toast('날짜를 골라 주세요');return}const txt=(($('#lfTxt')||{}).value||'').trim();if(LF.k==='etc'&&!txt){toast('무엇의 만기일인지 적어 주세요');return}
+ if(e.target.closest('[data-lfsave]')){const d=($('#lfD')||{}).value;if(!d){toast('날짜를 골라 주세요');return}const txt=(($('#lfTxt')||{}).value||'').trim();if(LF.k==='etc'&&!txt){toast('무엇을 챙길지 적어 주세요');return}
   const r=lifeAdd(LF.k,LF.tel,d,txt,!!($('#lfE')||{}).checked);LF.open=true;calSel=d;route();toast(`📅 ${r.s}을(를) 달력에 넣었습니다${r.n>1&&LF.k!=='bill'?' · 한 달 전에도 알려 드립니다':''}`)}});
 
 /* ================= ⭐ 통신사 VIP 멤버십 챙기기 (2026-12-15 대표: KT VIP초이스) =================
