@@ -737,6 +737,8 @@ ul.chk>li:nth-child(odd){background:color-mix(in srgb,#a8323e 8%,var(--card))!im
 @media(max-width:600px){.fin3{grid-template-columns:1fr 1fr;gap:8px}.fin3 .fk.bal{grid-column:1/-1}.fk b,.fund b{font-size:19px!important}.fund small,.fk small{font-size:11.5px}.fk b,.fund b{font-size:22px}}
 
 /* 2026-12-16 말씀스튜디오 다리 · 계좌 후원 */
+html.aiapp.navtop nav#nav{position:static!important;margin:0 auto!important;border-bottom:0!important;box-shadow:none!important;max-width:760px}html.aiapp.navtop #view{margin-top:0!important;padding-top:0!important}
+
 .partbar{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 10px;position:sticky;top:0;z-index:15;background:rgba(255,255,255,.96);padding:6px;border-radius:14px;box-shadow:0 4px 10px -8px rgba(0,0,0,.4)}
 .partbar button{min-height:48px;border-radius:12px;border:2px solid #c9d3e6;background:#f4f7fc;color:#2f4a7a;font-weight:800;font-size:14.5px;line-height:1.25;padding:4px 6px}
 .partbar button i{font-style:normal;font-size:16px}.partbar button.on{background:#2f5fa8;border-color:#2f5fa8;color:#fff}
@@ -2704,7 +2706,7 @@ const partApply=k=>{const v=document.getElementById('view');if(!v)return;const P
  const i=Math.min(PART[k]||0,P.length-1);v.dataset.pk=k;v.dataset.part=i;
  const bar=document.createElement('div');bar.className='partbar';bar.innerHTML=P.map((p,j)=>`<button type="button" data-part="${j}" class="${j===i?'on':''}"><i>${'①②③'[j]}</i> ${p[0]}</button>`).join('');v.prepend(bar);
  const nx=document.createElement('button');nx.type='button';nx.className='partnext';nx.dataset.part=i<P.length-1?i+1:i-1;nx.innerHTML=i<P.length-1?`다음 구역: ${P[i+1][0]} ▶`:`◀ 앞 구역: ${P[i-1][0]}`;v.append(nx)};
-const partGo=(k,i)=>{PART[k]=i;partApply(k);const v=document.getElementById('view');if(v){v.classList.remove('swl','swr');void v.offsetWidth;v.classList.add('swl');const y=v.getBoundingClientRect().top+scrollY-70;scrollTo({top:Math.max(0,y),behavior:'smooth'})}};
+const partGo=(k,i)=>{PART[k]=i;partApply(k);const v=document.getElementById('view');if(v){v.classList.remove('swl','swr');void v.offsetWidth;v.classList.add('swl');const n=document.getElementById('nav'),t=(n&&n.nextElementSibling===v?n:v);const y=t.getBoundingClientRect().top+scrollY;scrollTo({top:Math.max(0,y),behavior:'smooth'})}};
 document.addEventListener('click',e=>{const b=e.target.closest('.partbar [data-part],.partnext');if(!b)return;const k=(location.hash||'#home').slice(1);if(PARTS[k])partGo(k,+b.dataset.part)});
 /* ===== 2026-12-16 대표: 옆으로 밀어 다음 칸으로 (왼쪽으로 밀면 다음, 오른쪽으로 밀면 이전) ===== */
 (function(){let sx=0,sy=0,st=0,ok=false;
@@ -3987,7 +3989,7 @@ const route=()=>{{const nv=document.getElementById('nav'),hx=document.getElement
  {const mn=$('#manual'),vw=$('#view');if(mn&&vw.contains(mn))vw.after(mn)}
  $('#view').innerHTML=V[k]();
  if(AIAPP){const mn=$('#manual'),mh=$('#manualHere');document.documentElement.dataset.tab=k;if(mn&&mh){mh.appendChild(mn);mn.open=true}}
- if(k==='members')drawMembers();if(k==='offering')drawOff();if(k==='intro')drawSite();if(k==='order')drawOrd();if(k==='bulletin')drawBul();if(k==='secretary'||AIAPP)drawChat(); /* 2026-12-16 대표: AI목회지기 메뉴 칸을 비서 상자 안, 입력 줄 바로 위로 */ if(AIAPP){const nv=$('#nav'),ar=document.querySelector('#aiF .airow');if(nv&&ar&&nv.nextElementSibling!==ar)ar.before(nv)} if(typeof partApply==='function')partApply(k);if(k==='jigi')drawHP();ptWrap(g.k);
+ if(k==='members')drawMembers();if(k==='offering')drawOff();if(k==='intro')drawSite();if(k==='order')drawOrd();if(k==='bulletin')drawBul();if(k==='secretary'||AIAPP)drawChat(); /* 2026-12-16 대표: AI목회지기 메뉴 칸을 비서 상자 안, 입력 줄 바로 위로 */ if(AIAPP){const nv=$('#nav'),ar=document.querySelector('#aiF .airow'),vw=$('#view');document.documentElement.classList.toggle('navtop',k!=='home'); /* 2026-12-16 대표: 첫 화면(오늘 일정)은 비서 상자 안, 다른 칸은 메뉴 9칸을 맨 위에 두고 바로 밑에 그 칸 내용 */ if(k==='home'){if(nv&&ar&&nv.nextElementSibling!==ar)ar.before(nv)}else if(nv&&vw&&vw.previousElementSibling!==nv)vw.before(nv)} if(typeof partApply==='function')partApply(k);if(k==='jigi')drawHP();ptWrap(g.k);
 };
 addEventListener('storage',e=>{if(window.FinCore&&e.key===FinCore.KEY){finSync();route()}if(window.MemCore&&e.key===MemCore.KEY){members=memLoadP();finSync();route()}});
 addEventListener('pageshow',()=>{if(window.MemCore)members=memLoadP();if(window.FinCore){finSync();if(typeof route==='function')route()}});
