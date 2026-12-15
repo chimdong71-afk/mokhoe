@@ -1251,6 +1251,7 @@ section.flock{background:var(--card,#fff);border:1px solid var(--line);border-ra
 .ctabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px}.ctabs button{min-height:46px;font-size:15px;font-weight:800;border-radius:12px;background:#f1f6ef;color:#3f7a45;border:2px solid #cfe2c8}.ctabs button.on{background:#3f7a45;color:#fff;border-color:#3f7a45}
 .cbody .none,.fklist .none,.celec .none{color:var(--mut);font-size:14px;margin:6px 0}
 .bprep{color:#c2416b!important;font-weight:800}.bprepn{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:#fff6f8;border:1px solid #f2c4d2;font-size:15px;line-height:1.55;color:#3a2a30}.bprepn small{color:#776;font-size:13px}.bprepa{display:inline-block;margin-top:6px;font-weight:800;color:#c2416b;text-decoration:none}
+.dsel{display:block;font-size:14px;font-weight:700;color:#556;margin:0 0 8px}.dsel select{display:block;width:100%;margin-top:4px;min-height:48px;font-size:17px;font-weight:700;color:#223;border:1.5px solid #c9d3dc;border-radius:12px;padding:6px 12px;background:#fff}.nbks{margin:10px 0 8px}
 .czone{border:1px solid #e3e8df;border-radius:14px;padding:12px;margin:0 0 14px;background:#fff}.czone.pz{border-color:#e4dcf1;background:#fdfcff}.czh{margin:0 0 4px;font-size:18px}.czb{display:inline-block;border:2px solid #3f7a35;border-radius:10px;padding:4px 14px;margin:0 0 8px;background:#f3f8f1}.pz .czb{border-color:#6a4fb3;background:#f4f0fb}.czn{margin:0 0 10px;font-size:14px;color:#556;line-height:1.5}
 .paddf{display:grid;grid-template-columns:1fr 7.5em;gap:6px;margin:0 0 10px}.paddf .w2{grid-column:1/-1}.paddf input,.paddf select{min-height:44px;font-size:16px;border:1px solid #d6cfe6;border-radius:10px;padding:6px 10px;background:#fff;min-width:0}.paddf button{min-height:46px;font-size:16px;font-weight:800;border-radius:12px;background:#6a4fb3;color:#fff;border:0}
 .ptbl{border:1px solid #e4dcf1;border-radius:12px;overflow:hidden;background:#fff}.prh,.prw{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:8px 10px}.prh{background:#f4f0fb;font-size:13px;font-weight:800;color:#5b4a8a}.prh span:nth-child(2),.prh span:nth-child(3){text-align:center;min-width:3.6em}.pnr{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
@@ -1675,7 +1676,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612150950';window.MOKHOE_VER=V;
+(function(){var V='202612151130';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -2673,13 +2674,13 @@ const mpRank=k=>{const i=MPKIND.findIndex(x=>x[0]===k);return i<0?50:i};
 const mpCard=p=>{const tl=String(p.tel||'').replace(/[^\d]/g,'');return `<div class="mpc nvc" data-mpid="${p.id}"><div class="mph"><span class="nvi">${mpIcon(p.k)}</span><div class="nvn"><b>${esc(p.n)}</b>${p.k?`<span class="tag">${esc(p.k)}</span>`:''}${p.addr?`<div class="mpl">${esc(p.addr)}</div>`:''}</div></div>${p.memo?`<div class="mpl">📝 ${esc(p.memo)}</div>`:''}
  <div class="mpb nvb"><button type="button" class="nvgo" data-mpnav="${p.id}">🧭 길안내</button>${tl?`<a class="fcall" href="tel:${tl}">📞 전화</a>`:''}<button type="button" class="ghost sm" data-mprsv="${p.id}">📅 예약</button><button type="button" class="ghost sm" data-mpedit="${p.id}">✏️</button></div><div class="mpf" id="mpf_${p.id}" hidden></div></div>`};
 const mpForm=p=>`<div class="fef nvf" data-mpform="${p?p.id:'new'}">
- <div class="w2 kdrop">${kdHead(p?p.k:'식당')}<div class="kdl nvk">${MPKIND.map(([k,i])=>`<button type="button" data-mpk="${k}" class="${(p?p.k:'식당')===k?'on':''}">${i} ${k}</button>`).join('')}</div></div>
+ <label class="w2 dsel">종류<select data-mp="k" data-mpksel>${MPKIND.map(([k,i])=>`<option value="${k}"${(p?p.k:'식당')===k?' selected':''}>${i} ${k}</option>`).join('')}</select></label>
  <button type="button" class="ghost w2 nvhere" data-mphere>📍 지금 있는 곳으로 저장</button>
  <label class="w2">이름 (내비에 보일 이름)<input data-mp="n" value="${esc(p?p.n:'')}" placeholder="예: 우리 집, 노회 사무실, 솔뫼 한정식"></label>
  <label class="w2">주소 (길안내에 씁니다)<input data-mp="addr" value="${esc(p&&p.addr?p.addr:'')}" placeholder="예: 대구 수성구 ○○로 12"></label>
  <label>전화번호<input data-mp="tel" value="${esc(p&&p.tel?p.tel:'')}" placeholder="053-000-0000" inputmode="tel"></label>
  <label>메모<input data-mp="memo" value="${esc(p&&p.memo?p.memo:'')}" placeholder="예: 룸 8인, 주차 10대"></label>
- <input type="hidden" data-mp="lat" value="${p&&p.lat?p.lat:''}"><input type="hidden" data-mp="lng" value="${p&&p.lng?p.lng:''}"><input type="hidden" data-mp="k" value="${esc(p&&p.k?p.k:'식당')}">
+ <input type="hidden" data-mp="lat" value="${p&&p.lat?p.lat:''}"><input type="hidden" data-mp="lng" value="${p&&p.lng?p.lng:''}">
  <div class="w2 row" style="margin:0"><button type="button" data-mpsave="${p?p.id:'new'}">⭐ 저장</button><button type="button" class="ghost" data-mpcancel="${p?p.id:'new'}">닫기</button>${p?`<span style="flex:1"></span><button type="button" class="ghost csdel" data-mpdel="${p.id}">이곳 지우기</button>`:''}</div></div>`;
 const myPlacesHTML=()=>`<div class="mypl"><h4 class="mpt">⭐ 자주 가는 곳 <small>${MYPL.length}곳 · 내비 즐겨찾기처럼 누르면 바로 길안내</small></h4>
  <button type="button" class="mpadd" data-mpedit="new">＋ 자주 가는 곳 넣기</button><div class="mpf" id="mpf_new" hidden></div>
@@ -2733,6 +2734,7 @@ const nbRun=raw=>{const q=nbClean(raw)||String(raw||'').trim();if(!q){toast('무
  const pf=mapPref();if(pf)setTimeout(()=>mapOpen(pf,q),700)};
 const nearHTML=()=>`<div class="nbx" id="nbx"><h4 class="mpt">🔎 근처에서 찾기</h4>
  <div class="nbmic"><button type="button" class="nbm" data-nbmic aria-label="말로 찾기"><span>🎤</span><small>말하기</small></button><div class="nbt"><b>빨간 마이크</b>를 누르고<br><span class="plum">“가까운 카페 찾아줘”</span><br>라고 말씀하세요</div></div>
+ <label class="dsel nbks">종류로 찾기<select data-nbksel><option value="">▾ 무엇을 찾을까요? (눌러서 고르기)</option>${CATS.map(c=>`<option value="${c[0]}">${c[1]} · ${c[2]}</option>`).join('')}</select></label>
  <form class="nbf" id="nbF" autocomplete="off"><input id="nbI" placeholder="또는 적어서 찾기 예) 조용한 한정식" enterkeyhint="search"><button type="submit">찾기</button></form>
  <div id="nbR">${nbResHTML()}</div></div>`;
 const nbListen=()=>{const P=window.MOKHOE_PLUS;if(P&&P.voiceLeft()<=0){toast(P.voiceLockMsg());return}
@@ -2774,6 +2776,16 @@ const rsvCancelSheet=r=>{document.getElementById('rsvSheet')?.remove();const d=d
 
 /* ----- 화면 ----- */
 const placesHTML=()=>`<section class="flock"><h3 class="tabh">📍 자주 가는 곳 · 근처 찾기</h3>${myPlacesHTML()}${nearHTML()}<div style="margin-top:12px">${bookHist()}</div></section>`;
+
+/* 종류는 목록(블라인드)에서 고르기 (2026-12-15 대표: 칸칸 단추 대신 '나의 기도 대상자' 직분처럼) */
+const NBQ={문구:'문구점',단체:'단체석 식당',카페:'카페',한정식:'한정식',사우나:'사우나',꽃:'꽃집',떡:'떡집',병원:'병원',장례:'장례식장',인쇄:'인쇄소',수양관:'기도원',서점:'기독교 서점',과일:'과일가게',이발:'미용실',정비:'자동차 정비소'};
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.matches)return;
+ if(t.matches('[data-nbksel]')){const k=t.value;if(!k)return;const q=NBQ[k]||k;const i=document.getElementById('nbI');if(i)i.value=q;nbRun(q);return}
+ if(t.matches('[data-lfksel]')){LF.k=t.value;LF.open=true;route();return}
+ if(t.matches('[data-lftsel]')){LF.tel=t.value;try{localStorage.setItem('mokhoe-telco',LF.tel)}catch(x){}LF.open=true;route();return}
+ if(t.matches('[data-vtelsel]')){VIPF.tel=t.value;return}
+ if(t.matches('[data-vgrsel]')){VIPF.grade=t.value;return}
+ if(t.matches('[data-mpksel]')){const box=t.closest('.fef');const n=box&&box.querySelector('[data-mp="n"]');if(n&&!n.value&&/^(집|교회)$/.test(t.value))n.value=t.value==='집'?'우리 집':'우리 교회';return}});
 
 /* ----- 누르기 ----- */
 const mpFill=(box,o)=>{const s=(k,v)=>{const i=box.querySelector(`[data-mp="${k}"]`);if(i&&v!=null)i.value=v};s('n',o.n);s('addr',o.addr);if(o.tel)s('tel',o.tel);s('lat',o.lat||'');s('lng',o.lng||'')};
@@ -4031,9 +4043,9 @@ const lifeAdd=(k,tel,d,txt,early)=>{const L=LIFEK.find(x=>x[0]===k)||LIFEK[6];co
 const lifeHTML=()=>{const L=LIFEK.find(x=>x[0]===LF.k);const up=CAL.filter(e=>e.life&&e.d>=RTODAY).sort((a,b)=>a.d.localeCompare(b.d)).slice(0,6);
  return `<details class="lifebox" ${LF.open?'open':''}><summary>📱 통신·생활 만기일 넣기 <small>휴대폰 약정 만료 등</small></summary>
  <p class="note" style="margin:6px 0 8px">한 번 적어 두시면 달력과 아침 브리핑에 나오고, <b>만료 한 달 전</b>에도 알려 드립니다. 🎤 “KT 휴대폰 약정 만료 2027년 3월 5일”처럼 말씀하셔도 됩니다.</p>
- <div class="lfk">${LIFEK.map(x=>`<button type="button" data-lfk="${x[0]}" class="${LF.k===x[0]?'on':''}">${x[1]} ${x[2]}</button>`).join('')}</div>
- ${L[4]?`<div class="lft"><span>통신사</span>${TELCOS.map(t=>`<button type="button" data-lft="${t}" class="${LF.tel===t?'on':''}">${t}</button>`).join('')}</div>`:''}
- ${LF.k==='etc'?`<label class="lfl">무엇의 만기일인가요<input id="lfTxt" placeholder="예: 정수기 렌탈 약정 만료"></label>`:''}
+ <label class="lfl dsel">무엇의 만기일인가요<select data-lfksel>${LIFEK.map(x=>`<option value="${x[0]}"${LF.k===x[0]?' selected':''}>${x[1]} ${x[2]}</option>`).join('')}</select></label>
+ ${L[4]?`<label class="lfl dsel">통신사<select data-lftsel>${TELCOS.map(t=>`<option${LF.tel===t?' selected':''}>${t}</option>`).join('')}</select></label>`:''}
+ ${LF.k==='etc'?`<label class="lfl">직접 적기<input id="lfTxt" placeholder="예: 정수기 렌탈 약정 만료"></label>`:''}
  <label class="lfl">${LF.k==='bill'?'첫 납부일':'만료 날짜'}<input type="date" id="lfD" min="${RTODAY}"></label>
  ${LF.k!=='bill'?`<label class="lfc"><input type="checkbox" id="lfE" checked> 한 달 전에도 알려 주기</label>`:''}
  <button type="button" class="lfgo" data-lfsave>📅 달력에 넣기</button>
@@ -4072,8 +4084,8 @@ const vipPlan=()=>{vipClear();if(!VIP||!(+VIP.left>0)){calSave();return}const t=
  let n=+VIP.left,i=VIP.used?1:0;while(n>0&&i<24){const d=new Date(t.getFullYear(),t.getMonth()+i,20);const k=i===0&&rd(d)<RTODAY?RTODAY:rd(d);CAL.push({d:k,t:'',s:`⭐ ${VIP.tel} ${VIP.grade}초이스 이번 달 쓰기`,kind:'개인',m:memo,vip:1});n--;i++}calSave()};
 const vipHTML=()=>{if(!VIP)return `<details class="lifebox vipbox"><summary>⭐ 통신사 VIP 멤버십 챙기기 <small>KT VIP초이스</small></summary>
  <p class="note" style="margin:6px 0 8px">KT VIP초이스는 <b>그 달에 안 쓰면 남은 횟수에서 1회가 빠집니다.</b> 남은 횟수를 적어 두시면 매달 20일에 달력과 아침 브리핑으로 알려 드립니다.</p>
- <div class="lft"><span>통신사</span>${['KT','SKT','LG U+'].map(t=>`<button type="button" data-vtel="${t}" class="${(VIPF.tel)===t?'on':''}">${t}</button>`).join('')}</div>
- <div class="lft"><span>등급</span>${['VVIP','VIP'].map(g=>`<button type="button" data-vgr="${g}" class="${VIPF.grade===g?'on':''}">${g}</button>`).join('')}</div>
+ <label class="lfl dsel">통신사<select data-vtelsel>${['KT','SKT','LG U+'].map(t=>`<option${VIPF.tel===t?' selected':''}>${t}</option>`).join('')}</select></label>
+ <label class="lfl dsel">등급<select data-vgrsel>${['VVIP','VIP'].map(g=>`<option${VIPF.grade===g?' selected':''}>${g}</option>`).join('')}</select></label>
  <label class="lfl">남은 횟수 (마이케이티 앱 → 멤버십에서 확인)<input type="number" id="vLeft" min="0" max="12" value="1" inputmode="numeric"></label>
  <label class="lfc"><input type="checkbox" id="vUsed"> 이번 달은 이미 썼어요</label>
  <button type="button" class="lfgo" data-vstart>⭐ 챙기기 시작</button></details>`;
