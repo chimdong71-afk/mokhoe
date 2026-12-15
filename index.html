@@ -1812,7 +1812,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612160210';window.MOKHOE_VER=V;
+(function(){var V='202612160215';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -2330,7 +2330,7 @@ const drawSite=()=>{const su=$('#siteUrl');if(su)su.textContent=siteURL();$('#si
 
 /* ---------- 홈 (단순 화면) ---------- */
 /* 스마트폰 전용 'AI목회지기' 앱: index.html?app=ai — 주간 AI 목회브리핑(달력 포함)과 AI 목회비서만 보입니다 */
-const AIAPP=true;
+const AIAPP=true;/* 2026-12-16 대표: 앱을 열면 무조건 첫 화면(메인)부터 — 로그인 넘겨받기(#mklogin=)만 예외 */try{if(location.hash&&!/^#mklogin=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(x){}
 if(AIAPP){document.documentElement.classList.add('aiapp');document.title='AI목회지기';addEventListener('DOMContentLoaded',()=>{const lg=document.querySelector('h1.brand svg.logo');if(lg)lg.outerHTML='<img class="logo ailg" src="img/ai-logo.svg" alt="AI목회지기 로고">';const b=document.getElementById('brandT');if(b)b.innerHTML='AI목회<em>지기</em>'});{const b=document.getElementById('brandT');if(b)b.innerHTML='AI목회<em>지기</em>'}const ml=document.querySelector('link[rel="manifest"]');if(ml)ml.href='manifest-ai.json'}
 const AINAV=[{k:'home',t:'🏠 오늘 일정'},{k:'cal',t:'📅 달력·놓치면 안 될 날'},{k:'flock',t:'🎂 생일·교적'},{k:'care',t:'📒 심방·기도'},{k:'places',t:'📍 길찾기'},{k:'bible',t:'<span style="white-space:nowrap">📖 성경·찬송</span>'},{k:'benefit',t:'🎁 목회<br>복지혜택'},{k:'pay',t:'💝 후원 및 건의'},{k:'manual',t:'📖 사용법'}];
 let ROLE='pastor';try{ROLE=localStorage.getItem('gj-role')||'pastor'}catch(e){}
