@@ -740,7 +740,7 @@ ul.chk>li:nth-child(odd){background:color-mix(in srgb,#a8323e 8%,var(--card))!im
 /* 2026-12-16 말씀스튜디오 다리 · 계좌 후원 */
 .swtab{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px));background:linear-gradient(90deg,#8e2459,#c62f3a);color:#fff!important;text-decoration:none;font-size:16px;box-shadow:0 -4px 14px -6px rgba(0,0,0,.45)}
 .swtab i{font-style:normal;font-size:26px;font-weight:900;line-height:1;animation:swnudge 1.4s ease-in-out infinite}.swtab b{color:#ffe066}
-@keyframes swnudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-8px)}}@media (prefers-reduced-motion:reduce){.swtab i{animation:none}}
+@keyframes swnudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}@media (prefers-reduced-motion:reduce){.swtab i{animation:none}}
 .swpad{height:50px}
 html.aiapp:not(.mainpg) .swtab{display:none!important}
 
@@ -1821,7 +1821,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612160240';window.MOKHOE_VER=V;
+(function(){var V='202612160840';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -2772,7 +2772,7 @@ const partApply=k=>{const v=document.getElementById('view');if(!v)return;const P
  const i=Math.min(PART[k]||0,P.length-1);v.dataset.pk=k;v.dataset.part=i;
  const bar=document.createElement('div');bar.className='partbar';bar.innerHTML=P.map((p,j)=>`<button type="button" data-part="${j}" class="${j===i?'on':''}"><i>${'①②③'[j]}</i> ${p[0]}</button>`).join('');v.prepend(bar);
  const nx=document.createElement('button');nx.type='button';nx.className='partnext';nx.dataset.part=i<P.length-1?i+1:i-1;nx.innerHTML=i<P.length-1?`다음 구역: ${P[i+1][0]} ▶`:`◀ 앞 구역: ${P[i-1][0]}`;v.append(nx)};
-const partGo=(k,i)=>{PART[k]=i;partApply(k);const v=document.getElementById('view');if(v){v.classList.remove('swl','swr');void v.offsetWidth;v.classList.add('swl');const n=document.getElementById('nav'),t=(n&&n.nextElementSibling===v?n:v);const y=t.getBoundingClientRect().top+scrollY;scrollTo({top:Math.max(0,y),behavior:'smooth'})}};
+const partGo=(k,i)=>{const old=PART[k]||0;PART[k]=i;partApply(k);const v=document.getElementById('view');if(v){v.classList.remove('swl','swr');void v.offsetWidth;v.classList.add(i>=old?'swr':'swl');const n=document.getElementById('nav'),t=(n&&n.nextElementSibling===v?n:v);const y=t.getBoundingClientRect().top+scrollY;scrollTo({top:Math.max(0,y),behavior:'smooth'})}};
 document.addEventListener('click',e=>{const b=e.target.closest('.partbar [data-part],.partnext');if(!b)return;const k=(location.hash||'#home').slice(1);if(PARTS[k])partGo(k,+b.dataset.part)});
 /* 2026-12-16 대표: 칸을 바꾸면 메뉴 9칸이 늘 화면 맨 위에 오게 (휴대폰에서 글꼴·주소창 때문에 중간에 멈추던 것 고침) */
 const navTop=()=>{if(!AIAPP||['','#main'].includes(location.hash))return;const n=document.getElementById('nav');if(!n)return;const y=Math.max(0,Math.round(n.getBoundingClientRect().top+window.scrollY));if(Math.abs(window.scrollY-y)>2)window.scrollTo({top:y,left:0,behavior:'instant'})};
@@ -2780,21 +2780,21 @@ addEventListener('hashchange',()=>{if(/^#mklogin=/.test(location.hash))return;re
 addEventListener('load',()=>{if(!['','#main'].includes(location.hash))[50,300,800].forEach(t=>setTimeout(navTop,t))});
 addEventListener('hashchange',()=>{if(AIAPP&&['','#main'].includes(location.hash))setTimeout(()=>scrollTo({top:0,behavior:'instant'}),30)});
 document.addEventListener('click',e=>{if(AIAPP&&e.target.closest('h1.brand')){location.hash='main'}});
-/* ===== 2026-12-16 대표: 옆으로 밀어 다음 칸으로 (왼쪽으로 밀면 다음, 오른쪽으로 밀면 이전) ===== */
+/* ===== 2026-12-16 대표: 옆으로 밀어 다음 칸으로 (오른쪽으로 밀면 다음, 왼쪽으로 밀면 이전 — 같은 날 방향 바꿈) ===== */
 (function(){let sx=0,sy=0,st=0,ok=false;
  const skip=t=>!!(t&&t.closest&&t.closest('input,textarea,select,.scroll,.qs,nav,#nav,.ticker,.tkctl,dialog,.gvam,[data-noswipe]'));
  document.addEventListener('touchstart',e=>{if(!AIAPP||e.touches.length!==1||skip(e.target)){ok=false;return}const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();ok=true},{passive:true});
  document.addEventListener('touchend',e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Date.now()-st>800||Math.abs(dx)<90||Math.abs(dy)>60||Math.abs(dy)>Math.abs(dx)*0.35)return;
   if(window.getSelection&&String(window.getSelection()).length)return;
-  const keys=['main',...AINAV.map(n=>n.k)],cur=(location.hash||'#main').slice(1),i=Math.max(0,keys.indexOf(cur)),n=dx<0?i+1:i-1;
-  {const P=PARTS[cur],pi=PART[cur]||0;if(P){if(dx<0&&pi<P.length-1){partGo(cur,pi+1);return}if(dx>0&&pi>0){partGo(cur,pi-1);return}}}
-  if(PARTS[keys[n]])PART[keys[n]]=dx<0?0:PARTS[keys[n]].length-1;
-  if(n<0||n>=keys.length){toast(dx<0?'마지막 칸입니다':'첫 칸입니다');return}
-  const v=document.getElementById('view');if(v){v.classList.remove('swl','swr');void v.offsetWidth;v.classList.add(dx<0?'swl':'swr')}
+  const fw=dx>0,keys=['main',...AINAV.map(n=>n.k)],cur=(location.hash||'#main').slice(1),i=Math.max(0,keys.indexOf(cur)),n=fw?i+1:i-1;
+  {const P=PARTS[cur],pi=PART[cur]||0;if(P){if(fw&&pi<P.length-1){partGo(cur,pi+1);return}if(!fw&&pi>0){partGo(cur,pi-1);return}}}
+  if(PARTS[keys[n]])PART[keys[n]]=fw?0:PARTS[keys[n]].length-1;
+  if(n<0||n>=keys.length){toast(fw?'마지막 칸입니다':'첫 칸입니다');return}
+  const v=document.getElementById('view');if(v){v.classList.remove('swl','swr');void v.offsetWidth;v.classList.add(fw?'swr':'swl')}
   location.hash=keys[n];
   try{const c=+localStorage.getItem('mokhoe-swipe-tip')||0;if(c<2){localStorage.setItem('mokhoe-swipe-tip',c+1)}}catch(x){}},{passive:true});
  /* 처음 몇 번은 알려 드림 */
- setTimeout(()=>{try{if(!AIAPP||!('ontouchstart' in window))return;const c=+localStorage.getItem('mokhoe-swipe-hint')||0;if(c<3){localStorage.setItem('mokhoe-swipe-hint',c+1);toast('👈 화면을 옆으로 밀면 다음 칸으로 넘어갑니다')}}catch(x){}},2500);
+ setTimeout(()=>{try{if(!AIAPP||!('ontouchstart' in window))return;const c=+localStorage.getItem('mokhoe-swipe-hint')||0;if(c<3){localStorage.setItem('mokhoe-swipe-hint',c+1);toast('👉 화면을 오른쪽으로 밀면 다음 칸으로 넘어갑니다')}}catch(x){}},2500);
 })();
 const studioTry=raw=>{const s=raw.replace(/\s/g,'');if(!(/쇼츠|숏츠|말씀스튜디오|설교영상/.test(s)&&/만들|제작|해줘|해주|보여|가자|열어|어떻게/.test(s)))return false;me(raw);bot(`설교 쇼츠는 <b>말씀스튜디오</b>에서 만들어 드립니다 🎬<br>설교 영상 유튜브 주소나 파일만 넣으시면 AI가 쇼츠를 만들어 드리고, <b>처음 1편은 무료</b>입니다.<br><a class="semgo2" href="${STUDIO_URL}" target="_blank" rel="noopener">🎬 말씀스튜디오 열기</a>`);drawChat();return true};
 const careTry=q=>{const raw=String(q||'').trim();if(!raw)return false;const s=raw.replace(/\s/g,'');if(studioTry(raw))return true;
@@ -3684,7 +3684,7 @@ V.secretary=()=>`<h2>AI 목회비서</h2><p class="sub">카톡처럼 말을 걸�
 if(AIAPP){const H0=V.home;
  const chatW=()=>`<div class="aichatw" id="aichatw" ${chat.some(m=>m.me)?'':'hidden'}><div class="aichh"><b>💬 AI 목회비서 대답</b><button type="button" class="ghost sm" data-chatclr>지우기</button></div><div id="chat" class="chat"></div></div>`;
  /* 맨 위 칸을 누르면 그 화면만 보입니다 (쭉 내려 보지 않아도 됨) */
- V.home=V.secretary=()=>chatW()+`<a class="maingo back" href="#main"><i>‹</i><b>AI 목회비서 첫 화면으로</b><small>말로 묻고 · 적고 · 찾기</small></a>`+H0(); /* 2026-12-16 대표: 첫 화면(main)은 AI 목회비서만 — 메뉴 9칸은 [오늘 일정]부터 맨 위에 */ V.main=()=>chatW()+`<a class="swtab" href="#home" aria-label="왼쪽으로 밀기 — 오늘 일정과 메뉴 9칸 보기"><i>‹‹</i><span><b>왼쪽으로 밀기</b> · 메뉴 9칸 보기</span></a><div class="swpad"></div>`; /* 2026-12-16 대표: 첫 화면의 '이번 주 설교, 쇼츠로 만들어 보세요' 카드 삭제 */
+ V.home=V.secretary=()=>chatW()+`<a class="maingo back" href="#main"><i>‹</i><b>AI 목회비서 첫 화면으로</b><small>말로 묻고 · 적고 · 찾기</small></a>`+H0(); /* 2026-12-16 대표: 첫 화면(main)은 AI 목회비서만 — 메뉴 9칸은 [오늘 일정]부터 맨 위에 */ V.main=()=>chatW()+`<a class="swtab" href="#home" aria-label="오른쪽으로 밀기 — 오늘 일정과 메뉴 9칸 보기"><span><b>오른쪽으로 밀기</b> · 메뉴 9칸 보기</span><i>››</i></a><div class="swpad"></div>`; /* 2026-12-16 대표: 첫 화면의 '이번 주 설교, 쇼츠로 만들어 보세요' 카드 삭제 */
  V.cal=()=>chatW()+`<section class="wk"><h3 class="tabh">📅 달력·놓치면 안 될 날</h3><p class="tabsub"><b class="red">빨간색 마이크</b>를 누르고 말씀하시면<br>해당 날짜에 입력이 됩니다<br><span class="plum">예) ‘1월 5일 이사랑 오후2시 병원심방 입력해줘’</span></p><div class="calw" id="calw">${calHTML()}</div></section>`;
  V.care=()=>chatW()+careHTML();
  V.flock=()=>chatW()+celeCard()+flockHTML();
