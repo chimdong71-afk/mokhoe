@@ -1598,7 +1598,11 @@ html.aiapp body{padding-bottom:24px!important}
 .htxw{width:100%;margin:0!important;font-size:14px!important;color:#1f3f7a!important}.htxw small{color:#888}
 .aiapp #nav a.n-benefit{--c:#0f7b73}
 html.aiapp nav#nav a.n-benefit{white-space:normal!important;line-height:1.15!important;padding:4px 1px!important;font-size:14px!important}
-@media(max-width:760px){html.aiapp nav#nav#nav>a:nth-child(n){grid-column:span 3!important;font-size:14.5px!important}html.aiapp nav#nav#nav>a.n-places,html.aiapp nav#nav#nav>a.n-benefit{font-size:13.5px!important}}
+@media(max-width:760px){html.aiapp nav#nav#nav>a:nth-child(n){grid-column:span 3!important;font-size:14.5px!important}html.aiapp nav#nav#nav>a.n-places,html.aiapp nav#nav#nav>a.n-benefit{font-size:13.5px!important}
+/* 2026-12-16 대표: 후원 칸 맨 아래 '다음 구역: 쇼츠·건의' 단추는 노란색으로 잘 보이게, 쇼츠·건의 구역 제목·안내 */
+#view[data-pk="pay"] .partnext{background:#ffd84d!important;border:2px solid #e0a800!important;color:#3a2700!important;font-weight:900!important;box-shadow:0 4px 12px -4px rgba(224,168,0,.8)!important}
+.paysec .shortsline{margin:6px 0 12px;padding:12px 14px;border-radius:14px;background:#fff4c2;border:2px solid #f0c419;color:#4a3200;font-size:16px;font-weight:700;line-height:1.45;text-align:center}.paysec .shortsline b{color:#b3261e;font-weight:900}
+.paysec .pyt1{display:none}#view[data-pk="pay"][data-part="1"] .paysec .pyt1{display:inline}}
 @media(min-width:761px){html.aiapp nav#nav#nav{grid-template-columns:repeat(8,minmax(0,1fr))!important}}
 .bnf .bntabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:4px 0 14px}
 .bnf .bntabs button{min-height:48px;border-radius:12px;border:2px solid #a9dcd6;background:#eefaf8;color:#0b5c56;font-weight:800;font-size:16px}
@@ -1821,7 +1825,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612160840';window.MOKHOE_VER=V;
+(function(){var V='202612160900';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -2764,7 +2768,7 @@ const PARTS={
  flock:[['🎂 이번 주 생일','#view>.celec'],['👥 교적부','#view>section.flock']],
  care:[['📝 심방 기록','.czone.vz'],['🙏 기도 대상자','.czone.pz']],
  places:[['⭐ 자주 가는 곳','#view .mypl'],['🔎 근처 찾기·예약','#view #nbx,#view #nbx~div']],
- pay:[['💝 후원','#view .giveuse2,#view .givebx'],['🎬 쇼츠 · 💬 건의','#view .hookb,#view .sugg,#view .payauth']]};
+ pay:[['💝 후원','#view .giveuse2,#view .givebx,#view .pyt0'],['🎬 쇼츠 · 💬 건의','#view .hookb,#view .sugg,#view .payauth,#view .shortsline,#view .pyt1']]};
 document.addEventListener('click',e=>{const a=e.target.closest('#nav a[href^="#"]');if(a)PART[a.getAttribute('href').slice(1)]=0},true);
 const PART={};
 (function(){let css='';for(const k in PARTS)PARTS[k].forEach((pt,i)=>{css+=`#view[data-pk="${k}"]:not([data-part="${i}"]) :is(${pt[1]}){display:none!important}\n`});const st=document.createElement('style');st.textContent=css;document.head.appendChild(st)})();
@@ -3196,7 +3200,7 @@ const plusInfo=()=>`<h2 class="pih">💝 AI목회지기 후원회원</h2>
  <div class="row picode"><input id="plCodeI" placeholder="후원 코드 넣기" autocomplete="off" value="${esc(PLUS.code||'')}"><button type="button" data-plcode>코드 넣기</button></div>${PLUS.paid?`<p class="note" style="margin:6px 0 0">💝 후원회원 · ${ymdK(PLUS.paid)}까지</p>`:''}
  <p class="pism">이미 플러스를 결제하신 분은 결제하신 기간 동안 후원회원으로 모십니다.<br>1년 후원·문의 <a href="tel:01051950691">☎ 010-5195-0691</a></p>`;
 /* ---------- 결제 칸 (2026-12-11 대표): 요금 · 말씀스튜디오에서 결제 · 플러스 코드 넣기 ---------- */
-const payHTML=()=>`<section class="flock paysec"><h3 class="tabh">💝 후원 및 건의 <small>모든 기능은 무료입니다</small></h3>
+const payHTML=()=>`<section class="flock paysec"><h3 class="tabh"><span class="pyt0">💝 후원 및 건의</span><span class="pyt1">🎬 쇼츠 및 건의</span> <small>모든 기능은 무료입니다</small></h3><p class="shortsline"><b>🎬 쇼츠</b> : 아주 빠른 시간 안에 쇼츠를 자동으로 만들어 줍니다</p>
  <div class="giveuse2"><b>💝 후원금은 이렇게 사용됩니다</b><p class="gvtags"><span class="gt1">🖥 서버비</span><span class="gt3">🛠 시스템 업그레이드</span><span class="gt2">📖 성경·찬송 저작권료<small>(준비 및 협의 중)</small></span></p><p class="gvlove">1,000원이든 10,000원이든,<br>여러분의 사랑으로 AI목회지기가<br><b>목회에 더 큰 도움이 되는 도구</b>가 되겠습니다.</p></div>
  ${acctBox()}
  <a class="hookb" href="${STUDIO_URL}" target="_blank" rel="noopener"><span class="hk1">🎬 아참, 목사님!</span><b class="hk2">예배 후 30분 설교,<br><span class="hky">다시 듣는 성도님은</span><br><span class="hky">많지 않습니다</span></b><span class="hk3">요즘 성도님들은 <em class="hkp">1분 핵심 말씀</em>을 찾아 듣습니다.<br>그래서 <b class="hkg">설교 쇼츠</b>가 꼭 필요합니다.</span><ul class="hkl"><li>🔗 설교 영상 <b>주소만 넣으면</b> 끝</li><li>⚡ AI가 <b>핵심 1분</b>을 골라 <b>빠르게</b> 완성</li><li>✂️ <b>편집 몰라도 고퀄리티</b> 설교 쇼츠 제작</li><li>🎁 <em class="hkf">첫 1편은 무료</em></li></ul><i class="hk4">▶ 지금 들어가서 확인해 보기</i><span class="hkurl">🌐 malsseumshorts.kr</span><small class="hk5">말씀스튜디오 기본·프리미엄을 구독하시면 따로 후원하지 않으셔도 후원회원으로 모십니다</small></a>
