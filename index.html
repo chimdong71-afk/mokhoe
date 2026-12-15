@@ -737,6 +737,11 @@ ul.chk>li:nth-child(odd){background:color-mix(in srgb,#a8323e 8%,var(--card))!im
 @media(max-width:600px){.fin3{grid-template-columns:1fr 1fr;gap:8px}.fin3 .fk.bal{grid-column:1/-1}.fk b,.fund b{font-size:19px!important}.fund small,.fk small{font-size:11.5px}.fk b,.fund b{font-size:22px}}
 
 /* 2026-12-16 말씀스튜디오 다리 · 계좌 후원 */
+.gvtags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0 0!important}
+.gvtags span{display:inline-flex;align-items:center;gap:3px;font-size:13.5px;font-weight:800;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.gvtags small{font-size:11px;font-weight:600;opacity:.85;margin-left:2px}
+.gt1{background:#e3efff;color:#1f4fb5;border:1px solid #b9d3fb}.gt2{background:#eaf6ea;color:#2f6b35;border:1px solid #bfe0c1}.gt3{background:#f3eaff;color:#5a2ea6;border:1px solid #d6c3f5}
+
 .gvlove{margin:8px 0 0!important;font-size:15px!important;color:#7a2f2f!important;line-height:1.55}.gvfree{display:inline-block;font-style:normal;font-size:12px;font-weight:900;color:#fff;background:#3f7a45;border-radius:99px;padding:1px 8px;margin-right:2px;vertical-align:1px}
 
 .giveuse2{background:#fff8e6;border:1.5px solid #f0d27a;border-radius:14px;padding:10px 14px;margin:0 0 10px;text-align:center}.giveuse2>b{font-size:16px;color:#7a4b00}.giveuse2 p{margin:4px 0 0;font-size:14px;line-height:1.55;color:#4a3800}
@@ -3055,7 +3060,7 @@ const plusInfo=()=>`<h2 class="pih">💝 AI목회지기 후원회원</h2>
 const payHTML=()=>`<section class="flock paysec"><h3 class="tabh">💝 후원 <small>모든 기능은 무료입니다</small></h3>
  ${authBox()}${plusBar()}
  <a class="hookb" href="${STUDIO_URL}" target="_blank" rel="noopener"><span class="hk1">🎬 아참, 목사님!</span><b class="hk2">한 주 내내 준비하신 설교,<br>주일 한 번으로 끝내기 아깝지 않으세요?</b><span class="hk3">설교 영상 주소만 넣으시면 AI가 <b>1분 쇼츠</b>로 만들어 드립니다.<br><b>처음 1편은 무료</b>로 만들어 보세요.</span><i class="hk4">무료로 쇼츠 만들어 보기 ›</i><small class="hk5">말씀스튜디오 기본·프리미엄을 구독하시면 따로 후원하지 않으셔도 후원회원으로 모십니다</small></a>
- <div class="giveuse2"><b>💝 후원금은 이렇게 사용됩니다</b><p>🖥 서버비 · 📖 성경·찬송 저작권료 · 🛠 시스템 업그레이드</p><p class="gvlove">1,000원이든 10,000원이든,<br>여러분의 사랑으로 AI목회지기가<br><b>목회에 더 큰 도움이 되는 도구</b>가 되겠습니다.</p></div>
+ <div class="giveuse2"><b>💝 후원금은 이렇게 사용됩니다</b><p class="gvtags"><span class="gt1">🖥 서버비</span><span class="gt3">🛠 시스템 업그레이드</span><span class="gt2">📖 성경·찬송 저작권료<small>(준비 및 협의 중)</small></span></p><p class="gvlove">1,000원이든 10,000원이든,<br>여러분의 사랑으로 AI목회지기가<br><b>목회에 더 큰 도움이 되는 도구</b>가 되겠습니다.</p></div>
  ${acctBox()}
  <details class="pcodex"><summary>💳 카드 후원 후 받은 <b>후원회원 코드</b> 넣기</summary><div class="row picode"><input id="plCodeI" placeholder="후원 코드 넣기" autocomplete="off" value="${esc(PLUS.code||'')}"><button type="button" data-plcode>코드 넣기</button></div>${PLUS.paid?`<p class="note" style="margin:6px 0 0">💝 후원회원 · ${ymdK(PLUS.paid)}까지</p>`:''}<p class="note" style="margin:6px 0 0">문의 <a href="tel:01051950691">☎ 010-5195-0691</a></p></details></section>`;
 const careHTML=()=>`<section class="cared flock" id="cared"><h3 class="tabh">📒 심방·기도 수첩 <small>심방 ${VLOG.length} · 기도 대상자 ${PRAY.filter(p=>!p.done).length}</small></h3> ${visitTab()}${prayTab()}</section>`;
