@@ -3094,7 +3094,7 @@ const payHTML=()=>`<section class="flock paysec"><h3 class="tabh">💝 후원 �
  <textarea id="sgT" maxlength="2000" placeholder="예) 달력 글씨가 더 컸으면 좋겠습니다"></textarea>
  <button type="button" class="sgmic" data-sgmic>🎤 말로 넣기</button>
  <button type="button" class="gvb sgsend" data-sgsend>📨 무기명으로 건의 보내기</button><p class="sgnote">이름·연락처 없이 보내집니다</p></div>
- <details class="pcodex"><summary>💳 카드 후원 후 받은 <b>후원회원 코드</b> 넣기</summary><div class="row picode"><input id="plCodeI" placeholder="후원 코드 넣기" autocomplete="off" value="${esc(PLUS.code||'')}"><button type="button" data-plcode>코드 넣기</button></div>${PLUS.paid?`<p class="note" style="margin:6px 0 0">💝 후원회원 · ${ymdK(PLUS.paid)}까지</p>`:''}<p class="note" style="margin:6px 0 0">문의 <a href="tel:01051950691">☎ 010-5195-0691</a></p></details></section>`;
+</section>`;
 const careHTML=()=>`<section class="cared flock" id="cared"><h3 class="tabh">📒 심방·기도 수첩 <small>심방 ${VLOG.length} · 기도 대상자 ${PRAY.filter(p=>!p.done).length}</small></h3> ${visitTab()}${prayTab()}</section>`;
 
 document.addEventListener('change',e=>{const r=e.target.closest&&e.target.closest('[data-prole]');if(!r)return;const p=PRAY.find(x=>x.id===+r.dataset.prole);if(!p)return;const sp=pSplit(p);p.name=sp.n;p.role=r.value;p.who=(sp.n+(r.value?' '+r.value:'')).trim();pSave();toast('직분을 바꿨습니다')});
