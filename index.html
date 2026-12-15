@@ -1676,7 +1676,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612151150';window.MOKHOE_VER=V;
+(function(){var V='202612151200';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -1734,11 +1734,11 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 <li><b>📒 심방·기도</b> — 다녀온 심방과 성도들의 기도제목을 음성으로 남겨 두고, 응답된 기도도 함께 기억합니다.</li>
 <li><b>🎂 생일·교적</b> — 성도 생일과 결혼기념일을 챙겨 드리고, 축하·위로 문자를 바로 보낼 수 있습니다.</li>
 <li><b>📖 성경·찬송</b> — 빨간 🎤로 “요한복음 3장 16절”이라고 말씀하시면 개역한글 성경이 바로 열리고 소리로 읽어 드립니다. “찬송가 305장”이라고 하시면 유튜브에서 그 찬송을 찾아 드립니다.</li>
-<li><b>📍 자주 가는 곳</b> — 집·교회·노회 사무실·단골 식당을 내비 즐겨찾기처럼 저장해 [🧭 길안내] 한 번에 내비를 시작하고, 빨간 🎤 마이크로 “가까운 카페 찾아줘” 하시면 네이버지도·카카오맵·티맵에서 근처 검색이 바로 열립니다. 저장한 곳은 바로 길안내·예약·예약 취소가 됩니다.</li></ul>
+<li><b>📍 길찾기</b> — 집·교회·노회 사무실·단골 식당을 내비 즐겨찾기처럼 저장해 [🧭 길안내] 한 번에 내비를 시작하고, 빨간 🎤 마이크로 “가까운 카페 찾아줘” 하시면 네이버지도·카카오맵·티맵에서 근처 검색이 바로 열립니다. 저장한 곳은 바로 길안내·예약·예약 취소가 됩니다.</li></ul>
 <p>적어 두신 내용은 모두 <b>목사님 휴대폰 안에만</b> 저장되어 밖으로 나가지 않습니다.</p></div>
 <h4>1. AI 목회비서 (맨 위 상자)</h4><ol>
 <li>AI 목회비서 오른쪽 위 <b>빨간 🎤 마이크</b>를 누르고 말씀하시면 됩니다. 자판으로 적으실 때는 <b>[⌨️ 자판으로 입력]</b>을 누르고 흰 칸에 적은 뒤 <b>[보내기]</b>를 누르세요.</li>
-<li>이렇게 말씀하시면 됩니다.<br>· 일정 적기: “12월 3일 오후 2시 정소망 집사 심방”<br>· 여러 날 일정: “15일부터 17일까지 기도원 방문”<br>· 일정 확인: “이번 주 일정 알려줘”<br>· 장소 찾기: “근처 한정식 찾아줘”<br>· 심방 기록: “오늘 김은혜 권사님 심방했어, 무릎 수술 후 회복 중”<br>· 기도제목: “정소망 집사 기도제목, 아들 취업”<br>· 생일·문자: “이번 주 생일 알려줘”, “김은혜 권사님께 생일 축하 문자 보내줘”<br>· 전화 걸기: “김은혜 권사님께 전화 걸어줘”, “집으로 전화 걸어줘”, “김은혜 권사 전화번호 알려줘”<br>· 어느 칸에서든 <b>오른쪽 위 빨간 둥근 🎤 단추</b>를 누르고 말씀하시면 바로 실행됩니다.<br>· 교적 찾기: “김은혜 찾아줘”, “권사님들 보여줘”, “3구역 성도 보여줘”, “교적 전체 보여줘”<br>· 자주 가는 곳: <b>[📍 자주 가는 곳]</b> 칸의 <b>[＋ 자주 가는 곳 넣기]</b>로 단골 식당·병원·꽃집을 넣어 두시면 “솔뫼 한정식에 전화 걸어줘”, “근처 한정식 찾아줘” 때 먼저 나옵니다<br>· 문자 만들기: “정소망 집사님께 내일 오후 2시에 심방 간다고 문자 보내줘”, “수요예배 때 뵙자는 내용으로 문자 만들어줘”</li>
+<li>이렇게 말씀하시면 됩니다.<br>· 일정 적기: “12월 3일 오후 2시 정소망 집사 심방”<br>· 여러 날 일정: “15일부터 17일까지 기도원 방문”<br>· 일정 확인: “이번 주 일정 알려줘”<br>· 장소 찾기: “근처 한정식 찾아줘”<br>· 심방 기록: “오늘 김은혜 권사님 심방했어, 무릎 수술 후 회복 중”<br>· 기도제목: “정소망 집사 기도제목, 아들 취업”<br>· 생일·문자: “이번 주 생일 알려줘”, “김은혜 권사님께 생일 축하 문자 보내줘”<br>· 전화 걸기: “김은혜 권사님께 전화 걸어줘”, “집으로 전화 걸어줘”, “김은혜 권사 전화번호 알려줘”<br>· 어느 칸에서든 <b>오른쪽 위 빨간 둥근 🎤 단추</b>를 누르고 말씀하시면 바로 실행됩니다.<br>· 교적 찾기: “김은혜 찾아줘”, “권사님들 보여줘”, “3구역 성도 보여줘”, “교적 전체 보여줘”<br>· 자주 가는 곳: <b>[📍 길찾기]</b> 칸의 <b>[＋ 자주 가는 곳 넣기]</b>로 단골 식당·병원·꽃집을 넣어 두시면 “솔뫼 한정식에 전화 걸어줘”, “근처 한정식 찾아줘” 때 먼저 나옵니다<br>· 문자 만들기: “정소망 집사님께 내일 오후 2시에 심방 간다고 문자 보내줘”, “수요예배 때 뵙자는 내용으로 문자 만들어줘”</li>
 <li>상자 안의 예시 칸을 누르면 그 말이 바로 들어갑니다.</li>
 <li><b>🎤 말로 앱 전체 움직이기:</b> 빨간 🎤를 누르고 이렇게 말씀하세요.<br>· 화면 옮기기: “달력 열어”, “교적으로 가”, “목회자 혜택 보여줘”, “사용법”, “첫 화면”<br>· 단추 누르기: “저장 눌러”, “취득세 면제 열어”, “AI에게 물어보기 눌러”<br>· 움직이기: “뒤로”, “맨 위로”, “아래로”, “닫아”<br>· 화면 옮기기·단추 누르기 명령은 하루 음성 횟수에서 빼지 않습니다.<br>· 글 적는 칸을 누르면 바로 아래에 <b>[🎤 말로 넣기]</b>가 떠서 어느 칸이든 말로 채울 수 있습니다.</li>
 <li><b>음성 대답:</b> 비서가 대답을 소리로 읽어 드립니다. 소리가 싫으시면 <b>[🔊 음성 대답 켜짐]</b>을 눌러 끄세요. 다시 누르면 켜집니다.</li>
@@ -1748,7 +1748,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 <li><b>📅 달력·놓치면 안 될 날</b> — 빨간색 마이크를 누르고 말씀하시면 해당 날짜에 입력됩니다. 예) ‘1월 5일 이사랑 오후2시 병원심방 입력해줘’</li>
 <li><b>📒 심방·기도</b> — 성도별 심방 기록, 기도제목, 기록 내려받기</li>
 <li><b>🎂 생일·교적</b> — 이번 주 생일·기념일과 축하 문자, 그 밑에 성도 명단(교적부)</li>
-<li><b>📍 자주 가는 곳</b> — 식당·카페·병원 등 찾기와 예약 내역</li>
+<li><b>📍 길찾기</b> — 식당·카페·병원 등 찾기와 예약 내역</li>
 <li><b>📖 사용법</b> — 지금 보고 계신 설명서</li>
 <li><b>💝 후원</b> — 후원회원 안내, 말씀스튜디오에서 후원하기, 후원 코드 넣기</li></ul>
 <h4>3. 달력</h4><ol>
@@ -2165,7 +2165,7 @@ const drawSite=()=>{const su=$('#siteUrl');if(su)su.textContent=siteURL();$('#si
 /* 스마트폰 전용 'AI목회지기' 앱: index.html?app=ai — 주간 AI 목회브리핑(달력 포함)과 AI 목회비서만 보입니다 */
 const AIAPP=true;
 if(AIAPP){document.documentElement.classList.add('aiapp');document.title='AI목회지기';addEventListener('DOMContentLoaded',()=>{const lg=document.querySelector('h1.brand svg.logo');if(lg)lg.outerHTML='<img class="logo ailg" src="img/ai-logo.svg" alt="AI목회지기 로고">';const b=document.getElementById('brandT');if(b)b.innerHTML='AI목회<em>지기</em>'});{const b=document.getElementById('brandT');if(b)b.innerHTML='AI목회<em>지기</em>'}const ml=document.querySelector('link[rel="manifest"]');if(ml)ml.href='manifest-ai.json'}
-const AINAV=[{k:'home',t:'🏠 오늘 일정'},{k:'cal',t:'📅 달력·놓치면 안 될 날'},{k:'flock',t:'🎂 생일·교적'},{k:'care',t:'📒 심방·기도'},{k:'places',t:'📍 자주<br>가는 곳'},{k:'bible',t:'📖 성경<br>·찬송'},{k:'benefit',t:'🎁 목회<br>누림혜택'},{k:'manual',t:'📖 사용법'},{k:'pay',t:'💝 후원'}];
+const AINAV=[{k:'home',t:'🏠 오늘 일정'},{k:'cal',t:'📅 달력·놓치면 안 될 날'},{k:'flock',t:'🎂 생일·교적'},{k:'care',t:'📒 심방·기도'},{k:'places',t:'📍 길찾기'},{k:'bible',t:'<span style="white-space:nowrap">📖 성경·찬송</span>'},{k:'benefit',t:'🎁 목회<br>누림혜택'},{k:'manual',t:'📖 사용법'},{k:'pay',t:'💝 후원'}];
 let ROLE='pastor';try{ROLE=localStorage.getItem('gj-role')||'pastor'}catch(e){}
 const RLABEL={pastor:'목사·교역자',solo:'개척·미자립교회'};if(ROLE==='finance')ROLE='pastor';
 const NAVS={
@@ -2775,7 +2775,7 @@ const rsvCancelSheet=r=>{document.getElementById('rsvSheet')?.remove();const d=d
   if(e.target.closest('.bsx,.bsb'))d.remove()})};
 
 /* ----- 화면 ----- */
-const placesHTML=()=>`<section class="flock"><h3 class="tabh">📍 자주 가는 곳 · 근처 찾기</h3>${myPlacesHTML()}${nearHTML()}<div style="margin-top:12px">${bookHist()}</div></section>`;
+const placesHTML=()=>`<section class="flock"><h3 class="tabh">📍 길찾기 <small>자주 가는 곳 · 근처 찾기</small></h3>${myPlacesHTML()}${nearHTML()}<div style="margin-top:12px">${bookHist()}</div></section>`;
 
 /* 종류는 목록(블라인드)에서 고르기 (2026-12-15 대표: 칸칸 단추 대신 '나의 기도 대상자' 직분처럼) */
 const NBQ={문구:'문구점',단체:'단체석 식당',카페:'카페',한정식:'한정식',사우나:'사우나',꽃:'꽃집',떡:'떡집',병원:'병원',장례:'장례식장',인쇄:'인쇄소',수양관:'기도원',서점:'기독교 서점',과일:'과일가게',이발:'미용실',정비:'자동차 정비소'};
@@ -3428,7 +3428,7 @@ const respond=q=>{if(voiceCmd(q))return;if(careTry(q))return;if(typeof benefitTr
  const hit=PINT.find(p=>p[0].test(s));
  if(hit){bot(placeAns(hit[1],hit[2],raw));drawChat();return}
  if(/생일|결석|헌금|재정|주보|성도|교인|출석/.test(s)){bot(`성도 명단과 생일은 위 <b>[🎂 생일·교적]</b> 칸에서 보실 수 있습니다. 헌금·재정·주보는 교회 컴퓨터용 프로그램에서 관리합니다.<br>“이번 주 생일 알려줘”, “김은혜 권사 심방 기록 보여줘”처럼 말씀해 보세요.`);drawChat();return}
- bot(`말씀을 정확히 알아듣지 못했습니다. 이렇게 말씀해 보세요.<br>· "내일 오후 2시 정소망 집사 심방" (일정 적기)<br>· "이번 주 일정 알려줘"<br>· "오늘 김은혜 권사님 심방했어" (심방 기록)<br>· "정소망 집사 기도제목, 아들 취업"<br>· "이번 주 생일 알려줘"<br>· "김은혜 권사님께 전화 걸어줘"<br>· "정소망 집사님께 내일 심방 간다고 문자 보내줘"<br>· "근처 한정식 찾아줘"<br><span style="font-size:12px;color:#888">장소는 위 <b>[📍 자주 가는 곳]</b> 칸에 있는 종류를 찾아 드립니다.</span>`);
+ bot(`말씀을 정확히 알아듣지 못했습니다. 이렇게 말씀해 보세요.<br>· "내일 오후 2시 정소망 집사 심방" (일정 적기)<br>· "이번 주 일정 알려줘"<br>· "오늘 김은혜 권사님 심방했어" (심방 기록)<br>· "정소망 집사 기도제목, 아들 취업"<br>· "이번 주 생일 알려줘"<br>· "김은혜 권사님께 전화 걸어줘"<br>· "정소망 집사님께 내일 심방 간다고 문자 보내줘"<br>· "근처 한정식 찾아줘"<br><span style="font-size:12px;color:#888">장소는 위 <b>[📍 길찾기]</b> 칸에 있는 종류를 찾아 드립니다.</span>`);
  drawChat()};
 const AILOGO='<svg class="ailogo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ailg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fa3ff"/><stop offset="1" stop-color="#1f4fb5"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#ailg)"/><g fill="#fff" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="7.6" text-anchor="middle" opacity=".95"><text x="6.4" y="26.8">A</text><text x="40.3" y="26.8">I</text></g><g stroke="#fff" stroke-linecap="round" stroke-width="2.8"><path d="M12.6 21.5v5"/><path d="M18.3 19v10"/><path d="M29.7 19v10"/><path d="M35.4 21.5v5"/><path d="M24 9.5v29" stroke-width="3.2"/><path d="M19.6 15.2h8.8" stroke-width="3"/></g></svg>';
 const aiFormHTML=()=>{return `<form id="aiF" class="aibox aibox2 aiform" autocomplete="off"><div class="aihd"><span class="ai-i ailg">${AILOGO}</span><span class="ai-t"><b>AI 목회비서</b></span><button type="button" class="hmic" data-hmic aria-label="음성으로 말하기"><span class="vfi">🎤</span><small>말하기</small></button></div><p class="vdone" hidden></p><div class="aihelp"><b class="aihh">🎤 목회자의 음성 명령으로<br>모든 것이 실행됩니다</b><small class="aihsub">아래를 누르면 예시가 들어갑니다</small><div class="aiex"><button type="button" data-ex="12월 3일 오후 2시 정소망 집사 심방">📅 일정 적기<small>예) 12월 3일 오후 2시 심방</small></button><button type="button" data-ex="이번 주 일정 알려줘" data-go>🗓 일정 확인<small>예) 이번 주 일정 알려줘</small></button><button type="button" data-ex="근처 한정식 찾아줘" data-go>📍 장소 찾기<small>예) 근처 한정식 찾아줘</small></button><button type="button" data-ex="오늘 김은혜 권사님 심방했어, 무릎 수술 후 회복 중">📝 심방 기록<small>예) 오늘 김 권사님 심방했어</small></button><button type="button" data-ex="정소망 집사 기도제목, 아들 취업">🙏 기도제목<small>예) 정소망 집사 기도제목, 취업</small></button><button type="button" data-ex="이번 주 생일 알려줘" data-go>🎂 생일·문자<small>예) 이번 주 생일 알려줘</small></button><button type="button" data-ex="김은혜 권사님께 전화 걸어줘">📞 전화 걸기<small>예) 김 권사님께 전화 걸어줘</small></button><button type="button" data-ex="정소망 집사님께 내일 오후 2시에 심방 간다고 문자 보내줘">✉️ 문자 만들기<small>예) ~라고 문자 보내줘</small></button><button type="button" data-ex="김은혜 권사 찾아줘" data-go>🔎 교적 찾기<small>예) 김 권사 찾아줘</small></button></div><a href="#manual" data-manual>자세한 사용법 보기 ›</a></div><button type="button" class="vtog ${VOICE?'on':''}" data-voice aria-pressed="${VOICE}">${VOICE?'🔊 음성 대답 켜짐 · 누르면 끄기':'🔇 음성 대답 꺼짐 · 누르면 켜기'}</button><div class="airow"><input id="aiI" placeholder="예) 12월 3일 오후 2시 정소망 집사 심방" enterkeyhint="send"><button type="button" class="kbb" data-kb>⌨️ 자판으로 입력</button><button type="submit" class="aigo">보내기</button></div><div class="airow2"><button type="button" data-aib="book">📅 장소 예약</button><button type="button" data-aib="cancel">❌ 예약 취소</button><button type="button" data-aib="map">🗺 길안내</button></div></form>`};
@@ -3692,7 +3692,7 @@ const benefitTry=q=>{const raw=String(q||'').trim();if(!raw)return false;
    · 화면 옮기기: "달력 열어", "교적으로 가", "목회자 혜택 보여줘", "사용법", "첫 화면"
    · 단추 누르기: "저장 눌러", "취득세 면제 열어", "AI에게 물어보기 눌러"
    · 움직이기: "뒤로", "맨 위로", "아래로" */
-const VC_PAGES=[['home',/^(오늘|오늘일정|첫화면|처음화면|홈|처음|맨처음|메인)$/,'🏠 오늘 일정'],['cal',/^(달력|일정달력|놓치면안될날|달력놓치면안될날)$/,'📅 달력·놓치면 안 될 날'],['flock',/^(생일|교적|생일교적|생일·교적|성도명단|교인명단)$/,'🎂 생일·교적'],['care',/^(심방|기도|심방기도|기도제목|심방기록)$/,'📒 심방·기도'],['places',/^(자주가는곳|장소|자주가는장소)$/,'📍 자주 가는 곳'],['benefit',/^(목회누림혜택|누림혜택|혜택)$/,'🎁 목회누림혜택'],['manual',/^(사용법|사용설명서|설명서|도움말)$/,'📖 사용법'],['pay',/^(결제|플러스|결제하기|후원|후원하기|후원회원)$/,'💝 후원']];
+const VC_PAGES=[['home',/^(오늘|오늘일정|첫화면|처음화면|홈|처음|맨처음|메인)$/,'🏠 오늘 일정'],['cal',/^(달력|일정달력|놓치면안될날|달력놓치면안될날)$/,'📅 달력·놓치면 안 될 날'],['flock',/^(생일|교적|생일교적|생일·교적|성도명단|교인명단)$/,'🎂 생일·교적'],['care',/^(심방|기도|심방기도|기도제목|심방기록)$/,'📒 심방·기도'],['places',/^(길찾기|자주가는곳|장소|자주가는장소)$/,'📍 길찾기'],['benefit',/^(목회누림혜택|누림혜택|혜택)$/,'🎁 목회누림혜택'],['manual',/^(사용법|사용설명서|설명서|도움말)$/,'📖 사용법'],['pay',/^(결제|플러스|결제하기|후원|후원하기|후원회원)$/,'💝 후원']];
 const VC_BTABS=[['pastor',/^(목회자혜택|목사님혜택|목사혜택)$/,'🙋 목회자 혜택'],['church',/^(교회혜택)$/,'⛪ 교회 혜택'],['tax',/^(종교인과세|종교인과세일정|세금일정)$/,'⏰ 종교인과세'],['find',/^(성도혜택|성도혜택찾기)$/,'🤝 성도 혜택 찾기']];
 const vcNorm=t=>String(t||'').replace(/[\u{1F000}-\u{1FAFF}☀-➿️‍]/gu,'').replace(/[\s·.,!?~"“”'‘’\[\]()]/g,'').toLowerCase();
 const vcVisible=el=>{const r=el.getBoundingClientRect();if(!r.width||!r.height)return false;const cs=getComputedStyle(el);return cs.visibility!=='hidden'&&cs.display!=='none'};
