@@ -737,6 +737,41 @@ ul.chk>li:nth-child(odd){background:color-mix(in srgb,#a8323e 8%,var(--card))!im
 @media(max-width:600px){.fin3{grid-template-columns:1fr 1fr;gap:8px}.fin3 .fk.bal{grid-column:1/-1}.fk b,.fund b{font-size:19px!important}.fund small,.fk small{font-size:11.5px}.fk b,.fund b{font-size:22px}}
 
 /* 2026-12-16 말씀스튜디오 다리 · 계좌 후원 */
+.maingo.back{grid-template-columns:auto 1fr;padding:12px 16px;margin:8px 0 10px}.maingo.back i{grid-column:1;grid-row:1/3;font-size:30px}.maingo.back b{grid-column:2;font-size:18px}.maingo.back small{grid-column:2}
+/* 첫 화면을 휴대폰 한 면에 (2026-12-16 대표) */
+html.aiapp #roles{display:none!important}html.aiapp.mainpg #heroX{margin-bottom:6px!important}
+
+html.aiapp.mainpg header#top,html.aiapp.mainpg header#top .hin,html.aiapp.mainpg #heroX{padding-bottom:0!important;margin-bottom:0!important}html.aiapp.mainpg header#top::after,html.aiapp.mainpg header#top::before{display:none!important}
+html.aiapp.mainpg #view{margin-top:0!important;padding-top:4px!important}
+html.aiapp.mainpg .mainhint{font-size:13.5px!important;margin:4px 0!important;white-space:nowrap;letter-spacing:-.03em}
+
+html.aiapp.mainpg #aiF .aihh{white-space:nowrap;font-size:14.5px!important;margin:0 0 6px!important;letter-spacing:-.03em}
+html.aiapp.mainpg #aiF [data-manual]{display:none!important}
+html.aiapp.mainpg #aiF .ailg,html.aiapp.mainpg #aiF .ai-i{width:40px!important;height:40px!important}html.aiapp.mainpg #aiF .hmic{width:50px!important;height:50px!important}html.aiapp.mainpg #aiF .hmic .vfi{font-size:20px!important}html.aiapp.mainpg #aiF .hmic small{font-size:10px!important}
+html.aiapp.mainpg h1.brand{font-size:30px!important}html.aiapp.mainpg h1.brand img,html.aiapp.mainpg h1.brand svg,html.aiapp.mainpg h1.brand .blogo{max-height:44px!important;max-width:44px!important}
+html.aiapp.mainpg #aiF .aihelp{padding:6px 8px 8px!important}
+
+html.aiapp.mainpg #aiF [data-ex] small{display:none!important}
+html.aiapp.mainpg #aiF .aiex button[data-ex]{padding:8px 2px!important;font-size:14.5px!important;white-space:nowrap;letter-spacing:-.03em}
+html.aiapp.mainpg .tkctl{display:none!important}
+html.aiapp.mainpg #aiF .aihh br{display:none}html.aiapp.mainpg #aiF .aihh{font-size:15px!important}
+html.aiapp.mainpg #aiF [data-manual]{font-size:13.5px!important;margin-top:4px!important;display:inline-block}
+html.aiapp.mainpg .fsz{transform:scale(.9);transform-origin:right top}
+
+html.aiapp.mainpg #view{min-height:0!important;padding-bottom:0!important}
+html.aiapp.mainpg header#top{padding-bottom:4px!important}
+html.aiapp.mainpg .aiintro{margin:2px 0 4px!important;font-size:14px!important;line-height:1.35!important}
+html.aiapp.mainpg h1.brand{margin:0!important}
+html.aiapp.mainpg .ticker{margin:4px 0 2px!important;height:34px!important}
+html.aiapp.mainpg .tkctl{margin:2px 0 4px!important}html.aiapp.mainpg .tkctl button{min-height:30px!important;padding:2px 10px!important;font-size:13px!important}
+html.aiapp.mainpg #aiF{padding:8px 10px!important;gap:6px!important}
+html.aiapp.mainpg #aiF .aihd{min-height:0!important}html.aiapp.mainpg #aiF .hmic{width:56px!important;height:56px!important}
+html.aiapp.mainpg #aiF .aihelp{padding:8px!important}html.aiapp.mainpg #aiF .aihsub{display:none!important}html.aiapp.mainpg #aiF .aihh{font-size:15.5px!important;margin:0 0 6px!important}
+html.aiapp.mainpg #aiF .vtog{min-height:36px!important;padding:4px 8px!important;font-size:14px!important}
+html.aiapp.mainpg #aiF #aiI{min-height:44px!important}
+html.aiapp.mainpg #aiF .airow button,html.aiapp.mainpg #aiF .airow2 button{min-height:42px!important}
+.mainhint{margin:6px 0 4px!important;font-size:14.5px!important}
+
 html.aiapp.mainpg nav#nav{display:none!important}
 .maingo{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;text-decoration:none;background:linear-gradient(135deg,#c62f3a,#e0565f);color:#fff;border-radius:18px;padding:16px 18px;margin:14px 0 6px;box-shadow:0 8px 20px -10px rgba(198,47,58,.8)}
 .maingo b{font-size:20px}.maingo small{grid-column:1;font-size:13.5px;opacity:.92;line-height:1.45}.maingo i{grid-row:1/3;grid-column:2;font-style:normal;font-size:34px;font-weight:900}
@@ -1767,7 +1802,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612160140';window.MOKHOE_VER=V;
+(function(){var V='202612160150';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -3611,7 +3646,7 @@ const respond=q=>{if(voiceCmd(q))return;if(careTry(q))return;if(typeof benefitTr
  bot(`말씀을 정확히 알아듣지 못했습니다. 이렇게 말씀해 보세요.<br>· "내일 오후 2시 정소망 집사 심방" (일정 적기)<br>· "이번 주 일정 알려줘"<br>· "오늘 김은혜 권사님 심방했어" (심방 기록)<br>· "정소망 집사 기도제목, 아들 취업"<br>· "이번 주 생일 알려줘"<br>· "김은혜 권사님께 전화 걸어줘"<br>· "정소망 집사님께 내일 심방 간다고 문자 보내줘"<br>· "근처 한정식 찾아줘"<br><span style="font-size:12px;color:#888">장소는 위 <b>[📍 길찾기]</b> 칸에 있는 종류를 찾아 드립니다.</span>`);
  drawChat()};
 const AILOGO='<svg class="ailogo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ailg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fa3ff"/><stop offset="1" stop-color="#1f4fb5"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#ailg)"/><g fill="#fff" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="7.6" text-anchor="middle" opacity=".95"><text x="6.4" y="26.8">A</text><text x="40.3" y="26.8">I</text></g><g stroke="#fff" stroke-linecap="round" stroke-width="2.8"><path d="M12.6 21.5v5"/><path d="M18.3 19v10"/><path d="M29.7 19v10"/><path d="M35.4 21.5v5"/><path d="M24 9.5v29" stroke-width="3.2"/><path d="M19.6 15.2h8.8" stroke-width="3"/></g></svg>';
-const aiFormHTML=()=>{return `<form id="aiF" class="aibox aibox2 aiform" autocomplete="off"><div class="aihd"><span class="ai-i ailg">${AILOGO}</span><span class="ai-t"><b>AI 목회비서</b></span><button type="button" class="hmic" data-hmic aria-label="음성으로 말하기"><span class="vfi">🎤</span><small>말하기</small></button></div><p class="vdone" hidden></p><div class="aihelp"><b class="aihh">🎤 목회자의 음성 명령으로<br>모든 것이 실행됩니다</b><small class="aihsub">아래를 누르면 예시가 들어갑니다</small><div class="aiex"><button type="button" data-ex="12월 3일 오후 2시 정소망 집사 심방">📅 일정 적기<small>예) 12월 3일 오후 2시 심방</small></button><button type="button" data-ex="이번 주 일정 알려줘" data-go>🗓 일정 확인<small>예) 이번 주 일정 알려줘</small></button><button type="button" data-ex="근처 한정식 찾아줘" data-go>📍 장소 찾기<small>예) 근처 한정식 찾아줘</small></button><button type="button" data-ex="오늘 김은혜 권사님 심방했어, 무릎 수술 후 회복 중">📝 심방 기록<small>예) 오늘 김 권사님 심방했어</small></button><button type="button" data-ex="정소망 집사 기도제목, 아들 취업">🙏 기도제목<small>예) 정소망 집사 기도제목, 취업</small></button><button type="button" data-ex="이번 주 생일 알려줘" data-go>🎂 생일·문자<small>예) 이번 주 생일 알려줘</small></button><button type="button" data-ex="김은혜 권사님께 전화 걸어줘">📞 전화 걸기<small>예) 김 권사님께 전화 걸어줘</small></button><button type="button" data-ex="정소망 집사님께 내일 오후 2시에 심방 간다고 문자 보내줘">✉️ 문자 만들기<small>예) ~라고 문자 보내줘</small></button><button type="button" data-ex="김은혜 권사 찾아줘" data-go>🔎 교적 찾기<small>예) 김 권사 찾아줘</small></button></div><a href="#manual" data-manual>자세한 사용법 보기 ›</a></div><button type="button" class="vtog ${VOICE?'on':''}" data-voice aria-pressed="${VOICE}">${VOICE?'🔊 음성 대답 켜짐 · 누르면 끄기':'🔇 음성 대답 꺼짐 · 누르면 켜기'}</button><div class="airow"><input id="aiI" placeholder="예) 12월 3일 오후 2시 정소망 집사 심방" enterkeyhint="send"><button type="button" class="kbb" data-kb>⌨️ 자판으로 입력</button><button type="submit" class="aigo">보내기</button></div><div class="airow2"><button type="button" data-aib="book">📅 장소 예약</button><button type="button" data-aib="cancel">❌ 예약 취소</button><button type="button" data-aib="map">🗺 길안내</button></div></form>`};
+const aiFormHTML=()=>{return `<form id="aiF" class="aibox aibox2 aiform" autocomplete="off"><div class="aihd"><span class="ai-i ailg">${AILOGO}</span><span class="ai-t"><b>AI 목회비서</b></span><button type="button" class="hmic" data-hmic aria-label="음성으로 말하기"><span class="vfi">🎤</span><small>말하기</small></button></div><p class="vdone" hidden></p><div class="aihelp"><b class="aihh">🎤 목회자의 음성 명령으로<br>모든 것이 실행됩니다</b><small class="aihsub">아래를 누르면 예시가 들어갑니다</small><div class="aiex"><button type="button" data-ex="12월 3일 오후 2시 정소망 집사 심방">📅 일정 적기<small>예) 12월 3일 오후 2시 심방</small></button><button type="button" data-ex="이번 주 일정 알려줘" data-go>🗓 일정 확인<small>예) 이번 주 일정 알려줘</small></button><button type="button" data-ex="근처 한정식 예약해 줘" data-go>📍 장소 예약<small>예) 근처 한정식 예약해 줘</small></button><button type="button" data-ex="오늘 김은혜 권사님 심방했어, 무릎 수술 후 회복 중">📝 심방 기록<small>예) 오늘 김 권사님 심방했어</small></button><button type="button" data-ex="정소망 집사 기도제목, 아들 취업">🙏 기도제목<small>예) 정소망 집사 기도제목, 취업</small></button><button type="button" data-ex="이번 주 생일 알려줘" data-go>🎂 생일·문자<small>예) 이번 주 생일 알려줘</small></button><button type="button" data-ex="김은혜 권사님께 전화 걸어줘">📞 전화 걸기<small>예) 김 권사님께 전화 걸어줘</small></button><button type="button" data-ex="정소망 집사님께 내일 오후 2시에 심방 간다고 문자 보내줘">✉️ 문자 만들기<small>예) ~라고 문자 보내줘</small></button><button type="button" data-ex="김은혜 권사 찾아줘" data-go>🔎 교적 찾기<small>예) 김 권사 찾아줘</small></button></div><a href="#manual" data-manual>자세한 사용법 보기 ›</a></div><button type="button" class="vtog ${VOICE?'on':''}" data-voice aria-pressed="${VOICE}">${VOICE?'🔊 음성 대답 켜짐 · 누르면 끄기':'🔇 음성 대답 꺼짐 · 누르면 켜기'}</button><div class="airow"><input id="aiI" placeholder="예) 12월 3일 오후 2시 정소망 집사 심방" enterkeyhint="send"><button type="button" class="kbb" data-kb>⌨️ 자판으로 입력</button><button type="submit" class="aigo">보내기</button></div><div class="airow2"><button type="button" data-aib="book">📅 장소 예약</button><button type="button" data-aib="cancel">❌ 예약 취소</button><button type="button" data-aib="map">🗺 길안내</button></div></form>`};
 let HELPOFF=false;try{HELPOFF=localStorage.getItem('mokhoe-help')==='off'}catch(x){}
 const drawChat=()=>{const w=$('#aichatw');if(w)w.hidden=!chat.some(m=>m.me);const c=$('#chat');if(!c)return;c.innerHTML=chat.map(m=>`<div class="msg ${m.me?'me':''}">${m.me?'':'<div class="who">AI 목회비서</div>'}${m.t}</div>`).join('');c.scrollTop=c.scrollHeight};
 V.secretary=()=>`<h2>AI 목회비서</h2><p class="sub">카톡처럼 말을 걸면 교회지기 데이터를 보고 처리합니다. <b>글자를 치기 어려우시면 빨간 🎤 마이크를 누르고 말씀하세요. 말이 글자로 바뀌어 들어갑니다.</b> 문자 발송·예약 확정·결제처럼 되돌리기 어려운 일은 목사님이 확인하신 뒤에만 합니다.</p>
@@ -3630,7 +3665,7 @@ V.secretary=()=>`<h2>AI 목회비서</h2><p class="sub">카톡처럼 말을 걸�
 if(AIAPP){const H0=V.home;
  const chatW=()=>`<div class="aichatw" id="aichatw" ${chat.some(m=>m.me)?'':'hidden'}><div class="aichh"><b>💬 AI 목회비서 대답</b><button type="button" class="ghost sm" data-chatclr>지우기</button></div><div id="chat" class="chat"></div></div>`;
  /* 맨 위 칸을 누르면 그 화면만 보입니다 (쭉 내려 보지 않아도 됨) */
- V.home=V.secretary=()=>chatW()+H0(); /* 2026-12-16 대표: 첫 화면(main)은 AI 목회비서만 — 메뉴 9칸은 [오늘 일정]부터 맨 위에 */ V.main=()=>chatW()+`<a class="maingo" href="#home"><b>🏠 오늘 일정 · 메뉴 열기</b><small>달력 · 생일·교적 · 심방·기도 · 길찾기 · 성경·찬송 · 혜택 · 후원 · 사용법</small><i>›</i></a><p class="mainhint">👈 화면을 왼쪽으로 밀어도 넘어갑니다</p>`; /* 2026-12-16 대표: 첫 화면의 '이번 주 설교, 쇼츠로 만들어 보세요' 카드 삭제 */
+ V.home=V.secretary=()=>chatW()+`<a class="maingo back" href="#main"><i>‹</i><b>AI 목회비서 첫 화면으로</b><small>말로 묻고 · 적고 · 찾기</small></a>`+H0(); /* 2026-12-16 대표: 첫 화면(main)은 AI 목회비서만 — 메뉴 9칸은 [오늘 일정]부터 맨 위에 */ V.main=()=>chatW()+`<p class="mainhint">👈 화면을 <b>왼쪽으로 밀면</b> 오늘 일정 · 메뉴로 넘어갑니다</p>`; /* 2026-12-16 대표: 첫 화면의 '이번 주 설교, 쇼츠로 만들어 보세요' 카드 삭제 */
  V.cal=()=>chatW()+`<section class="wk"><h3 class="tabh">📅 달력·놓치면 안 될 날</h3><p class="tabsub"><b class="red">빨간색 마이크</b>를 누르고 말씀하시면<br>해당 날짜에 입력이 됩니다<br><span class="plum">예) ‘1월 5일 이사랑 오후2시 병원심방 입력해줘’</span></p><div class="calw" id="calw">${calHTML()}</div></section>`;
  V.care=()=>chatW()+careHTML();
  V.flock=()=>chatW()+celeCard()+flockHTML();
