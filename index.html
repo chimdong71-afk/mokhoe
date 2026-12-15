@@ -1252,6 +1252,8 @@ section.flock{background:var(--card,#fff);border:1px solid var(--line);border-ra
 .cbody .none,.fklist .none,.celec .none{color:var(--mut);font-size:14px;margin:6px 0}
 .bprep{color:#c2416b!important;font-weight:800}.bprepn{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:#fff6f8;border:1px solid #f2c4d2;font-size:15px;line-height:1.55;color:#3a2a30}.bprepn small{color:#776;font-size:13px}.bprepa{display:inline-block;margin-top:6px;font-weight:800;color:#c2416b;text-decoration:none}
 .dsel{display:block;font-size:14px;font-weight:700;color:#556;margin:0 0 8px}.dsel select{display:block;width:100%;margin-top:4px;min-height:48px;font-size:17px;font-weight:700;color:#223;border:1.5px solid #c9d3dc;border-radius:12px;padding:6px 12px;background:#fff}.nbks{margin:10px 0 8px}
+.txi.tc1{--tc:#d32f2f}.txi.tc2{--tc:#1e5fd6}.txi.tc3{--tc:#2e7d32}.txi.tc4{--tc:#8e2459}.txi.tc5{--tc:#1f1f1f}
+.txi[class*="tc"] summary>b:not(.txd),.txi[class*="tc"] summary .txdt{color:var(--tc)!important}.txi[class*="tc"] summary .txd{background:var(--tc)!important;color:#fff!important;border-color:var(--tc)!important}.txi[class*="tc"]{border-left:5px solid var(--tc)!important}
 .czone{border:1px solid #e3e8df;border-radius:14px;padding:12px;margin:0 0 14px;background:#fff}.czone.pz{border-color:#e4dcf1;background:#fdfcff}.czh{margin:0 0 4px;font-size:18px}.czb{display:inline-block;border:2px solid #3f7a35;border-radius:10px;padding:4px 14px;margin:0 0 8px;background:#f3f8f1}.pz .czb{border-color:#6a4fb3;background:#f4f0fb}.czn{margin:0 0 10px;font-size:14px;color:#556;line-height:1.5}
 .paddf{display:grid;grid-template-columns:1fr 7.5em;gap:6px;margin:0 0 10px}.paddf .w2{grid-column:1/-1}.paddf input,.paddf select{min-height:44px;font-size:16px;border:1px solid #d6cfe6;border-radius:10px;padding:6px 10px;background:#fff;min-width:0}.paddf button{min-height:46px;font-size:16px;font-weight:800;border-radius:12px;background:#6a4fb3;color:#fff;border:0}
 .ptbl{border:1px solid #e4dcf1;border-radius:12px;overflow:hidden;background:#fff}.prh,.prw{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:8px 10px}.prh{background:#f4f0fb;font-size:13px;font-weight:800;color:#5b4a8a}.prh span:nth-child(2),.prh span:nth-child(3){text-align:center;min-width:3.6em}.pnr{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
@@ -1676,7 +1678,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612151220';window.MOKHOE_VER=V;
+(function(){var V='202612151240';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -3491,6 +3493,8 @@ const txPlan=()=>{const L=[],y0=RT.getFullYear(),end=addD(RTODAY,365);
  }
  return L.filter(x=>(x.e||x.d)>=RTODAY&&x.d<=end).sort((a,b)=>a.d.localeCompare(b.d))};
 const dLeft=k=>Math.round((new Date(k+'T00:00')-new Date(RTODAY+'T00:00'))/864e5);
+/* 다가오는 일정 색 (2026-12-15 대표): 30일 이내 빨강 · 90일 이내 파랑 · 120일 이내 초록 · 150일 이내 자두색 · 그 뒤 검정 */
+const txCls=x=>{const n=(x.e&&dLeft(x.d)<=0)?0:dLeft(x.d);return n<=30?'tc1':n<=90?'tc2':n<=120?'tc3':n<=150?'tc4':'tc5'};
 const dTag=x=>{const n=dLeft(x.d);if(x.e&&n<=0)return `<b class="txd now">진행 중 · ${md(x.e)}까지</b>`;return n===0?'<b class="txd now">오늘</b>':`<b class="txd ${n<=7?'soon':''}">D-${n}</b>`};
 const txSync=()=>{for(let i=CAL.length-1;i>=0;i--)if(CAL[i].tx)CAL.splice(i,1);
  if(TX.on)txPlan().forEach(x=>{const ev={d:x.d,t:'',s:'[종교인과세] '+x.s,p:x.w==='교회'?'교회(재정부) 할 일':'목사님 할 일',kind:'세금',tx:1};if(x.e)ev.e=x.e;CAL.push(ev)});calSave()};
@@ -3517,7 +3521,7 @@ const txHTML=()=>{const P=txPlan(),nx=P.slice(0,6);return `
   ${TX.wh==='원천'?`<label class="sub2"><input type="checkbox" data-txopt="half" ${TX.half?'checked':''}> 반기별 납부 승인을 받았습니다 <small>(1월·7월에만 신고)</small></label>
   <label class="sub2"><input type="checkbox" data-txopt="ye" ${TX.ye?'checked':''}> 교회가 연말정산도 합니다</label>`:''}</div></div>
  <h4 class="mpt">📌 다가오는 일정</h4>
- <div class="txl">${nx.map(x=>`<details class="txi"><summary>${dTag(x)}<span class="txdt">${md(x.d)}${x.e?'~'+md(x.e):''}</span><b>${esc(x.s)}</b><i class="txw ${x.w==='교회'?'c':'p'}">${x.w}</i></summary><p>${esc(x.h)}</p>${htxBtns(x.s)}</details>`).join('')}</div>${htxBox()}
+ <div class="txl">${nx.map(x=>`<details class="txi ${txCls(x)}"><summary>${dTag(x)}<span class="txdt">${md(x.d)}${x.e?'~'+md(x.e):''}</span><b>${esc(x.s)}</b><i class="txw ${x.w==='교회'?'c':'p'}">${x.w}</i></summary><p>${esc(x.h)}</p>${htxBtns(x.s)}</details>`).join('')}</div>${htxBox()}
  <details class="txi" style="margin-top:10px"><summary><b>📖 종교인과세 한눈에 보기</b></summary><ul class="bul">
   <li>목사님 사례비는 <b>종교인소득(기타소득)</b>이나 <b>근로소득</b> 가운데 골라 신고할 수 있습니다.</li>
   <li>교회는 원천징수를 <b>하지 않아도</b> 됩니다. 그때는 목사님이 다음 해 <b>5월</b>에 종합소득세를 직접 신고합니다.</li>
