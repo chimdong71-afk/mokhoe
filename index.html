@@ -737,6 +737,8 @@ ul.chk>li:nth-child(odd){background:color-mix(in srgb,#a8323e 8%,var(--card))!im
 @media(max-width:600px){.fin3{grid-template-columns:1fr 1fr;gap:8px}.fin3 .fk.bal{grid-column:1/-1}.fk b,.fund b{font-size:19px!important}.fund small,.fk small{font-size:11.5px}.fk b,.fund b{font-size:22px}}
 
 /* 2026-12-16 말씀스튜디오 다리 · 계좌 후원 */
+.hkurl{display:block;margin:8px 0 0;font-size:17px;font-weight:900;color:#fff;letter-spacing:.02em;text-decoration:underline;text-underline-offset:3px}
+
 .hkl{list-style:none;margin:2px auto 14px;padding:10px 10px;max-width:320px;text-align:left;background:rgba(255,255,255,.14);border-radius:14px;display:grid;gap:6px;font-size:15px;line-height:1.35;letter-spacing:-.02em}.hkl b{color:#ffe066}
 
 .hky{color:#ffe066;}.hkp{font-style:normal;font-weight:900;background:#fff;color:#7a2fb0;padding:1px 8px;border-radius:8px}.hkg{color:#b7f5c8}.hkf{font-style:normal;font-weight:900;background:#ffe066;color:#5a2e00;padding:1px 8px;border-radius:8px}
@@ -1810,7 +1812,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612160205';window.MOKHOE_VER=V;
+(function(){var V='202612160210';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -3188,7 +3190,7 @@ const plusInfo=()=>`<h2 class="pih">💝 AI목회지기 후원회원</h2>
 const payHTML=()=>`<section class="flock paysec"><h3 class="tabh">💝 후원 및 건의 <small>모든 기능은 무료입니다</small></h3>
  <div class="giveuse2"><b>💝 후원금은 이렇게 사용됩니다</b><p class="gvtags"><span class="gt1">🖥 서버비</span><span class="gt3">🛠 시스템 업그레이드</span><span class="gt2">📖 성경·찬송 저작권료<small>(준비 및 협의 중)</small></span></p><p class="gvlove">1,000원이든 10,000원이든,<br>여러분의 사랑으로 AI목회지기가<br><b>목회에 더 큰 도움이 되는 도구</b>가 되겠습니다.</p></div>
  ${acctBox()}
- <a class="hookb" href="${STUDIO_URL}" target="_blank" rel="noopener"><span class="hk1">🎬 아참, 목사님!</span><b class="hk2">예배 후 30분 설교,<br><span class="hky">다시 듣는 성도님은</span><br><span class="hky">많지 않습니다</span></b><span class="hk3">요즘 성도님들은 <em class="hkp">1분 핵심 말씀</em>을 찾아 듣습니다.<br>그래서 <b class="hkg">설교 쇼츠</b>가 꼭 필요합니다.</span><ul class="hkl"><li>🔗 설교 영상 <b>주소만 넣으면</b> 끝</li><li>⚡ AI가 <b>핵심 1분</b>을 골라 <b>빠르게</b> 완성</li><li>✂️ <b>편집을 몰라도</b> 됩니다</li><li>🎁 <em class="hkf">첫 1편은 무료</em></li></ul><i class="hk4">▶ 지금 무료로 1편 만들기</i><small class="hk5">말씀스튜디오 기본·프리미엄을 구독하시면 따로 후원하지 않으셔도 후원회원으로 모십니다</small></a>
+ <a class="hookb" href="${STUDIO_URL}" target="_blank" rel="noopener"><span class="hk1">🎬 아참, 목사님!</span><b class="hk2">예배 후 30분 설교,<br><span class="hky">다시 듣는 성도님은</span><br><span class="hky">많지 않습니다</span></b><span class="hk3">요즘 성도님들은 <em class="hkp">1분 핵심 말씀</em>을 찾아 듣습니다.<br>그래서 <b class="hkg">설교 쇼츠</b>가 꼭 필요합니다.</span><ul class="hkl"><li>🔗 설교 영상 <b>주소만 넣으면</b> 끝</li><li>⚡ AI가 <b>핵심 1분</b>을 골라 <b>빠르게</b> 완성</li><li>✂️ <b>편집 몰라도 고퀄리티</b> 설교 쇼츠 제작</li><li>🎁 <em class="hkf">첫 1편은 무료</em></li></ul><i class="hk4">▶ 지금 들어가서 확인해 보기</i><span class="hkurl">🌐 malsseumshorts.kr</span><small class="hk5">말씀스튜디오 기본·프리미엄을 구독하시면 따로 후원하지 않으셔도 후원회원으로 모십니다</small></a>
  <div class="sugg" id="sugg"><b>💬 AI목회지기 업그레이드 건의</b><small>쓰시는 목사님들 손에 맞게 늘 고쳐 가겠습니다. "이런 기능이 있으면 좋겠다", "여기가 불편하다" 무엇이든 적어 주세요.</small>
  <textarea id="sgT" maxlength="2000" placeholder="예) 달력 글씨가 더 컸으면 좋겠습니다"></textarea>
  <button type="button" class="sgmic" data-sgmic>🎤 말로 넣기</button>
