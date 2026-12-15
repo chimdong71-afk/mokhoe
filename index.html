@@ -737,6 +737,12 @@ ul.chk>li:nth-child(odd){background:color-mix(in srgb,#a8323e 8%,var(--card))!im
 @media(max-width:600px){.fin3{grid-template-columns:1fr 1fr;gap:8px}.fin3 .fk.bal{grid-column:1/-1}.fk b,.fund b{font-size:19px!important}.fund small,.fk small{font-size:11.5px}.fk b,.fund b{font-size:22px}}
 
 /* 2026-12-16 말씀스튜디오 다리 · 계좌 후원 */
+.givebx{background:#fff;border:2px solid #f3c2cc;border-radius:14px;padding:6px 12px 8px;margin:0 0 12px}
+.gvr{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed #f0d4da}
+.gvl{font-weight:900;font-size:15px;white-space:nowrap}.gvt{font-size:15px;line-height:1.35}.gvt b{white-space:nowrap}.gvt small{color:#667;font-size:12.5px}
+.gvb{min-height:40px!important;padding:0 14px!important;border-radius:10px!important;background:#1d2433!important;color:#fff!important;font-weight:800;font-size:14px!important;border:0!important;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+.gvb.card{background:#d9536a!important}.gvn{font-size:12px;color:#778;margin:6px 0 0;line-height:1.45}
+
 .hookb{display:block;text-decoration:none;text-align:center;color:#fff;background:linear-gradient(135deg,#5a2ea6,#8e44c9 55%,#d9536a);border-radius:18px;padding:18px 16px 14px;margin:12px 0 14px;box-shadow:0 8px 22px -10px rgba(90,46,166,.7);animation:hkpulse 2.4s ease-in-out infinite}
 .hk1{display:inline-block;background:#ffd84d;color:#3a1d6e;font-weight:900;font-size:15px;padding:3px 12px;border-radius:99px;margin-bottom:8px}
 .hk2{display:block;font-size:20px;line-height:1.35;font-weight:900}
@@ -2639,7 +2645,7 @@ const STUDIO_URL='https://malsseumshorts.kr/?from=mokhoe';
 const ACCT={bank:'토스뱅크',no:'1002-8711-2622',holder:'제이와이씨미디어(JYC미디어)'}; /* ★ 사업자 통장 계좌번호·예금주를 넣으면 후원 칸에 [계좌 복사]가 나옵니다 */
 const sermonCard=()=>{const w=new Date(RTODAY+'T00:00').getDay();const hot=w===0||w===1||w===2;
  return `<a class="semc${hot?' hot':''}" href="${STUDIO_URL}" target="_blank" rel="noopener"><span class="semi">🎬</span><span class="semt"><b>${w===0?'오늘 주일 설교':w===1?'어제 주일 설교':'이번 주 설교'}, 쇼츠로 만들어 보세요</b><small>설교 영상 주소만 넣으면 AI가 쇼츠를 만들어 드립니다 · <b>처음 1편 무료</b></small></span><i class="semgo">›</i></a>`};
-const acctBox=()=>{if(!ACCT.no)return '';return `<div class="acctb"><b>🏦 AI목회지기 후원 계좌</b><small>한 번만, 원하시는 금액만큼도 괜찮습니다</small><div class="acctn"><span>${esc(ACCT.bank)} <b style="white-space:nowrap">${esc(ACCT.no)}</b><br><small>예금주 ${esc(ACCT.holder)}</small></span><button type="button" class="sm" data-acctcp>계좌 복사</button></div><p class="note" style="margin:6px 0 0">보내실 때 <b>입금자 이름</b>에 성함이나 교회 이름을 적어 주시면 감사 인사를 드리겠습니다. 후원금은 JYC미디어의 운영 수입으로 처리되며, 기부금 영수증은 발급되지 않습니다.</p></div>`};
+const acctBox=()=>`<div class="givebx"><div class="gvr"><span class="gvl">🏦 계좌</span><span class="gvt">${esc(ACCT.bank)} <b>${esc(ACCT.no)}</b> <small>${esc(ACCT.holder)}</small></span><button type="button" class="gvb" data-acctcp>복사</button></div><div class="gvr"><span class="gvl">💳 카드</span><span class="gvt">매달 <b>4,900원</b> 자동 후원 <small>언제든 해지</small></span><a class="gvb card" href="https://malsseumshorts.kr/?mokhoe=plus" target="_blank" rel="noopener">후원</a></div><p class="gvn">계좌는 금액 자유 · 입금자 이름에 성함이나 교회 이름을 적어 주세요 · 기부금 영수증은 발급되지 않습니다</p></div>`;
 document.addEventListener('click',e=>{if(!e.target.closest('[data-acctcp]'))return;const t=ACCT.bank+' '+ACCT.no+' '+ACCT.holder;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('계좌번호를 복사했습니다. 은행 앱에 붙여 넣으세요')).catch(()=>{try{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('계좌번호를 복사했습니다')}catch(x){toast(t)}})});
 const studioTry=raw=>{const s=raw.replace(/\s/g,'');if(!(/쇼츠|숏츠|말씀스튜디오|설교영상/.test(s)&&/만들|제작|해줘|해주|보여|가자|열어|어떻게/.test(s)))return false;me(raw);bot(`설교 쇼츠는 <b>말씀스튜디오</b>에서 만들어 드립니다 🎬<br>설교 영상 유튜브 주소나 파일만 넣으시면 AI가 쇼츠를 만들어 드리고, <b>처음 1편은 무료</b>입니다.<br><a class="semgo2" href="${STUDIO_URL}" target="_blank" rel="noopener">🎬 말씀스튜디오 열기</a>`);drawChat();return true};
 const careTry=q=>{const raw=String(q||'').trim();if(!raw)return false;const s=raw.replace(/\s/g,'');if(studioTry(raw))return true;
@@ -3046,9 +3052,7 @@ const payHTML=()=>`<section class="flock paysec"><h3 class="tabh">💝 후원 <s
  ${authBox()}${plusBar()}
  <a class="hookb" href="${STUDIO_URL}" target="_blank" rel="noopener"><span class="hk1">🎬 아참, 목사님!</span><b class="hk2">한 주 내내 준비하신 설교,<br>주일 한 번으로 끝내기 아깝지 않으세요?</b><span class="hk3">설교 영상 주소만 넣으시면 AI가 <b>1분 쇼츠</b>로 만들어 드립니다.<br><b>처음 1편은 무료</b>로 만들어 보세요.</span><i class="hk4">무료로 쇼츠 만들어 보기 ›</i><small class="hk5">말씀스튜디오 기본·프리미엄을 구독하시면 따로 후원하지 않으셔도 후원회원으로 모십니다</small></a>
  ${acctBox()}
- <div class="cardg"><b>💳 카드로 후원하기</b><small>매달 <b>4,900원</b>씩 카드로 자동 후원됩니다 · 언제든 해지할 수 있습니다</small>
- <a class="paygo" href="https://malsseumshorts.kr/?mokhoe=plus" target="_blank" rel="noopener">💳 카드로 매달 후원하기</a>
- <p class="note" style="margin:6px 0 0;text-align:center">말씀스튜디오 결제 화면으로 이동합니다. 후원이 끝나면 <b>후원회원 코드</b>가 화면과 문자로 옵니다.</p></div>
+
  <div class="payin">${plusInfo()}</div></section>`;
 const careHTML=()=>`<section class="cared flock" id="cared"><h3 class="tabh">📒 심방·기도 수첩 <small>심방 ${VLOG.length} · 기도 대상자 ${PRAY.filter(p=>!p.done).length}</small></h3> ${visitTab()}${prayTab()}</section>`;
 
