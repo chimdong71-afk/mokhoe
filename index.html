@@ -737,6 +737,8 @@ ul.chk>li:nth-child(odd){background:color-mix(in srgb,#a8323e 8%,var(--card))!im
 @media(max-width:600px){.fin3{grid-template-columns:1fr 1fr;gap:8px}.fin3 .fk.bal{grid-column:1/-1}.fk b,.fund b{font-size:19px!important}.fund small,.fk small{font-size:11.5px}.fk b,.fund b{font-size:22px}}
 
 /* 2026-12-16 말씀스튜디오 다리 · 계좌 후원 */
+.sugg{background:#f1f8f2;border:1.5px solid #bfe0c1;border-radius:14px;padding:12px 14px;margin:0 0 10px}.sugg>b{font-size:17px;color:#2f6b35}.sugg>small{display:block;color:#445;font-size:13.5px;line-height:1.5;margin:4px 0 8px}.sugb{display:grid;grid-template-columns:1fr 1fr;gap:6px}.sugb .gvb{justify-content:center;background:#3f7a45!important}
+
 .gvc{grid-template-columns:auto 1fr}.gvam{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.gvam .gvb{justify-content:center;font-size:15px!important}
 
 .gvtags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0 0!important}
@@ -1799,7 +1801,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 <h4>2. 아래 아홉 칸 (메뉴)</h4><p class="howp">칸을 누르면 그 화면만 보입니다. 아래로 길게 내리지 않으셔도 됩니다.</p><ul>
 <li><b>🏠 오늘 일정</b> · <b>📅 달력·놓치면 안 될 날</b> · <b>🎂 생일·교적</b></li>
 <li><b>📒 심방·기도</b> · <b>📍 길찾기</b> · <b>📖 성경·찬송</b></li>
-<li><b>🎁 목회복지혜택</b> · <b>💝 후원</b> · <b>📖 사용법</b></li></ul>
+<li><b>🎁 목회복지혜택</b> · <b>💝 후원 및 건의</b> · <b>📖 사용법</b></li></ul>
 
 <h4>3. 🏠 오늘 일정</h4><ul>
 <li><b>주간 AI 목회브리핑</b>이 <b>급함 · 이번 주 · 여유 있게</b>로 나뉘어 보입니다. 노란 전광판에는 이번 주 할 일이 흘러갑니다 (느리게·보통·빠르게·멈춤).</li>
@@ -1852,7 +1854,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 <li><b>🙋 목회자 혜택 · ⛪ 교회 혜택:</b> 목회자와 교회가 받을 수 있는 제도와 신청처를 모았습니다.</li>
 <li><b>🎉 청년·여행·국민 혜택:</b> 마감이 다가오는 혜택, 젊은 목회자·청년 혜택, 여행·숙박 할인, 음식점·상품권, 정부 이벤트, 새해에 달라지는 것을 모았습니다. 칸마다 <b>[📝 바로 신청하기]</b>를 누르면 정부 공식 신청 화면이 열립니다.</li></ol>
 
-<h4>10. 💝 후원</h4><ul>
+<h4>10. 💝 후원 및 건의</h4><ul>
 <li><b>AI목회지기는 모든 기능이 누구나 무료</b>입니다. 🎤 음성 입력도 횟수 제한이 없습니다.</li>
 <li>도움이 되셨다면 <b>후원회원(월 4,900원)</b>으로 함께해 주세요. <b>[💝 후원하기]</b> → 후원이 끝나면 <b>후원 코드</b>가 화면과 문자로 옵니다 → 코드 칸에 넣고 <b>[코드 넣기]</b>.</li>
 <li>말씀스튜디오 기본·프리미엄 구독 중이시면 따로 후원하지 않으셔도 후원회원으로 모십니다.</li>
@@ -2246,7 +2248,7 @@ const drawSite=()=>{const su=$('#siteUrl');if(su)su.textContent=siteURL();$('#si
 /* 스마트폰 전용 'AI목회지기' 앱: index.html?app=ai — 주간 AI 목회브리핑(달력 포함)과 AI 목회비서만 보입니다 */
 const AIAPP=true;
 if(AIAPP){document.documentElement.classList.add('aiapp');document.title='AI목회지기';addEventListener('DOMContentLoaded',()=>{const lg=document.querySelector('h1.brand svg.logo');if(lg)lg.outerHTML='<img class="logo ailg" src="img/ai-logo.svg" alt="AI목회지기 로고">';const b=document.getElementById('brandT');if(b)b.innerHTML='AI목회<em>지기</em>'});{const b=document.getElementById('brandT');if(b)b.innerHTML='AI목회<em>지기</em>'}const ml=document.querySelector('link[rel="manifest"]');if(ml)ml.href='manifest-ai.json'}
-const AINAV=[{k:'home',t:'🏠 오늘 일정'},{k:'cal',t:'📅 달력·놓치면 안 될 날'},{k:'flock',t:'🎂 생일·교적'},{k:'care',t:'📒 심방·기도'},{k:'places',t:'📍 길찾기'},{k:'bible',t:'<span style="white-space:nowrap">📖 성경·찬송</span>'},{k:'benefit',t:'🎁 목회<br>복지혜택'},{k:'pay',t:'💝 후원'},{k:'manual',t:'📖 사용법'}];
+const AINAV=[{k:'home',t:'🏠 오늘 일정'},{k:'cal',t:'📅 달력·놓치면 안 될 날'},{k:'flock',t:'🎂 생일·교적'},{k:'care',t:'📒 심방·기도'},{k:'places',t:'📍 길찾기'},{k:'bible',t:'<span style="white-space:nowrap">📖 성경·찬송</span>'},{k:'benefit',t:'🎁 목회<br>복지혜택'},{k:'pay',t:'💝 후원 및 건의'},{k:'manual',t:'📖 사용법'}];
 let ROLE='pastor';try{ROLE=localStorage.getItem('gj-role')||'pastor'}catch(e){}
 const RLABEL={pastor:'목사·교역자',solo:'개척·미자립교회'};if(ROLE==='finance')ROLE='pastor';
 const NAVS={
@@ -3059,11 +3061,12 @@ const plusInfo=()=>`<h2 class="pih">💝 AI목회지기 후원회원</h2>
  <div class="row picode"><input id="plCodeI" placeholder="후원 코드 넣기" autocomplete="off" value="${esc(PLUS.code||'')}"><button type="button" data-plcode>코드 넣기</button></div>${PLUS.paid?`<p class="note" style="margin:6px 0 0">💝 후원회원 · ${ymdK(PLUS.paid)}까지</p>`:''}
  <p class="pism">이미 플러스를 결제하신 분은 결제하신 기간 동안 후원회원으로 모십니다.<br>1년 후원·문의 <a href="tel:01051950691">☎ 010-5195-0691</a></p>`;
 /* ---------- 결제 칸 (2026-12-11 대표): 요금 · 말씀스튜디오에서 결제 · 플러스 코드 넣기 ---------- */
-const payHTML=()=>`<section class="flock paysec"><h3 class="tabh">💝 후원 <small>모든 기능은 무료입니다</small></h3>
+const payHTML=()=>`<section class="flock paysec"><h3 class="tabh">💝 후원 및 건의 <small>모든 기능은 무료입니다</small></h3>
  ${authBox()}${plusBar()}
  <a class="hookb" href="${STUDIO_URL}" target="_blank" rel="noopener"><span class="hk1">🎬 아참, 목사님!</span><b class="hk2">한 주 내내 준비하신 설교,<br>주일 한 번으로 끝내기 아깝지 않으세요?</b><span class="hk3">설교 영상 주소만 넣으시면 AI가 <b>1분 쇼츠</b>로 만들어 드립니다.<br><b>처음 1편은 무료</b>로 만들어 보세요.</span><i class="hk4">무료로 쇼츠 만들어 보기 ›</i><small class="hk5">말씀스튜디오 기본·프리미엄을 구독하시면 따로 후원하지 않으셔도 후원회원으로 모십니다</small></a>
  <div class="giveuse2"><b>💝 후원금은 이렇게 사용됩니다</b><p class="gvtags"><span class="gt1">🖥 서버비</span><span class="gt3">🛠 시스템 업그레이드</span><span class="gt2">📖 성경·찬송 저작권료<small>(준비 및 협의 중)</small></span></p><p class="gvlove">1,000원이든 10,000원이든,<br>여러분의 사랑으로 AI목회지기가<br><b>목회에 더 큰 도움이 되는 도구</b>가 되겠습니다.</p></div>
  ${acctBox()}
+ <div class="sugg"><b>💬 건의하기</b><small>"이런 기능이 있으면 좋겠다", "여기가 불편하다" 무엇이든 편하게 말씀해 주세요. 하나하나 읽고 반영하겠습니다.</small><div class="sugb"><a class="gvb" href="sms:01051950691?body=${encodeURIComponent('[AI목회지기 건의] ')}">📱 문자로 보내기</a><a class="gvb" href="mailto:ldhd9179@gmail.com?subject=${encodeURIComponent('[AI목회지기 건의]')}">✉️ 메일로 보내기</a></div></div>
  <details class="pcodex"><summary>💳 카드 후원 후 받은 <b>후원회원 코드</b> 넣기</summary><div class="row picode"><input id="plCodeI" placeholder="후원 코드 넣기" autocomplete="off" value="${esc(PLUS.code||'')}"><button type="button" data-plcode>코드 넣기</button></div>${PLUS.paid?`<p class="note" style="margin:6px 0 0">💝 후원회원 · ${ymdK(PLUS.paid)}까지</p>`:''}<p class="note" style="margin:6px 0 0">문의 <a href="tel:01051950691">☎ 010-5195-0691</a></p></details></section>`;
 const careHTML=()=>`<section class="cared flock" id="cared"><h3 class="tabh">📒 심방·기도 수첩 <small>심방 ${VLOG.length} · 기도 대상자 ${PRAY.filter(p=>!p.done).length}</small></h3> ${visitTab()}${prayTab()}</section>`;
 
@@ -3415,7 +3418,7 @@ document.addEventListener('click',e=>{
  const cs=e.target.closest('[data-cele]');if(cs){e.preventDefault();celeSheet(cs.dataset.cele,cs.dataset.kind);CS.key=cs.dataset.ckey||'';return}
  if(e.target.closest('[data-celereset]')){celeRefill(true);toast('샘플 글로 되돌렸습니다');return}
  if(e.target.closest('[data-celebulk]')){const bt=e.target.closest('[data-celebulk]');
-  if(!AUTH||!AUTH.token){toast('AI목회지기에서 바로 보내는 문자는 문자 요금제가 있어야 합니다. 💝 후원 칸에서 로그인해 주세요. (내 휴대폰 문자로 보내기는 무료)');return}
+  if(!AUTH||!AUTH.token){toast('AI목회지기에서 바로 보내는 문자는 문자 요금제가 있어야 합니다. 💝 후원 및 건의 칸에서 로그인해 주세요. (내 휴대폰 문자로 보내기는 무료)');return}
   const t=$('#celeT').value,ph=($('#celeP').value||'').replace(/[^\d]/g,'');if(!ph){toast('휴대폰 번호를 넣어 주세요');$('#celeP').focus();return}
   if(!confirm('AI목회지기 문자로 보낼까요? (남은 문자에서 1건 씁니다)'))return;bt.disabled=true;
   mkApi('/api/mokhoe/sms/send',{items:[{phone:ph,text:t}]}).then(r=>{auApply(r.mokhoe);if(r.sent){if(CS.mid){const m=FLOCK.find(x=>x.id===CS.mid);if(m&&!m.phone){m.phone=phoneOk(ph);fSave()}}if(CS.key)markSent(CS.key,true);toast(`✉️ 보냈습니다 · 남은 문자 ${AUTH.smsLeft||0}건`)}else toast('보내지 못했습니다. 번호를 확인해 주세요')}).catch(err=>toast(err.message)).finally(()=>{bt.disabled=false});return}
@@ -3812,7 +3815,7 @@ const benefitTry=q=>{const raw=String(q||'').trim();if(!raw)return false;
    · 화면 옮기기: "달력 열어", "교적으로 가", "목회자 혜택 보여줘", "사용법", "첫 화면"
    · 단추 누르기: "저장 눌러", "취득세 면제 열어", "AI에게 물어보기 눌러"
    · 움직이기: "뒤로", "맨 위로", "아래로" */
-const VC_PAGES=[['home',/^(오늘|오늘일정|첫화면|처음화면|홈|처음|맨처음|메인)$/,'🏠 오늘 일정'],['cal',/^(달력|일정달력|놓치면안될날|달력놓치면안될날)$/,'📅 달력·놓치면 안 될 날'],['flock',/^(생일|교적|생일교적|생일·교적|성도명단|교인명단)$/,'🎂 생일·교적'],['care',/^(심방|기도|심방기도|기도제목|심방기록)$/,'📒 심방·기도'],['places',/^(길찾기|자주가는곳|장소|자주가는장소)$/,'📍 길찾기'],['bible',/^(성경|찬송|성경찬송|성경·찬송|찬송가|성경책)$/,'📖 성경·찬송'],['benefit',/^(목회복지혜택|복지혜택|목회누림혜택|누림혜택|혜택|복지)$/,'🎁 목회복지혜택'],['manual',/^(사용법|사용설명서|설명서|도움말)$/,'📖 사용법'],['pay',/^(결제|플러스|결제하기|후원|후원하기|후원회원)$/,'💝 후원']];
+const VC_PAGES=[['home',/^(오늘|오늘일정|첫화면|처음화면|홈|처음|맨처음|메인)$/,'🏠 오늘 일정'],['cal',/^(달력|일정달력|놓치면안될날|달력놓치면안될날)$/,'📅 달력·놓치면 안 될 날'],['flock',/^(생일|교적|생일교적|생일·교적|성도명단|교인명단)$/,'🎂 생일·교적'],['care',/^(심방|기도|심방기도|기도제목|심방기록)$/,'📒 심방·기도'],['places',/^(길찾기|자주가는곳|장소|자주가는장소)$/,'📍 길찾기'],['bible',/^(성경|찬송|성경찬송|성경·찬송|찬송가|성경책)$/,'📖 성경·찬송'],['benefit',/^(목회복지혜택|복지혜택|목회누림혜택|누림혜택|혜택|복지)$/,'🎁 목회복지혜택'],['manual',/^(사용법|사용설명서|설명서|도움말)$/,'📖 사용법'],['pay',/^(결제|플러스|결제하기|후원|후원하기|후원회원|건의|건의하기|후원및건의)$/,'💝 후원 및 건의']];
 const VC_BTABS=[['pastor',/^(목회자혜택|목사님혜택|목사혜택)$/,'🙋 목회자 혜택'],['church',/^(교회혜택)$/,'⛪ 교회 혜택'],['tax',/^(종교인과세|종교인과세일정|세금일정)$/,'⏰ 종교인과세'],['find',/^(성도혜택|성도혜택찾기)$/,'🤝 성도 혜택 찾기']];
 const vcNorm=t=>String(t||'').replace(/[\u{1F000}-\u{1FAFF}☀-➿️‍]/gu,'').replace(/[\s·.,!?~"“”'‘’\[\]()]/g,'').toLowerCase();
 const vcVisible=el=>{const r=el.getBoundingClientRect();if(!r.width||!r.height)return false;const cs=getComputedStyle(el);return cs.visibility!=='hidden'&&cs.display!=='none'};
