@@ -1762,7 +1762,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612160125';window.MOKHOE_VER=V;
+(function(){var V='202612160130';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -3623,7 +3623,7 @@ V.secretary=()=>`<h2>AI 목회비서</h2><p class="sub">카톡처럼 말을 걸�
 if(AIAPP){const H0=V.home;
  const chatW=()=>`<div class="aichatw" id="aichatw" ${chat.some(m=>m.me)?'':'hidden'}><div class="aichh"><b>💬 AI 목회비서 대답</b><button type="button" class="ghost sm" data-chatclr>지우기</button></div><div id="chat" class="chat"></div></div>`;
  /* 맨 위 칸을 누르면 그 화면만 보입니다 (쭉 내려 보지 않아도 됨) */
- V.home=V.secretary=()=>chatW()+sermonCard()+H0();
+ V.home=V.secretary=()=>chatW()+H0(); /* 2026-12-16 대표: 첫 화면의 '이번 주 설교, 쇼츠로 만들어 보세요' 카드 삭제 */
  V.cal=()=>chatW()+`<section class="wk"><h3 class="tabh">📅 달력·놓치면 안 될 날</h3><p class="tabsub"><b class="red">빨간색 마이크</b>를 누르고 말씀하시면<br>해당 날짜에 입력이 됩니다<br><span class="plum">예) ‘1월 5일 이사랑 오후2시 병원심방 입력해줘’</span></p><div class="calw" id="calw">${calHTML()}</div></section>`;
  V.care=()=>chatW()+careHTML();
  V.flock=()=>chatW()+celeCard()+flockHTML();
