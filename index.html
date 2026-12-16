@@ -1831,7 +1831,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612160910';window.MOKHOE_VER=V;
+(function(){var V='202612161000';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -1886,7 +1886,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 <details class="manual" id="manual"><summary>📖 AI목회지기 사용 설명서</summary>
 <div class="mslogan">손바닥에 놓인 <b>AI 목회비서</b>,<br>마음껏 목회를 위해 사용하세요.</div><div class="mintro"><h4>📱 AI목회지기는 이런 도구입니다</h4><p>목사님의 손에 놓여진 스마트폰은 <b>소중한 목회 도구</b>입니다. 이제부터 <b>빨간 🎤 마이크</b>를 누르고 말씀만 하시면 됩니다.</p><ul>
 <li><b>🏠 오늘 일정</b> — 이번 주 할 일과 생일을 아침마다 한눈에</li>
-<li><b>📅 달력·놓치면 안 될 날</b> — 말로 일정 넣기, 휴대폰 약정·보험·여권 만료일 챙기기</li>
+<li><b>📅 달력·구글 달력 공유하기</b> — 말로 일정 넣기, 구글 달력과 일정 주고받기, 휴대폰 약정·보험·여권 만료일 챙기기</li>
 <li><b>🎂 생일·교적</b> — 성도 명단, 생일·기념일 축하 문자, 전화 걸기</li>
 <li><b>📒 심방·기도</b> — 심방 기록과 '나의 기도 대상자'</li>
 <li><b>📍 길찾기</b> — 자주 가는 곳 내비 바로 연결, 근처 찾기, 예약</li>
@@ -1902,7 +1902,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 <li><b>음성 대답:</b> 비서가 대답을 소리로 읽어 드립니다. 소리가 싫으시면 <b>[🔊 음성 대답 켜짐]</b>을 눌러 끄세요.</li></ol>
 
 <h4>2. 아래 아홉 칸 (메뉴)</h4><p class="howp">칸을 누르면 그 화면만 보입니다. 아래로 길게 내리지 않으셔도 됩니다.</p><ul>
-<li><b>🏠 오늘 일정</b> · <b>📅 달력·놓치면 안 될 날</b> · <b>🎂 생일·교적</b></li>
+<li><b>🏠 오늘 일정</b> · <b>📅 달력·구글 달력 공유하기</b> · <b>🎂 생일·교적</b></li>
 <li><b>📒 심방·기도</b> · <b>📍 길찾기</b> · <b>📖 성경·찬송</b></li>
 <li><b>🎁 목회복지혜택</b> · <b>💝 후원 및 건의</b> · <b>📖 사용법</b></li></ul>
 
@@ -1910,7 +1910,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 <li><b>주간 AI 목회브리핑</b>이 <b>급함 · 이번 주 · 여유 있게</b>로 나뉘어 보입니다. 노란 전광판에는 이번 주 할 일이 흘러갑니다 (느리게·보통·빠르게·멈춤).</li>
 <li>이번 주 성도 생일·기념일, 다가오는 '놓치면 안 될 날'과 종교인과세 일정도 함께 나옵니다.</li></ul>
 
-<h4>4. 📅 달력·놓치면 안 될 날</h4><ol>
+<h4>4. 📅 달력·구글 달력 공유하기</h4><ol>
 <li><b>🎤 말로 일정 넣기:</b> “12월 3일 오후 2시 정소망 집사 심방 입력해 줘”처럼 날짜와 약속을 말씀하시면 그날에 들어갑니다. “17일까지 기도원”, “2박 3일 수양회”처럼 말씀하시면 여러 날이 색 띠로 이어집니다.</li>
 <li>날짜를 누르면 그날 일정이 아래에 보입니다. 직접 적으실 때는 <b>[＋ 일정 적기]</b>, 고치거나 지우실 때는 적힌 일정을 누르세요.</li>
 <li><b>📌 놓치면 안 될 날:</b> <b>무엇을 챙길까요</b> 목록에서 휴대폰 약정 만료·인터넷·TV·통신 요금·자동차 보험·운전면허·여권·직접 적기 중 고르고, 통신사와 날짜를 넣은 뒤 <b>[📅 달력에 넣기]</b>를 누르세요. <b>한 달 전</b>에도 달력과 브리핑으로 알려 드립니다.</li>
@@ -2351,7 +2351,7 @@ const drawSite=()=>{const su=$('#siteUrl');if(su)su.textContent=siteURL();$('#si
 /* 스마트폰 전용 'AI목회지기' 앱: index.html?app=ai — 주간 AI 목회브리핑(달력 포함)과 AI 목회비서만 보입니다 */
 const AIAPP=true;/* 2026-12-16 대표: 앱을 열면 무조건 첫 화면(메인)부터 — 로그인 넘겨받기(#mklogin=)만 예외 */try{if(location.hash&&!/^#mklogin=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(x){}
 if(AIAPP){document.documentElement.classList.add('aiapp');document.title='AI목회지기';addEventListener('DOMContentLoaded',()=>{const lg=document.querySelector('h1.brand svg.logo');if(lg)lg.outerHTML='<img class="logo ailg" src="img/ai-logo.svg" alt="AI목회지기 로고">';const b=document.getElementById('brandT');if(b)b.innerHTML='AI목회<em>지기</em>'});{const b=document.getElementById('brandT');if(b)b.innerHTML='AI목회<em>지기</em>'}const ml=document.querySelector('link[rel="manifest"]');if(ml)ml.href='manifest-ai.json'}
-const AINAV=[{k:'home',t:'🏠 오늘 일정'},{k:'cal',t:'📅 달력·놓치면 안 될 날'},{k:'flock',t:'🎂 생일·교적'},{k:'care',t:'📒 심방·기도'},{k:'places',t:'📍 길찾기'},{k:'bible',t:'<span style="white-space:nowrap">📖 성경·찬송</span>'},{k:'benefit',t:'🎁 목회<br>복지혜택'},{k:'pay',t:'💝 후원 및 건의'},{k:'manual',t:'📖 사용법'}];
+const AINAV=[{k:'home',t:'🏠 오늘 일정'},{k:'cal',t:'📅 달력·구글 달력 공유하기'},{k:'flock',t:'🎂 생일·교적'},{k:'care',t:'📒 심방·기도'},{k:'places',t:'📍 길찾기'},{k:'bible',t:'<span style="white-space:nowrap">📖 성경·찬송</span>'},{k:'benefit',t:'🎁 목회<br>복지혜택'},{k:'pay',t:'💝 후원 및 건의'},{k:'manual',t:'📖 사용법'}];
 let ROLE='pastor';try{ROLE=localStorage.getItem('gj-role')||'pastor'}catch(e){}
 const RLABEL={pastor:'목사·교역자',solo:'개척·미자립교회'};if(ROLE==='finance')ROLE='pastor';
 const NAVS={
@@ -2539,7 +2539,7 @@ const SAVEW=/입력|저장|등록|기록|추가|메모|적어|넣어|잡아\s*(�
 const FINDW=/찾아|추천|어디|검색/;
 const saveClean=v=>v.replace(/(달력|캘린더|일정표)\s*(에|에다|에다가)?\s*/g,' ').replace(/(이라는|라는|하는)?\s*(일정|스케줄|약속)?\s*(을|를|으로|로)?\s*(입력|저장|등록|기록|추가|메모|적어|넣어|잡아|적기)\s*(을|를)?\s*(해|하여|해서|좀)?\s*(줘|주세요|줄래요?|줄래|둬|두세요|놔|놔줘|해|요|하기)?\s*[.!~]*/g,' ').replace(/\s+/g,' ').trim();
 const saveParse=v=>{const c=saveClean(v);if(!c)return null;let ev=parseEv(c),today=false;if(!ev){ev=parseEv('오늘 '+c);today=!!ev}if(ev)ev._today=today;return ev};
-const saveSay=ev=>{const dt=new Date(ev.d+'T00:00');return `달력에 넣었습니다 📅<div class="pc">${isLong(ev)?`<b>${rng(ev)}</b>`:`${dBadge(ev.d)} ${tBadge(ev.t)}`}<br>[${esc(cat(ev)[0])}] <b class="ttl">${esc(ev.s)}</b>${ev.p?' · '+esc(ev.p):''}</div>${ev._today?'<span style="font-size:12px;color:#888">날짜를 말씀하지 않으셔서 <b>오늘</b>로 넣었습니다.</span><br>':''}<span style="font-size:12px;color:#888">틀렸으면 위 [📅 달력·놓치면 안 될 날] 칸에서 그 날짜를 눌러 고치시면 됩니다.</span>`};
+const saveSay=ev=>{const dt=new Date(ev.d+'T00:00');return `달력에 넣었습니다 📅<div class="pc">${isLong(ev)?`<b>${rng(ev)}</b>`:`${dBadge(ev.d)} ${tBadge(ev.t)}`}<br>[${esc(cat(ev)[0])}] <b class="ttl">${esc(ev.s)}</b>${ev.p?' · '+esc(ev.p):''}</div>${ev._today?'<span style="font-size:12px;color:#888">날짜를 말씀하지 않으셔서 <b>오늘</b>로 넣었습니다.</span><br>':''}<span style="font-size:12px;color:#888">틀렸으면 위 [📅 달력·구글 달력 공유하기] 칸에서 그 날짜를 눌러 고치시면 됩니다.</span>`};
 const doSave=v=>{const ev=saveParse(v);if(!ev)return false;delete ev._t;const td=ev._today;delete ev._today;CAL.push(ev);calSave();calSel=ev.d;const dt=new Date(ev.d+'T00:00');calM=[dt.getFullYear(),dt.getMonth()];me(v);ev._today=td;bot(saveSay(ev));delete ev._today;calSave();route();setTimeout(()=>{const w=document.getElementById('aichatw');if(w)w.scrollIntoView({behavior:'smooth',block:'start'})},60);return true};
 document.addEventListener('submit',e=>{if(e.target.id!=='calF')return;e.preventDefault();const v=$('#calI').value.trim();if(!v)return;const ev=parseEv(v);
  if(!ev){toast('날짜를 찾지 못했습니다. 예: 12월 3일 오후 2시 심방');return}CAL.push(ev);calSave();calSel=ev.d;const dt=new Date(ev.d);calM=[dt.getFullYear(),dt.getMonth()];route();
@@ -2770,7 +2770,7 @@ document.addEventListener('pointerdown',e=>{if(e.target.closest('[data-sgmic]'))
 document.addEventListener('click',e=>{if(!e.target.closest('[data-sgmic]'))return;const t=$('#sgT');if(!t)return;t.focus();const f=document.getElementById('vfab');if(f)f.click();else toast('이 휴대폰에서는 말로 넣기를 쓸 수 없습니다')});
 /* ===== 2026-12-16 대표: 휴대폰 한 화면에 다 들어가지 않는 칸은 두 구역으로 (① ② 단추 · [다음 ▶] · 옆으로 밀기) ===== */
 const PARTS={
- cal:[['📅 달력','.calh,.calg,.cleg,.cald>.cdt,.cald>p.note,.cald>.caladd,#view>section.wk:not(.lifew)>.tabsub'],['📌 놓치면 안 될 날·구글 달력','.cald>.gbox,.cald>.gcall,.cald>.mvbox,#view>.lifew,#view>section.lifew']],
+ cal:[['📅 달력','.calh,.calg,.cleg,.cald>.cdt,.cald>p.note,.cald>.caladd,#view>section.wk:not(.lifew)>.tabsub'],['📅 구글 달력 공유하기','.cald>.gbox,.cald>.gcall,.cald>.mvbox,#view>.lifew,#view>section.lifew']],
  flock:[['🎂 이번 주 생일','#view>.celec'],['👥 교적부','#view>section.flock']],
  care:[['📝 심방 기록','.czone.vz'],['🙏 기도 대상자','.czone.pz']],
  places:[['⭐ 자주 가는 곳','#view .mypl'],['🔎 근처 찾기·예약','#view #nbx,#view #nbx~div']],
@@ -3655,7 +3655,7 @@ memEvents();
 const respond=q=>{if(voiceCmd(q))return;if(careTry(q))return;if(typeof benefitTry==='function'&&benefitTry(q))return;if(SAVEW.test(q)&&!FINDW.test(q)){try{const ev=saveParse(q);if(ev){const td=ev._today;delete ev._today;CAL.push(ev);calSave();me(q);ev._today=td;bot(saveSay(ev));delete ev._today;drawChat();return}}catch(x){}}
  me(q);const raw=q.trim(),s=q.replace(/\s/g,'');
  if(/(\d{1,2}\s*월\s*\d{1,2}\s*일|오늘|내일|모레|[일월화수목금토]요일).*(심방|회의|예배|장례|발인|결혼|주례|모임|약속|일정|만남|면회|교육|노회|설교)/.test(raw)&&!/알려|뭐|무엇|있어|있나|보여/.test(raw)){
-  const ev=parseEv(raw);if(ev&&!/^(일정|스케줄|약속|계획)\s*(은|이|좀|요)?$/.test(ev.s.trim())){CAL.push(ev);calSave();const dt=new Date(ev.d);bot(`달력에 넣었습니다 📅<br><b>${dt.getMonth()+1}월 ${dt.getDate()}일(${'일월화수목금토'[dt.getDay()]}) ${ev.t||'종일'}</b> · ${esc(ev.s)}<br><span style="font-size:12px;color:#888">고치실 때는 위 [📅 달력·놓치면 안 될 날] 칸에서 그 날짜를 누르세요.</span>`);drawChat();return}}
+  const ev=parseEv(raw);if(ev&&!/^(일정|스케줄|약속|계획)\s*(은|이|좀|요)?$/.test(ev.s.trim())){CAL.push(ev);calSave();const dt=new Date(ev.d);bot(`달력에 넣었습니다 📅<br><b>${dt.getMonth()+1}월 ${dt.getDate()}일(${'일월화수목금토'[dt.getDay()]}) ${ev.t||'종일'}</b> · ${esc(ev.s)}<br><span style="font-size:12px;color:#888">고치실 때는 위 [📅 달력·구글 달력 공유하기] 칸에서 그 날짜를 누르세요.</span>`);drawChat();return}}
  if(/일정|스케줄|브리핑|뭐있|뭐야|약속|계획|오늘뭐|내일뭐|이번주|다음주|담주|차주|다다음주|이번달|다음달|주말/.test(s)&&/일정|스케줄|브리핑|뭐|무엇|있|알려|보여|약속|계획/.test(s)){const pa=periodAns(raw,s);if(pa){bot(pa);drawChat();return}}
  if(/일정|스케줄|브리핑|오늘뭐|내일뭐|이번주/.test(s)){bot(`<div style="white-space:pre-line">${esc(briefText().replace(/\n{3,}/g,'\n\n'))}</div>`+(CAL.length?'':`<br><span style="font-size:12px;color:#888">아직 적은 일정이 없습니다. "내일 오후 2시 정소망 집사 심방"처럼 말씀하시면 바로 달력에 적어 드립니다.</span>`));drawChat();return}
  if(/^(안녕|하이|반가|고마|감사|수고)/.test(s)){bot(/고마|감사|수고/.test(s)?'천만에요, 목사님. 필요하실 때 언제든 불러 주세요.':'안녕하세요, 목사님! 일정 적기, 이번 주 일정 보기, 근처 식당·카페·병원 찾기를 도와드립니다.');drawChat();return}
@@ -3695,7 +3695,7 @@ if(AIAPP){const H0=V.home;
  const chatW=()=>`<div class="aichatw" id="aichatw" ${chat.some(m=>m.me)?'':'hidden'}><div class="aichh"><b>💬 AI 목회비서 대답</b><button type="button" class="ghost sm" data-chatclr>지우기</button></div><div id="chat" class="chat"></div></div>`;
  /* 맨 위 칸을 누르면 그 화면만 보입니다 (쭉 내려 보지 않아도 됨) */
  V.home=V.secretary=()=>chatW()+`<a class="maingo back" href="#main"><i>‹</i><b>AI 목회비서 첫 화면으로</b><small>말로 묻고 · 적고 · 찾기</small></a>`+H0(); /* 2026-12-16 대표: 첫 화면(main)은 AI 목회비서만 — 메뉴 9칸은 [오늘 일정]부터 맨 위에 */ V.main=()=>chatW()+`<a class="swtab" href="#home" aria-label="오른쪽으로 밀기 — 오늘 일정과 메뉴 9칸 보기"><span><b>오른쪽으로 밀기</b> · 메뉴 9칸 보기</span><i>››</i></a><div class="swpad"></div>`; /* 2026-12-16 대표: 첫 화면의 '이번 주 설교, 쇼츠로 만들어 보세요' 카드 삭제 */
- V.cal=()=>chatW()+`<section class="wk"><h3 class="tabh">📅 달력·놓치면 안 될 날</h3><p class="tabsub"><b class="red">빨간색 마이크</b>를 누르고 말씀하시면<br>해당 날짜에 입력이 됩니다<br><span class="plum">예) ‘1월 5일 이사랑 오후2시 병원심방 입력해줘’</span></p><div class="calw" id="calw">${calHTML()}</div></section>`;
+ V.cal=()=>chatW()+`<section class="wk"><h3 class="tabh">📅 달력·구글 달력 공유하기</h3><p class="tabsub"><b class="red">빨간색 마이크</b>를 누르고 말씀하시면<br>해당 날짜에 입력이 됩니다<br><span class="plum">예) ‘1월 5일 이사랑 오후2시 병원심방 입력해줘’</span></p><div class="calw" id="calw">${calHTML()}</div></section>`;
  V.care=()=>chatW()+careHTML();
  V.flock=()=>chatW()+celeCard()+flockHTML();
  V.places=()=>chatW()+placesHTML();
@@ -3960,7 +3960,7 @@ const benefitTry=q=>{const raw=String(q||'').trim();if(!raw)return false;
    · 화면 옮기기: "달력 열어", "교적으로 가", "목회자 혜택 보여줘", "사용법", "첫 화면"
    · 단추 누르기: "저장 눌러", "취득세 면제 열어", "AI에게 물어보기 눌러"
    · 움직이기: "뒤로", "맨 위로", "아래로" */
-const VC_PAGES=[['home',/^(오늘|오늘일정|첫화면|처음화면|홈|처음|맨처음|메인)$/,'🏠 오늘 일정'],['cal',/^(달력|일정달력|놓치면안될날|달력놓치면안될날)$/,'📅 달력·놓치면 안 될 날'],['flock',/^(생일|교적|생일교적|생일·교적|성도명단|교인명단)$/,'🎂 생일·교적'],['care',/^(심방|기도|심방기도|기도제목|심방기록)$/,'📒 심방·기도'],['places',/^(길찾기|자주가는곳|장소|자주가는장소)$/,'📍 길찾기'],['bible',/^(성경|찬송|성경찬송|성경·찬송|찬송가|성경책)$/,'📖 성경·찬송'],['benefit',/^(목회복지혜택|복지혜택|목회누림혜택|누림혜택|혜택|복지)$/,'🎁 목회복지혜택'],['manual',/^(사용법|사용설명서|설명서|도움말)$/,'📖 사용법'],['pay',/^(결제|플러스|결제하기|후원|후원하기|후원회원|건의|건의하기|후원및건의)$/,'💝 후원 및 건의']];
+const VC_PAGES=[['home',/^(오늘|오늘일정|첫화면|처음화면|홈|처음|맨처음|메인)$/,'🏠 오늘 일정'],['cal',/^(달력|일정달력|놓치면안될날|달력놓치면안될날|구글달력|구글달력공유|구글달력공유하기|달력구글달력공유하기)$/,'📅 달력·구글 달력 공유하기'],['flock',/^(생일|교적|생일교적|생일·교적|성도명단|교인명단)$/,'🎂 생일·교적'],['care',/^(심방|기도|심방기도|기도제목|심방기록)$/,'📒 심방·기도'],['places',/^(길찾기|자주가는곳|장소|자주가는장소)$/,'📍 길찾기'],['bible',/^(성경|찬송|성경찬송|성경·찬송|찬송가|성경책)$/,'📖 성경·찬송'],['benefit',/^(목회복지혜택|복지혜택|목회누림혜택|누림혜택|혜택|복지)$/,'🎁 목회복지혜택'],['manual',/^(사용법|사용설명서|설명서|도움말)$/,'📖 사용법'],['pay',/^(결제|플러스|결제하기|후원|후원하기|후원회원|건의|건의하기|후원및건의)$/,'💝 후원 및 건의']];
 const VC_BTABS=[['pastor',/^(목회자혜택|목사님혜택|목사혜택)$/,'🙋 목회자 혜택'],['church',/^(교회혜택)$/,'⛪ 교회 혜택'],['tax',/^(종교인과세|종교인과세일정|세금일정)$/,'⏰ 종교인과세'],['find',/^(성도혜택|성도혜택찾기)$/,'🤝 성도 혜택 찾기']];
 const vcNorm=t=>String(t||'').replace(/[\u{1F000}-\u{1FAFF}☀-➿️‍]/gu,'').replace(/[\s·.,!?~"“”'‘’\[\]()]/g,'').toLowerCase();
 const vcVisible=el=>{const r=el.getBoundingClientRect();if(!r.width||!r.height)return false;const cs=getComputedStyle(el);return cs.visibility!=='hidden'&&cs.display!=='none'};
@@ -4161,7 +4161,7 @@ document.addEventListener('submit',e=>{if(e.target.id==='aiF'){e.preventDefault(
  let ask=/뭐|무엇|무슨|있어|있나|있니|있는지|있을까|있습니까|있죠|보여|확인|몇\s*(개|건|가지)|언제|\?|알려|어때/.test(v)||/(이번|다음|담|다다음|차)\s*(주|달)|주말/.test(v)&&!/\d\s*시/.test(v);
  if(ev&&/^(일정|스케줄|약속|계획)\s*(은|이|좀|요)?$/.test(ev.s.trim()))ask=true;
  if(AIAPP&&ev&&!find&&!ask){CAL.push(ev);calSave();calSel=ev.d;const dt=new Date(ev.d);calM=[dt.getFullYear(),dt.getMonth()];me(v);
-  bot(`달력에 넣었습니다.<div class="pc"><b>${dt.getMonth()+1}월 ${dt.getDate()}일(${'일월화수목금토'[dt.getDay()]}) ${ev.t||'종일'}</b><br>[${esc(cat(ev)[0])}] ${esc(ev.s)}${ev.p?' · '+esc(ev.p):''}</div>틀렸으면 위 [📅 달력·놓치면 안 될 날] 칸에서 그 날짜를 눌러 고치시면 됩니다.`);route();setTimeout(()=>$('#aichatw')?.scrollIntoView({behavior:'smooth',block:'start'}),60);return}
+  bot(`달력에 넣었습니다.<div class="pc"><b>${dt.getMonth()+1}월 ${dt.getDate()}일(${'일월화수목금토'[dt.getDay()]}) ${ev.t||'종일'}</b><br>[${esc(cat(ev)[0])}] ${esc(ev.s)}${ev.p?' · '+esc(ev.p):''}</div>틀렸으면 위 [📅 달력·구글 달력 공유하기] 칸에서 그 날짜를 눌러 고치시면 됩니다.`);route();setTimeout(()=>$('#aichatw')?.scrollIntoView({behavior:'smooth',block:'start'}),60);return}
  window.__lastQ=v;respond(v);const ch=$('#chat');if(ch)ch.scrollIntoView({behavior:'smooth',block:'center'})}return}if(e.target.id==='heroF'){e.preventDefault();const v=$('#heroI').value.trim();if(v){location.hash='secretary';setTimeout(()=>respond(v),0)}return}if(e.target.id==='chatF'){e.preventDefault();const v=$('#chatI').value.trim();if(v){$('#chatI').value='';respond(v)}}});
 document.addEventListener('click',e=>{const rb=e.target.closest('[data-role]');if(rb){ROLE=rb.dataset.role;try{localStorage.setItem('gj-role',ROLE)}catch(_){}location.hash='';route();toast(RLABEL[ROLE]+' 화면으로 바꿨습니다');return}
  const aq=e.target.closest('[data-aiq]');if(aq&&!AIAPP&&location.hash!=='#secretary'){e.preventDefault();location.hash='secretary';setTimeout(()=>respond(aq.dataset.aiq),0);return}if(aq&&aq.classList.contains('aibox2')){e.preventDefault();respond(aq.dataset.aiq);return}const hq=e.target.closest('[data-hq]');if(hq){if(!AIAPP)location.hash='secretary';setTimeout(()=>respond(hq.dataset.hq+' 알려 줘'),0);return}
@@ -4184,7 +4184,7 @@ document.addEventListener('click',e=>{const rb=e.target.closest('[data-role]');i
  if(t.dataset.cfm){const [n,d,tm,ppl,how]=t.dataset.cfm.split('|');me('예약했어');
   const id='r'+Date.now();BOOK.push({id,n,d,t:tm,ppl,how});bSave();
   if(d){CAL.push({d,t:tm,s:'🍽 '+n+' 예약'+(ppl?' ('+ppl+'명)':''),p:n,rsv:id});calSave()}
-  bot(`예약을 기록했습니다: <b>${esc(n)}</b>${d?' · '+(+d.slice(5,7))+'/'+(+d.slice(8))+(tm?' '+tm:''):''}${d?'<br>[📅 달력·놓치면 안 될 날] 칸에도 넣었습니다.':'<br>날짜가 정해지면 달력에 적어 주세요.'}<br>취소하실 때는 위 <b>[❌ 예약 취소]</b>나 아래 <b>🗂 예약 내역</b>의 [취소]를 누르세요.`);drawChat();BTAB='ok';drawHist()}
+  bot(`예약을 기록했습니다: <b>${esc(n)}</b>${d?' · '+(+d.slice(5,7))+'/'+(+d.slice(8))+(tm?' '+tm:''):''}${d?'<br>[📅 달력·구글 달력 공유하기] 칸에도 넣었습니다.':'<br>날짜가 정해지면 달력에 적어 주세요.'}<br>취소하실 때는 위 <b>[❌ 예약 취소]</b>나 아래 <b>🗂 예약 내역</b>의 [취소]를 누르세요.`);drawChat();BTAB='ok';drawHist()}
  if(t.dataset.rcan){const r=BOOK.find(x=>x.id===t.dataset.rcan);if(!r)return;me(r.n+' 예약 취소할게');
   bot(`<b>${esc(r.n)}</b>${r.d?' ('+(+r.d.slice(5,7))+'/'+(+r.d.slice(8))+(r.t?' '+r.t:'')+')':''} 예약을 취소할까요?<div><button data-rcanok="${r.id}">네, 취소합니다</button><button class="ghost" data-say="예약 취소 안 할게">아니요</button></div>`);drawChat()}
  if(t.dataset.rcanok){const id=t.dataset.rcanok,r=BOOK.find(x=>x.id===id);if(!r)return;me('네, 취소합니다');
@@ -4370,7 +4370,7 @@ const vipUse=()=>{if(!VIP||VIP.used||!(+VIP.left>0))return false;VIP.used=true;V
 /* 말로: "VIP초이스 썼어", "멤버십 영화 썼어" */
 const vipTry=v=>{const s=String(v||'');if(!VIP||!/(VIP|브이아이피|초이스|멤버십)/i.test(s)||!/(썼|사용했|이용했|받았)/.test(s))return false;me(s);
  if(vipUse())bot(`이번 달 ${esc(VIP.grade)}초이스를 쓰신 것으로 적었습니다.<div class="pc">남은 횟수 <b>${+VIP.left}회</b></div>${+VIP.left>0?'다음 달 20일에 다시 알려 드립니다.':'올해 횟수를 다 쓰셨습니다.'}`);
- else bot(VIP.used?'이번 달은 이미 쓰신 것으로 적혀 있습니다.':'남은 횟수가 없습니다. 📅 달력·놓치면 안 될 날 칸의 [⭐ 멤버십]에서 남은 횟수를 고쳐 주세요.');drawChat();route();return true};
+ else bot(VIP.used?'이번 달은 이미 쓰신 것으로 적혀 있습니다.':'남은 횟수가 없습니다. 📅 달력·구글 달력 공유하기 칸의 [⭐ 멤버십]에서 남은 횟수를 고쳐 주세요.');drawChat();route();return true};
 document.addEventListener('click',e=>{const box=e.target.closest('.vipbox');if(!box)return;
  const t=e.target.closest('[data-vtel]');if(t){VIPF.tel=t.dataset.vtel;route();return}
  const g=e.target.closest('[data-vgr]');if(g){VIPF.grade=g.dataset.vgr;route();return}
