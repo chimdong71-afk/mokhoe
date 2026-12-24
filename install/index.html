@@ -35,7 +35,7 @@ a.sub{color:#fff;font-size:16px}
 /* 카카오톡에서 주소를 누르면 곧바로 설치 화면으로 (2026-12-24 대표)
    카카오톡 안에서는 앱 설치가 안 되므로 갤럭시는 크롬, 아이폰은 사파리로 넘깁니다. */
 (function(){
- var u=navigator.userAgent,A=/Android/i.test(u),I=/iPhone|iPad|iPod/i.test(u),K=/KAKAOTALK/i.test(u),IN=K||/NAVER|Instagram|FBAN|FBAV|Line\//i.test(u);
+ var u=navigator.userAgent,A=/Android/i.test(u)||(/Linux/i.test(u)&&(navigator.maxTouchPoints||0)>1),I=/iPhone|iPad|iPod/i.test(u),K=/KAKAOTALK/i.test(u),IN=K||/NAVER|Instagram|FBAN|FBAV|Line\//i.test(u);
  var T=location.origin+'/?install=1',go=document.getElementById('go'),msg=document.getElementById('msg'),to=T;
  if(A&&IN)to='intent://'+location.host+'/?install=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(T)+';end';
  else if(I&&K)to='kakaotalk://web/openExternal?url='+encodeURIComponent(T);
