@@ -1865,7 +1865,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612241003';window.MOKHOE_VER=V;
+(function(){var V='202612241007';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -2023,7 +2023,7 @@ html.aiapp body nav#nav#nav#nav>a.n5 i{font-style:normal;font-size:22px;line-hei
 <li>날짜를 누르면 그날 일정이 아래에 보입니다. 직접 적으실 때는 <b>[＋ 일정 적기]</b>, 고치거나 지우실 때는 적힌 일정을 누르세요.</li>
 <li><b>📌 놓치면 안 될 날:</b> <b>[전체 메뉴]</b> → <b>[구글 달력 공유하기]</b> 화면에 있습니다. <b>무엇을 챙길까요</b> 목록에서 휴대폰 약정 만료·인터넷·TV·통신 요금·자동차 보험·운전면허·여권·직접 적기 중 고르고, 통신사와 날짜를 넣은 뒤 <b>[📅 달력에 넣기]</b>를 누르세요. <b>한 달 전</b>에도 달력과 브리핑으로 알려 드립니다.</li>
 <li><b>⭐ 통신사 VIP 멤버십:</b> 통신사·등급과 남은 횟수를 적어 두시면 <b>매달 20일</b>에 달력과 주간 목회브리핑으로 알려 드립니다 (그 달에 안 쓰면 횟수가 줄어듭니다). 쓰신 달에는 <b>[이번 달 썼어요]</b>를 누르세요.</li>
-<li><b>구글 달력:</b> <b>[전체 메뉴]</b> → <b>[구글 달력 공유하기]</b>에서 <b>[구글 달력 불러오기]</b>로 구글 달력 일정을 함께 봅니다. “Google에서 확인하지 않은 앱”이 나오면 <b>[계속]</b> → “Google 캘린더 보기” 체크 → <b>[계속]</b>. 처음 쓰시는 분은 먼저 JYC미디어에 구글 메일 주소를 알려 주셔야 연결됩니다.</li>
+<li><b>구글 달력:</b> <b>[전체 메뉴]</b> → <b>[구글 달력 공유하기]</b>에서 <b>[구글 달력 불러오기]</b>로 구글 달력 일정을 함께 봅니다. “Google에서 확인하지 않은 앱”이 나오면 <b>[계속]</b> → “Google 캘린더 보기” 체크 → <b>[계속]</b>. 처음 쓰시는 분은 먼저 ldhd9179@gmail.com으로 구글 메일 주소를 알려 주셔야 연결됩니다.</li>
 <li><b>삼성 캘린더 등 휴대폰 달력:</b> 안드로이드 앱에서는 <b>[휴대폰 달력 연결하기]</b> 한 번이면 됩니다. 크롬에서 쓰실 때는 삼성 캘린더의 <b>설정 → 새 일정 저장 위치</b>를 구글 계정으로 바꾸시면 함께 들어옵니다.</li></ol>
 
 <h4>5. 🎂 생일·교적 · 축하 문자</h4><ol>
@@ -2078,7 +2078,7 @@ html.aiapp body nav#nav#nav#nav>a.n5 i{font-style:normal;font-size:22px;line-hei
 <li><b>로그인</b>(말씀스튜디오 계정: 구글·카카오·네이버)은 카톡 알림에만 필요합니다. 다른 기능은 로그인 없이 쓰십니다.</li>
 <li>적어 두신 내용은 <b>이 휴대폰 안에만</b> 저장됩니다. 휴대폰을 바꾸시기 전에는 <b>[📦 일정 옮기기]</b>([전체 메뉴] → [구글 달력 공유하기] 아래)와 <b>[📦 교적 옮기기]</b>(교적 아래)로 옮겨 두세요.</li>
 <li>글씨가 작으면 맨 위 <b>[크게]</b> · <b>[아주 크게]</b>를 누르세요. 화면이 예전 그대로 보이면 화면을 아래로 당겨 새로고침해 주세요.</li></ul>
-<p class="howp">문의: JYC미디어 · <a href="tel:01051950691">010-5195-0691</a></p></details>
+<p class="howp">문의: <a href="mailto:ldhd9179@gmail.com">ldhd9179@gmail.com</a></p></details>
 <p style="text-align:center;font-size:13px;color:var(--mut);margin:-10px 16px 30px;line-height:1.7">AI목회지기 · 목사님이 성도들을 위해 마음껏 쓰시는 무료 앱입니다<br>🎬 설교 쇼츠를 만드시기를 원하는 분은 <a href="https://malsseumshorts.kr/?from=mokhoe" target="_blank" rel="noopener" style="color:#1f4fb5;font-weight:700;text-decoration:underline">말씀스튜디오</a>를 이용하세요.<br>휴대폰을 바꾸시기 전에는 [일정 옮기기]·[교적 옮기기]로 옮겨 두세요.</p>
 
 <dialog id="dlg"><form id="dlgForm" method="dialog"></form></dialog>
@@ -3547,7 +3547,7 @@ const auApply=st=>{if(!st)return;AUTH=Object.assign(AUTH||{},{name:st.name||'',c
  if(st.plus&&st.code){const d=plCode(st.code);if(d&&!(PLUS.paid&&PLUS.paid>d)){PLUS.paid=d;PLUS.code=st.code;plSave()}}};
 const auSync=async force=>{if(!AUTH||!AUTH.token)return;if(!force&&AUTH.t&&Date.now()-AUTH.t<3600e3)return;
  try{auApply(await mkApi('/api/mokhoe/me'));if(location.hash==='#benefit')route()}catch(e){if(e.status===401){AUTH=null;auSave();toast('로그인이 풀렸습니다. 목회복지혜택에서 다시 로그인해 주세요')}}};
-const authBox=()=>AUTH&&AUTH.token?`<div class="aubox on"><b>✅ ${esc(AUTH.name||'목사')}님 로그인됨</b>${AUTH.church?`<small>${esc(AUTH.church)}</small>`:''}<span>${AUTH.plus&&AUTH.via!=='studio'?'전에 신청하신 정기 후원은 고객센터 010-5195-0691로 알려 주시면 해지해 드립니다':'모든 기능을 무료로 쓰고 계십니다'}</span><div class="row" style="margin:6px 0 0;justify-content:center"><button type="button" class="ghost sm" data-ausync>🔄 다시 확인</button><button type="button" class="ghost sm" data-auout>로그아웃</button></div></div>`
+const authBox=()=>AUTH&&AUTH.token?`<div class="aubox on"><b>✅ ${esc(AUTH.name||'목사')}님 로그인됨</b>${AUTH.church?`<small>${esc(AUTH.church)}</small>`:''}<span>${AUTH.plus&&AUTH.via!=='studio'?'전에 신청하신 정기 후원은 ldhd9179@gmail.com으로 알려 주시면 해지해 드립니다':'모든 기능을 무료로 쓰고 계십니다'}</span><div class="row" style="margin:6px 0 0;justify-content:center"><button type="button" class="ghost sm" data-ausync>🔄 다시 확인</button><button type="button" class="ghost sm" data-auout>로그아웃</button></div></div>`
  :`<div class="aubox"><b>🔑 로그인 (카톡 알림을 받으실 분만)</b><small>말씀스튜디오 계정과 같습니다 · 다른 기능은 로그인 없이 쓰십니다</small><a class="aubtn" href="${LOGIN_URL}">구글 · 카카오 · 네이버로 로그인</a><small>처음이시면 간편 가입이 됩니다. 적어 두신 일정·교적은 이 휴대폰에만 있습니다.</small></div>`;
 document.addEventListener('click',async e=>{
  if(e.target.closest('[data-ausync]')){await auSync(true);toast('확인했습니다');route();return}
@@ -4643,7 +4643,7 @@ if(AND){document.documentElement.classList.add('inapp');
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&DST.on)devSync(true)})}
 function gcalBox(){if(AND)return devBox();if(!GCID)return `<div class="gbox"><b>📅 휴대폰 구글 달력 불러오기</b><span>준비 중입니다. 곧 휴대폰에 있던 일정을 한 번에 가져올 수 있습니다.</span></div>`;
  return `<div class="gbox"><b>📅 휴대폰 구글 달력</b><span>${GST.on?`마지막으로 불러온 때: ${esc(GST.last)}`:'휴대폰(구글 계정)에 있는 일정을 한 번에 가져옵니다.'}</span><button type="button" data-gsync>${GST.on?'다시 불러오기':'구글 달력 불러오기'}</button>${GST.on?'<button type="button" class="ghost" data-goff>연결 끊기</button>':''}<details class="howg"><summary>📖 처음 연결하는 방법 (꼭 읽어 주세요)</summary><ol>
-<li><b>AI목회지기 담당자(JYC미디어)에게 구글 메일 주소를 먼저 알려 주세요.</b> 지금은 시험 단계라 등록된 구글 계정만 연결됩니다.</li>
+<li><b>ldhd9179@gmail.com으로 구글 메일 주소를 먼저 알려 주세요.</b> 지금은 시험 단계라 등록된 구글 계정만 연결됩니다.</li>
 <li>위 파란 <b>[구글 달력 불러오기]</b> 버튼의 <b>가운데</b>를 짧게 누릅니다.</li>
 <li>구글 계정 고르는 창이 뜨면 <b>달력을 쓰시는 구글 계정</b>을 누릅니다.</li>
 <li><b>“Google에서 확인하지 않은 앱”</b> 화면이 나오면 <b>왼쪽 파란 글자 [계속]</b>을 누릅니다.<br><small>오른쪽 큰 버튼 ‘안전한 환경으로 돌아가기’는 누르지 마세요. AI목회지기는 아직 구글 심사 전이라 이 안내가 뜹니다.</small></li>
