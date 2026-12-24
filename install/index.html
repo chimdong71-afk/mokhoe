@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI목회지기 설치하기</title>
+<meta name="description" content="누르시면 설치 화면이 바로 열립니다. 목사님용 무료 스마트폰 비서">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI목회지기">
+<meta property="og:title" content="📲 AI목회지기 설치하기">
+<meta property="og:description" content="누르시면 설치 화면이 바로 열립니다. 목사님용 무료 스마트폰 비서">
+<meta property="og:url" content="https://mokhoe.malsseumshorts.kr/install/">
+<meta property="og:image" content="https://mokhoe.malsseumshorts.kr/img/og-install.png">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="400">
+<link rel="icon" type="image/svg+xml" href="../img/ai-logo.svg">
+<style>
+body{margin:0;min-height:100vh;background:#2f5fc4;color:#fff;font:18px/1.65 'Noto Sans KR','Apple SD Gothic Neo',sans-serif;display:flex;align-items:center;justify-content:center;word-break:keep-all}
+main{width:100%;max-width:420px;padding:28px 20px;text-align:center;box-sizing:border-box}
+img{width:92px;height:92px;border-radius:24px}h1{font-size:28px;margin:12px 0 4px}p{margin:0 0 18px}
+.go{display:block;background:#ffe27a;color:#17264d;font-weight:900;font-size:22px;text-decoration:none;border-radius:16px;padding:18px 10px;margin:0 0 16px}
+.box{background:#fff;color:#22304d;border-radius:16px;padding:14px 16px;text-align:left;font-size:17px}.box b{color:#1f4fb5}.box ol{margin:6px 0 0;padding-left:22px}
+a.sub{color:#fff;font-size:16px}
+</style>
+</head>
+<body><main>
+<img src="../icons/ai-192.png" alt="">
+<h1>AI목회지기 설치</h1>
+<p id="msg">설치 화면으로 이동하고 있습니다…</p>
+<a class="go" id="go" href="/?install=1">📲 설치하기</a>
+<div class="box" id="ios" hidden><b>그래도 안 열리면</b><ol><li>화면 아래(또는 위)의 <b>⋯ 메뉴</b> 또는 <b>공유 단추</b>를 누르세요.</li><li><b>[Safari로 열기]</b>를 누르세요.</li><li><b>공유 단추(□↑) → [홈 화면에 추가] → [추가]</b>를 누르세요.</li></ol></div>
+<p style="margin-top:16px"><a class="sub" href="/">설치하지 않고 그냥 쓰기</a></p>
+</main>
+<script>
+/* 카카오톡에서 주소를 누르면 곧바로 설치 화면으로 (2026-12-24 대표)
+   카카오톡 안에서는 앱 설치가 안 되므로 갤럭시는 크롬, 아이폰은 사파리로 넘깁니다. */
+(function(){
+ var u=navigator.userAgent,A=/Android/i.test(u),I=/iPhone|iPad|iPod/i.test(u),K=/KAKAOTALK/i.test(u),IN=K||/NAVER|Instagram|FBAN|FBAV|Line\//i.test(u);
+ var T=location.origin+'/?install=1',go=document.getElementById('go'),msg=document.getElementById('msg'),to=T;
+ if(A&&IN)to='intent://'+location.host+'/?install=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(T)+';end';
+ else if(I&&K)to='kakaotalk://web/openExternal?url='+encodeURIComponent(T);
+ go.href=to;
+ if(IN){msg.textContent='저절로 넘어가지 않으면 아래 단추를 누르세요.';if(I)document.getElementById('ios').hidden=false;
+  if(I&&!K){go.style.display='none';msg.textContent='아이폰은 사파리에서 설치합니다.';return}
+  setTimeout(function(){location.href=to},300)}
+ else location.replace(T);
+})();
+</script>
+</body></html>
