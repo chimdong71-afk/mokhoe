@@ -307,7 +307,7 @@ nav a.n-home{--c:#b8694a}
 .cd{position:relative;align-content:start}
 .cbar{display:grid;gap:2px;width:calc(100% + 3px);margin:0 -1.5px;text-decoration:none}
 .cbar s{display:block;height:13px;text-decoration:none;position:relative;overflow:visible}
-.cbar s.on{background:var(--k)}
+.cbar s.on{background:var(--k)}html body .calg .cbar s.on em,html.aiapp body .calw .calg .cbar s.on em,html.aiapp.mainpg body .fwcal .calg .cbar s.on em{color:#3a2a00!important;text-shadow:none!important}
 .cbar s.bs,.cbar s.rs{border-top-left-radius:6px;border-bottom-left-radius:6px;margin-left:3px}
 .cbar s.be,.cbar s.re{border-top-right-radius:6px;border-bottom-right-radius:6px;margin-right:3px}
 .cbar s em{position:absolute;left:4px;top:0;font-style:normal;font-size:10px;line-height:13px;color:#fff;font-weight:700;white-space:nowrap;z-index:2;pointer-events:none;text-shadow:0 0 2px rgba(0,0,0,.35)}
@@ -1881,7 +1881,7 @@ html.aiapp nav#nav#nav a.n-bible{--c:#7a4a1f}
 /* 자동 새 판 적용: 깃허브에 새 index.html이 올라오면, 앱(또는 화면)을 열 때·다시 볼 때·켜 둔 동안 5분마다 알아채고 새 판으로 다시 엽니다.
    ★ 올릴 때마다 아래 V(날짜시각 12자리)와 version.json의 숫자를 함께 올려야 휴대폰이 새 판을 알아챕니다.
    (확인할 때 큰 index.html 대신 아주 작은 version.json만 받아 데이터·서버 부담을 줄임) */
-(function(){var V='202612261100';window.MOKHOE_VER=V;
+(function(){var V='202612301430';window.MOKHOE_VER=V;
  function check(){fetch('version.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/(\d{12})/);if(m&&m[1]!==V&&m[1]>V){try{if(sessionStorage.getItem('mk-up')===m[1])return;sessionStorage.setItem('mk-up',m[1])}catch(e){}
    var u=location.pathname+'?v='+m[1]+(location.search.indexOf('app=android')>-1?'&app=android':'')+location.hash;location.replace(u)}}).catch(function(){})}
@@ -2561,7 +2561,7 @@ const CAL=[
  {d:'2026-11-24',t:'16:30',s:'정소망 집사 병원 심방',p:'○○대학병원 702호'},
  {d:'2026-11-28',t:'12:00',s:'한루디아 자매 결혼식 (주례)',p:'○○웨딩홀 3층'},
  {d:'2026-11-25',t:'19:30',s:'수요예배 설교',p:'본당'}];
-const CATS2=[['장례',/장례|발인|입관|조문|위로/,'#3b3b46'],['결혼',/결혼|예식|주례/,'#c2477a'],['회의',/회의|임원회|당회|제직회|노회|모임/,'#2f5fa8'],['심방',/심방/,'#3f7a45'],['예배',/예배|설교|기도회/,'#6b4aa0'],['교육',/교육|세미나|강의|훈련|성경공부|공부/,'#b7791f']];
+const CATS2=[['장례',/장례|발인|입관|조문|위로/,'#3b3b46'],['결혼',/결혼|예식|주례/,'#c2477a'],['회의',/회의|의회|임원회|당회|제직회|노회|총회|시찰회|전도회(?!.*예배)|청년회(?!.*예배)|권사회|집사회|장로회|모임/,'#2f5fa8'],['심방',/심방/,'#3f7a45'],['예배',/예배|설교|기도회|새벽기도|철야|사경회|부흥회|성찬|세례식|임직식/,'#6b4aa0'],['교육',/교육|세미나|강의|훈련|성경공부|공부/,'#b7791f']];
 const KINDS=[['생일','#e0791f'],['기념일','#d14d8b'],['심방','#3f7a45'],['회의','#2f5fa8'],['예배','#6b4aa0'],['장례','#3b3b46'],['결혼','#c2477a'],['교육','#b7791f'],['개인','#0e8a7a'],['일정','#7a6a50']];
 /* 달력 동그라미 색 (2026-12-11 대표): 생일 초록 · 심방 주황 · 회의 파랑 · 예배 보라 · 장례 검정 · 결혼 빨강 · 기념일 분홍 · 교육 노랑 · 개인 하늘 · 기타 일정 갈색 */
 const DOTL=[['생일','#2e9e44'],['심방','#fb8c00'],['회의','#1e88e5'],['예배','#8e24aa'],['장례','#37373f'],['결혼','#e53935'],['기념일','#ec4f9c'],['교육','#f2c200'],['개인','#00acc1'],['일정','#8d6e63']];
@@ -2629,7 +2629,7 @@ const calHTML=()=>{const [y,m]=calM,first=new Date(y,m,1).getDay(),n=new Date(y,
  /* 줄 자리는 주마다 따로 잡아, 줄이 없는 주는 빈자리가 생기지 않게 */
  const WL=[...Array(6)].map((_,w)=>{const a=ymd2(y,m,Math.max(1,w*7-first+1)),z=ymd2(y,m,Math.max(1,Math.min(n,w*7-first+7)));const ends=[],L=[];LN.filter(e=>e.d<=z&&EE(e)>=a).forEach(e=>{let l=ends.findIndex(x=>x<e.d);if(l<0){l=ends.length;ends.push('')}ends[l]=EE(e);L.push([e,l])});return{L,N:Math.min(ends.length,3)}});
  for(let d=1;d<=n;d++){const k=ymd2(y,m,d),ev=dayEvents(k),wd=(first+d-1)%7,one=ev.filter(e=>!isLong(e)&&!RUN.has(rk(e)+'|'+k)),W=WL[Math.floor((first+d-1)/7)],NL=W.N,more=W.L.filter(([e,l])=>l>=3&&onDay(e,k)).length;
-  const bars=NL?`<u class="cbar">${[...Array(NL)].map((_,l)=>{const h=W.L.find(([e,ll])=>ll===l&&onDay(e,k));if(!h)return '<s></s>';const e=h[0],c=cat(e)[2],st=e.d===k,en=EE(e)===k,lab=st||wd===0||d===1;
+  const bars=NL?`<u class="cbar">${[...Array(NL)].map((_,l)=>{const h=W.L.find(([e,ll])=>ll===l&&onDay(e,k));if(!h)return '<s></s>';const e=h[0],c='#f2c230',st=e.d===k,en=EE(e)===k,lab=st||wd===0||d===1;
    return `<s class="on${st?' bs':''}${en?' be':''}${wd===0?' rs':''}${wd===6?' re':''}" style="--k:${c}" title="${esc(e.s)} ${rng(e)}">${lab?`<em style="--sp:${Math.min(7-wd,nDays(k,EE(e)))}">${esc(e.s)}</em>`:''}</s>`}).join('')}</u>`:'';
   cells.push(`<button type="button" class="cd${k===RTODAY?' today':''}${k===calSel?' sel':''}${wd===0?' sun':''}${holi(k)?' hol':''}" data-cday="${k}"${holi(k)?` title="${holi(k)}"`:''}><span>${d}</span>${bars}<i>${(()=>{let n=0;return one.slice().sort((x,y)=>(y.k[0]==='생일')-(x.k[0]==='생일')).slice(0,5).map(e=>`<b style="background:${dotC(e.k[0])}"${e.k[0]==='생일'?' class="bd"':''}></b>`).join('')})()}${one.length>5||more?`<small>+${Math.max(0,one.length-5)+more}</small>`:''}</i></button>`)}
  const sel=dayEvents(calSel),sd=new Date(calSel);const usedK=new Set(CAL.filter(e=>!isLong(e)&&e.d>=m0&&e.d<=m1).map(e=>cat(e)[0]));
@@ -2682,7 +2682,7 @@ const SAVEW=/입력|저장|등록|기록|추가|메모|적어|넣어|잡아\s*(�
 const FINDW=/찾아|추천|어디|검색/;
 const saveClean=v=>v.replace(/(달력|캘린더|일정표)\s*(에|에다|에다가)?\s*/g,' ').replace(/(이라는|라는|하는)?\s*(일정|스케줄|약속)?\s*(을|를|으로|로)?\s*(입력|저장|등록|기록|추가|메모|적어|넣어|잡아|적기)\s*(을|를)?\s*(해|하여|해서|좀)?\s*(줘|주세요|줄래요?|줄래|둬|두세요|놔|놔줘|해|요|하기)?\s*[.!~]*/g,' ').replace(/\s+/g,' ').trim();
 const saveParse=v=>{const c=saveClean(v);if(!c)return null;let ev=parseEv(c),today=false;if(!ev){ev=parseEv('오늘 '+c);today=!!ev}if(ev)ev._today=today;return ev};
-const saveSay=ev=>{const dt=new Date(ev.d+'T00:00');return `달력에 넣었습니다 📅<div class="pc">${isLong(ev)?`<b>${rng(ev)}</b>`:`${dBadge(ev.d)} ${tBadge(ev.t)}`}<br>[${esc(cat(ev)[0])}] <b class="ttl">${esc(ev.s)}</b>${ev.p?' · '+esc(ev.p):''}</div>${ev._today?'<span style="font-size:12px;color:#888">날짜를 말씀하지 않으셔서 <b>오늘</b>로 넣었습니다.</span><br>':''}<span style="font-size:12px;color:#888">틀렸으면 달력에서 그 날짜를 눌러 고치시면 됩니다.</span>`};
+const saveSay=ev=>{const dt=new Date(ev.d+'T00:00');return `입력하였습니다 📅<div class="pc">${isLong(ev)?`<b>${rng(ev)}</b>`:`${dBadge(ev.d)} ${tBadge(ev.t)}`}<br>[${esc(cat(ev)[0])}] <b class="ttl">${esc(ev.s)}</b>${ev.p?' · '+esc(ev.p):''}</div>${ev._today?'<span style="font-size:12px;color:#888">날짜를 말씀하지 않으셔서 <b>오늘</b>로 넣었습니다.</span><br>':''}<span style="font-size:12px;color:#888">틀렸으면 달력에서 그 날짜를 눌러 고치시면 됩니다.</span>`};
 const doSave=v=>{const ev=saveParse(v);if(!ev)return false;delete ev._t;const td=ev._today;delete ev._today;CAL.push(ev);calSave();calSel=ev.d;const dt=new Date(ev.d+'T00:00');calM=[dt.getFullYear(),dt.getMonth()];me(v);ev._today=td;bot(saveSay(ev));delete ev._today;calSave();route();setTimeout(()=>{const w=document.getElementById('aichatw');if(w)w.scrollIntoView({behavior:'smooth',block:'start'})},60);return true};
 document.addEventListener('submit',e=>{if(e.target.id!=='calF')return;e.preventDefault();const v=$('#calI').value.trim();if(!v)return;const ev=parseEv(v);
  if(!ev){toast('날짜를 찾지 못했습니다. 예: 12월 3일 오후 2시 심방');return}CAL.push(ev);calSave();calSel=ev.d;const dt=new Date(ev.d);calM=[dt.getFullYear(),dt.getMonth()];route();
@@ -2734,7 +2734,7 @@ const qdOpen=d=>{const dt=new Date(d+'T00:00'),W='일월화수목금토'[dt.getD
  <div class="csbtn"><button type="button" class="ghost" data-qdform="${d}">✍️ 칸에 자세히 적기</button></div></form>`;
  el.classList.add('on');setTimeout(()=>{const b=el.querySelector('[data-mic-for="qdI"]');if(b)b.click();else{const i=$('#qdI');if(i)i.focus()}},150)};
 window.onQdVoice=(st,t)=>{const r=$('#qdRec'),m=$('#qdMsg'),sub=$('#qdSub'),g=$('#qdGo');if(!r)return;r.classList.remove('on','ok');if(g)g.classList.remove('ready');
- if(st==='start'){r.classList.add('on');m.textContent='말씀해 주세요';sub.textContent='듣고 있습니다… 다 말씀하시면 잠시 멈추세요'}
+ if(st==='start'){r.classList.add('on');m.textContent='말씀해 주세요';sub.textContent='‘삐’ 소리 뒤에 말씀하세요. 다 하시면 잠시 멈추세요'}
  else if(st==='done'){r.classList.add('ok');m.textContent='다 들었습니다';sub.textContent='맞으면 아래 [📅 일정 넣기]를 누르세요. 틀린 글자는 고치시면 됩니다';if(g)g.classList.add('ready')}
  else{m.textContent='말씀해 주세요';sub.textContent='빨간 [🎤 음성 입력]을 누르고 말씀하세요'}};
 const qdClose=()=>{const el=$('#qdSheet');if(el)el.classList.remove('on')};
@@ -2744,7 +2744,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='qdF')return;e.preventDe
  if(VISIT_REC.test(v)||PRAY_W.test(v)){qdClose();careTry(/\d{1,2}\s*월\s*\d{1,2}\s*일|오늘|어제|그제|그저께|[일월화수목금토]요일/.test(v)?v:pre+v);setTimeout(()=>$('#aichatw')?.scrollIntoView({behavior:'smooth',block:'start'}),80);return}
  let ev=null;try{ev=parseEv(/\d{1,2}\s*월\s*\d{1,2}\s*일|오늘|내일|모레|[일월화수목금토]요일/.test(v)?v:pre+v)}catch(x){}
  if(!ev){toast('알아듣지 못했습니다. 예) 오후 2시 정소망 집사 심방');return}
- CAL.push(ev);calSave();calSel=ev.d;{const x=new Date(ev.d+'T00:00');calM=[x.getFullYear(),x.getMonth()]}qdClose();route();
+ CAL.push(ev);calSave();calSel=ev.d;{const x=new Date(ev.d+'T00:00');calM=[x.getFullYear(),x.getMonth()]}qdClose();route();if(window.FW)FW.okin();
  const x=new Date(ev.d+'T00:00');toast(ev.e?`${rng(ev)} ${ev.s} — 여러 날 일정으로 달력에 넣었습니다`:`${x.getMonth()+1}/${x.getDate()}(${'일월화수목금토'[x.getDay()]}) ${ev.t?tTxt(ev.t):'종일'} [${cat(ev)[0]}] ${ev.s} — 달력에 넣었습니다`)});
 const MOB=()=>{try{return matchMedia('(max-width:600px)').matches}catch(e){return false}};
 let mobPrev=MOB();try{matchMedia('(max-width:600px)').addEventListener('change',()=>{if(MOB()!==mobPrev){mobPrev=MOB();route()}})}catch(e){}
@@ -2804,7 +2804,7 @@ window.FW = (() => {
   const dayK = d => ['d' + d.slice(5, 7) + d.slice(8), 'w' + new Date(d + 'T00:00').getDay()];
   const timeK = t => { if (!t) return ['tall']; const h = +t.slice(0, 2), m = +t.slice(3, 5), k = 't' + (h < 12 ? 'a' : 'p') + (h % 12 || 12); return m === 0 ? [k] : m === 30 ? [k + 'h'] : m % 5 ? [] : [k, 'n' + m]; };
   const KW = [[/발인/, 'kbaln'], [/조문/, 'kjomun'], [/장례|입관|위로/, 'kfun'], [/결혼|예식|주례/, 'kwedd'], [/병원.*심방|심방.*병원/, 'khosp'], [/심방/, 'kvis'], [/수요\s*(예배|기도)/, 'kwed'], [/새벽/, 'kdawn'], [/금요\s*(기도|철야|예배)/, 'kfri'], [/주일.*예배/, 'ksun'], [/가정\s*예배/, 'kfam'],
-    [/임원회/, 'kimw'], [/제직회/, 'kjejik'], [/당회/, 'kdang'], [/노회/, 'knoh'], [/구역/, 'kguyeok'], [/성경\s*공부/, 'kbible'], [/세미나/, 'ksem'], [/식사/, 'kmeal']];
+    [/공동의회/, 'kgong'], [/임원회/, 'kimw'], [/제직회/, 'kjejik'], [/당회/, 'kdang'], [/노회/, 'knoh'], [/구역/, 'kguyeok'], [/성경\s*공부/, 'kbible'], [/세미나/, 'ksem'], [/식사/, 'kmeal']];
   const CK = { 생일: 'kbd', 기념일: 'kann', 심방: 'kvis', 회의: 'kmeet', 예배: 'kwor', 장례: 'kfun', 결혼: 'kmar', 교육: 'kedu', 개인: 'kper', 일정: 'kev' };
   const kindK = e => { if (CK[e.kind]) return CK[e.kind]; const r = KW.find(x => x[0].test(e.s)); return r ? r[1] : CK[cat(e)[0]] || 'kev'; };
   /* 일정 목록 → 이어 붙일 녹음 순서. 여섯 건까지 읽고 나머지는 화면으로 */
@@ -2828,23 +2828,21 @@ window.FW = (() => {
   const RULE4 = [[/^교적부가 아직 없/, 'noflock'], [/전화번호가 없습니다/, 'nophone'], [/^기도제목 내용을/, 'what'], [/^예약을 기록/, 'booked'], [/기록된 예약이 없/, 'nobook'], [/^어느 예약을/, 'which'], [/예약을 취소할까요/, 'sure'], [/예약을 지우고/, 'canceled'],
     [/^종교인과세/, 'tax'], [/나라 혜택을 찾아/, 'bnf'], [/^천만에요/, 'thx'], [/^안녕하세요/, 'hello'], [/^설교 쇼츠는/, 'studio'], [/찾아 드릴게요/, 'map'], [/분 계십니다/, 'pick'], [/찾았습니다|전화번호는|(집전화|휴대폰)은/, 'found']];
   const say = k => { if (VOICE) play(k); };
-  const prompt = cb => {
-    let ok = false; const go = () => { if (ok) return; ok = true; if (au) au.onended = au.onerror = null; cb(); };
-    if (!VOICE) { stop(); go(); return; }
-    play('say'); au.onended = au.onerror = go; setTimeout(go, 2200);
-  };
+  /* '입력하였습니다' 녹음은 남자 1·말씀 한 끼 여자에 있고, 다른 목소리는 '달력에 넣었습니다' 녹음을 씁니다 */
+  const okK = () => S.v === 4 || S.v === 0 ? 'okin' : 'cal';
+  const okin = () => { if (VOICE && okK() === 'okin') play('okin'); };
   const sndT = () => VOICE ? '🔊 소리 끄기' : '🔇 소리 켜기';
   const sndDraw = () => { const b = document.querySelector('.fwsnd'); if (b) b.textContent = sndT(); };
   const back = () => { if (!mode) return false; stop(); mode = mode === 'say' ? 'all' : ''; draw(); return true; };
   /* 비서 대답 가운데 늘 같은 말은 녹음으로. 일정처럼 내용이 바뀌는 대답은 '말씀 한 끼 여자'면 녹음을 이어서(2026-12-26), 다른 목소리면 휴대폰 음성 */
-  const RULE = [[/^음성 대답을 켰/, 'on'], [/^달력에 넣었습니다/, 'cal'], [/^기도제목을 적어 두었/, 'pray'], [/^심방 기록을 남겼/, 'care'],
+  const RULE = [[/^음성 대답을 켰/, 'on'], [/^(입력하였습니다|달력에 넣었습니다)/, 'cal'], [/^기도제목을 적어 두었/, 'pray'], [/^심방 기록을 남겼/, 'care'],
     [/문자를 (만들었|준비했)습니다/, 'sms'], [/전화를 겁니다/, 'call'], [/찾지 못했습니다|알아듣지 못했습니다/, 'again'], [/^일주일 안에 생일·기념일인 성도가 없/, 'nobday']];
   const reply = h => {
     const t = String(h).replace(/<[^>]*>/g, '').trim();
     const pl = plan; plan = null;
     if (S.v === 4 && pl && Date.now() - pl.at < 1500) { seq(pl.k); return true; }
     const r = RULE.find(x => x[0].test(t));
-    if (r) { play(r[1]); return true; }
+    if (r) { play(r[1] === 'cal' ? okK() : r[1]); return true; }
     if (S.v !== 4) return false;
     const b = t.match(/생일·기념일인 성도 (\d+)명/);
     if (b) { play(+b[1] > 10 ? 'bmany' : 'b' + b[1]); return true; }
@@ -2967,7 +2965,7 @@ const BAR = [['care', '📒', '심방기도'], ['flock', '🎂', '생일교적']
     document.body.appendChild(d);
     d.addEventListener('click', e => { const m = e.target.closest('[data-m]'); if (m) { d.remove(); mapOpen(m.dataset.m, x); } else if (e.target.closest('.bsx,.bsb')) d.remove(); });
   };
-  return { slot, reply, stop, name, prompt, back, setPlan, brief: brief2, briefPlan: () => { plan = { at: Date.now(), k: briefK() }; } };
+  return { slot, reply, stop, name, okin, back, setPlan, brief: brief2, briefPlan: () => { plan = { at: Date.now(), k: briefK() }; } };
 })();
 /* 음성 대답: 비서의 대답을 소리로 읽어 줍니다. 🔊/🔇 버튼으로 켜고 끕니다. */
 let VOICE=true;try{VOICE=localStorage.getItem('mokhoe-voice')!=='off'}catch(x){}
@@ -3339,11 +3337,8 @@ const nbListen=()=>{const P=window.MOKHOE_PLUS;if(P&&P.voiceLeft()<=0){toast(P.v
  try{if(window.MokhoeAndroid&&MokhoeAndroid.stopSpeak)MokhoeAndroid.stopSpeak()}catch(x){}try{speechSynthesis.cancel()}catch(x){}
  const AND=window.MokhoeAndroid;if(AND&&AND.startVoice){on(true);window.onMokhoeVoice=t=>{if(t===null){on(false);toast('음성 인식을 열지 못했습니다. 아래 칸에 적어 주세요');return}got(t)};AND.startVoice();return}
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('이 화면에서는 음성 입력이 안 됩니다. 아래 칸에 적어 주세요');return}
- if(nbListen.r){try{nbListen.r.stop()}catch(x){}return}
- const r=new SR();r.lang='ko-KR';r.interimResults=true;let txt='';nbListen.r=r;on(true);toast('말씀해 주세요. 예) 가까운 카페 찾아줘');
- r.onresult=ev=>{txt='';for(let i=0;i<ev.results.length;i++)txt+=ev.results[i][0].transcript;const i=document.getElementById('nbI');if(i)i.value=txt};
- r.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed')toast('마이크 사용을 허용해 주세요');else if(ev.error==='no-speech')toast('말소리가 들리지 않았습니다. 다시 눌러 말씀해 주세요')};
- r.onend=()=>{nbListen.r=null;got(txt)};try{r.start()}catch(x){nbListen.r=null;on(false)}};
+ if(nbListen.r){nbListen.r.stop();return}
+ on(true);nbListen.r=MKV.start({live:t=>{const i=document.getElementById('nbI');if(i)i.value=t},err:toast,end:t=>{nbListen.r=null;got(t)}})};
 window.nbRun=nbRun;
 
 /* ----- 📅 예약 (가게 예약은 전화·네이버에서 확정 → AI목회지기에 기록·달력에 넣기) ----- */
@@ -4018,7 +4013,7 @@ memEvents();
 const respond=q=>{if(voiceCmd(q))return;if(careTry(q))return;if(typeof benefitTry==='function'&&benefitTry(q))return;if(SAVEW.test(q)&&!FINDW.test(q)){try{const ev=saveParse(q);if(ev){const td=ev._today;delete ev._today;CAL.push(ev);calSave();me(q);ev._today=td;bot(saveSay(ev));delete ev._today;drawChat();return}}catch(x){}}
  me(q);const raw=q.trim(),s=q.replace(/\s/g,'');
  if(/(\d{1,2}\s*월\s*\d{1,2}\s*일|오늘|내일|모레|[일월화수목금토]요일).*(심방|회의|예배|장례|발인|결혼|주례|모임|약속|일정|만남|면회|교육|노회|설교)/.test(raw)&&!/알려|뭐|무엇|있어|있나|보여/.test(raw)){
-  const ev=parseEv(raw);if(ev&&!/^(일정|스케줄|약속|계획)\s*(은|이|좀|요)?$/.test(ev.s.trim())){CAL.push(ev);calSave();const dt=new Date(ev.d);bot(`달력에 넣었습니다 📅<br><b>${isLong(ev)?rng(ev):`${dt.getMonth()+1}월 ${dt.getDate()}일(${'일월화수목금토'[dt.getDay()]}) ${ev.t?tTxt(ev.t):'종일'}`}</b> · ${esc(ev.s)}<br><span style="font-size:12px;color:#888">고치실 때는 위 [📅 달력·구글 달력 공유하기] 칸에서 그 날짜를 누르세요.</span>`);drawChat();return}}
+  const ev=parseEv(raw);if(ev&&!/^(일정|스케줄|약속|계획)\s*(은|이|좀|요)?$/.test(ev.s.trim())){CAL.push(ev);calSave();const dt=new Date(ev.d);bot(`입력하였습니다 📅<br><b>${isLong(ev)?rng(ev):`${dt.getMonth()+1}월 ${dt.getDate()}일(${'일월화수목금토'[dt.getDay()]}) ${ev.t?tTxt(ev.t):'종일'}`}</b> · ${esc(ev.s)}<br><span style="font-size:12px;color:#888">고치실 때는 위 [📅 달력·구글 달력 공유하기] 칸에서 그 날짜를 누르세요.</span>`);drawChat();return}}
  if(/일정|스케줄|브리핑|뭐있|뭐야|약속|계획|오늘뭐|내일뭐|이번주|다음주|담주|차주|다다음주|이번달|다음달|주말/.test(s)&&/일정|스케줄|브리핑|뭐|무엇|있|알려|보여|약속|계획/.test(s)){const pa=periodAns(raw,s);if(pa){bot(pa);drawChat();return}}
  if(/일정|스케줄|브리핑|오늘뭐|내일뭐|이번주/.test(s)){if(window.FW)FW.briefPlan();bot(`<div style="white-space:pre-line">${esc(briefText().replace(/\n{3,}/g,'\n\n'))}</div>`+(CAL.length?'':`<br><span style="font-size:12px;color:#888">아직 적은 일정이 없습니다. "내일 오후 2시 정소망 집사 심방"처럼 말씀하시면 바로 달력에 적어 드립니다.</span>`));drawChat();return}
  if(/^(안녕|하이|반가|고마|감사|수고)/.test(s)){bot(/고마|감사|수고/.test(s)?'천만에요, 목사님. 필요하실 때 언제든 불러 주세요.':'안녕하세요, 목사님! 일정 적기, 이번 주 일정 보기, 근처 식당·카페·병원 찾기를 도와드립니다.');drawChat();return}
@@ -4462,7 +4457,7 @@ document.addEventListener('submit',e=>{if(e.target.id==='aiF'){e.preventDefault(
  let ask=/뭐|무엇|무슨|있어|있나|있니|있는지|있을까|있습니까|있죠|보여|확인|몇\s*(개|건|가지)|언제|\?|알려|어때/.test(v)||/(이번|다음|담|다다음|차)\s*(주|달)|주말/.test(v)&&!/\d\s*시/.test(v);
  if(ev&&/^(일정|스케줄|약속|계획)\s*(은|이|좀|요)?$/.test(ev.s.trim()))ask=true;
  if(AIAPP&&ev&&!find&&!ask){CAL.push(ev);calSave();calSel=ev.d;const dt=new Date(ev.d);calM=[dt.getFullYear(),dt.getMonth()];me(v);
-  bot(`달력에 넣었습니다.<div class="pc"><b>${isLong(ev)?rng(ev):`${dt.getMonth()+1}월 ${dt.getDate()}일(${'일월화수목금토'[dt.getDay()]}) ${ev.t?tTxt(ev.t):'종일'}`}</b><br>[${esc(cat(ev)[0])}] ${esc(ev.s)}${ev.p?' · '+esc(ev.p):''}</div>틀렸으면 달력에서 그 날짜를 눌러 고치시면 됩니다.`);route();setTimeout(()=>$('#aichatw')?.scrollIntoView({behavior:'smooth',block:'start'}),60);return}
+  bot(`입력하였습니다.<div class="pc"><b>${isLong(ev)?rng(ev):`${dt.getMonth()+1}월 ${dt.getDate()}일(${'일월화수목금토'[dt.getDay()]}) ${ev.t?tTxt(ev.t):'종일'}`}</b><br>[${esc(cat(ev)[0])}] ${esc(ev.s)}${ev.p?' · '+esc(ev.p):''}</div>틀렸으면 달력에서 그 날짜를 눌러 고치시면 됩니다.`);route();setTimeout(()=>$('#aichatw')?.scrollIntoView({behavior:'smooth',block:'start'}),60);return}
  window.__lastQ=v;respond(v);const ch=$('#chat');if(ch)ch.scrollIntoView({behavior:'smooth',block:'center'})}return}if(e.target.id==='heroF'){e.preventDefault();const v=$('#heroI').value.trim();if(v){location.hash='secretary';setTimeout(()=>respond(v),0)}return}if(e.target.id==='chatF'){e.preventDefault();const v=$('#chatI').value.trim();if(v){$('#chatI').value='';respond(v)}}});
 document.addEventListener('click',e=>{const rb=e.target.closest('[data-role]');if(rb){ROLE=rb.dataset.role;try{localStorage.setItem('gj-role',ROLE)}catch(_){}location.hash='';route();toast(RLABEL[ROLE]+' 화면으로 바꿨습니다');return}
  const aq=e.target.closest('[data-aiq]');if(aq&&!AIAPP&&location.hash!=='#secretary'){e.preventDefault();location.hash='secretary';setTimeout(()=>respond(aq.dataset.aiq),0);return}if(aq&&aq.classList.contains('aibox2')){e.preventDefault();respond(aq.dataset.aiq);return}const hq=e.target.closest('[data-hq]');if(hq){if(!AIAPP)location.hash='secretary';setTimeout(()=>respond(hq.dataset.hq+' 알려 줘'),0);return}
@@ -4564,11 +4559,8 @@ const bibListen=onText=>{const P=window.MOKHOE_PLUS;if(P&&P.voiceLeft&&P.voiceLe
  try{if(window.MokhoeAndroid&&MokhoeAndroid.stopSpeak)MokhoeAndroid.stopSpeak()}catch(x){}try{speechSynthesis.cancel()}catch(x){}
  const AND=window.MokhoeAndroid;if(AND&&AND.startVoice){on(true);window.onMokhoeVoice=t=>{if(t===null){on(false);toast('음성 인식을 열지 못했습니다. 아래 칸에 적어 주세요');return}got(t)};AND.startVoice();return}
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('이 화면에서는 음성 입력이 안 됩니다. 아래 칸에 적어 주세요');return}
- if(bibListen.r){try{bibListen.r.stop()}catch(x){}return}
- const r=new SR();r.lang='ko-KR';r.interimResults=true;let txt='';bibListen.r=r;on(true);toast('말씀해 주세요');
- r.onresult=ev=>{txt='';for(let i=0;i<ev.results.length;i++)txt+=ev.results[i][0].transcript};
- r.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed')toast('마이크 사용을 허용해 주세요');else if(ev.error==='no-speech')toast('말소리가 들리지 않았습니다. 다시 눌러 말씀해 주세요')};
- r.onend=()=>{bibListen.r=null;got(txt)};try{r.start()}catch(x){bibListen.r=null;on(false)}};
+ if(bibListen.r){bibListen.r.stop();return}
+ on(true);bibListen.r=MKV.start({err:toast,end:t=>{bibListen.r=null;got(t)}})};
 const bibFind=t=>{const h=t.match(/(\d{1,3})\s*장?/);if(BIB.tab==='h'||/찬송/.test(t)){if(h){BIB.tab='h';hyOpen(h[1])}else toast('찬송가 몇 장인지 말씀해 주세요');return}
  const r=bibParse(t);if(r)bibGo(r);else toast('“'+t+'”을(를) 알아듣지 못했습니다. 예) 요한복음 3장 16절')};
 V.bible=()=>bibleHTML();
@@ -4629,7 +4621,7 @@ const lifeTry=v=>{const s=String(v||'');if(!/(약정|만기|만료|납부일|갱
  const tel=/KT|케이티/i.test(s)?'KT':/SKT|SK\s*텔레콤|에스케이/i.test(s)?'SKT':/LG|엘지|유플러스|U\+/i.test(s)?'LG U+':/알뜰/.test(s)?'알뜰폰':'';
  const txt=s.replace(/(\d{4}\s*년\s*)?\d{1,2}\s*월\s*\d{1,2}\s*일|\d{4}[.\-/]\d{1,2}[.\-/]\d{1,2}/g,'').replace(/(달력에|일정에)?\s*(넣어\s*줘|입력해\s*줘|적어\s*줘|저장해\s*줘|기록해\s*줘)/g,'').replace(/\s+/g,' ').trim();
  const r=lifeAdd(k,tel,d,txt,true);me(s);
- bot(`달력에 넣었습니다.<div class="pc"><b>${+d.slice(5,7)}월 ${+d.slice(8)}일${d.slice(0,4)!==RTODAY.slice(0,4)?' ('+d.slice(0,4)+'년)':''}</b><br>${esc(r.s)}${k!=='bill'&&r.n>1?'<br>⏰ 한 달 전에도 알려 드립니다':''}${k==='bill'?'<br>앞으로 12달 같은 날에 넣었습니다':''}</div>`);drawChat();route();setTimeout(()=>$('#aichatw')?.scrollIntoView({behavior:'smooth',block:'start'}),60);return true};
+ bot(`입력하였습니다.<div class="pc"><b>${+d.slice(5,7)}월 ${+d.slice(8)}일${d.slice(0,4)!==RTODAY.slice(0,4)?' ('+d.slice(0,4)+'년)':''}</b><br>${esc(r.s)}${k!=='bill'&&r.n>1?'<br>⏰ 한 달 전에도 알려 드립니다':''}${k==='bill'?'<br>앞으로 12달 같은 날에 넣었습니다':''}</div>`);drawChat();route();setTimeout(()=>$('#aichatw')?.scrollIntoView({behavior:'smooth',block:'start'}),60);return true};
 {const _vcal=V.cal;V.cal=()=>_vcal()+`<section class="wk lifew">${lifeHTML()}</section>`;}
 document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('lifebox'))LF.open=e.target.open},true);
 document.addEventListener('click',e=>{const box=e.target.closest('.lifebox');if(!box)return;
@@ -4684,7 +4676,7 @@ document.addEventListener('click',e=>{const box=e.target.closest('.vipbox');if(!
 $('#dlg').addEventListener('close',()=>{if(location.hash===''||location.hash==='#home')route()});
 route();
 /* 아래 구글·휴대폰 달력 연결 스크립트가 쓰도록 꺼내 둠 */
-window.CAL=CAL;window.RT=RT;window.rd=rd;window.route=route;window.calSave=calSave;window.esc=esc;
+window.MKNAMES=()=>[...FLOCK.map(m=>m.name),...MYPL.map(p=>p.name||p.n)].filter(Boolean);window.CAL=CAL;window.RT=RT;window.rd=rd;window.route=route;window.calSave=calSave;window.esc=esc;
 }
 </script>
 
@@ -4770,6 +4762,72 @@ try{route()}catch(e){}
  addEventListener('load',apply);addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(apply,150)});setTimeout(apply,300)})();
 </script>
 <script>
+/* 말하기 공통 엔진 (2026-12-30 대표)
+   · 안내 말 없이 '삐' 소리가 나면 바로 받아 적습니다
+   · 중간에 숨을 쉬어도 끊지 않습니다: 휴대폰이 듣기를 멈추면 다시 이어 듣고, 말씀이 3초쯤 없을 때(“…입력해줘”처럼 다 하신 말이면 바로) 끝냅니다
+   · 교회 말(공동의회·구역예배·제직헌신예배·여전도회 등)이 다른 글자로 적히면 바로잡습니다. 나머지 말은 들리는 그대로 둡니다 */
+(function(){
+ const W=('공동의회 임시공동의회 제직회 임시제직회 당회 정책당회 임시당회 노회 정기노회 임시노회 총회 시찰회 임원회 운영위원회 당회원 제직세미나 제직수련회 제직헌신예배 헌신예배 구역헌신예배 교사헌신예배 청년헌신예배 찬양대헌신예배 성가대헌신예배 '
+ +'구역예배 구역모임 구역장 구역장모임 구역장교육 구역장세미나 구역강사 여전도회 남전도회 여전도회연합회 남전도회연합회 권사회 안수집사회 장로회 집사회 청년회 학생회 중고등부 유초등부 유치부 주일학교 교회학교 여름성경학교 겨울성경학교 성경학교 성경공부 제자훈련 새가족 새가족반 새가족교육 '
+ +'주일예배 주일낮예배 주일오전예배 주일오후예배 주일저녁예배 오후예배 저녁예배 찬양예배 수요예배 수요기도회 금요기도회 금요철야 금요철야기도회 철야예배 새벽예배 새벽기도 새벽기도회 특별새벽기도회 청년예배 어린이예배 가정예배 심방예배 추모예배 추도예배 입관예배 발인예배 하관예배 위로예배 결혼예배 개업예배 이사예배 돌예배 감사예배 신년예배 신년감사예배 송년예배 송구영신예배 성탄예배 성탄절예배 부활절예배 부활절연합예배 추수감사절 추수감사예배 맥추감사절 맥추감사예배 임직예배 은퇴예배 임직감사예배 창립기념예배 설립기념예배 헌당예배 입당예배 연합예배 '
+ +'대심방 춘계대심방 추계대심방 병원심방 가정심방 새가족심방 성찬식 성찬예식 세례식 학습세례 유아세례 입교식 임직식 안수식 은퇴식 취임식 위임식 장례식 결혼식 사경회 부흥회 부흥사경회 심령부흥회 기도회 구국기도회 전교인수련회 수련회 전교인체육대회 야외예배 전도대회 총동원주일 고난주간 성경통독 찬송가 찬양대 성가대 바자회 당회장 담임목사 원로목사 부목사 강도사 전도사 장로님 권사님 집사님').split(' ');
+ const SET=new Set(W),BYLEN=W.slice().sort((a,b)=>b.length-a.length);
+ /* 띄어 적힌 교회 말 붙이기: "공동 의회" → "공동의회" */
+ const JOIN=BYLEN.filter(w=>w.length>=3).map(w=>[new RegExp('(^|[\\s\\d])'+[...w].join('\\s*')+'(?=$|[^가-힣]|(?:을|를|이|가|은|는|도|로|에|의|와|과|에서|으로|까지|부터|입력|저장|등록|기록|추가|넣어|적어|있|하|라|때|후|전)(?:$|[\\s가-힣]))','g'),w]);
+ const FIX=[[/공동\s*(회의|위회|의외|이회|이외|위에|의혜|의해)(?!실)/g,'공동의회'],[/(^|\s)(재직|제칙|제집|재칙|체직)\s*(회|해|외)(?=$|\s)/g,'$1제직회'],[/(^|\s)제직\s*(해|외|에)(?=$|\s)/g,'$1제직회'],[/(^|\s)(재직|제작)\s*(헌신|헌심|현신)/g,'$1제직헌신'],[/(현신|헌심|헌식|현심)\s*예배/g,'헌신예배'],
+  [/(^|\s)(여|남)\s*전도\s*(외|해|왜|홰)(?=$|\s)/g,'$1$2전도회'],[/(^|\s)(청년|학생|권사|장로|집사)\s*(외|왜|홰)(?=$|\s)/g,'$1$2회'],[/신방(?!송)/g,'심방'],[/(대|병원|가정)\s*(심빵|십방)/g,'$1심방'],[/(건사|관사|권싸)님/g,'권사님'],[/(집싸|직사|칩사)님/g,'집사님'],[/(장노|잘로)님/g,'장로님'],[/(사경|부흥|시찰)\s*(해|외|왜)(?=$|\s)/g,'$1회'],[/성찬\s*(씩|시기)(?=$|\s)/g,'성찬식'],[/임직\s*씩/g,'임직식'],[/맥주\s*감사/g,'맥추감사'],[/구역\s*짱/g,'구역장']];
+ /* 소리 비교: 비슷하게 들리는 홀소리·된소리는 같은 소리로 봅니다 */
+ const C1='g g n d d r m b b s s - j j c g d b h'.split(' '),V='a e ya e eo e yeo e o wa we we yo u wo we wi yu eu i i'.split(' '),
+  C3=' ,g,g,g,n,n,n,d,r,g,m,r,r,r,b,r,m,b,b,d,d,ng,d,d,g,d,b,d'.split(',').map(x=>x.trim());
+ const key=w=>{const o=[];[...w].forEach((c,i)=>{const n=c.charCodeAt(0)-44032;if(n<0||n>11171){o.push(c);return}const a=C1[n/588|0],z=C3[n%28];if(a!=='-'&&!(a==='h'&&i))o.push(a);o.push(V[(n%588)/28|0]);if(z)o.push(z)});return o};
+ const NEAR={};[['i','wi'],['we','e'],['wi','we'],['i','e'],['o','eo'],['o','u'],['eo','eu'],['n','ng'],['n','m'],['j','c'],['yeo','eo'],['yeo','e']].forEach(([a,b])=>{NEAR[a+b]=NEAR[b+a]=.5});
+ const dist=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:NEAR[a[i-1]+b[j-1]]||1));p=q}return p[b.length]};
+ const LONG=BYLEN.filter(w=>w.length>=4).map(w=>[w,key(w)]);
+ const PT=/(에서|으로|까지|부터|을|를|이|가|은|는|도|로|에|의|와|과)$/;
+ const near=c=>{if(!/^[가-힣]{3,10}$/.test(c))return null;const k=key(c);let best=null;for(const [w,kw] of LONG){if(Math.abs(w.length-c.length)>1||k[0]!==kw[0])continue;const d=dist(k,kw)/kw.length;if(d<=.17&&(!best||d<best.d))best={w,d}}return best};
+ const known=t=>SET.has(t)||BYLEN.some(w=>w.length>=3&&t.startsWith(w));
+ const fuzzy=t=>{const T=t.split(' ');for(let i=0;i<T.length;i++){if(known(T[i]))continue;let hit=null;
+   for(let n=1;n<=4&&i+n<=T.length;n++){const L=T.slice(i,i+n);if(n>1&&known(L[n-1]))break;const c=L.join(''),m=c.match(PT);
+    const a=near(c);if(a&&(!hit||a.d<hit.d))hit={d:a.d,n,o:a.w};if(m){const b=near(c.slice(0,-m[0].length));if(b&&(!hit||b.d<hit.d))hit={d:b.d,n,o:b.w+m[0]}}}
+   if(hit)T.splice(i,hit.n,hit.o)}return T.join(' ')};
+ const H={'한':1,'두':2,'세':3,'네':4,'다섯':5,'여섯':6,'일곱':7,'여덟':8,'아홉':9,'열':10,'열한':11,'열두':12};
+ const fix=t=>{t=String(t||'').replace(/\s+/g,' ').trim();if(!t)return '';
+  FIX.forEach(([r,w])=>{t=t.replace(r,w)});JOIN.forEach(([r,w])=>{t=t.replace(r,'$1'+w)});t=fuzzy(t);
+  return t.replace(/(^|\s)(열한|열두|열|한|두|세|네|다섯|여섯|일곱|여덟|아홉)\s*시(?=$|\s|반|에|부터)/g,(z,a,h)=>a+H[h]+'시').replace(/\s+/g,' ').trim()};
+ const names=()=>{try{return window.MKNAMES?window.MKNAMES():[]}catch(x){return[]}};
+ /* 휴대폰이 내놓은 여러 후보 가운데 교회 말·교적부 이름이 들어 있는 것을 고릅니다 (숫자가 다르면 고르지 않음) */
+ const pick=r=>{const first=String(r[0].transcript||''),dg=s=>fix(s).replace(/\D/g,'');let best=fix(first);if(r.length<2)return best;const N=names();
+  const sc=s=>{let n=0,q=s;BYLEN.forEach(w=>{if(q.includes(w)){n+=w.length;q=q.split(w).join(' ')}});N.forEach(x=>{if(x.length>=2&&q.includes(x))n+=x.length});return n};let bs=sc(best);
+  for(let i=1;i<r.length;i++){const s=fix(r[i].transcript);if(dg(s)!==dg(first))continue;const v=sc(s);if(v>bs){bs=v;best=s}}return best};
+ let ac=null;const wake=()=>{try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(!ac)ac=new A();if(ac.state!=='running')ac.resume()}catch(x){}};
+ const beep=()=>{try{if(navigator.vibrate)navigator.vibrate(60)}catch(x){}try{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.value=1046;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.015);g.gain.setValueAtTime(.35,t+.2);g.gain.exponentialRampToValueAtTime(.0001,t+.26);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.28)}catch(x){}};
+ const FULL=/(줘|줘요|주세요|주십시오|둬|두세요|입력해|입력|등록해|저장해|기록해|넣어|찾아|보여|알려)[.!?]?$/;
+ const QUIET=3000,EMPTY=10000,MAXT=90000;let cur=null;
+ /* o: live(글자) 듣는 중 글자, end(글자) 끝났을 때, err(안내) 안 됐을 때 */
+ const start=o=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;if(cur)cur.kill();wake();
+  let parts=[],now='',over=false,stopping=false,r=null,t0=Date.now(),last=0,beeped=false,quick=0,talk=false,msg='';
+  const all=()=>[...parts,now].filter(Boolean).join(' ').replace(/\s+/g,' ').trim();
+  const once=()=>{if(!beeped){beeped=true;t0=Date.now();beep()}};
+  const fin=()=>{if(over)return;over=true;clearInterval(iv);document.removeEventListener('visibilitychange',hid);cur=null;MKV.live='';if(r){r.onresult=r.onend=r.onerror=null;try{r.abort()}catch(x){}}const t=fix(all());if(!t&&msg&&o.err)o.err(msg);o.end(t)};
+  const stop=()=>{if(over||stopping)return;stopping=true;if(r){try{r.stop()}catch(x){}}setTimeout(fin,900)};
+  const hid=()=>{if(document.hidden)fin()};document.addEventListener('visibilitychange',hid);
+  const open=()=>{if(over||stopping)return;const s0=Date.now();let got=false;now='';talk=false;r=new SR();r.lang='ko-KR';r.interimResults=true;r.continuous=false;r.maxAlternatives=5;
+   r.onaudiostart=once;r.onspeechstart=()=>{talk=true};r.onspeechend=()=>{talk=false};
+   r.onresult=ev=>{let t='';for(let i=0;i<ev.results.length;i++){const x=ev.results[i],s=(x.isFinal?pick(x):String(x[0].transcript||'')).trim();if(!s)continue;const a=t.replace(/\s/g,''),b=s.replace(/\s/g,'');t=a&&b.startsWith(a)?s:(t?t+' ':'')+s}
+    if(t){got=true;once();if(t!==now)last=Date.now();now=t;MKV.live=all();if(o.live)o.live(MKV.live)}};
+   r.onerror=ev=>{const e=ev.error;if(e==='not-allowed'||e==='service-not-allowed'){msg='마이크 사용을 허용해 주세요 (주소창 왼쪽 자물쇠 → 권한 → 마이크)';stopping=true}else if(e==='audio-capture'){msg='마이크를 쓸 수 없습니다. 다른 앱이 마이크를 쓰고 있는지 확인해 주세요';stopping=true}else if(e==='network'){msg='인터넷 연결이 약해 말씀을 받아 적지 못했습니다';if(++quick>2)stopping=true}else if(e==='language-not-supported'){msg='이 휴대폰에서 한국어 음성 인식을 쓸 수 없습니다';stopping=true}};
+   r.onend=()=>{if(over)return;talk=false;if(now)parts.push(now);now='';const t=all();if(!got&&Date.now()-s0<400)quick++;
+    if(stopping||quick>4||(t&&FULL.test(t))||(t&&Date.now()-last>=QUIET)||(!t&&Date.now()-t0>=EMPTY)){fin();return}
+    setTimeout(open,quick?250:30)};
+   try{r.start()}catch(x){quick++;if(quick>4)fin();else setTimeout(open,250)}};
+  const iv=setInterval(()=>{const n=Date.now(),t=all();if(n-t0>MAXT){stop();return}if(!t){if(n-t0>EMPTY&&!talk){if(!msg)msg='말소리가 들리지 않았습니다. 다시 눌러 말씀해 주세요';stop()}return}
+   const q=n-last;if(q>(talk?QUIET+2500:FULL.test(t)?1800:QUIET))stop()},150);
+  setTimeout(()=>{if(!over)once()},1200);
+  cur={stop,kill:()=>{parts=[];now='';msg='';fin()}};open();return cur};
+ const MKV=window.MKV={start,fix,live:'',ok:()=>!!(window.SpeechRecognition||window.webkitSpeechRecognition)};
+})();
+</script>
+<script>
 /* 음성 입력: 🎤 버튼을 누르고 말하면 글자로 바뀌어 입력칸에 들어갑니다.
    - 안드로이드 앱 안: 휴대폰의 음성 인식(구글) 창을 띄웁니다.
    - 크롬 등 웹: 브라우저 음성 인식을 씁니다(처음 한 번 마이크 허용). */
@@ -4779,35 +4837,26 @@ try{route()}catch(e){}
  function addMics(){TARGETS.forEach(([id,label])=>{const inp=document.getElementById(id);if(!inp||inp.dataset.mic)return;inp.dataset.mic=1;
   const b=document.createElement('button');b.type='button';b.className='micb';b.innerHTML=ML();b.title=label;b.setAttribute('aria-label',label);b.dataset.micFor=id;inp.insertAdjacentElement('afterend',b)})}
  let busy=null;window.micOff=null; /* 2026-12-23 대표: 말하기를 누르면 [정지]로 바뀌고, 정지를 누르면 끝 */
- /* 마이크 누르면 '말씀해주세요' 안내 음성 → 끝나면 듣기 시작 (안내 소리가 받아쓰기에 섞이지 않도록) */
- function prompt(go){const T='말씀해 주세요';let ok=false;const fire=()=>{if(ok)return;ok=true;go()};
-  try{if(window.MokhoeAndroid&&MokhoeAndroid.stopSpeak)MokhoeAndroid.stopSpeak()}catch(x){}try{speechSynthesis.cancel()}catch(x){}
-  if(window.FW&&FW.prompt){FW.prompt(()=>setTimeout(fire,120));return} /* 고르신 비서 목소리(구글 음성 녹음)로 '말씀해 주세요' */
-  if(AND&&AND.speak){try{if(!AND.canSpeak||AND.canSpeak()){AND.speak(T);setTimeout(fire,1300);return}}catch(x){}fire();return}
-  if('speechSynthesis' in window){try{const u=new SpeechSynthesisUtterance(T);u.lang='ko-KR';u.rate=1;const v=speechSynthesis.getVoices().find(v=>/ko/i.test(v.lang));if(v)u.voice=v;u.onend=()=>setTimeout(fire,150);u.onerror=fire;speechSynthesis.speak(u);setTimeout(fire,2500);return}catch(x){}}
-  fire()}
+ /* 2026-12-30 대표: '말씀해 주세요' 안내 말은 빼고 '삐' 소리 뒤 바로 받아 적기 */
+ const hush=()=>{if(window.FW)FW.stop();try{if(AND&&AND.stopSpeak)AND.stopSpeak()}catch(x){}try{speechSynthesis.cancel()}catch(x){}};
  function done(btn,inp,text){window.micOff=null;btn.classList.remove('on');btn.innerHTML=ML();busy=null;if(inp.id==='qdI'&&!text&&window.onQdVoice)window.onQdVoice('idle');
   if(text&&window.MOKHOE_PLUS&&!(inp.id==='aiI'&&window.voiceCmd&&window.voiceCmd(text,true)))window.MOKHOE_PLUS.useVoice();
   if(text&&inp.dataset.fmic){text=vcFix(inp,text)}
   if(text){inp.value=text;inp.dispatchEvent(new Event('input',{bubbles:true}));
    if(inp.id==='qdI'){if(window.onQdVoice)window.onQdVoice('done',text)}
    else if(inp.id==='aiI'){const f=inp.form;if(f){say('“'+text+'” 찾는 중입니다');(f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true})))}}
-   else if(inp.dataset.fmic){inp.focus();say('들어갔습니다. 맞는지 확인해 주세요')}
+   else if(inp.dataset.fmic){inp.focus();say('입력하였습니다. 맞는지 확인해 주세요');if(window.FW)FW.okin()}
    else if(inp.id==='bnAskQ'){const st=document.getElementById('bnAskS');if(st)st.textContent='✅ 맞게 들어갔으면 아래 [Claude에게 묻기]나 [ChatGPT에게 묻기]를 누르세요. 틀렸으면 🎤를 다시 누르거나 고쳐 쓰세요.'}
    else{inp.focus();say('맞게 들어갔으면 [보내기]를 누르세요')}}}
  document.addEventListener('click',e=>{const btn=e.target.closest('[data-mic-for]');if(!btn)return;e.preventDefault();
   const inp=document.getElementById(btn.dataset.micFor);if(!inp)return;
   if(busy){try{busy.stop()}catch(x){}return}if(window.micOff){window.micOff();say('말하기를 껐습니다');return}
   {const P=window.MOKHOE_PLUS;if(P&&P.voiceLeft()<=0){say(P.voiceLockMsg());const pb=document.querySelector('[data-plusinfo]');return}}
-  if(AND&&AND.startVoice){btn.classList.add('on');btn.innerHTML=(inp.id==='qdI'?'🎙 듣는 중<small class="micn">다 말하면 한 번 누르기</small>':'🎙 듣는 중<small class="micn">다 말하면 누르기 → 넣기</small>');if(inp.id==='qdI'&&window.onQdVoice)window.onQdVoice('start');let dead=false;window.micOff=()=>{dead=true;window.onMokhoeVoice=()=>{};if(window.FW)FW.stop();try{AND.stopVoice&&AND.stopVoice()}catch(x){}done(btn,inp,'')};window.onMokhoeVoice=t=>{if(dead)return;done(btn,inp,t);if(t===null)say('이 휴대폰에서 음성 인식을 열지 못했습니다. 키보드의 🎤 마이크를 눌러 말씀해 보세요')};prompt(()=>{if(!dead)AND.startVoice()});return}
+  if(AND&&AND.startVoice){btn.classList.add('on');btn.innerHTML=(inp.id==='qdI'?'🎙 듣는 중<small class="micn">다 말하면 한 번 누르기</small>':'🎙 듣는 중<small class="micn">다 말하면 누르기 → 넣기</small>');if(inp.id==='qdI'&&window.onQdVoice)window.onQdVoice('start');let dead=false;window.micOff=()=>{dead=true;window.onMokhoeVoice=()=>{};if(window.FW)FW.stop();try{AND.stopVoice&&AND.stopVoice()}catch(x){}done(btn,inp,'')};window.onMokhoeVoice=t=>{if(dead)return;if(t)t=MKV.fix(t);done(btn,inp,t);if(t===null)say('이 휴대폰에서 음성 인식을 열지 못했습니다. 키보드의 🎤 마이크를 눌러 말씀해 보세요')};hush();AND.startVoice();return}
   if(!SR){say('이 브라우저는 음성 입력을 지원하지 않습니다. 키보드의 🎤 마이크를 눌러 말씀해 보세요');return}
-  const r=new SR();r.lang='ko-KR';r.interimResults=true;r.maxAlternatives=1;let fin='',dead=false,run=false;busy={stop(){if(window.FW)FW.stop();if(!run){dead=true;done(btn,inp,'');say('말하기를 껐습니다');return}try{r.stop()}catch(x){}}};
-  btn.classList.add('on');btn.innerHTML=(inp.id==='qdI'?'🎙 듣는 중<small class="micn">다 말하면 한 번 누르기</small>':'🎙 듣는 중<small class="micn">다 말하면 누르기 → 넣기</small>');if(inp.id==='qdI'&&window.onQdVoice)window.onQdVoice('start');
-  const base=inp.dataset.fmic&&inp.tagName==='TEXTAREA'?inp.value.trim():'';let last='';
-  r.onresult=ev=>{let txt='';for(let i=0;i<ev.results.length;i++){txt+=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin=txt}last=txt;inp.value=(base?base+' ':'')+txt};
-  r.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed')say('마이크 사용을 허용해 주세요 (주소창 왼쪽 자물쇠 → 권한 → 마이크)');else if(ev.error==='no-speech')say('말소리가 들리지 않았습니다. 다시 눌러 말씀해 주세요')};
-  r.onend=()=>{if(dead)return;dead=true;if(base)inp.value=base;done(btn,inp,(fin||last||(base?'':inp.value)).trim())};
-  prompt(()=>{if(dead)return;run=true;try{r.start()}catch(x){done(btn,inp,'')}})});
+  hush();btn.classList.add('on');btn.innerHTML=(inp.id==='qdI'?'🎙 듣는 중<small class="micn">다 말하면 한 번 누르기</small>':'🎙 듣는 중<small class="micn">다 말하면 누르기 → 넣기</small>');if(inp.id==='qdI'&&window.onQdVoice)window.onQdVoice('start');
+  const base=inp.dataset.fmic&&inp.tagName==='TEXTAREA'?inp.value.trim():'';const old=inp.value;
+  busy=MKV.start({live:t=>{inp.value=(base?base+' ':'')+t;inp.scrollLeft=1e5},err:say,end:t=>{inp.value=t?base:(inp.dataset.fmic?old:'');done(btn,inp,t)}})});
  new MutationObserver(addMics).observe(document.documentElement,{childList:true,subtree:true});addMics()})();
 </script>
 <script>
@@ -4934,7 +4983,7 @@ function moveBox(){return `<details class="mvbox"><summary>📦 일정 옮기기
   if(main){if(window.FW&&FW.back())return;if(window.__popOn){window.__popOn=0;return}
    if(st.length<2){const t=document.getElementById('toast');if(t){t.textContent='첫 화면입니다';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}return}}
   if(st.length>1)history.back();else location.hash='main'});
- setInterval(()=>{const v=document.getElementById('vfab'),t=v&&v.classList.contains('on')?'듣고 있습니다<br>다 하시면 [정지]':'말하기를 누르고<br>일정을 말씀하시면<br>자동으로 입력이 됩니다';document.querySelectorAll('#bsay,#aiF .aiph').forEach(x=>{if(x.dataset.t!==t){x.dataset.t=t;x.innerHTML=t}const w=x.clientWidth;if(w&&x.dataset.w!==w+t){x.dataset.w=w+t;x.style.setProperty('font-size',Math.max(10,Math.min(14.5,(w-10)/10.2))+'px','important')}})},250);
+ setInterval(()=>{const v=document.getElementById('vfab'),L=window.MKV&&MKV.live,t=v&&v.classList.contains('on')?(L?'“'+String(L.length>30?'…'+L.slice(-29):L).replace(/[<>&]/g,'').replace(/^(.{15})(.+)$/,'$1<br>$2')+'”':'‘삐’ 소리 뒤에 말씀하세요<br>다 하시면 [정지]'):'말하기를 누르고<br>일정을 말씀하시면<br>자동으로 입력이 됩니다';document.querySelectorAll('#bsay,#aiF .aiph').forEach(x=>{if(x.dataset.t!==t){x.dataset.t=t;x.innerHTML=t}const w=x.clientWidth;if(w&&x.dataset.w!==w+t){x.dataset.w=w+t;x.style.setProperty('font-size',Math.max(10,Math.min(14.5,(w-10)/10.2))+'px','important')}})},250);
  const brFit=()=>{const h=document.querySelector('h1.brand'),b=document.getElementById('brandT'),g=h&&h.querySelector('.logo'),B=document.querySelectorAll('.fwm>button');if(!b||!g)return;if(!document.documentElement.classList.contains('mainpg')){h.style.removeProperty('font-size');return}if(B.length<2)return;h.style.fontSynthesis=[...(document.fonts||[])].some(f=>/Black Han Sans/.test(f.family)&&f.status==='loaded')?'none':'';
   const R=[...B].map(x=>x.getBoundingClientRect()),H=h.getBoundingClientRect();if(!H.width||!R[0].width)return;const c=H.left+H.width/2,room=2*Math.min(Math.min(...R.map(r=>r.left).filter(x=>x>c))-c,c-Math.max(...R.map(r=>r.right).filter(x=>x<c)))-12;
   const now=b.getBoundingClientRect().right-g.getBoundingClientRect().left,f=parseFloat(getComputedStyle(h).fontSize);if(!(room>60)||now<=0)return;
